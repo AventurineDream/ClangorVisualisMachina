@@ -98,11 +98,13 @@ The local package assets are:
 
 | Asset | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `albums/drowning-collective-buoyant.html.gz` | 49,432,193 | `5d071d6eb20517910d14f17083a2931383f7742623b036d091d1f36fa6d76609` |
-| Decompressed UTF-8 HTML | 68,449,382 | `b58a8a893698e582a2ffa366405e367326a4c02e3a8a2be0fadcc89f36b12149` |
+| `albums/drowning-collective-buoyant.html.gz` | 49,518,094 | `99f604f3112f025acff48dd2f23e515d95fe38d9f5298066fb543f418bc7f489` |
+| Decompressed UTF-8 HTML | 68,464,777 | `acc148fe8c98753428a35f10ff69012f333562e9e07cb6bf7f44384e565fc532` |
 | `artwork/drowning-collective-buoyant.jpg` | 35,560 | `5d2749b9d470340679e066af7fb304fe18b139dffa6e1b0d408d7a316681912e` |
 
 The cover is a procedurally drawn 1024×1024 baseline RGB JPEG with no EXIF metadata, from cover direction A: rounded mineral-grey bodies lifting off a black sea floor toward a thin amber line. The album is an LP. Side A runs tracks 1–4 and side B tracks 5–8; each side opens with a one-second lead-in, and two-, two- and three-second gaps of faint room tone follow its first three tracks. The eight card lengths total 34:11, and the continuous presentation runs 34:27. Hole in the Reef's two silent bars are the only digital silence. Everybody Float's card runs 19.4 s past its 25-second Coda, as spec §9.5 allows: its held E over D and their natural decay fill that time.
 
-All eight 192 kbps MP3s measure −16.0 LUFS integrated, with true peaks of −1.3 to −1.6 dBTP (FFmpeg EBU R128). Every track needed the house look-ahead true-peak limiter: linear gain alone would have left it 3.3 to 4.8 LU short. The limiter acts on 0.6% to 1.7% of frames, at most 4.8 dB. Loudness range is 6.3 to 11.9 LU, and 18.6 LU on Everybody Float, whose Coda decays to near silence. The track docs' Mastery notes ask for about 10 to 12 LU; the denser 4/4 and 7/4 tracks came out narrower. Both bundled assets are covered by the CC0 amendment above; player code remains MIT. No stems, scratch renders or rejected cover drafts are included.
+Aven's 2026-11-29 follow-up ("The visuals need another pass … The same goes for the volume dynamics") re-rendered the audio; the table above records that render, and no note's pitch, time or length changed. Every performed note now gets a deterministic touch: a phrase arch, a slow wander, metric accents from each meter's grouping (2+2+3, 3+2, 2+2+2+3 and so on), a singing top note in each chord, and building tom fills. Each section's dynamic marks set a level curve, eased over 0.6 s, so a `p` intro sits about 10 dB under an `ff` hook and a crescendo climbs bar by bar. Held bass notes swell and relax, and a gentle peak compressor holds the piano's loudest chords.
+
+All eight 192 kbps MP3s measure −16.0 LUFS integrated, with true peaks of −1.2 to −1.5 dBTP (FFmpeg EBU R128). Loudness range is now 9.8 to 12.1 LU on the six dance tracks and 15.3 and 15.5 LU on the two side closers, up from 6.3 to 11.9 LU. That range costs limiting: linear gain alone would leave each track 3.6 to 6.8 LU short, and the house look-ahead true-peak limiter acts on 0.8% to 2.2% of frames, at most 3.8 to 6.9 dB. Everybody Float's limiter ceiling is −2.0 dBTP raw; the others' is −1.6. Both bundled assets are covered by the CC0 amendment above; player code remains MIT. No stems, scratch renders or rejected cover drafts are included.
 

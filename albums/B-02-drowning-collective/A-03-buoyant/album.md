@@ -68,7 +68,7 @@ The Night Operator sequences Buoyant as an LP of 34:11, with the record flip aft
 - **Side B:** Lopsided Swim, Hole in the Reef, Three Moons, One Tide and Everybody Float, 16:45 of music. With the same lead-in and gaps, it runs 16:53.
 - **Sequence:** no two neighbouring tracks share a meter or a key, and each side ends on its slowest, roomiest song, so the flip and the end of the record both arrive after a breath.
 - **Gaps:** the gaps keep a little room tone, so the two bars of digital silence in Hole in the Reef stay the only absolute silence on the record.
-- **Loudness:** every track is matched at -16 LUFS integrated, true peak at most -1.2 dBTP. The dance tracks sit at about 10–11 LU of loudness range and the two side closers at about 12 LU. No track is pushed louder to sound bigger.
+- **Loudness:** every track is matched at -16 LUFS integrated, true peak at most -1.2 dBTP. The dance tracks sit at about 10–12 LU of loudness range and the two side closers at about 15 LU. No track is pushed louder to sound bigger.
 
 ## Cover
 
