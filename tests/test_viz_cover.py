@@ -39,7 +39,7 @@ _CS3_ASSET = "coupon-seance-more-room-to-move.jpg"
 _CS3_SHA256 = "996305da005216f1a5f7b28e1c02f987fb7bbe57258b53b19314c3bacc46c257"
 _DC3_ALBUM = "drowning-collective-buoyant.html.gz"
 _DC3_ASSET = "drowning-collective-buoyant.jpg"
-_DC3_SHA256 = "91239a8d6e7f41dd0930eab073061e458fce0a573dbc95b4c5e797af41443c16"
+_DC3_SHA256 = "5d2749b9d470340679e066af7fb304fe18b139dffa6e1b0d408d7a316681912e"
 _NL3_ALBUM = "nurse-log-sunlight-in-the-rot.html.gz"
 _NL3_ASSET = "nurse-log-sunlight-in-the-rot.jpg"
 _NL3_SHA256 = "2b4aaf41045bb8028ed7b95d608ef7ea128af976ad844e8a1297b2988e056bd8"
@@ -141,6 +141,9 @@ def test_catalog_cover_records_match_bundled_artwork() -> None:
     cs3 = files("clangor_visualis_machina").joinpath("artwork", _CS3_ASSET).read_bytes()
     assert hashlib.sha256(cs3).hexdigest() == _CS3_SHA256
     assert load_cover(_CS3_ASSET, _CS3_SHA256).shape == (1024, 1024, 3)
+    dc3 = files("clangor_visualis_machina").joinpath("artwork", _DC3_ASSET).read_bytes()
+    assert hashlib.sha256(dc3).hexdigest() == _DC3_SHA256
+    assert load_cover(_DC3_ASSET, _DC3_SHA256).shape == (1024, 1024, 3)
 
 
 @pytest.mark.parametrize(("asset", "sha256", "size"), list(_A01_RECEIPTS.values()))

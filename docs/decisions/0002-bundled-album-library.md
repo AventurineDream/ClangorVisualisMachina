@@ -89,3 +89,20 @@ The local package assets are:
 | `artwork/coupon-seance-more-room-to-move.jpg` | 69,810 | `996305da005216f1a5f7b28e1c02f987fb7bbe57258b53b19314c3bacc46c257` |
 
 The cover remains a procedurally drawn 1024×1024 baseline RGB JPEG with JFIF headers and no EXIF metadata. The six card lengths total 25:49; five two-second gaps make the presentation 25:59. Aven's subsequent visual/dynamics revision keeps all 7,002 note pitches, onsets and gates while adding phrase-aware velocity, chord voicing and sustained pressure contours. Final EBU R128 measurements are −16.0 LUFS on five tracks and −16.8 on track 5, with −1.3 to −2.4 dBTP peaks and 5.4 to 13.3 LU loudness range. Track 5's 0.7 LU target shortfall preserves peak headroom without extra compression. Tracks 1 and 6 limit 0.131% and 0.161% of frames by more than 0.1 dB; the other four use linear gain. Both bundled assets remain CC0; code remains MIT. No source archive, stems or rejected cover candidates are included; the revision does not authorize publication.
+
+## Amendment 2026-11-29: local Drowning Collective A-03
+
+Aven authorized rendering Drowning Collective, *Buoyant* (A-03), for the current local player on 2026-11-29 ("Render the audio, scenes, and cover"), after its album docs were merged. This covers only the finished offline player archive, its eight scenes and its proposed cover. It is not approval to publish; Aven's merge remains publication approval and cover confirmation. `tools/render_drowning_collective_a03.py` realizes each track's Band decision from its doc as note events and synthesizes them with oscillators, noise and envelopes; no live recordings or samples were used. The encoded music has not had a human listening review.
+
+The local package assets are:
+
+| Asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `albums/drowning-collective-buoyant.html.gz` | 49,432,193 | `5d071d6eb20517910d14f17083a2931383f7742623b036d091d1f36fa6d76609` |
+| Decompressed UTF-8 HTML | 68,449,382 | `b58a8a893698e582a2ffa366405e367326a4c02e3a8a2be0fadcc89f36b12149` |
+| `artwork/drowning-collective-buoyant.jpg` | 35,560 | `5d2749b9d470340679e066af7fb304fe18b139dffa6e1b0d408d7a316681912e` |
+
+The cover is a procedurally drawn 1024×1024 baseline RGB JPEG with no EXIF metadata, from cover direction A: rounded mineral-grey bodies lifting off a black sea floor toward a thin amber line. The album is an LP. Side A runs tracks 1–4 and side B tracks 5–8; each side opens with a one-second lead-in, and two-, two- and three-second gaps of faint room tone follow its first three tracks. The eight card lengths total 34:11, and the continuous presentation runs 34:27. Hole in the Reef's two silent bars are the only digital silence. Everybody Float's card runs 19.4 s past its 25-second Coda, as spec §9.5 allows: its held E over D and their natural decay fill that time.
+
+All eight 192 kbps MP3s measure −16.0 LUFS integrated, with true peaks of −1.3 to −1.6 dBTP (FFmpeg EBU R128). Every track needed the house look-ahead true-peak limiter: linear gain alone would have left it 3.3 to 4.8 LU short. The limiter acts on 0.6% to 1.7% of frames, at most 4.8 dB. Loudness range is 6.3 to 11.9 LU, and 18.6 LU on Everybody Float, whose Coda decays to near silence. The track docs' Mastery notes ask for about 10 to 12 LU; the denser 4/4 and 7/4 tracks came out narrower. Both bundled assets are covered by the CC0 amendment above; player code remains MIT. No stems, scratch renders or rejected cover drafts are included.
+

@@ -2,7 +2,8 @@
 
 `cli.py` lists this catalog with `aav tracks`. `library.py` paints it and
 opens one movement. It includes the eight established A-01/A-02 players and the
-user-authorized local Coupon Seance A-03 addition; Aven's merge remains publication approval.
+user-authorized Coupon Seance and Drowning Collective A-03 additions; Aven's merge remains
+publication approval.
 Each band is both the album-artist credit and the band sort field: the sources
 have no distinct per-track musician credits, and none are invented. Times are
 seconds from the start of the album sequence, including gaps.
@@ -319,17 +320,17 @@ ALBUMS: tuple[Album, ...] = (
     _album(
         "Drowning Collective",
         "Buoyant",
-        2065,
+        2067,
         "drowning-collective-buoyant.html.gz",
         (
             (0, "Borrowed Light"),
-            (286, "Shoal in Sevens"),
-            (541, "Slack Water"),
-            (802, "Up for Air"),
+            (287, "Shoal in Sevens"),
+            (542, "Slack Water"),
+            (804, "Up for Air"),
             (1054, "Lopsided Swim"),
-            (1299, "Hole in the Reef"),
-            (1549, "Three Moons, One Tide"),
-            (1819, "Everybody Float"),
+            (1300, "Hole in the Reef"),
+            (1550, "Three Moons, One Tide"),
+            (1821, "Everybody Float"),
         ),
         description=(
             "Drowning Collective's dance record: eight hooks in six meters and eight harmonic "
@@ -337,7 +338,7 @@ ALBUMS: tuple[Album, ...] = (
         ),
         cover=CoverArt(
             "drowning-collective-buoyant.jpg",
-            "91239a8d6e7f41dd0930eab073061e458fce0a573dbc95b4c5e797af41443c16",
+            "5d2749b9d470340679e066af7fb304fe18b139dffa6e1b0d408d7a316681912e",
         ),
     ),
     _album(

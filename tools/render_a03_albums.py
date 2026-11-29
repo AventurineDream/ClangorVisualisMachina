@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Render Drowning Collective A-03 (Buoyant) and Nurse Log A-03 (Sunlight in the Rot).
+"""Render Nurse Log A-03 (Sunlight in the Rot).
+
+Drowning Collective A-03 (Buoyant) is bundled from `render_drowning_collective_a03.py`, so this
+tool no longer writes its archive or cover; running it leaves Buoyant's assets untouched.
 
 Parses each album's authored track docs under ``albums/``, realizes the form, harmony, core
 rhythms, and ABC heads into movement-local score events, synthesizes stereo procedural audio at
@@ -1250,66 +1253,6 @@ def build_html_archive(
     return gzip.compress(page.encode("utf-8"), compresslevel=9, mtime=0)
 
 
-def render_buoyant_cover(path: Path) -> None:
-    """Draw Buoyant Cover Direction A as a deterministic 1024x1024 JPEG.
-
-    Direction A: A cluster of rounded mineral-grey ink bodies lifting off a black sea floor
-    toward a thin amber line near the top of a deep blue field.
-    """
-    from PIL import Image, ImageDraw
-
-    size, scale = 1024, 2
-    px = size * scale
-    deep_blue = (6, 18, 28)
-    sea_floor = (3, 7, 11)
-    mineral_grey = (88, 104, 112)
-    mineral_hi = (118, 134, 142)
-    teal = (54, 146, 138)
-    amber = (224, 174, 86)
-
-    img = Image.new("RGB", (px, px), deep_blue)
-    draw = ImageDraw.Draw(img)
-    # Dark sea floor across bottom 18%
-    draw.rectangle([0, int(0.82 * px), px, px], fill=sea_floor)
-    # Thin amber surface line near top with gentle wave
-    surface_pts = [
-        (x, int(0.14 * px + 0.012 * px * math.sin(2.0 * math.pi * x / px)))
-        for x in range(0, px + 1, 8)
-    ]
-    draw.line(surface_pts, fill=amber, width=10)
-    # Two fine teal and grey currents between bodies and surface
-    teal_pts = [
-        (x, int(0.28 * px + 0.025 * px * math.sin(3.0 * math.pi * x / px + 0.6)))
-        for x in range(int(0.08 * px), int(0.92 * px), 8)
-    ]
-    grey_pts = [
-        (x, int(0.35 * px + 0.022 * px * math.cos(2.5 * math.pi * x / px - 0.4)))
-        for x in range(int(0.08 * px), int(0.92 * px), 8)
-    ]
-    draw.line(teal_pts, fill=teal, width=7)
-    draw.line(grey_pts, fill=mineral_hi, width=6)
-
-    # Cluster of rounded mineral-grey ink bodies lifting clear of the black sea floor
-    bodies = (
-        (0.32, 0.66, 0.14, 0.10),
-        (0.50, 0.60, 0.18, 0.12),
-        (0.68, 0.65, 0.13, 0.095),
-        (0.41, 0.50, 0.12, 0.085),
-        (0.59, 0.47, 0.11, 0.080),
-    )
-    for cx, cy, rx, ry in bodies:
-        x0, y0 = int((cx - rx) * px), int((cy - ry) * px)
-        x1, y1 = int((cx + rx) * px), int((cy + ry) * px)
-        draw.ellipse([x0, y0, x1, y1], fill=mineral_grey, outline=mineral_hi, width=6)
-        # Subtle amber underside / top rim gleam
-        draw.arc([x0, y0, x1, y1], start=200, end=340, fill=amber, width=6)
-
-    img = img.resize((size, size), Image.Resampling.LANCZOS)
-    img.info.clear()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path, format="JPEG", quality=92, optimize=True, subsampling=0)
-
-
 def render_nurse_log_cover(path: Path) -> None:
     """Draw Sunlight in the Rot Cover Direction A as a deterministic 1024x1024 JPEG.
 
@@ -1463,27 +1406,11 @@ def render_one_album(
 
 
 def main() -> int:
-    """Render both Drowning Collective A-03 and Nurse Log A-03."""
+    """Render Nurse Log A-03, Sunlight in the Rot."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
 
-    dc_report = render_one_album(
-        repo_root=args.repo_root,
-        album_rel="albums/B-02-drowning-collective/A-03-buoyant",
-        archive_rel="src/clangor_visualis_machina/albums/drowning-collective-buoyant.html.gz",
-        cover_rel="src/clangor_visualis_machina/artwork/drowning-collective-buoyant.jpg",
-        band="Drowning Collective",
-        title="Buoyant",
-        variable="DC3_ALBUM",
-        family="undertow",
-        footer=(
-            "Drowning Collective: Iris Current (acoustic piano), Mica Low (pitched electronic"
-            " bass), Pax Lilt (drum kit). Visuals: Silt Index and Nerve Current. Mastering: The"
-            " Night Operator."
-        ),
-        cover_fn=render_buoyant_cover,
-    )
     nl_report = render_one_album(
         repo_root=args.repo_root,
         album_rel="albums/B-03-nurse-log/A-03-sunlight-in-the-rot",
@@ -1501,7 +1428,7 @@ def main() -> int:
         ),
         cover_fn=render_nurse_log_cover,
     )
-    print(json.dumps({"buoyant": dc_report, "sunlight_in_the_rot": nl_report}, indent=2))
+    print(json.dumps({"sunlight_in_the_rot": nl_report}, indent=2))
     return 0
 
 

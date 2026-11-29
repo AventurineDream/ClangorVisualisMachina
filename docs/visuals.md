@@ -1,7 +1,7 @@
 # Native scene guide
 
 Native album art is a new numpy-painted interpretation, not a port of the web
-player or the former terminal glyph scenes. The 55 movements across nine bundled albums
+player or the former terminal glyph scenes. The 63 movements across ten bundled albums
 share album-specific materials and palettes. Audio bands and instrument notes move geometry; seeds
 keep repeat renders deterministic. Quiet passages and missing analysis retain
 composed scenes rather than substituting fabricated signals.
@@ -101,6 +101,36 @@ uv run python -m clangor_visualis_machina.viz.preview undertow 1 --at 60 --out /
 uv run python -m clangor_visualis_machina.viz.preview undertow 6 --motion still --sheet 4 --out /tmp/estuary.png
 ```
 
+## Drowning Collective — *Buoyant*
+
+The band's dance record reuses the `undertow` material (mineral bodies, two piano currents, black
+cuts) in eight new compositions, keyed by the scene slugs in the A-03 track docs. Score sections
+drive their large gestures, eased in from the previous section so a seek rebuilds the same frame;
+still motion ignores sections and keeps each composition's default picture. Restrained amber
+appears only as a drawn line or rim in the sections a track names, never as a flash.
+
+1. **Borrowed Light:** a surface line bends toward a tilted body in every hook; an amber seam
+   lines the bend in Hook3 and Hook4, and kick cracks leave the verses' missing fourth slot empty.
+2. **Shoal in Sevens:** seven small bodies in groups of two, two and three, turned by the riff;
+   the Outro removes one body per bar.
+3. **Slack Water:** a heavy body rocks 3+2 and freezes in the Stops, where each gap note leaves a
+   teal point in a row.
+4. **Up for Air:** a large body rises one step per note of the Space's melody and stays a fixed
+   step higher; the bass's glide climbs the frame as one line.
+5. **Lopsided Swim:** a long swimmer strokes three short and one long per bar; the field tilts in
+   the Bridge, where the two currents join and step down.
+6. **Hole in the Reef:** a reef's central opening widens up the Ladder and holds at its widest
+   through the two silent bars.
+7. **Three Moons, One Tide:** three bodies hold the key centres; the ostinato's loop circles the
+   one in the current key, and the F body takes an amber rim in the last bar.
+8. **Everybody Float:** a cluster lifts in the hooks, keeps rising once the kick leaves, and
+   floats clear of the floor in the Coda with an amber edge beneath it.
+
+```bash
+uv run python -m clangor_visualis_machina.viz.preview Buoyant up-for-air --at 120,180 --out /tmp/up.png
+uv run python -m clangor_visualis_machina.viz.preview Buoyant 6 --motion still --out /tmp/reef.png
+```
+
 ## Coupon Seance — *Buy One, Haunt One Free*
 
 Album two's perihelion shop, drawn as orbit rings, a crooked store grid and a ghost's memory
@@ -159,7 +189,7 @@ distinct in monochrome. The same score time remains deterministic across seeks.
 
 ## Cover panel and now-playing chrome
 
-Every bundled album shows its 1024×1024 cover in a panel at the left of the stage, after a two-column margin: the four A-01 albums and *The Forest Has a Pocket* (creator-selected covers), and *The Shape That Stays*, *Buy One, Haunt One Free*, and *Instruments for Measuring Dusk* (agent-proposed covers, approved at merge). The panel keeps the image's proportions, uses at most 40% of the width, and is vertically centered on the canvas rows together with a caption: the album title in the album accent and the artist in the theme's muted color. The caption is dropped first when rows run short. The panel is omitted if fewer than six cover rows or a 30-column stage cannot fit. With square art and 2:1 terminal cells, it appears from 46 columns; taller cells may need more. Covers are averaged in linear light and Lanczos-resampled, so bright detail stays crisp instead of muddying. Half blocks draw them on every tier except ASCII, which uses printable characters. Color follows the color mode; `NO_COLOR` and `--no-color` draw them in glyphs with no color. An album record without a cover keeps the full-width stage.
+Every bundled album shows its 1024×1024 cover in a panel at the left of the stage, after a two-column margin: the four A-01 albums and *The Forest Has a Pocket* (creator-selected covers), and *The Shape That Stays*, *Buy One, Haunt One Free*, and *Instruments for Measuring Dusk* (agent-proposed covers, approved at merge), plus the agent-proposed A-03 covers of *More Room to Move* and *Buoyant*, pending approval at merge. The panel keeps the image's proportions, uses at most 40% of the width, and is vertically centered on the canvas rows together with a caption: the album title in the album accent and the artist in the theme's muted color. The caption is dropped first when rows run short. The panel is omitted if fewer than six cover rows or a 30-column stage cannot fit. With square art and 2:1 terminal cells, it appears from 46 columns; taller cells may need more. Covers are averaged in linear light and Lanczos-resampled, so bright detail stays crisp instead of muddying. Half blocks draw them on every tier except ASCII, which uses printable characters. Color follows the color mode; `NO_COLOR` and `--no-color` draw them in glyphs with no color. An album record without a cover keeps the full-width stage.
 
 While an album extracts, a splash shows its cover, letter-spaced title, and artist, with “Listening…” on the last row. Each movement then opens with a four-second title card at the stage's lower left: “MOVEMENT n OF N” in the accent above the title, on a scrim that darkens the picture beneath. In truecolor full motion it fades in and out; reduced, still, 256-color, and no-color show it without a fade. Movement changes crossfade the scenes with an eased (smoothstep) 1.5 s blend in full motion.
 

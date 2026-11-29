@@ -105,9 +105,9 @@ _AUTHORIZED = (
     (
         "Drowning Collective",
         "Buoyant",
-        2065,
+        2067,
         "drowning-collective-buoyant.html.gz",
-        (0, 286, 541, 802, 1054, 1299, 1549, 1819),
+        (0, 287, 542, 804, 1054, 1300, 1550, 1821),
     ),
     (
         "Nurse Log",
@@ -131,6 +131,11 @@ _DUSK_HTML_SHA256 = "9312ea491df87d3c75b0d9fe8d6011d084111682ab843120c2b7b7c3724
 _MORE_ROOM_ASSET = "coupon-seance-more-room-to-move.html.gz"
 _MORE_ROOM_GZ_SHA256 = "58c99e52fc2d16779bd05401221082ad0c1f1598d3a207200a74feeef6194f96"
 _MORE_ROOM_HTML_SHA256 = "507f4f6599a00f254529897f88150d93e2472f946ad88438c06fab1c5a2205ac"
+_BUOYANT_ASSET = "drowning-collective-buoyant.html.gz"
+_BUOYANT_GZ_BYTES = 49_432_193
+_BUOYANT_GZ_SHA256 = "5d071d6eb20517910d14f17083a2931383f7742623b036d091d1f36fa6d76609"
+_BUOYANT_HTML_BYTES = 68_449_382
+_BUOYANT_HTML_SHA256 = "b58a8a893698e582a2ffa366405e367326a4c02e3a8a2be0fadcc89f36b12149"
 
 
 def test_public_catalog_is_the_authorized_albums() -> None:
@@ -280,6 +285,41 @@ def test_haunt_catalog_metadata_and_archive_match_the_built_page() -> None:
     assert len(html) == 52_431_005
     assert hashlib.sha256(html).hexdigest() == _HAUNT_HTML_SHA256
     assert b'"made_with":{"model":"anthropic/claude-opus-5-5"' in html
+
+
+def test_buoyant_catalog_metadata_and_archive_match_the_built_page() -> None:
+    """Drowning Collective A-03: an LP whose movement starts include each side's gaps."""
+    buoyant = next(album for album in ALBUMS if album.asset == _BUOYANT_ASSET)
+    assert (buoyant.artist, buoyant.title, buoyant.duration_s) == (
+        "Drowning Collective",
+        "Buoyant",
+        2067,
+    )
+    data = files("clangor_visualis_machina").joinpath("albums", _BUOYANT_ASSET).read_bytes()
+    assert len(data) == _BUOYANT_GZ_BYTES
+    assert hashlib.sha256(data).hexdigest() == _BUOYANT_GZ_SHA256
+    html = gzip.decompress(data)
+    assert len(html) == _BUOYANT_HTML_BYTES
+    assert hashlib.sha256(html).hexdigest() == _BUOYANT_HTML_SHA256
+    marker = b"window.DC3_ALBUM="
+    start = html.index(marker) + len(marker)
+    album, _ = json.JSONDecoder().raw_decode(html[start:].decode("utf-8"))
+    assert (album["album"], album["band"], album["title"], album["scope"]) == (
+        "A-03",
+        "Drowning Collective",
+        "Buoyant",
+        "LP",
+    )
+    assert album["album_duration"] == buoyant.duration_s
+    assert album["made_with"] == {"model": "anthropic/claude-opus-5-5", "harness": "Claude Code"}
+    tracks = album["tracks"]
+    assert [t["title"] for t in tracks] == [t.title for t in buoyant.tracks]
+    assert [t["side"] for t in tracks] == ["A"] * 4 + ["B"] * 4
+    # Card lengths plus the lead-in on each side's first track (tracks 1 and 5).
+    assert [t["duration"] for t in tracks] == [285, 253, 259, 250, 244, 248, 268, 246]
+    assert all(t["audio"].startswith("data:audio/mpeg;base64,") for t in tracks)
+    voices = {e["voice"] for t in tracks for e in t["events"] if e["part"] == "piano"}
+    assert voices == {"right", "left"}
 
 
 def test_more_room_catalog_metadata_and_archive_match_the_built_page() -> None:
