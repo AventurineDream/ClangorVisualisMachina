@@ -309,6 +309,65 @@ def test_adversarial_rasterized_output(index, energy, rate, fixture):
     assert report["passed"], report
 
 
+def _reed_score(part: str, midi: int) -> Score:
+    """Build a single-reed pocket score isolating either tenor or baritone saxophone."""
+    rows = [
+        {
+            "part": part,
+            "kind": "note",
+            "time": float(onset),
+            "duration": 0.35,
+            "midi": midi + (index % 5) * 2,
+            "velocity": 0.85,
+            "pan": -0.25 if part == "tenor" else 0.25,
+            "voice": "head" if part == "tenor" else "independent-low-reed",
+        }
+        for index, onset in enumerate(np.arange(0.0, 3.0, 0.25))
+    ]
+    payload = normalize_track(
+        "pocket",
+        {
+            "events": rows,
+            "bpm": 120,
+            "meter": "4/4",
+            "palette": list(_PALETTE),
+            "sections": [{"name": "A1", "start": 0, "end": 10, "intensity": 0.7}],
+        },
+    )
+    return Score.from_payload(payload)
+
+
+@pytest.mark.parametrize("index", range(6, len(_CHAPTERS)))
+def test_sunlight_in_the_rot_reeds_have_distinct_visible_routes(index):
+    """Tavi Reed's tenor and Quinn Reed's baritone move separate mechanisms in each A-03 scene."""
+    movement = _movement(index)
+    a, b = build_scene(movement), build_scene(movement)
+    sa, sb = Surface(80, 24, 2, 4), Surface(80, 24, 2, 4)
+    tenor_score = _reed_score("tenor", 67)
+    bari_score = _reed_score("baritone", 50)
+    for step in range(24):
+        t = 0.5 + step / 30
+        a.render(sa, _frame(40 + step / 30, t=t, score=tenor_score))
+        b.render(sb, _frame(40 + step / 30, t=t, score=bari_score))
+    assert np.mean(np.abs(sa.rgb - sb.rgb)) > 0.0001
+
+
+@pytest.mark.parametrize("index", range(6, len(_CHAPTERS)))
+def test_sunlight_in_the_rot_sections_open_bridges_and_clearings(index):
+    """B-section harmonic lifts and open/dropout clearings reconfigure A-03 architecture."""
+    movement = _movement(index)
+    a, b = build_scene(movement), build_scene(movement)
+    sa, sb = Surface(80, 24, 2, 4), Surface(80, 24, 2, 4)
+    score = _score()
+    bridge = Section("B1", 0, 30, "bridge", 0.6)
+    clearing = Section("Break", 0, 30, "open", 0.4)
+    for step in range(24):
+        tau = 50 + step / 30
+        a.render(sa, _frame(tau, t=2.0, score=score, section=bridge))
+        b.render(sb, _frame(tau, t=2.0, score=score, section=clearing))
+    assert np.mean(np.abs(sa.rgb - sb.rgb)) > 0.0001
+
+
 def test_unknown_scene_is_rejected():
     with pytest.raises(ValueError, match="unknown pocket scene"):
         build_scene(replace(_movement(0), scene="unknown"))

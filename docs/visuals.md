@@ -187,6 +187,46 @@ attached to the same cloth. Reduced scales geometry travel, while Still keeps th
 section-entry composition. Dashed orbits, solid ribs, woven cloth and square keys remain
 distinct in monochrome. The same score time remains deterministic across seeks.
 
+## Nurse Log — *Sunlight in the Rot*
+
+A-03 pairs Nurse Log's dance-forward six-piece groove with a dedicated botanical-clockwork engine
+(`_RotMachine` in `viz/albums/pocket.py`). Set inside high-contrast nurse-log chambers with
+fBm wood-grain shading, recessed dark cutouts, angled sunlight shafts, background cedar trunks,
+falling rain and rising spores, each movement wires all six musicians (`bass`, `guitar`, `drums`,
+`harp`, `tenor`, `baritone`) and the score's section architecture (`B1`/`B2` harmonic lifts and
+`Open`/`Break`/`Pocket`/`Drop`/`Counter`/`Kit` clearings) to distinct moving mechanisms:
+
+1. **Dew on the Downbeat (`canopy-gears`):** twelve shaded wooden root-gears with ten meshing brass
+   idler pinions, six vertical taproot pistons with eccentric crank rods, six rain chutes with top
+   diverter gates and twenty-four hinged fern-leaflet shutters, dual arched root-bridge rails, and
+   opposed tenor/baritone horn shuttle carriages.
+2. **Spores in the Pocket (`mycelium-switchboard`):** forty-eight rectangular spore relays with
+   cross-diagonal contact latches and sub-bass pins flanking a hollow central clearing with vertical
+   guillotine hatches, a central seven-point compass rose and guitar Solo pointer, braided
+   three-strand mycelium buses, twin six-piston cylindrical saxophone valve banks, and a seven-node
+   top bark ratchet counting the seven-bar phrase turn.
+3. **Fern Line Express (`rain-corridor-shuttle`):** a multi-level elevated viaduct with six
+   cross-hatched monorail tracks, sixteen milepost blocks, five diagonal track-switch arms, six
+   articulated 12/8 express shuttles, three arched bridge portals with double-hinged Db major rain
+   louvers, twin Warren-truss vine semaphore towers for tenor and baritone calls, and four
+   under-deck waterwheels fed by deck flumes above a braided stream.
+4. **Root System Disco (`taproot-turbines`):** eight spoked taproot turbines linked by horizontal
+   root-manifold pipes across four pulsing vertical sap columns, four sliding upper skylight grates
+   with internal louver slats, twin brass-and-wire harmonic shutters, twin multi-ringed crystalline
+   mirror-dew pendulums driven by damped harp impulse responses, opposing horizontal baritone and
+   fuzz pressure pistons, and graduated side sap gauges.
+5. **Crooked Bark Step (`ring-lattice-carousel`):** seven concentric counter-rotating bark rings
+   carved with asymmetric 2+2+3 notches (alternating solid and dashed rims for monochrome
+   separation) around Quinn Reed's central baritone hub gear and three-strand Counter spiral braids,
+   fourteen 2+2+3 radial spoke tracks, twelve articulated perimeter branch levers, seven dangling
+   seed-pod counterweights on timber crane davits, and twin overhead reed shuttle rails.
+6. **Clearings After Rain (`river-clockwork-canopy`):** five eight-blade canopy wind-vanes above
+   retractable diamond-trellis sunlit lattice panels framing a central clearing pond of expanding
+   concentric harp-dew ripples, six arched timber footbridges along the upper promenade, three
+   five-strand braided river channels with six stepped bank sluice gates, and six distinct soloist
+   hull vessels (diamond barge, twin-hull catamaran, hexagonal punt, crescent harp skiff, winged
+   tenor sloop, baritone keelboat).
+
 ## Cover panel and now-playing chrome
 
 Every bundled album shows its 1024×1024 cover in a panel at the left of the stage, after a two-column margin: the four A-01 albums and *The Forest Has a Pocket* (creator-selected covers), and *The Shape That Stays*, *Buy One, Haunt One Free*, and *Instruments for Measuring Dusk* (agent-proposed covers, approved at merge), plus the agent-proposed A-03 covers of *More Room to Move* and *Buoyant*, pending approval at merge. The panel keeps the image's proportions, uses at most 40% of the width, and is vertically centered on the canvas rows together with a caption: the album title in the album accent and the artist in the theme's muted color. The caption is dropped first when rows run short. The panel is omitted if fewer than six cover rows or a 30-column stage cannot fit. With square art and 2:1 terminal cells, it appears from 46 columns; taller cells may need more. Covers are averaged in linear light and Lanczos-resampled, so bright detail stays crisp instead of muddying. Half blocks draw them on every tier except ASCII, which uses printable characters. Color follows the color mode; `NO_COLOR` and `--no-color` draw them in glyphs with no color. An album record without a cover keeps the full-width stage.
