@@ -129,8 +129,8 @@ _DUSK_ASSET = "quiet-machinery-instruments-for-measuring-dusk.html.gz"
 _DUSK_GZ_SHA256 = "881b22458e6d8bd1a04b5c330e5b276bd11a60036e559edb5841a2aff71c164b"
 _DUSK_HTML_SHA256 = "9312ea491df87d3c75b0d9fe8d6011d084111682ab843120c2b7b7c37240a177"
 _MORE_ROOM_ASSET = "coupon-seance-more-room-to-move.html.gz"
-_MORE_ROOM_GZ_SHA256 = "98cebbd5fe936a6e7aacb28f35560533921403da30f562e006222ef85c97cfaf"
-_MORE_ROOM_HTML_SHA256 = "d442a3956b13d8a7a92adfb8725290bf5e51355a152520b7dc1955890d28035e"
+_MORE_ROOM_GZ_SHA256 = "58c99e52fc2d16779bd05401221082ad0c1f1598d3a207200a74feeef6194f96"
+_MORE_ROOM_HTML_SHA256 = "507f4f6599a00f254529897f88150d93e2472f946ad88438c06fab1c5a2205ac"
 
 
 def test_public_catalog_is_the_authorized_albums() -> None:
@@ -302,10 +302,10 @@ def test_more_room_catalog_metadata_and_archive_match_the_built_page() -> None:
     starts = [track.start_s for track in more_room.tracks]
     assert starts == [0, 258, 518, 787, 1033, 1291]
     data = files("clangor_visualis_machina").joinpath("albums", _MORE_ROOM_ASSET).read_bytes()
-    assert len(data) == 27_134_244
+    assert len(data) == 27_227_059
     assert hashlib.sha256(data).hexdigest() == _MORE_ROOM_GZ_SHA256
     html = gzip.decompress(data)
-    assert len(html) == 50_706_704
+    assert len(html) == 50_731_009
     assert hashlib.sha256(html).hexdigest() == _MORE_ROOM_HTML_SHA256
     marker = b"window.CS3_ALBUM="
     start = html.index(marker) + len(marker)

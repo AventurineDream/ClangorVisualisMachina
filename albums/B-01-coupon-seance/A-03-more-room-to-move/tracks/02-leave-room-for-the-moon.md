@@ -196,7 +196,7 @@ The first-round keys supply a lean that the skeletal replacement loses; the late
 
 ## Mastery
 
-The Night Operator keeps the violin close enough to hear each bow release, places keys slightly behind that plane, and limits reverb tails before the written rests. Retain the bass's late placement without transient correction. The encoded MP3 measured −16.0 LUFS integrated, −2.3 dBTP true peak, and 9.6 LU LRA by FFmpeg EBU R128; this master uses linear gain only.
+The Night Operator keeps bow releases close, keys behind that plane, and bass placement late without transient correction. Correlated touch and phrase-shaped pressure preserve the written rests instead of filling them with fixed sustain. Final MP3 EBU R128: −16.0 LUFS integrated, −2.4 dBTP true peak, 9.7 LU LRA; mastering uses linear gain only.
 
 ## Visuals
 
@@ -244,7 +244,7 @@ Fixed centers make the two harmonic homes clearer than counter-orbits; the empty
 - **Scene:** unequal-moons
 - **Label:** ROOM / MOON
 - **Palette:** #081221, #829bb3, #f1d8a7
-- **Picture:** Two unequal, fixed-center rings frame a broad central vacancy; two solid arcs sit beside their upper edges, leaving deliberate empty quadrants in quiet passages.
+- **Picture:** Two unequal diagonal orreries retain their upper openings; each has three engraved shells and curved latitude lines, with a woven violin bridge suspended between them. Dotted pitch markers and separate bow arcs distinguish the frames even without color.
 - **Motion:** Full: exchange ring diameters smoothly over bridge cadences and grow arcs along bowed phrases. Reduced: halve diameter travel and use phrase-end arc updates. Still: hold the section-entry scale and the arcs completed before that entry. All geometry is calculated from absolute score time and recorded phrase events. Dotted rings and solid arcs distinguish the forms without color; luminance never follows attacks.
 
 | Source | Visual behavior |

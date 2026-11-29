@@ -4,10 +4,10 @@ A-02 shares one orbit throughline: rings whose register follows the bass, keys a
 pitch class, a bowed violin memory line, the theremin ghost line and price-gun blips. Each
 chapter adds its own structure: a perihelion sun, a ghost outline, a perspective aisle with
 ceiling tubes, a coin return, a layaway rail around a dying star, and an orbit that reopens
-into a spray of change. A-03's rooms drop the orbit for their own dashed rings, solid traces
-and squares: open ellipses, unequal moons, a missing landing, one open sector, a folded
-return and an unclosed horizon. Geometry follows picture time and score position, and
-score-driven positions glide rather than step. Note events place marks at one fixed gain from
+into a spray of change. A-03 gives each orbital diagram a material architecture: laminated
+portals, a double orrery, suspended landings, an open iris, pleated memory silk and a receding
+horizon. Engraved rims and woven bowed ribbons add depth without filling the negative space.
+Score-driven positions glide rather than step. Note events place marks at one fixed gain from
 their onset until they are removed, so a mark has no attack or decay ramp; decay that wears
 memory away is drawn as shortening geometry. Velocity and audio levels never set a room's
 brightness. A-02 keeps its smoothed envelope terms, which A-03 does not use. Zero energy
@@ -1330,6 +1330,91 @@ class _Room(_Haunt):
         # bpm counts quarter notes, so one bar lasts meter[0] * 4 / meter[1] quarter notes.
         self._bar_s = meter[0] * 4 / meter[1] * 60 / self.bpm
         self._eight_bars = 8 * self._bar_s
+        self._mesh_t = np.linspace(0, 1, 65, dtype=np.float32)[None, :]
+        self._strands_t = np.linspace(-1, 1, 7, dtype=np.float32)[:, None]
+        self._dash_t = np.linspace(0, 1, 5, dtype=np.float32)[None, :]
+
+    def resize(self, surface: Surface) -> None:
+        """Cache the room's material grain at the new canvas resolution.
+
+        Args:
+            surface: Destination canvas; changing its size does not advance musical time.
+        """
+        super().resize(surface)
+        self._material_grain = (
+            0.88
+            + 0.08 * np.sin(surface.u * 73 + surface.v * 31)
+            + 0.04 * np.cos(surface.v * 97 - surface.u * 17)
+        ).astype(np.float32)
+
+    def _laminate(self, surface, cx, cy, rx, ry, tilt, start, stop, width=0.065):
+        """Paint an open, shaded annular ribbon with an engraved lip.
+
+        Dimensions are scene units except width, a fraction of the elliptical radius. Material
+        shading is fixed in object space; score and time may move geometry but never its gain.
+        The open sector is feathered spatially so tiny terminal tiers retain the silhouette.
+        """
+        c, s = math.cos(tilt), math.sin(tilt)
+        edge = max(surface.dx / rx, surface.dy / ry) * 0.7
+        # Rasterize only the ribbon's bounds: fifteen small landings must not each shade
+        # the entire terminal. Five edge widths retain the Gaussian lip down to negligible ink.
+        margin = 1 + width + 5 * edge
+        hx, hy = math.hypot(rx * c, ry * s) * margin, math.hypot(rx * s, ry * c) * margin
+        x0 = max(0, math.floor((cx - hx + surface.half_w) / surface.dx))
+        x1 = min(surface.w, math.ceil((cx + hx + surface.half_w) / surface.dx))
+        y0 = max(0, math.floor((cy - hy + 1) / surface.dy))
+        y1 = min(surface.h, math.ceil((cy + hy + 1) / surface.dy))
+        if x0 >= x1 or y0 >= y1:
+            return
+        region = np.s_[y0:y1, x0:x1]
+        x, y = surface.u[region] - cx, surface.v[region] - cy
+        u, v = (c * x + s * y) / rx, (-s * x + c * y) / ry
+        radius = np.hypot(u, v)
+        theta = np.arctan2(v, u)
+        phase = (theta - start) % _TAU
+        span = min(_TAU, stop - start)
+        gate = smoothstep(0, 0.045, phase) * (1 - smoothstep(span - 0.045, span, phase))
+        rgb = surface.rgb[region]
+        body = (1 - smoothstep(width, width + edge, np.abs(radius - 1))) * gate
+        shade = 0.055 + 0.075 * (0.5 + 0.5 * np.cos(theta + 1.1))
+        body_light = body * shade * self._material_grain[region]
+        rgb += body_light[..., None] * (self.cool * 0.6)
+        lip = np.exp(-(((radius - 1 + width * 0.65) / max(edge, 0.012)) ** 2)) * gate
+        rgb += lip[..., None] * (self.warm * 0.16)
+        engraving = (0.5 + 0.5 * np.cos((radius - 1) * 210)) * body
+        rgb += engraving[..., None] * (self.cool * 0.025)
+
+    def _silk(self, surface, frame, x0, y0, x1, y1, bow, spread=0.05):
+        """Weave seven bowed filaments between two musical anchors, leaving the ends open.
+
+        Violin pitch bends the shared cloth continuously after each onset; duration controls
+        its width. Missing score leaves a composed ribbon. No velocity or audio-level value
+        changes a strand's brightness; Reduced halves only the reactive displacement.
+        """
+        bend = 0.0
+        notes = _voiced(frame, "violin", self._eight_bars)
+        if len(notes):
+            latest = notes[-1]
+            target = float(np.clip((latest["midi"] - 67) / 24, -0.5, 0.5))
+            previous = (
+                float(np.clip((notes[-2]["midi"] - 67) / 24, -0.5, 0.5)) if len(notes) > 1 else 0.0
+            )
+            blend = float(smoothstep(0, 0.8, frame.t - latest["onset"]))
+            bend = previous + (target - previous) * blend
+            previous_gate = float(notes[-2]["gate"]) if len(notes) > 1 else 1.0
+            gate = previous_gate + (float(latest["gate"]) - previous_gate) * blend
+            spread *= 0.8 + 0.2 * min(gate, 3.0)
+        if _reduced(frame):
+            bend *= 0.5
+        q, strand = self._mesh_t, self._strands_t
+        envelope = np.sin(math.pi * q)
+        x = x0 + (x1 - x0) * q + np.zeros_like(strand)
+        y = y0 + (y1 - y0) * q
+        y = y + envelope * (bow + 0.09 * bend + spread * strand)
+        self._stroke(surface, x, y, self.cool, 0.4)
+        # Cross-threads stay tied to the same cloth rather than becoming unrelated particles.
+        pick = np.arange(4, 62, 5)
+        self._stroke(surface, x[[0, -1]][:, pick].T, y[[0, -1]][:, pick].T, self.warm, 0.4)
 
     def _paint(self, surface: Surface, frame: Frame, arc: float) -> None:
         """Paint one room; every subclass overrides this."""
@@ -1358,7 +1443,12 @@ class _Room(_Haunt):
         """
         span = (stop - start) / count
         begin = start + span * np.arange(count, dtype=np.float32)[:, None]
-        x, y = _ellipse(cx, cy, rx, ry, angle, begin, begin + span * duty)
+        # A short dash needs four segments, not the 128 used for a whole ellipse.
+        # The subpixel curvature error stays negligible at the supported mosaic resolutions.
+        theta = begin + span * duty * self._dash_t
+        px, py = rx * np.cos(theta), ry * np.sin(theta)
+        c, s = math.cos(angle), math.sin(angle)
+        x, y = cx + px * c - py * s, cy + px * s + py * c
         self._stroke(surface, x, y, color, weight)
 
     def _arc(self, surface, cx, cy, rx, ry, angle, start, stop, color, weight) -> None:
@@ -1417,6 +1507,21 @@ class _OpenEllipse(_Room):
         # Bass register sets the separation; the section's place in the form widens the doorway.
         # Reduced moves both at a quarter of their Full travel from rest.
         reach = _ellipse_reach(_register(frame), door, scale)
+        # Three nested depths turn the two sparse head orbits into a pair of open portals.
+        for depth in range(3):
+            rx0, ry0 = 0.31 + depth * 0.052, 0.49 + depth * 0.07
+            for side in (-1, 1):
+                cx, cy = side * reach, _CY + side * 0.06
+                begin = 0.9 if side < 0 else math.pi + 0.9
+                self._laminate(surface, cx, cy, rx0, ry0, -0.2, begin, begin + _TAU - 1.8)
+        q = self._mesh_t
+        for side in (-1, 1):
+            for rib in range(7):
+                angle = 1.15 + rib * 0.48 + (math.pi if side > 0 else 0)
+                xs = side * reach + (0.31 + 0.104 * q) * math.cos(angle)
+                ys = _CY + side * 0.06 + (0.49 + 0.14 * q) * math.sin(angle)
+                self._stroke(surface, xs, ys, self.cool, 0.4)
+        self._silk(surface, frame, -0.83, 0.24, 0.83, -0.18, -0.17, 0.045)
         rx, ry, gap = 0.26, 0.42, 0.9
         left, right = (-reach, _CY - 0.06), (reach, _CY + 0.06)
         self._dashes(surface, *left, rx, ry, -0.2, gap, _TAU - gap, self.warm, 0.8)
@@ -1460,6 +1565,44 @@ class _UnequalMoons(_Room):
         centres = ((-0.42, cy - 0.32), (0.42, cy + 0.32))
         # Track 2 Reduced halves the diameter travel: the rings swap less far around one centre.
         radii = _moon_radii(exchange, _REDUCED_HALF if _reduced(frame) else 1.0)
+        # Three engraved shells retain the upper opening while the two diameters exchange.
+        for (mx, my), radius in zip(centres, radii, strict=True):
+            for shell in range(3):
+                r0 = radius + 0.04 + shell * 0.045
+                self._laminate(
+                    surface,
+                    mx,
+                    my,
+                    r0,
+                    r0 * 0.9,
+                    0.0,
+                    -math.pi / 2 + 0.45,
+                    1.5 * math.pi - 0.45,
+                    0.055,
+                )
+            for latitude in (-0.45, 0.0, 0.45):
+                self._arc(
+                    surface,
+                    mx,
+                    my + latitude * radius,
+                    radius * 0.83,
+                    radius * 0.15,
+                    -0.2,
+                    0.15,
+                    math.pi - 0.15,
+                    self.cool,
+                    0.4,
+                )
+        self._silk(
+            surface,
+            frame,
+            centres[0][0],
+            centres[0][1],
+            centres[1][0],
+            centres[1][1],
+            -0.23,
+            0.065,
+        )
         gap_half = 0.42
         for index, ((cx, y0), r) in enumerate(zip(centres, radii, strict=True)):
             self._dashes(
@@ -1569,6 +1712,28 @@ class _MissingLanding(_Room):
         # down the staircase instead of jumping between rings. Gain stays fixed.
         near = [max(0.0, 1.0 - abs(landing - i)) for i in range(5)]
         radii = [0.17 + 0.1 * reg * n for n in near]
+        # Each landing is a suspended architectural plate, not another copy of one ellipse.
+        for i, ((cx, cy), radius) in enumerate(zip(centres, radii, strict=True)):
+            extent = (1 - hole) if i == 2 else 1.0
+            if extent <= 0:
+                continue
+            for layer in range(3):
+                self._laminate(
+                    surface,
+                    cx,
+                    cy + layer * 0.035,
+                    radius * 1.4,
+                    radius * 0.58,
+                    -0.3,
+                    -0.15,
+                    -0.15 + (_TAU - 1.2) * extent,
+                    0.095,
+                )
+            # Crooked support columns stop at each platform; the missing centre remains empty.
+            xs = np.array([[cx - radius, cx - radius], [cx + radius, cx + radius]], np.float32)
+            ys = np.array([[cy + 0.06, cy + 0.19], [cy + 0.06, cy + 0.19]], np.float32)
+            self._stroke(surface, xs, ys, self.cool, 0.4)
+        self._silk(surface, frame, -0.92, -0.76, 0.92, 0.65, -0.12, 0.035)
         for i, ((cx, cy), r) in enumerate(zip(centres, radii, strict=True)):
             # The Break gap removes ring 2 by shortening its sweep, not by dimming it.
             sweep = (_TAU - 1.2) * ((1.0 - hole) if i == 2 else 1.0)
@@ -1630,6 +1795,36 @@ class _OneOpenSector(_Room):
         radius = 0.46 + 0.14 * reg
         wedge_mid, wedge_half = -math.pi / 4, 0.9
         closed = _TAU - 2 * wedge_half
+        for depth in range(4):
+            r0 = radius + 0.055 * depth
+            self._laminate(
+                surface,
+                cx,
+                cy,
+                r0,
+                r0 * 0.9,
+                0.0,
+                wedge_mid + wedge_half,
+                wedge_mid + _TAU - wedge_half,
+                0.045,
+            )
+        # Curved iris vanes inherit the continuously changing four/seven-cell layout.
+        for blade in range(7):
+            growth = float(np.clip(layout - blade, 0, 1))
+            if growth <= 0:
+                continue
+            theta0 = wedge_mid + wedge_half + (blade + 0.5) * closed / (layout + 0.5)
+            q = self._mesh_t * growth
+            r0 = radius * (0.35 + 0.7 * q)
+            theta0 = theta0 + 0.45 * np.sin(math.pi * q)
+            self._stroke(
+                surface,
+                cx + r0 * np.cos(theta0),
+                cy + 0.9 * r0 * np.sin(theta0),
+                self.cool,
+                0.6,
+            )
+        self._silk(surface, frame, -0.8, 0.58, 0.78, 0.49, 0.13, 0.035)
         self._dashes(
             surface,
             cx,
@@ -1804,6 +1999,34 @@ class _FoldedReturn(_Room):
         xs = np.linspace(-0.5, 0.5, 33, dtype=np.float32)
         edges = np.stack((top(xs), top(xs) + 0.16)).astype(np.float32)
         self._stroke(surface, np.stack((xs, xs)), edges, self.cool, 0.8)
+        # A nested pleated canopy carries return memory in depth, not only a two-line V.
+        for layer in range(4):
+            xx = self._mesh_t * 1.65 - 0.825
+            yy = cy - 0.18 + depth * 1.9 * np.abs(xx) + layer * 0.07
+            yy = yy + 0.035 * np.sin(xx * 11 + layer * 0.65)
+            self._stroke(surface, xx, yy, self.cool, 0.6)
+        for crease in np.linspace(-0.78, 0.78, 13):
+            yy = cy - 0.18 + depth * 1.9 * abs(crease)
+            self._stroke(
+                surface,
+                np.array([[crease, crease + 0.035]], np.float32),
+                np.array([[yy, yy + 0.22]], np.float32),
+                self.warm,
+                0.4,
+            )
+        for shell in range(3):
+            self._laminate(
+                surface,
+                0,
+                cy,
+                0.68 + shell * 0.055,
+                0.58 + shell * 0.04,
+                0,
+                math.pi / 2 + 0.6,
+                math.pi / 2 + _TAU - 0.6,
+                0.045,
+            )
+        self._silk(surface, frame, -0.83, 0.55, 0.83, 0.55, -0.2 - depth, 0.075)
         keys = _voiced(frame, "keys", self._bar_s)
         if len(keys):
             age = frame.t - keys["onset"]
@@ -1877,6 +2100,33 @@ class _UnclosedHorizon(_Room):
         widen = _coda_widen(frame, begin, stop)
         rx, ry, gap = 0.26 + 0.06 * widen, 0.42 + 0.1 * widen, 0.7
         centres = ((-0.42, _CY), (0.42, _CY))
+        # Recall track 1's portals as a receding colonnade; the final widening opens the sky.
+        for depth in range(4):
+            scale = 1 - depth * 0.14
+            for cx, cy in centres:
+                self._laminate(
+                    surface,
+                    cx * scale,
+                    cy - depth * 0.055,
+                    (rx + 0.11) * scale,
+                    (ry + 0.16) * scale,
+                    0,
+                    -math.pi / 2 + gap,
+                    1.5 * math.pi - gap,
+                    0.055,
+                )
+        for line in range(5):
+            yy = 0.66 + line * 0.042
+            self._silk(
+                surface,
+                frame,
+                -1.1,
+                yy,
+                1.1,
+                yy,
+                -0.06 - 0.035 * widen,
+                0.012,
+            )
         for cx, cy in centres:
             self._dashes(
                 surface,

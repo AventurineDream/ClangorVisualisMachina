@@ -193,7 +193,7 @@ The low first-round bow leaves more room than the later decorated version. The s
 
 ## Mastery
 
-The Night Operator separates bass body from the low violin resonance, keeps tine attacks soft but distinct, and allows the theremin feature its own upper space. Do not shorten the final bow release or level every phrase to the bridge. The encoded MP3 measured −16.1 LUFS integrated, −1.3 dBTP true peak, and 8.8 LU LRA by FFmpeg EBU R128; this master uses linear gain only.
+The Night Operator separates bass body from low violin resonance, preserves the soft tine attacks, and lets the theremin pressure swell within its feature. Phrase-shaped velocities leave the final bow release intact. Final MP3 EBU R128: −16.8 LUFS integrated, −1.7 dBTP true peak, 9.0 LU LRA. Linear gain keeps peak headroom; the 0.7 LU shortfall from the −16.1 target is intentional rather than applying extra compression.
 
 ## Visuals
 
@@ -241,7 +241,7 @@ The original broad fold gives the seams more breathing room than the narrowed re
 - **Scene:** folded-return
 - **Label:** VELVET / MEMORY
 - **Palette:** #101329, #8b8da8, #e6c59b
-- **Picture:** A broad folded ribbon rests inside one open ring; short, open-ended seams retain the last eight bars of bowed phrasing, leaving the center uncluttered in quiet.
+- **Picture:** A four-layer pleated canopy sits inside three open engraved rings; thirteen fold stitches meet a seven-strand bowed cloth, while the last eight bars of short memory seams remain separate. The fold deepens with violin phrase duration, not loudness, and quiet preserves the cloth's outline.
 - **Motion:** Full: phrase length changes fold depth and sustained bass register shifts the ring's vertical center slowly. Reduced: halve fold depth and update only at phrase boundaries. Still: hold the section-entry fold and the seams present at that entry. Determine each frame from score time and fixed performance events, including exact eight-bar seam decay. Use a dashed ring, outlined ribbon and solid seams for monochrome; never modulate brightness with the beat.
 
 | Source | Visual behavior |

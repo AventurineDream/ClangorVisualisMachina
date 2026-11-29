@@ -130,6 +130,33 @@ marimba and percussion place marks that ramp in rather than stepping on their on
 5. **The Warm Room Opens a Window:** a one-point room whose back window widens across the track; flute light spills out.
 6. **Antenna, Lit:** a guyed mast whose head sways in picture time, rings on accented percussion, and lights late.
 
+## Coupon Seance — *More Room to Move*
+
+A-03 develops the orbital language into six material architectures rather than six thin
+diagrams. The reference pass compared all 49 A-01/A-02 movements: Coupon Seance's projected
+rings and Chladni detail, Drowning Collective's filament/pressure contrast, Nurse Log's
+layered depth and negative spaces, and Quiet Machinery's engraved sculpture and iris geometry.
+Those are composition references, not copied scenes. A-03 retains its own score-derived
+portals, moon exchange, missing landing, metric wedge, pleated return and unclosed horizon.
+
+1. **A Little More Gravity:** paired three-shell portals with radial ribs and woven bow cloth.
+2. **Leave Room for the Moon:** unequal double orreries with engraved shells, latitude arcs
+   and a suspended violin bridge; B sections exchange their diameters.
+3. **The Floor Has Other Plans:** suspended three-layer landings over a crooked grid;
+   Break bars 3–4 withdraw the middle landing instead of merely making it darker.
+4. **One Step Outside:** four concentric open shells carry curved four/seven-cell iris vanes.
+5. **Velvet Has a Memory:** a stitched, four-layer pleated canopy rests within open rings;
+   the violin's phrase duration deepens the fold.
+6. **Nobody Closes the Sky:** the first portals return as a receding colonnade above five
+   woven horizon strands, with the completed bow arc extending during the free Coda.
+
+Material grain is cached per canvas size. Fixed object-space shading and engraved lips make
+depth readable; musical events change positions and geometry, never gains or full-screen light.
+Seven-filament ribbons use shared pitch bends and duration-shaped width, with cross-threads
+attached to the same cloth. Reduced scales geometry travel, while Still keeps the complete
+section-entry composition. Dashed orbits, solid ribs, woven cloth and square keys remain
+distinct in monochrome. The same score time remains deterministic across seeks.
+
 ## Cover panel and now-playing chrome
 
 Every bundled album shows its 1024×1024 cover in a panel at the left of the stage, after a two-column margin: the four A-01 albums and *The Forest Has a Pocket* (creator-selected covers), and *The Shape That Stays*, *Buy One, Haunt One Free*, and *Instruments for Measuring Dusk* (agent-proposed covers, approved at merge). The panel keeps the image's proportions, uses at most 40% of the width, and is vertically centered on the canvas rows together with a caption: the album title in the album accent and the artist in the theme's muted color. The caption is dropped first when rows run short. The panel is omitted if fewer than six cover rows or a 30-column stage cannot fit. With square art and 2:1 terminal cells, it appears from 46 columns; taller cells may need more. Covers are averaged in linear light and Lanczos-resampled, so bright detail stays crisp instead of muddying. Half blocks draw them on every tier except ASCII, which uses printable characters. Color follows the color mode; `NO_COLOR` and `--no-color` draw them in glyphs with no color. An album record without a cover keeps the full-width stage.
