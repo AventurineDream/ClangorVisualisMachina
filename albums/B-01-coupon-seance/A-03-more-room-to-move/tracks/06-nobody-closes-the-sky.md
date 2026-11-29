@@ -196,7 +196,7 @@ The original keys keep a clearer head contour than the quieter replacement; the 
 
 ## Mastery
 
-The Night Operator preserves the keys' clipped middle-register contour, keeps the bass centered and dry, and widens the violin only enough to separate its bridge tones. Retain the full eighteen-second Coda and its final clean release; do not fade early. The encoded MP3 measured −16.0 LUFS integrated, −1.3 dBTP true peak, and 10.5 LU LRA by FFmpeg EBU R128; the true-peak limiter reduced 0.115% of frames by more than 0.1 dB.
+The Night Operator keeps the keys clipped, bass centered and dry, and violin wide enough to separate the bridge tones. Humanized note touch and a bowed pressure arc retain the full eighteen-second Coda without an early fade. Final MP3 EBU R128: −16.0 LUFS integrated, −1.3 dBTP true peak, 10.6 LU LRA; limiting exceeds 0.1 dB on only 0.161% of frames.
 
 ## Visuals
 
@@ -244,7 +244,7 @@ The ellipses finish moving before the bow releases, leaving one open ribbon and 
 - **Scene:** unclosed-horizon
 - **Label:** OPEN / SKY
 - **Palette:** #081421, #839bac, #f0d7a4
-- **Picture:** Two incomplete ellipses open toward a low fixed horizon; the final bowed ribbon stays suspended between them, leaving their upper gaps unobstructed after the sound ends.
+- **Picture:** Four receding pairs of open orbital portals recall the first track above five woven horizon strands. Engraved shells open toward the sky while the final completed bow arc hangs between them; the eighteen-second Coda extends its tip without closing the upper gaps.
 - **Motion:** Full: widen the ellipses over the final sections and extend the Coda ribbon with the recorded bow phrase, stopping ellipse travel before second seventeen of Coda. Reduced: halve the widening and update the ribbon only at phrase landmarks. Still: hold the section-entry picture; Coda uses its fixed opening ellipses and the last completed bowed arc. Calculate positions and retained outlines from absolute score and Coda time, with no random state. Dashed ellipses, a double horizon and a solid ribbon read without color; brightness never follows the audio.
 
 | Source | Visual behavior |

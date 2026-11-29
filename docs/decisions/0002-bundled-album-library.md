@@ -84,11 +84,11 @@ The local package assets are:
 
 | Asset | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `albums/coupon-seance-more-room-to-move.html.gz` | 27,134,244 | `98cebbd5fe936a6e7aacb28f35560533921403da30f562e006222ef85c97cfaf` |
-| Decompressed UTF-8 HTML | 50,706,704 | `d442a3956b13d8a7a92adfb8725290bf5e51355a152520b7dc1955890d28035e` |
+| `albums/coupon-seance-more-room-to-move.html.gz` | 27,227,059 | `58c99e52fc2d16779bd05401221082ad0c1f1598d3a207200a74feeef6194f96` |
+| Decompressed UTF-8 HTML | 50,731,009 | `507f4f6599a00f254529897f88150d93e2472f946ad88438c06fab1c5a2205ac` |
 | `artwork/coupon-seance-more-room-to-move.jpg` | 69,810 | `996305da005216f1a5f7b28e1c02f987fb7bbe57258b53b19314c3bacc46c257` |
 
-The cover is a procedurally drawn 1024×1024 baseline RGB JPEG with JFIF headers and no EXIF metadata. The six card lengths total 25:49; five two-second inter-track gaps make the continuous presentation 25:59. FFmpeg EBU R128 measurements are −16.0 to −16.1 LUFS integrated and −1.3 to −2.3 dBTP true peak; loudness range is 5.0 to 12.6 LU, with track 4 intentionally more even at 5.0 LU. Tracks 1 and 6 use a look-ahead true-peak limiter on less than 0.12% of frames; the other four use linear gain. Both bundled assets are covered by the CC0 amendment above; player code remains MIT. No source archive, stems, or rejected cover candidates are included.
+The cover remains a procedurally drawn 1024×1024 baseline RGB JPEG with JFIF headers and no EXIF metadata. The six card lengths total 25:49; five two-second gaps make the presentation 25:59. Aven's subsequent visual/dynamics revision keeps all 7,002 note pitches, onsets and gates while adding phrase-aware velocity, chord voicing and sustained pressure contours. Final EBU R128 measurements are −16.0 LUFS on five tracks and −16.8 on track 5, with −1.3 to −2.4 dBTP peaks and 5.4 to 13.3 LU loudness range. Track 5's 0.7 LU target shortfall preserves peak headroom without extra compression. Tracks 1 and 6 limit 0.131% and 0.161% of frames by more than 0.1 dB; the other four use linear gain. Both bundled assets remain CC0; code remains MIT. No source archive, stems or rejected cover candidates are included; the revision does not authorize publication.
 
 ## Amendment 2026-11-29: local Drowning Collective A-03
 

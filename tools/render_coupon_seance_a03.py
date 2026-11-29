@@ -5,9 +5,9 @@ Parse the six authored track documents into bar timelines. The `_track_N` functi
 selected takes as note events; NumPy synthesizes those events from oscillators, noise and
 envelopes, without samples. The same score records feed the app's `haunt` painters.
 
-Tracks 2-4 use linear gain toward -16 LUFS, bounded by a raw -1.5 dBTP target. Track 5 is
-linear toward -16.1 LUFS under a -1.3 dBTP encoded ceiling. Tracks 1 and 6 use a minimal
-look-ahead true-peak limiter; the encoded MP3s stay at or below -1.2 dBTP. MP3 is 192 kbps.
+Tracks 2-5 use linear gain bounded by a raw -1.5 dBTP target: toward -16 LUFS for tracks 2-4,
+and -16.1 LUFS under a -1.3 dBTP encoded ceiling for track 5. Tracks 1 and 6 use a minimal
+look-ahead true-peak limiter; all encoded MP3s stay at or below -1.2 dBTP. MP3 is 192 kbps.
 Tracks 1-5 carry 2 s of trailing silence; track 6 ends with its 18 s free coda. The archive
 is gzip'd offline HTML with inline MP3 data URIs. The cover is a deterministic 1024 px JPEG
 drawn with Pillow.
@@ -51,9 +51,8 @@ ARCHIVE_PATH = Path("src/clangor_visualis_machina/albums/coupon-seance-more-room
 COVER_PATH = Path("src/clangor_visualis_machina/artwork/coupon-seance-more-room-to-move.jpg")
 MP3_BITRATE = "192k"
 LOUDNESS_I = -16.0
-# Default linear masters (tracks 2-4) hold raw true peak at TRUE_PEAK_TARGET_DBTP:
-# 0.3 dB under the album ceiling so MP3 encoding overshoot cannot cross
-# TRUE_PEAK_CEILING_DBTP.
+# Linear masters reserve raw peak headroom for encoder overshoot. A peak-limited track may
+# sit below the integrated-loudness reference; do not flatten its new expressive note dynamics.
 TRUE_PEAK_TARGET_DBTP = -1.5
 TRUE_PEAK_CEILING_DBTP = -1.2  # album card ceiling; the encoded MP3 must not exceed it
 # Encoded integrated loudness may miss its target by this much when loudness sets the gain.
@@ -90,7 +89,7 @@ class Mastering:
 # -1.3 dBTP encoded ceiling. Tracks 1 and 6 need limiting to reach -16 LUFS under -1.2 dBTP.
 MASTERING: dict[int, Mastering] = {
     1: Mastering(limiter_ceiling_raw=-1.0),
-    5: Mastering(target_lufs=-16.1, encoded_tp_ceiling=-1.3, raw_tp_target=-1.0),
+    5: Mastering(target_lufs=-16.1, encoded_tp_ceiling=-1.3),
     6: Mastering(limiter_ceiling_raw=-1.0),
 }
 TRACK_FILES = (
@@ -101,7 +100,7 @@ TRACK_FILES = (
     "05-velvet-has-a-memory.md",
     "06-nobody-closes-the-sky.md",
 )
-# Velocity per dynamic marking; the same scale drives synthesis level and painter weight.
+# Authored dynamic levels feed synthesis; visual brightness is independent of velocity.
 DYNAMICS = {"pp": 0.2, "p": 0.3, "mp": 0.42, "mf": 0.55, "f": 0.72}
 DYNAMIC_INTENSITY = {"pp": 0.15, "p": 0.25, "mp": 0.4, "mf": 0.6, "f": 0.8}
 # Authored section-gain curve in dB, applied to each note's velocity in its section. A Form
@@ -890,7 +889,7 @@ class Score:
             time: Onset in movement-local seconds.
             duration: Seconds; clipped so the note ends at or before the card.
             midi: Pitch; fractional values are kept for glides.
-            velocity: 0 to 1; scales level and painter weight.
+            velocity: Authored 0..1 note level; humanized after the complete score is assembled.
             pan: -1 (left) to 1 (right).
             voice: Score voice name, or "" for accompaniment.
         """
@@ -1832,8 +1831,66 @@ def _track_6(s: Score) -> None:
 TRACK_BUILDERS = {1: _track_1, 2: _track_2, 3: _track_3, 4: _track_4, 5: _track_5, 6: _track_6}
 
 
+def _humanize_dynamics(score: Score) -> None:
+    """Shape note velocities in place without changing pitches, onsets, gates or rests.
+
+    Each instrument/voice has its own deterministic stream. Chord attacks share a phrase curve
+    and touch deviation; small note-specific deviations keep the upper line audible without
+    breaking the chord into unrelated hits. Phrase gaps and four-bar breaths restart the curve.
+    Existing accent ratios and section dynamics remain the foundation, not a quantized MIDI grid.
+    """
+    voices: dict[tuple[str, str], list[Ev]] = {}
+    for event in score.events:
+        voices.setdefault((event.part, event.voice), []).append(event)
+    quarter = 60 / score.doc.quarter_bpm
+    for (part, voice), events in voices.items():
+        rng = random.Random(f"{ALBUM_ID}:{score.doc.number}:{part}:{voice}:touch-v1")
+        attacks: list[list[Ev]] = []
+        for event in events:
+            if not attacks or abs(event.time - attacks[-1][0].time) > 0.00001:
+                attacks.append([])
+            attacks[-1].append(event)
+        phrases: list[list[list[Ev]]] = []
+        section = None
+        phrase_start = -math.inf
+        last_end = -math.inf
+        for attack in attacks:
+            onset = attack[0].time
+            span = next((s for s in score.tl.spans if s.start <= onset < s.end), None)
+            bar = next((b for b in score.tl.bars if b.start <= onset < b.end), None)
+            breath = 4 * (bar.end - bar.start) if bar is not None else 16 * quarter
+            if (
+                not phrases
+                or span is not section
+                or onset - last_end > 0.8 * quarter
+                or onset - phrase_start >= breath
+            ):
+                phrases.append([])
+                phrase_start = onset
+            phrases[-1].append(attack)
+            section = span
+            last_end = max(event.time + event.duration for event in attack)
+        touch = {"keys": 0.55, "bass": 0.7, "violin": 0.4, "ether": 0.35}[part]
+        for phrase in phrases:
+            phrase_bias = rng.uniform(-0.65, 0.65)
+            previous_touch = rng.uniform(-touch, touch)
+            for index, attack in enumerate(phrase):
+                position = index / max(1, len(phrase) - 1)
+                # Lean toward the middle of a sentence, then let its ending go.
+                arch_db = 1.45 * math.sin(math.pi * position) - 0.65 * position
+                previous_touch = 0.45 * previous_touch + 0.55 * rng.uniform(-touch, touch)
+                highest = max(event.midi for event in attack)
+                for event in attack:
+                    voicing_db = 0.0
+                    if part == "keys" and len(attack) > 1:
+                        voicing_db = 0.55 if event.midi == highest else -0.35
+                    individual_db = rng.uniform(-0.18, 0.18)
+                    db = phrase_bias + arch_db + previous_touch + voicing_db + individual_db
+                    event.velocity = min(0.98, max(0.001, event.velocity * 10 ** (db / 20)))
+
+
 def build_score(doc: Doc, timeline: Timeline) -> Score:
-    """Realize one track's score and return its events sorted by time.
+    """Realize a track, sort its note events, and apply reproducible phrase-aware dynamics.
 
     Raises:
         RenderError: No realization exists for the track number.
@@ -1843,6 +1900,7 @@ def build_score(doc: Doc, timeline: Timeline) -> Score:
     score = Score(doc, timeline)
     TRACK_BUILDERS[doc.number](score)
     score.events.sort(key=lambda e: (e.time, e.part, e.midi, e.voice, e.kind))
+    _humanize_dynamics(score)
     return score
 
 
@@ -1916,8 +1974,16 @@ def _bow(ev: Ev, sr: int, rng: np.random.Generator) -> np.ndarray:
     noise = _bandpass(rng.standard_normal(n), sr, 1800, 4200)
     attack = np.clip(t / 0.09, 0, 1)
     release = np.clip((ev.duration + 0.09 - t) / 0.09, 0, 1)
+    # Bow pressure grows into the middle of a held note instead of sustaining a square plateau.
+    progress = np.clip(t / max(ev.duration, 0.01), 0, 1)
+    pressure = 0.78 + 0.22 * np.sin(np.pi * progress) ** 0.7
+    pressure *= 1 + 0.025 * np.sin(2 * np.pi * 0.63 * t + ev.time * 0.73 + ev.midi)
     return (
-        (0.2 * body + 0.05 * (0.3 + ev.velocity) * noise) * attack * release * ev.velocity
+        (0.2 * body + 0.05 * (0.3 + ev.velocity) * noise)
+        * attack
+        * release
+        * pressure
+        * ev.velocity
     ).astype(np.float32)
 
 
@@ -1937,7 +2003,10 @@ def _theremin(ev: Ev, sr: int) -> np.ndarray:
     phase = 2 * np.pi * np.cumsum(freq * (1 + vibrato)) / sr
     tone = np.sin(phase) + 0.08 * np.sin(2 * phase)
     envelope = np.clip(t / 0.22, 0, 1) * np.clip((ev.duration + 0.3 - t) / 0.3, 0, 1)
-    return (tone * envelope * 0.45 * ev.velocity).astype(np.float32)
+    progress = np.clip(t / max(ev.duration, 0.01), 0, 1)
+    hand = 0.84 + 0.16 * np.sin(np.pi * progress)
+    hand *= 1 + 0.018 * np.sin(2 * np.pi * 0.41 * t + ev.time * 0.59)
+    return (tone * envelope * hand * 0.45 * ev.velocity).astype(np.float32)
 
 
 def _blip(ev: Ev, sr: int, rng: np.random.Generator) -> np.ndarray:
@@ -2497,7 +2566,7 @@ def album_record(doc: Doc, timeline: Timeline, score: Score, mp3: bytes) -> dict
                 "time": _json_number(e.time),
                 "duration": _json_number(e.duration),
                 "midi": _json_number(e.midi),
-                "velocity": round(e.velocity, 3),
+                "velocity": round(e.velocity, 6),
                 "pan": round(e.pan, 3),
                 "voice": e.voice,
             }

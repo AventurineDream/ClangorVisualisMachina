@@ -215,7 +215,7 @@ The clarified bass supports the longer first-round theremin and bow sentences wi
 
 ## Mastery
 
-The Night Operator keeps the bass centered and the two Sid Spindle parts in distinct depth planes. Preserve the eighth-note continuity across meter changes; do not stretch B into common time. Let the three Open handovers retain their vacancies. The encoded MP3 measured −16.0 LUFS integrated, −1.9 dBTP true peak, and 5.0 LU LRA by FFmpeg EBU R128; this more even, dance-led arrangement sits below the approximate 12 LU house-range reference.
+The Night Operator keeps bass centered and Sid Spindle's parts in separate depth planes, preserving eighth-note continuity through the meter changes. Note touch follows phrases without stretching B into common time or filling the three Open handovers. Final MP3 EBU R128: −16.0 LUFS integrated, −1.7 dBTP true peak, 5.4 LU LRA; this even dance arrangement remains below the approximate 12 LU house reference.
 
 ## Visuals
 
@@ -263,7 +263,7 @@ The wheel changes its internal spacing only when the score changes meter; phrase
 - **Scene:** one-open-sector
 - **Label:** ONE / OUTSIDE
 - **Palette:** #0a1425, #7690ac, #edcb83
-- **Picture:** An offset orbital wheel leaves a broad open wedge toward the upper right; short solid phrase ribbons sit outside a dashed rim, including during quiet passages.
+- **Picture:** An offset, four-shell engraved iris keeps a broad upper-right wedge empty; curved vanes grow between four and seven cells with the meter, and a narrow woven bow sling sits below. Separate square keys, outer ribbons and inner theremin arcs preserve legible source identities.
 - **Motion:** Full: interpolate between fourfold and sevenfold section layouts; phrase progress extends ribbons within the current layout. Reduced: use boundary-only layout changes and half-length ribbons. Still: hold the layout at section entry with traces completed before that entry. Calculate all geometry from score location and fixed performance events; retain the open wedge in every mode. Dashed rim, square keys and solid bow lines distinguish sources without color. Luminance stays fixed.
 
 | Source | Visual behavior |

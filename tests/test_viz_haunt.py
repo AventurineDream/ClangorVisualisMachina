@@ -744,11 +744,18 @@ def test_track6_still_draws_the_completed_feature_arc_not_a_sounding_one():
 
 
 def test_track6_feature_arc_appears_when_its_note_ends_not_when_it_starts():
-    """The bow arc waits for its feature note to finish, so it is absent while the note sounds."""
+    """The central return arc waits for the feature to finish; the lower cloth may already react."""
     ended = _phrase_score([(4.0, 2.0)], voice="feature")  # ends at 6 s
     later = _phrase_score([(300.0, 2.0)], voice="feature")
-    np.testing.assert_array_equal(_room_render(5, 5, score=ended), _room_render(5, 5, score=later))
-    assert not np.array_equal(_room_render(5, 7, score=ended), _room_render(5, 7, score=later))
+    surface = Surface(80, 24, 2, 4)
+    # The remembered arc occupies the central upper band, separate from the woven horizon.
+    arc = (surface.v > 0.05) & (surface.v < 0.35) & (np.abs(surface.u) < 0.7)
+    np.testing.assert_array_equal(
+        _room_render(5, 5, score=ended)[arc], _room_render(5, 5, score=later)[arc]
+    )
+    assert not np.array_equal(
+        _room_render(5, 7, score=ended)[arc], _room_render(5, 7, score=later)[arc]
+    )
 
 
 def test_bow_extension_runs_from_the_arc_end_to_the_tip():

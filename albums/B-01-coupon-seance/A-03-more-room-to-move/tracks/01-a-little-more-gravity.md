@@ -198,7 +198,7 @@ The second-round keys and bass keep the dance floor explicit; the first-round el
 
 ## Mastery
 
-The Night Operator keeps bass fundamentals centered, trims masking low mids from the keys, and gives violin tails more width than theremin replies. Preserve the fourth-bar vacancies and the bridge's dynamic release. The encoded MP3 measured −16.0 LUFS integrated, −1.3 dBTP true peak, and 8.8 LU LRA by FFmpeg EBU R128; the true-peak limiter reduced 0.086% of frames by more than 0.1 dB.
+The Night Operator keeps bass fundamentals centered, keys out of the low-mid pocket, and violin tails wider than theremin replies. Phrase-aware touch and pressure swells preserve the fourth-bar vacancies and bridge release without flattening note accents. Final MP3 EBU R128: −16.0 LUFS integrated, −1.3 dBTP true peak, 9.5 LU LRA. Limiting exceeds 0.1 dB on only 0.131% of frames.
 
 ## Visuals
 
@@ -246,7 +246,7 @@ The open ellipses establish a stable room; the restricted trails remember only t
 - **Scene:** open-ellipse
 - **Label:** OPEN / ELLIPSE
 - **Palette:** #071321, #507f99, #efd29a
-- **Picture:** Two offset, open ellipses occupy the left and right thirds; the quiet picture retains their doorway and the last eight bars of eligible bow traces.
+- **Picture:** Two open portals occupy the left and right thirds, each built from three engraved orbital shells joined by radial ribs; a seven-strand bowed cloth crosses the doorway without closing it. Quiet retains the material shells and eligible bow memory rather than reducing the scene to points.
 - **Motion:** Full: interpolate ring spacing from bass register and doorway width from section position. Reduced: keep the same geometry changes at one quarter of the travel distance. Still: hold the section-entry ellipses and traces available at that entry. Derive all states from score position and fixed recorded events, never random history; use dashed ellipses and solid traces so monochrome remains readable. Brightness stays fixed.
 
 | Source | Visual behavior |

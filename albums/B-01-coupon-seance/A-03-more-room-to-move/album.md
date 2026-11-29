@@ -46,7 +46,7 @@ The six tracks do not share one harmonic ceiling. D dorian opens into relative-m
 
 ## Mastery
 
-The Night Operator keeps the written sequence: immediate hook, wider melodic room, bass-led interruption, bright metric side-step, broad compound sway, then the distant-major farewell. The track-card lengths total 25:49; the encoded sequence adds two seconds after each of tracks 1–5 for 25:59 total. FFmpeg EBU R128 measurements on the final MP3s (integrated LUFS / true peak dBTP / LRA LU) are: 1 −16.0 / −1.3 / 8.8; 2 −16.0 / −2.3 / 9.6; 3 −16.0 / −1.9 / 12.6; 4 −16.0 / −1.9 / 5.0; 5 −16.1 / −1.3 / 8.8; 6 −16.0 / −1.3 / 10.5. Every encoded peak is at or below −1.2 dBTP. Tracks 1 and 6 use a look-ahead true-peak limiter on under 0.12% of frames; tracks 2–5 use linear gain. The approximately 12 LU range is a house reference, not achieved uniformly; track 4 measures 5.0 LU. Phrase-level rests and contrasting sections remain explicit in the score.
+The Night Operator keeps the written sequence and five two-second gaps: track cards total 25:49; the continuous presentation totals 25:59. Every one of the 7,002 notes now receives deterministic, instrument-specific touch variation and a phrase contour; simultaneous keys share the gesture while the upper voice receives a slight lift. Violin and theremin sustains swell through pressure envelopes rather than holding flat levels. Pitches, onsets, gates, rests and selected takes are unchanged. Final MP3 EBU R128 measurements (LUFS / dBTP / LRA LU) are: 1 −16.0 / −1.3 / 9.5; 2 −16.0 / −2.4 / 9.7; 3 −16.0 / −1.6 / 13.3; 4 −16.0 / −1.7 / 5.4; 5 −16.8 / −1.7 / 9.0; 6 −16.0 / −1.3 / 10.6. Track 5 remains 0.7 LU below its −16.1 LUFS target to preserve its peaks without extra compression. Tracks 1 and 6 limit only 0.131% and 0.161% of frames by more than 0.1 dB; tracks 2–5 remain linear. The approximate 12 LU range is a reference, not a forced result.
 
 ## Cover
 
@@ -72,3 +72,4 @@ Six crooked dance-floor invitations: clear hooks, traveling harmony, bass with a
 ## Provenance
 
 - Made 2026-11-28 by Malachite in OhMyPi with openai-codex/gpt-6.1-sol. Audio and the offline archive were procedurally rendered from the score and selected takes with no samples or live recordings; the cover was drawn procedurally from cover direction A.
+- Revised locally by Malachite with openai-codex/gpt-6.1-sol only: all eight A-01/A-02 albums informed the visual material pass; phrase-aware note humanization and pressure envelopes informed the new measured masters. The six scene descriptions and archive receipt reflect this revision; no merge, publication or human listening review is implied.
