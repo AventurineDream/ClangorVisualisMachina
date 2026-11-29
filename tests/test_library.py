@@ -109,6 +109,13 @@ _AUTHORIZED = (
         "drowning-collective-buoyant.html.gz",
         (0, 287, 542, 804, 1054, 1300, 1550, 1821),
     ),
+    (
+        "Nurse Log",
+        "Sunlight in the Rot",
+        1810,
+        "nurse-log-sunlight-in-the-rot.html.gz",
+        (0, 294, 600, 906, 1200, 1506),
+    ),
 )
 
 
@@ -138,7 +145,7 @@ _b58a8a893698e582a2ffa366405e367326a4c02e3a8a2be0fadcc89f36b12149 = (
 def test_public_catalog_is_the_authorized_albums() -> None:
     """Band is the album artist; the four A-01 albums and approved A-02/A-03 albums are listed."""
     validate_catalog()
-    assert len(ALBUMS) == 10
+    assert len(ALBUMS) == 11
     assert all(album.artist == album.band for album in ALBUMS)
     found = {
         (album.artist, album.title, album.duration_s, album.asset): tuple(
@@ -469,7 +476,7 @@ def test_sort_orders_artist_band_album_then_track_number_and_title() -> None:
         for entry in public
     ]
     assert keys == sorted(keys)
-    assert len(public) == 63
+    assert len(public) == 69
     titles = [entry.track.title for entry in public]
     assert titles.index("We Kept the Receipt") < titles.index("An Uneven Kindness")
     assert titles.index("The Water Learns Major") < titles.index("Under Six Feet of Moss")

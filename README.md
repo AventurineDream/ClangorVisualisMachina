@@ -4,7 +4,7 @@ A terminal album library and visual player, with multiple palettes and live Omar
 
 ## Status
 
-Active — album library plus the abstract visual player. Ten albums are bundled in this local working tree: the eight established A-01/A-02 players plus two procedurally rendered A-03 additions, Coupon Seance's *More Room to Move* (Aven's 2026-11-28 current-player instruction) and Drowning Collective's *Buoyant* (her 2026-11-29 render instruction). Both A-03 covers are agent-proposed; merge remains publication and cover approval. Code is MIT-licensed; bundled albums are CC0 (see License).
+Active — album library plus the abstract visual player. Eleven albums are bundled in this local working tree: the eight established A-01/A-02 players plus three procedurally rendered A-03 albums, Coupon Seance's *More Room to Move* (Aven's 2026-11-28 current-player instruction), Drowning Collective's *Buoyant* (her 2026-11-29 render instruction) and Nurse Log's *Sunlight in the Rot*. The A-03 covers are agent-proposed; merge remains publication and cover approval. Code is MIT-licensed; bundled albums are CC0 (see License).
 
 ## Quick start
 

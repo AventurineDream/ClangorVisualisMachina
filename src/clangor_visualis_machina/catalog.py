@@ -341,6 +341,28 @@ ALBUMS: tuple[Album, ...] = (
             "5d2749b9d470340679e066af7fb304fe18b139dffa6e1b0d408d7a316681912e",
         ),
     ),
+    _album(
+        "Nurse Log",
+        "Sunlight in the Rot",
+        1810,
+        "nurse-log-sunlight-in-the-rot.html.gz",
+        (
+            (0, "Dew on the Downbeat"),
+            (294, "Spores in the Pocket"),
+            (600, "Fern Line Express"),
+            (906, "Root System Disco"),
+            (1200, "Crooked Bark Step"),
+            (1506, "Clearings After Rain"),
+        ),
+        description=(
+            "Nurse Log trades doom crawl for bright Lydian disco, 7/8 skips, and 12/8 express "
+            "grooves, opening wide breath gaps inside six kinetic forest machines."
+        ),
+        cover=CoverArt(
+            "nurse-log-sunlight-in-the-rot.jpg",
+            "2b4aaf41045bb8028ed7b95d608ef7ea128af976ad844e8a1297b2988e056bd8",
+        ),
+    ),
 )
 
 
