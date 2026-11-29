@@ -20,8 +20,23 @@ from clangor_visualis_machina.viz.scene import Frame, Movement
 from clangor_visualis_machina.viz.score import Score, Section, normalize_track
 from clangor_visualis_machina.viz.surface import Surface
 
-_SCENES = ("seam", "shoal", "shelf", "fault", "hollow", "estuary")
-_DURATIONS = (268, 248, 292, 276, 232, 316)
+_SCENES = (
+    "seam",
+    "shoal",
+    "shelf",
+    "fault",
+    "hollow",
+    "estuary",
+    "borrowed-light",
+    "shoal-in-sevens",
+    "slack-water",
+    "up-for-air",
+    "lopsided-swim",
+    "hole-in-the-reef",
+    "three-moons-one-tide",
+    "everybody-float",
+)
+_DURATIONS = (268, 248, 292, 276, 232, 316, 284, 253, 259, 250, 243, 248, 268, 246)
 _PALETTE = ("#07151b", "#337778", "#d4ccb0")
 
 
@@ -29,8 +44,8 @@ def _movement(index):
     return Movement(
         "undertow",
         index,
-        6,
-        "DC2",
+        len(_SCENES),
+        "DC",
         _SCENES[index],
         _SCENES[index],
         _DURATIONS[index],
@@ -74,7 +89,7 @@ def _score(voice=None, scale=1):
     return Score.from_payload(normalize_track("undertow", {"events": rows}))
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_SCENES)))
 def test_pictures_are_seeded_finite_and_move_without_fabricated_audio(index):
     """Silent fallback remains a composed, moving painting rather than a frozen blank."""
     a, b = build_scene(_movement(index)), build_scene(_movement(index))
@@ -91,7 +106,7 @@ def test_pictures_are_seeded_finite_and_move_without_fabricated_audio(index):
     assert np.mean(np.abs(pictures[0] - pictures[-1])) > 0.0001
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_SCENES)))
 def test_hold_resize_and_seek_reconstruct_complete_pictures(index):
     """Held pixels ignore arriving music; resize/seek cannot retain a stale-size image."""
     scene = build_scene(_movement(index))
@@ -112,7 +127,7 @@ def test_hold_resize_and_seek_reconstruct_complete_pictures(index):
     np.testing.assert_array_equal(small.rgb, other.rgb)
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_SCENES)))
 def test_zero_energy_ignores_score_audio_and_section(index):
     """Still/zero-energy geometry cannot accidentally follow uncalmed incoming signals."""
     a, b = build_scene(_movement(index)), build_scene(_movement(index))
@@ -145,7 +160,7 @@ def test_zero_energy_ignores_score_audio_and_section(index):
         np.testing.assert_array_equal(sa.rgb, sb.rgb)
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_SCENES)))
 def test_piano_hands_have_distinct_visible_routes(index):
     """Changing the scored speaker changes the painting even with identical audio envelopes."""
     a, b = build_scene(_movement(index)), build_scene(_movement(index))
@@ -158,7 +173,7 @@ def test_piano_hands_have_distinct_visible_routes(index):
     assert np.max(np.abs(sa.rgb - sb.rgb)) > 0.02
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_SCENES)))
 @pytest.mark.parametrize("energy,rate", [(1, 1), (0.35, 0.22)])
 def test_fast_attacks_do_not_flash_rasterized_paintings(index, energy, rate):
     """Adversarial envelopes exercise the same conservative regional heuristic as playback."""
@@ -233,7 +248,7 @@ def test_a_dense_counterhand_cannot_erase_the_other_hands_note():
     assert np.max(np.abs(images[0] - images[1])) > 0.001
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_SCENES)))
 def test_authoritative_score_does_not_turn_cymbals_into_piano_motion(index):
     """Whole-mix treble and mids cannot move silent scored piano hands."""
     score = _score("question")

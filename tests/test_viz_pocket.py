@@ -29,13 +29,57 @@ _CHAPTERS = (
     ("canopy", "The Canopy Has Elbows", 292, 96, ("#102623", "#4d9580", "#e1c695"), (4, 4)),
     ("spores", "Five Spaces for a Fern", 208, 72, ("#12251e", "#739484", "#d6d9ad"), (5, 4)),
     ("river", "The Forest Has a Pocket", 320, 100, ("#0b221b", "#65956e", "#e4b365"), (4, 4)),
+    ("canopy-gears", "Dew on the Downbeat", 292, 120, ("#0a120e", "#4e8c6f", "#f2c166"), (4, 4)),
+    (
+        "mycelium-switchboard",
+        "Spores in the Pocket",
+        304,
+        112,
+        ("#0d1117", "#5b7a57", "#e89954"),
+        (4, 4),
+    ),
+    (
+        "rain-corridor-shuttle",
+        "Fern Line Express",
+        304,
+        180,
+        ("#091418", "#3d8078", "#f4d36e"),
+        (12, 8),
+    ),
+    ("taproot-turbines", "Root System Disco", 292, 125, ("#0b0f14", "#4c6e8d", "#e5b85b"), (4, 4)),
+    (
+        "ring-lattice-carousel",
+        "Crooked Bark Step",
+        304,
+        105,
+        ("#10150f", "#6a8d53", "#f0a860"),
+        (7, 8),
+    ),
+    (
+        "river-clockwork-canopy",
+        "Clearings After Rain",
+        304,
+        108,
+        ("#081116", "#4b878b", "#f3d078"),
+        (4, 4),
+    ),
 )
 
 
 def _movement(index):
     scene, title, duration, bpm, palette, meter = _CHAPTERS[index]
     return Movement(
-        "pocket", index, 6, title, scene, scene, duration, palette, bpm, meter, 404000 + index
+        "pocket",
+        index,
+        len(_CHAPTERS),
+        title,
+        scene,
+        scene,
+        duration,
+        palette,
+        bpm,
+        meter,
+        404000 + index,
     )
 
 
@@ -122,7 +166,7 @@ def _score(scale=1.0, spacing=0.125):
     return Score.from_payload(payload)
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_CHAPTERS)))
 def test_deterministic_finite_and_animated(index):
     movement = _movement(index)
     a, b = build_scene(movement), build_scene(movement)
@@ -142,7 +186,7 @@ def test_deterministic_finite_and_animated(index):
     assert np.mean(np.abs(images[0] - images[-1])) > 0.0001
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_CHAPTERS)))
 def test_hold_resize_and_seek(index):
     scene = build_scene(_movement(index))
     surface = Surface(72, 20, 2, 4)
@@ -164,7 +208,7 @@ def test_hold_resize_and_seek(index):
     np.testing.assert_array_equal(small.rgb, other.rgb)
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_CHAPTERS)))
 def test_zero_energy_ignores_audio_score_section_and_progress(index):
     movement = _movement(index)
     a, b = build_scene(movement), build_scene(movement)
@@ -197,7 +241,7 @@ def test_zero_energy_ignores_audio_score_section_and_progress(index):
         np.testing.assert_array_equal(sa.rgb, sb.rgb)
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_CHAPTERS)))
 def test_scored_notes_mark_each_chapter(index):
     movement = _movement(index)
     a, b = build_scene(movement), build_scene(movement)
@@ -217,7 +261,7 @@ def test_pocket_chapters_do_not_reuse_the_forest_painter():
     assert np.mean(np.abs(sa.rgb - sb.rgb)) > 0.001
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(_CHAPTERS)))
 @pytest.mark.parametrize("energy, rate", [(1, 1), (0.35, 0.22)])
 @pytest.mark.parametrize("fixture", ["174bpm", "fast", "alternating"])
 def test_adversarial_rasterized_output(index, energy, rate, fixture):

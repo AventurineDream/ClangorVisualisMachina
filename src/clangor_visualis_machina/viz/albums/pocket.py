@@ -479,6 +479,337 @@ class _River(_Pocket):
         return x, 1.0 - 1.1 * depth
 
 
+class _CanopyGears(_Pocket):
+    """Interlock twelve wooden root-gears around six rain chutes and hinged fern shutters."""
+
+    MARKS = ("harp", "guitar")
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        self.gear_x = np.linspace(-0.78, 0.78, 6, dtype=np.float32)
+        self.ring = np.linspace(0, 2 * np.pi, 36, dtype=np.float32)
+
+    def _paint(self, surface, frame, arc):
+        tau = frame.tau
+        turn = tau * 0.18 + 0.35 * self._mod[_KICK] + 0.25 * self._mod[_SNARE]
+        for row_i, (cy, rad) in enumerate(((-0.42, 0.19), (0.48, 0.22))):
+            piston = 0.04 * self._mod[_BASS] if row_i == 1 else -0.03 * self._mod[_HARP]
+            for col_i, gx in enumerate(self.gear_x):
+                cx = gx * self._half_w
+                sign = 1.0 if (row_i + col_i) % 2 == 0 else -1.0
+                ang = self.ring + sign * turn + col_i * 0.5
+                tooth = rad * (1.0 + 0.12 * np.sin(ang * 8))
+                x = (cx + tooth * np.cos(ang)).astype(np.float32)
+                y = (cy + piston + 0.9 * tooth * np.sin(ang)).astype(np.float32)
+                self._stroke(surface, x, y, self.mid * 0.85, 0.65 + 0.35 * self._mod[_BASS])
+                hub_x = (cx + rad * 0.42 * np.cos(ang)).astype(np.float32)
+                hub_y = (cy + piston + 0.9 * rad * 0.42 * np.sin(ang)).astype(np.float32)
+                self._stroke(surface, hub_x, hub_y, self.lit * 0.45, 0.55)
+        # Six vertical rain chutes and hinged fern shutters
+        chute_x = self.gear_x * self._half_w
+        y_line = np.linspace(-0.88, 0.88, 24, dtype=np.float32)
+        x_grid = np.broadcast_to(chute_x[:, None], (6, 24)).astype(np.float32)
+        y_grid = np.broadcast_to(y_line[None, :], (6, 24)).astype(np.float32)
+        self._stroke(surface, x_grid, y_grid, self.mid * 0.55, 0.5 + 0.4 * self._mod[_GUITAR])
+        open_span = (0.08 + 0.06 * arc + 0.05 * self._mod[_HARP]) * self._half_w
+        shutter_y = np.linspace(-0.24, 0.24, 4, dtype=np.float32)
+        for sy in shutter_y:
+            self._layer.fill(0)
+            segments(
+                surface,
+                self._layer,
+                chute_x - open_span,
+                np.full(6, sy, np.float32),
+                chute_x + open_span,
+                np.full(6, sy + 0.03 * math.sin(tau * 0.3 + sy * 4), np.float32),
+                0.55,
+            )
+            surface.add(self._layer, self.lit, 0.45)
+
+    def _place(self, part, notes, age, frame: Frame):
+        midi = notes["midi"].astype(int)
+        col = midi % 6
+        x = self.gear_x[col] * self._half_w
+        y = -0.75 + ((age * 0.55 + (midi % 11) * 0.13) % 1.5)
+        return x.astype(np.float32), y.astype(np.float32)
+
+
+class _MyceliumSwitchboard(_Pocket):
+    """Wire forty-eight spore relays around a central clearing and a seven-node bark ratchet."""
+
+    MARKS = ("harp", "guitar")
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        self.relays_x = np.linspace(-0.86, 0.86, 8, dtype=np.float32)
+        self.relays_y = np.linspace(-0.68, 0.72, 6, dtype=np.float32)
+        self.ratchet_x = np.linspace(-0.72, 0.72, 7, dtype=np.float32)
+
+    def _paint(self, surface, frame, arc):
+        tau = frame.tau
+        # Braided horizontal mycelium buses
+        bus_x = (self.q * 2 - 1) * self._half_w * 0.92
+        for r_i, ry in enumerate(self.relays_y):
+            if r_i in (2, 3):
+                continue
+            wave = 0.025 * np.sin(self.q * 12 + tau * 0.25 + r_i)
+            y = np.full_like(bus_x, ry) + wave * (1 + 0.8 * self._mod[_BASS])
+            self._stroke(surface, bus_x, y, self.mid * 0.75, 0.6 + 0.4 * self._mod[_BASS])
+        # Forty-eight relay nodes around the central clearing
+        gx, gy = np.meshgrid(self.relays_x * self._half_w, self.relays_y)
+        mask = (np.abs(self.relays_x)[None, :] > 0.32) | (np.abs(self.relays_y)[:, None] > 0.30)
+        rx = gx[mask]
+        ry = gy[mask] + 0.015 * np.sin(tau * 0.4 + rx * 3)
+        self._detail.fill(0)
+        points(surface, self._detail, rx, ry, 0.045 + 0.07 * self._mod[_SNARE])
+        surface.add(self._detail, self.mid * 1.1, 0.75)
+        # Central clearing spore arcs and seven-node top ratchet
+        angle = np.linspace(0, np.pi, 48, dtype=np.float32)
+        for k in (-1, 1):
+            ax = 0.34 * self._half_w * np.cos(angle + tau * 0.08 * k)
+            ay = k * (0.12 + 0.14 * (0.4 + 0.6 * arc) * np.sin(angle))
+            self._stroke(surface, ax, ay, self.lit * 0.55, 0.6 + 0.4 * self._mod[_HARP])
+        top_x = self.ratchet_x * self._half_w
+        top_y = np.full(7, -0.86, dtype=np.float32)
+        self._detail.fill(0)
+        points(surface, self._detail, top_x, top_y, 0.055 + 0.06 * self._mod[_KICK])
+        surface.add(self._detail, self.lit, 0.65)
+
+    def _place(self, part, notes, age, frame: Frame):
+        midi = notes["midi"].astype(int)
+        col = midi % 8
+        row = (midi // 8) % 6
+        x = self.relays_x[col] * self._half_w
+        y = self.relays_y[row]
+        return x.astype(np.float32), y.astype(np.float32)
+
+
+class _RainCorridorShuttle(_Pocket):
+    """Run six elevated viaduct rails above rotating under-deck waterwheels and rain arches."""
+
+    MARKS = ("harp", "bass")
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        self.rails_y = np.linspace(-0.48, 0.12, 6, dtype=np.float32)
+        self.wheels_x = np.linspace(-0.68, 0.68, 4, dtype=np.float32)
+        self.wheel_theta = np.linspace(0, 2 * np.pi, 32, dtype=np.float32)
+
+    def _paint(self, surface, frame, arc):
+        tau = frame.tau
+        xs = (self.q * 2 - 1) * self._half_w * 0.95
+        # Six horizontal viaduct rails and travelling shuttle markers
+        for r_i, ry in enumerate(self.rails_y):
+            y = np.full_like(xs, ry) + 0.008 * np.sin(xs * 6 + tau * 0.3 + r_i)
+            self._stroke(surface, xs, y, self.mid * 0.8, 0.55 + 0.3 * self._mod[_GUITAR])
+        shuttle_phase = ((tau * 0.08 + np.arange(6, dtype=np.float32) * 0.17) % 1.0) * 2 - 1
+        sx = shuttle_phase * self._half_w * 0.88
+        self._detail.fill(0)
+        points(surface, self._detail, sx, self.rails_y, 0.06 + 0.08 * self._mod[_HAT])
+        surface.add(self._detail, self.lit, 0.75)
+        # Under-deck rotating waterwheels
+        spin = tau * 0.24 + 0.4 * self._mod[_BASS]
+        for w_i, wx in enumerate(self.wheels_x):
+            cx, cy, rad = wx * self._half_w, 0.56, 0.21
+            ang = self.wheel_theta + spin + w_i * 0.4
+            rx = (cx + rad * np.cos(ang)).astype(np.float32)
+            ry = (cy + 0.9 * rad * np.sin(ang)).astype(np.float32)
+            self._stroke(surface, rx, ry, self.mid * 0.9, 0.7 + 0.3 * self._mod[_BASS])
+            for spoke in range(4):
+                sa = spin + w_i * 0.4 + spoke * (math.pi / 2)
+                self._layer.fill(0)
+                segments(
+                    surface,
+                    self._layer,
+                    np.array([cx - rad * math.cos(sa)], np.float32),
+                    np.array([cy - 0.9 * rad * math.sin(sa)], np.float32),
+                    np.array([cx + rad * math.cos(sa)], np.float32),
+                    np.array([cy + 0.9 * rad * math.sin(sa)], np.float32),
+                    0.5,
+                )
+                surface.add(self._layer, self.lit * 0.45, 0.55)
+
+    def _place(self, part, notes, age, frame: Frame):
+        midi = notes["midi"].astype(int)
+        rail = midi % 6
+        x = (((midi * 0.13 + frame.tau * 0.07) % 1.0) * 2 - 1) * self._half_w * 0.85
+        y = self.rails_y[rail]
+        return x.astype(np.float32), y.astype(np.float32)
+
+
+class _TaprootTurbines(_Pocket):
+    """Turn eight spoked taproot turbines beneath sliding skylight grates and dew pendulums."""
+
+    MARKS = ("bass", "harp")
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        self.turb_x = np.linspace(-0.76, 0.76, 4, dtype=np.float32)
+        self.turb_y = np.array((0.18, 0.62), dtype=np.float32)
+        self.circle = np.linspace(0, 2 * np.pi, 32, dtype=np.float32)
+
+    def _paint(self, surface, frame, arc):
+        tau = frame.tau
+        spin = tau * 0.28 + 0.35 * self._mod[_KICK]
+        for r_i, cy in enumerate(self.turb_y):
+            for c_i, tx in enumerate(self.turb_x):
+                cx = tx * self._half_w
+                rad = 0.16 + 0.02 * self._mod[_BASS]
+                ang = self.circle + spin * (1 if (r_i + c_i) % 2 == 0 else -1)
+                x = (cx + rad * np.cos(ang)).astype(np.float32)
+                y = (cy + 0.9 * rad * np.sin(ang)).astype(np.float32)
+                self._stroke(surface, x, y, self.mid * 0.85, 0.65)
+        # Twin overhead mirror-dew pendulums and skylight grates
+        for p_i, px in enumerate((-0.36, 0.36)):
+            anchor_x = px * self._half_w
+            sway = (0.18 + 0.08 * self._mod[_HARP]) * math.sin(tau * 0.35 + p_i * math.pi)
+            bob_x = anchor_x + sway * self._half_w
+            bob_y = -0.25 + 0.05 * math.cos(tau * 0.35)
+            self._layer.fill(0)
+            segments(
+                surface,
+                self._layer,
+                np.array([anchor_x], np.float32),
+                np.array([-0.88], np.float32),
+                np.array([bob_x], np.float32),
+                np.array([bob_y], np.float32),
+                0.7,
+            )
+            surface.add(self._layer, self.lit, 0.55)
+            self._detail.fill(0)
+            points(
+                surface,
+                self._detail,
+                np.array([bob_x], np.float32),
+                np.array([bob_y], np.float32),
+                0.08 + 0.06 * self._mod[_HARP],
+            )
+            surface.add(self._detail, self.lit, 0.8)
+        # Graduated side sap gauges
+        gauge_y = np.linspace(-0.75, 0.75, 10, dtype=np.float32)
+        for side in (-0.92, 0.92):
+            gx = np.full(10, side * self._half_w, dtype=np.float32)
+            self._detail.fill(0)
+            points(surface, self._detail, gx, gauge_y, 0.04 + 0.05 * self._mod[_BASS])
+            surface.add(self._detail, self.mid * 1.2, 0.65)
+
+    def _place(self, part, notes, age, frame: Frame):
+        midi = notes["midi"].astype(int)
+        col = midi % 4
+        row = (midi // 4) % 2
+        x = self.turb_x[col] * self._half_w
+        y = self.turb_y[row]
+        return x.astype(np.float32), y.astype(np.float32)
+
+
+class _RingLatticeCarousel(_Pocket):
+    """Rotate seven concentric 2+2+3 notched bark rings inside radial spoke levers."""
+
+    MARKS = ("harp", "guitar")
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        self.radii = np.linspace(0.14, 0.82, 7, dtype=np.float32)
+        self.theta = np.linspace(0, 2 * np.pi, 64, dtype=np.float32)
+
+    def _paint(self, surface, frame, arc):
+        tau = frame.tau
+        cx, cy = 0.0, 0.05
+        for idx, r in enumerate(self.radii):
+            sign = 1.0 if idx % 2 == 0 else -1.0
+            rot = tau * (0.06 + 0.015 * idx) * sign + 0.2 * self._mod[_KICK] * sign
+            ang = self.theta + rot
+            notch = r * (1.0 + 0.035 * np.sin(ang * 7))
+            x = (cx + notch * np.cos(ang)).astype(np.float32)
+            y = (cy + 0.88 * notch * np.sin(ang)).astype(np.float32)
+            color = self.lit * 0.48 if idx % 2 == 0 else self.mid * 0.9
+            self._stroke(surface, x, y, color, 0.6 + 0.35 * self._mod[_BASS])
+        # Seven radial 2+2+3 spokes and seed-pod counterweights
+        spoke_angles = (
+            np.array((0, 2, 4, 7, 9, 11, 14), dtype=np.float32) * (2 * np.pi / 14) + tau * 0.04
+        )
+        reach = 0.78 + 0.08 * self._mod[_GUITAR]
+        sx = (cx + reach * np.cos(spoke_angles)).astype(np.float32)
+        sy = (cy + 0.88 * reach * np.sin(spoke_angles)).astype(np.float32)
+        self._layer.fill(0)
+        segments(
+            surface,
+            self._layer,
+            np.full(7, cx, np.float32),
+            np.full(7, cy, np.float32),
+            sx,
+            sy,
+            0.55,
+        )
+        surface.add(self._layer, self.mid * 0.75, 0.6)
+        self._detail.fill(0)
+        points(surface, self._detail, sx, sy, 0.055 + 0.07 * self._mod[_HARP])
+        surface.add(self._detail, self.lit, 0.75)
+
+    def _place(self, part, notes, age, frame: Frame):
+        midi = notes["midi"].astype(int)
+        ring = midi % 7
+        r = self.radii[ring]
+        ang = (midi * 0.45 + frame.tau * 0.08) % (2 * math.pi)
+        return (r * np.cos(ang)).astype(np.float32), (0.05 + 0.88 * r * np.sin(ang)).astype(
+            np.float32
+        )
+
+
+class _RiverClockworkCanopy(_Pocket):
+    """Pass three braided river channels under six arched footbridges and canopy wind-vanes."""
+
+    MARKS = ("harp", "bass")
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        self.bridges_x = np.linspace(-0.75, 0.75, 6, dtype=np.float32)
+        self.arch_q = np.linspace(-1, 1, 32, dtype=np.float32)
+        self.ring_q = np.linspace(0, 2 * np.pi, 48, dtype=np.float32)
+
+    def _paint(self, surface, frame, arc):
+        tau = frame.tau
+        xs = (self.q * 2 - 1) * self._half_w * 0.96
+        # Three braided river channels across the lower half
+        for ch_i, base_y in enumerate((0.28, 0.48, 0.68)):
+            wave = 0.045 * np.sin(self.q * 8 - tau * 0.25 + ch_i * 1.4)
+            y = np.full_like(xs, base_y) + wave * (1 + 0.5 * self._mod[_SNARE])
+            self._stroke(
+                surface, xs, y, self.mid * (0.75 + 0.1 * ch_i), 0.7 + 0.35 * self._mod[_BASS]
+            )
+        # Six arched footbridges and travelling solo boats
+        for bx in self.bridges_x:
+            cx = bx * self._half_w
+            ax = cx + self.arch_q * 0.13 * self._half_w
+            ay = 0.52 - (0.28 + 0.04 * self._mod[_GUITAR]) * (1 - self.arch_q**2)
+            self._stroke(
+                surface, ax.astype(np.float32), ay.astype(np.float32), self.lit * 0.42, 0.6
+            )
+        boat_y = 0.48 + 0.14 * np.sin(tau * 0.3 + np.arange(6, dtype=np.float32))
+        self._detail.fill(0)
+        points(
+            surface,
+            self._detail,
+            self.bridges_x * self._half_w,
+            boat_y.astype(np.float32),
+            0.055 + 0.06 * self._mod[_KICK],
+        )
+        surface.add(self._detail, self.lit, 0.75)
+        # Expanding central dew rings and canopy wind-vanes above
+        for r_i in range(1, 4):
+            rad = 0.10 * r_i + 0.06 * arc + 0.03 * self._mod[_HARP]
+            rx = (rad * np.cos(self.ring_q)).astype(np.float32)
+            ry = (-0.28 + 0.85 * rad * np.sin(self.ring_q)).astype(np.float32)
+            self._stroke(surface, rx, ry, self.lit * 0.45, 0.55)
+
+    def _place(self, part, notes, age, frame: Frame):
+        midi = notes["midi"].astype(int)
+        bridge = midi % 6
+        x = self.bridges_x[bridge] * self._half_w
+        y = 0.24 + 0.42 * ((midi % 7) / 6.0)
+        return x.astype(np.float32), y.astype(np.float32)
+
+
 _SCENES = {
     "root": _Root,
     "rain": _Rain,
@@ -486,6 +817,12 @@ _SCENES = {
     "canopy": _Canopy,
     "spores": _Spores,
     "river": _River,
+    "canopy-gears": _CanopyGears,
+    "mycelium-switchboard": _MyceliumSwitchboard,
+    "rain-corridor-shuttle": _RainCorridorShuttle,
+    "taproot-turbines": _TaprootTurbines,
+    "ring-lattice-carousel": _RingLatticeCarousel,
+    "river-clockwork-canopy": _RiverClockworkCanopy,
 }
 
 

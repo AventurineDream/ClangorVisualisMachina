@@ -96,8 +96,10 @@ _ALBUM_DATA: dict[str, tuple[str, str]] = {
     "drowning-collective-are-we-fish.html.gz": ("aquatic", "BAND02_VISUAL_EVENTS"),
     "nurse-log-ground-moves-anyway.html.gz": ("forest", "NURSE_LOG_ALBUM"),
     "nurse-log-the-forest-has-a-pocket.html.gz": ("pocket", "NL2_ALBUM"),
+    "nurse-log-sunlight-in-the-rot.html.gz": ("pocket", "NL3_ALBUM"),
     "quiet-machinery-atlas-unlit-rooms.html.gz": ("rooms", "QUIET_MACHINERY"),
     "drowning-collective-the-shape-that-stays.html.gz": ("undertow", "DC2_ALBUM"),
+    "drowning-collective-buoyant.html.gz": ("undertow", "DC3_ALBUM"),
     "quiet-machinery-instruments-for-measuring-dusk.html.gz": ("dusk", "QM2_ALBUM"),
 }
 

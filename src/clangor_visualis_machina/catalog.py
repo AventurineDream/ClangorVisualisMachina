@@ -316,6 +316,52 @@ ALBUMS: tuple[Album, ...] = (
             "996305da005216f1a5f7b28e1c02f987fb7bbe57258b53b19314c3bacc46c257",
         ),
     ),
+    _album(
+        "Drowning Collective",
+        "Buoyant",
+        2065,
+        "drowning-collective-buoyant.html.gz",
+        (
+            (0, "Borrowed Light"),
+            (286, "Shoal in Sevens"),
+            (541, "Slack Water"),
+            (802, "Up for Air"),
+            (1054, "Lopsided Swim"),
+            (1299, "Hole in the Reef"),
+            (1549, "Three Moons, One Tide"),
+            (1819, "Everybody Float"),
+        ),
+        description=(
+            "Drowning Collective's dance record: eight hooks in six meters and eight harmonic "
+            "worlds, with room to breathe, from Borrowed Light to Everybody Float."
+        ),
+        cover=CoverArt(
+            "drowning-collective-buoyant.jpg",
+            "91239a8d6e7f41dd0930eab073061e458fce0a573dbc95b4c5e797af41443c16",
+        ),
+    ),
+    _album(
+        "Nurse Log",
+        "Sunlight in the Rot",
+        1810,
+        "nurse-log-sunlight-in-the-rot.html.gz",
+        (
+            (0, "Dew on the Downbeat"),
+            (294, "Spores in the Pocket"),
+            (600, "Fern Line Express"),
+            (906, "Root System Disco"),
+            (1200, "Crooked Bark Step"),
+            (1506, "Clearings After Rain"),
+        ),
+        description=(
+            "Nurse Log trades doom crawl for bright Lydian disco, 7/8 skips, and 12/8 express "
+            "grooves, opening wide breath gaps inside six kinetic forest machines."
+        ),
+        cover=CoverArt(
+            "nurse-log-sunlight-in-the-rot.jpg",
+            "2b4aaf41045bb8028ed7b95d608ef7ea128af976ad844e8a1297b2988e056bd8",
+        ),
+    ),
 )
 
 

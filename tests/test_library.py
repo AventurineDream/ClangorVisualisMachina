@@ -102,6 +102,20 @@ _AUTHORIZED = (
         "coupon-seance-more-room-to-move.html.gz",
         (0, 258, 518, 787, 1033, 1291),
     ),
+    (
+        "Drowning Collective",
+        "Buoyant",
+        2065,
+        "drowning-collective-buoyant.html.gz",
+        (0, 286, 541, 802, 1054, 1299, 1549, 1819),
+    ),
+    (
+        "Nurse Log",
+        "Sunlight in the Rot",
+        1810,
+        "nurse-log-sunlight-in-the-rot.html.gz",
+        (0, 294, 600, 906, 1200, 1506),
+    ),
 )
 
 
@@ -122,7 +136,7 @@ _MORE_ROOM_HTML_SHA256 = "d442a3956b13d8a7a92adfb8725290bf5e51355a152520b7dc1955
 def test_public_catalog_is_the_authorized_albums() -> None:
     """Band is the album artist; the four A-01 albums and approved A-02/A-03 albums are listed."""
     validate_catalog()
-    assert len(ALBUMS) == 9
+    assert len(ALBUMS) == 11
     assert all(album.artist == album.band for album in ALBUMS)
     found = {
         (album.artist, album.title, album.duration_s, album.asset): tuple(
@@ -412,7 +426,7 @@ def test_sort_orders_artist_band_album_then_track_number_and_title() -> None:
         for entry in public
     ]
     assert keys == sorted(keys)
-    assert len(public) == 55
+    assert len(public) == 69
     titles = [entry.track.title for entry in public]
     assert titles.index("We Kept the Receipt") < titles.index("An Uneven Kindness")
     assert titles.index("The Water Learns Major") < titles.index("Under Six Feet of Moss")

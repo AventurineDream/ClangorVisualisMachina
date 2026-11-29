@@ -2518,7 +2518,8 @@ _PAGE_STYLE = (
     "button[aria-current=true]{border-color:#efd29a}ol{padding-left:0;list-style:none}"
     "li{margin:0}#sections{margin-top:18px;color:#b3b1a9;font-size:13px}footer{margin-top:28px;color:#8f8d86;font-size:12px}"
 )
-_PAGE_SCRIPT = """(() => {
+_PAGE_SCRIPT = (
+    """(() => {
   const album = window.CS3_ALBUM;
   const audio = document.getElementById('player');
   const list = document.getElementById('tracks');
@@ -2532,13 +2533,12 @@ _PAGE_SCRIPT = """(() => {
     const track = album.tracks[index];
     audio.src = track.audio;
     buttons.forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
-    now.textContent =
-      track.number + '. ' + track.title + ' · ' + track.scene_label + ' · ' +
-      track.meter + ' · ' + track.bpm + ' bpm · ' + clock(track.duration);
-    sections.textContent = track.sections
-      .map((sec) => sec.name + ' ' + clock(sec.start))
-      .join('  ·  ');
-  }
+    now.textContent = """
+    "track.number + '. ' + track.title + ' · ' + track.scene_label + ' · ' "
+    "+ track.meter + ' · ' + track.bpm + ' bpm · ' + clock(track.duration);\n"
+    "    sections.textContent = track.sections.map((sec) => "
+    "sec.name + ' ' + clock(sec.start)).join('  ·  ');\n"
+    """  }
   album.tracks.forEach((track, index) => {
     const li = document.createElement('li');
     const button = document.createElement('button');
@@ -2554,6 +2554,7 @@ _PAGE_SCRIPT = """(() => {
   });
   show(0);
 })();"""
+)
 
 
 def build_archive(records: list[dict[str, object]]) -> bytes:
@@ -2580,12 +2581,13 @@ def build_archive(records: list[dict[str, object]]) -> bytes:
         f'<p class="eyebrow">{html.escape(BAND)} · {ALBUM_ID}</p>'
         f"<h1>{html.escape(ALBUM_TITLE)}</h1>"
         '<p class="note">Six procedurally synthesized tracks rendered from the score. '
-        "The page plays audio and lists sections; room visuals are drawn by the app "
-        "from score events.</p>"
+        "The page plays the audio and "
+        "lists the sections; the room visuals are drawn by the app from the score events.</p>"
         '<audio id="player" controls preload="metadata"></audio><div id="now"></div>'
         '<ol id="tracks"></ol><div id="sections"></div>'
         "<footer>Coupon Seance: Sid Spindle (crooked keys, haunted electronics), "
-        "Dale Rebate (electric bass), Vera Rosin (violin). Visuals: June Orbit and Lena Memory. "
+        "Dale Rebate (electric bass), Vera Rosin (violin). Visuals: "
+        "June Orbit and Lena Memory. Mastering: The Night Operator. "
         f"Made with {MODEL}.</footer></main>"
         f"<script>window.CS3_ALBUM={payload};</script>"
         f"<script>{_PAGE_SCRIPT}</script></body></html>"

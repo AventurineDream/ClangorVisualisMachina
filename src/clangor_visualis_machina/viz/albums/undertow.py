@@ -314,6 +314,172 @@ class _Estuary(_Undertow):
         self._cut(surface, np.clip((0.014 - np.abs(u - seam)) * 100, 0, 1) * np.clip(v + 0.2, 0, 1))
 
 
+class _BorrowedLight(_Undertow):
+    """Bend a surface line toward a tilted lower mineral body with an amber seam and three kicks."""
+
+    def _paint(self, surface, frame, arc):
+        u, v = self._u, surface.v
+        tilt = -0.10 * u + 0.03 * math.sin(frame.tau * 0.035 + self.phase[0])
+        top_edge = 0.34 + tilt - 0.06 * self._mod[_BASS]
+        body = np.clip((v - top_edge) * 18, 0, 1)
+        self._paint_body(surface, body, 0.82)
+        for slot_x in (-0.54, -0.08, 0.38):
+            fx = slot_x + 0.02 * math.sin(frame.tau * 0.04)
+            crack = np.clip((0.016 + 0.012 * self._mod[_KICK] - np.abs(u - fx)) * 85, 0, 1)
+            self._cut(surface, crack * np.clip((v - top_edge) * 14, 0, 1))
+        bend = (0.08 + 0.14 * arc + 0.08 * self._mod[_BASS]) * np.exp(-((self.q * 1.4) ** 2))
+        surf_y = -0.74 + bend + 0.02 * np.sin(self.q * 4 + frame.tau * 0.04)
+        self._stroke(surface, self._x, surf_y, self.mid * 1.5, 0.75)
+        self._stroke(surface, self._x, surf_y + 0.025, self.chalk * (0.45 + 0.35 * arc), 0.65)
+        self._currents(surface, frame)
+
+
+class _ShoalInSevens(_Undertow):
+    """Turn a shoal of seven slate bodies bunched 2+2+3 beneath two fine piano currents."""
+
+    def _paint(self, surface, frame, arc):
+        u, v = self._u, surface.v
+        turn = 0.05 * math.sin(frame.tau * 0.045) + 0.06 * self._mod[_BASS]
+        shoal = (
+            (-0.72, 0.44, 0.16, 0.11),
+            (-0.46, 0.52, 0.15, 0.10),
+            (-0.12, 0.40, 0.16, 0.11),
+            (0.14, 0.49, 0.15, 0.10),
+            (0.42, 0.38, 0.15, 0.10),
+            (0.64, 0.47, 0.14, 0.10),
+            (0.82, 0.56, 0.13, 0.09),
+        )
+        for idx, (cx, cy, rx, ry) in enumerate(shoal):
+            dx = cx + 0.025 * math.sin(frame.tau * 0.03 + idx)
+            dy = cy + turn * ((idx % 3) - 1) * 0.4
+            r = np.hypot((u - dx) / rx, (v - dy) / ry)
+            self._paint_body(surface, np.clip((1.0 - r) * 16, 0, 1), 0.78)
+        for gap_x in (-0.29, 0.28):
+            cut = np.clip((0.015 + 0.012 * self._mod[_KICK] - np.abs(u - gap_x)) * 90, 0, 1)
+            self._cut(surface, cut * np.clip((v - 0.22) * 10, 0, 1))
+        self._currents(surface, frame)
+
+
+class _SlackWater(_Undertow):
+    """Rock a heavy body 3+2 on a base pressure line below a seven-point Stops row."""
+
+    def _paint(self, surface, frame, arc):
+        u, v = self._u, surface.v
+        rock = 0.08 * math.sin(frame.tau * 0.04) + 0.07 * self._mod[_KICK]
+        cx, cy = -0.22, 0.44
+        r = np.hypot((u - cx) / 0.52, (v - cy - rock * (u - cx)) / (0.32 + 0.04 * self._mod[_BASS]))
+        self._paint_body(surface, np.clip((1.0 - r) * 18, 0, 1), 0.84)
+        base_y = np.full_like(self.q, 0.78 - 0.03 * self._mod[_BASS])
+        self._stroke(surface, self._x, base_y, self.mid * 1.4, 0.7)
+        pts_x = np.linspace(-0.66, 0.66, 7, dtype=np.float32) * surface.half_w
+        pts_y = -0.58 + 0.02 * np.sin(np.arange(7, dtype=np.float32) + frame.tau * 0.03)
+        self._detail.fill(0)
+        points(surface, self._detail, pts_x, pts_y.astype(np.float32), 0.065 + 0.04 * arc)
+        surface.add(self._detail, self.chalk, 0.7)
+        self._currents(surface, frame)
+
+
+class _UpForAir(_Undertow):
+    """Lift a large right-of-centre mineral body toward an amber top rim and climbing bass line."""
+
+    def _paint(self, surface, frame, arc):
+        u, v = self._u, surface.v
+        lift = 0.14 * arc + 0.05 * self._mod[_RIGHT] + 0.02 * math.sin(frame.tau * 0.03)
+        cx, cy = 0.22, 0.62 - lift
+        rx, ry = 0.56, 0.36
+        r = np.hypot((u - cx) / rx, (v - cy) / ry)
+        self._paint_body(surface, np.clip((1.0 - r) * 18, 0, 1), 0.85)
+        ang = np.linspace(math.pi * 1.12, math.pi * 1.88, 72, dtype=np.float32)
+        rim_x = (cx + rx * np.cos(ang)) * surface.half_w
+        rim_y = cy + ry * np.sin(ang)
+        self._stroke(surface, rim_x, rim_y, self.chalk * (0.45 + 0.4 * arc), 0.75)
+        climb_y = 0.75 - 0.55 * (self.q + 1) * 0.5 - 0.06 * self._mod[_BASS]
+        self._stroke(surface, self._x, climb_y, self.mid * 1.35, 0.6)
+        self._currents(surface, frame)
+
+
+class _LopsidedSwim(_Undertow):
+    """Carry a long slate swimmer across a dipping pressure path beneath two currents."""
+
+    def _paint(self, surface, frame, arc):
+        u, v = self._u, surface.v
+        swim_x = -0.18 + 0.28 * math.sin(frame.tau * 0.03 + self.phase[1])
+        swimmer = np.hypot((u - swim_x) / 0.54, (v - (0.36 + 0.08 * self._mod[_BASS])) / 0.19)
+        self._paint_body(surface, np.clip((1.0 - swimmer) * 18, 0, 1), 0.84)
+        path_line = 0.48 + 0.08 * self._mod[_BASS] * np.exp(-(((self.q - swim_x) * 2.2) ** 2))
+        path_line += 0.035 * np.sin(self.q * 4 - frame.tau * 0.04)
+        self._stroke(surface, self._x, path_line, self.chalk * 0.55, 0.7)
+        for kx in (-0.45, -0.15, 0.15, 0.45):
+            cut = np.clip(
+                (0.012 + 0.01 * self._mod[_KICK] - np.abs(u - (kx + swim_x * 0.3))) * 90, 0, 1
+            )
+            self._cut(surface, cut * np.clip((v - 0.18) * 12, 0, 1))
+        self._currents(surface, frame)
+
+
+class _HoleInTheReef(_Undertow):
+    """Widen a black central hole inside a heavy bottom reef with grouped top-edge fractures."""
+
+    def _paint(self, surface, frame, arc):
+        u, v = self._u, surface.v
+        sink = 0.05 * self._mod[_BASS]
+        reef_top = 0.26 + sink + 0.04 * np.sin(u * 6 + frame.tau * 0.03)
+        self._paint_body(surface, np.clip((v - reef_top) * 18, 0, 1), 0.86)
+        hole_rx = 0.24 + 0.18 * arc + 0.04 * self._mod[_BASS]
+        hole = np.hypot(u / hole_rx, (v - 0.56) / 0.38)
+        self._cut(surface, np.clip((1.0 - hole) * 16, 0, 1))
+        for fx in (-0.72, -0.58, -0.44, 0.46, 0.62):
+            cut = np.clip((0.014 + 0.01 * self._mod[_KICK] - np.abs(u - fx)) * 90, 0, 1)
+            self._cut(surface, cut * np.clip((0.48 - np.abs(v - 0.34)) * 12, 0, 1))
+        self._currents(surface, frame)
+
+
+class _ThreeMoonsOneTide(_Undertow):
+    """Orbit a looping left-hand current around three lopsided mineral bodies."""
+
+    def _paint(self, surface, frame, arc):
+        u, v = self._u, surface.v
+        moons = (
+            (-0.56, 0.28, 0.26, 0.21),
+            (0.06, -0.34, 0.24, 0.19),
+            (0.58, 0.36, 0.25, 0.20),
+        )
+        for idx, (cx, cy, rx, ry) in enumerate(moons):
+            dx = cx + 0.02 * math.sin(frame.tau * 0.03 + idx * 2)
+            dy = cy + 0.02 * math.cos(frame.tau * 0.025 + idx)
+            r = np.hypot((u - dx) / (rx + 0.025 * self._mod[_BASS]), (v - dy) / ry)
+            self._paint_body(surface, np.clip((1.0 - r) * 18, 0, 1), 0.80)
+        # Left hand loops around the primary moon; right hand traces above
+        ang = self.theta + frame.tau * 0.05
+        loop_r = 0.31 + 0.09 * self._mod[_LEFT]
+        lx = (-0.56 + loop_r * np.cos(ang)) * surface.half_w
+        ly = 0.28 + 0.82 * loop_r * np.sin(ang)
+        self._stroke(surface, lx, ly, self.mid * 1.75, 0.8)
+        ry_line = -0.52 + (0.04 + 0.12 * self._mod[_RIGHT]) * np.sin(self.q * 4 + frame.tau * 0.04)
+        self._stroke(surface, self._x, ry_line, self.chalk * 0.68, 0.85)
+
+
+class _EverybodyFloat(_Undertow):
+    """Float a cluster of rounded mineral bodies clear of the floor with an amber underside."""
+
+    def _paint(self, surface, frame, arc):
+        u, v = self._u, surface.v
+        lift = 0.10 + 0.18 * arc + 0.06 * self._mod[_BASS] + 0.02 * math.sin(frame.tau * 0.03)
+        cluster = (
+            (-0.42, 0.56 - lift, 0.25, 0.17),
+            (-0.08, 0.48 - lift, 0.30, 0.20),
+            (0.28, 0.55 - lift, 0.24, 0.16),
+        )
+        for cx, cy, rx, ry in cluster:
+            r = np.hypot((u - cx) / rx, (v - cy) / ry)
+            self._paint_body(surface, np.clip((1.0 - r) * 18, 0, 1), 0.82)
+        # Black space beneath the lifted cluster and thin amber underside edge
+        self._cut(surface, np.clip((v - (0.76 - 0.3 * lift)) * 18, 0, 1))
+        under_y = (0.66 - lift) + 0.03 * np.sin(self.q * 5 + frame.tau * 0.035)
+        self._stroke(surface, self._x * 0.72, under_y, self.chalk * (0.48 + 0.35 * arc), 0.75)
+        self._currents(surface, frame)
+
+
 _SCENES = {
     "seam": _Seam,
     "shoal": _Shoal,
@@ -321,6 +487,14 @@ _SCENES = {
     "fault": _Fault,
     "hollow": _Hollow,
     "estuary": _Estuary,
+    "borrowed-light": _BorrowedLight,
+    "shoal-in-sevens": _ShoalInSevens,
+    "slack-water": _SlackWater,
+    "up-for-air": _UpForAir,
+    "lopsided-swim": _LopsidedSwim,
+    "hole-in-the-reef": _HoleInTheReef,
+    "three-moons-one-tide": _ThreeMoonsOneTide,
+    "everybody-float": _EverybodyFloat,
 }
 
 

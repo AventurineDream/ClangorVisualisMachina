@@ -45,6 +45,8 @@ from clangor_visualis_machina.nowplaying import Panel, layout, status_parts
 from clangor_visualis_machina.palette import builtin_palettes
 from clangor_visualis_machina.tty import _PlayerTerminatedError
 from clangor_visualis_machina.viz.albums.haunt import _SCENES
+from clangor_visualis_machina.viz.albums.pocket import _SCENES as _POCKET_SCENES
+from clangor_visualis_machina.viz.albums.undertow import _SCENES as _UNDERTOW_SCENES
 from clangor_visualis_machina.viz.audio import AudioError, Segment, analyze
 from clangor_visualis_machina.viz.cover import ArtworkError
 from clangor_visualis_machina.viz.score import NOTE
@@ -58,6 +60,8 @@ DC2 = "drowning-collective-the-shape-that-stays.html.gz"
 HAUNT = "coupon-seance-buy-one-haunt-one-free.html.gz"
 DUSK = "quiet-machinery-instruments-for-measuring-dusk.html.gz"
 MORE_ROOM = "coupon-seance-more-room-to-move.html.gz"
+BUOYANT = "drowning-collective-buoyant.html.gz"
+SUNLIGHT = "nurse-log-sunlight-in-the-rot.html.gz"
 
 # Distinct payloads prove each movement gets its own file.
 NAMES = (b"ONE", b"TWO", b"THREE")
@@ -410,6 +414,87 @@ def test_more_room_album_reads_six_rooms_with_offline_audio(tmp_path: Path) -> N
     assert all(t.scene in _SCENES for t in native.tracks)
     assert native.tracks[4].score["meter"] == [12, 8]
     assert native.tracks[0].score["events"]["keys"][0][:5] == [3.5, 2, 74, 0.6, 0.3]
+
+
+def test_buoyant_and_sunlight_albums_extract_all_scenes(tmp_path: Path) -> None:
+    """Drowning Collective A-03 and Nurse Log A-03 extract into undertow and pocket families."""
+    dc3_scenes = (
+        "borrowed-light",
+        "shoal-in-sevens",
+        "slack-water",
+        "up-for-air",
+        "lopsided-swim",
+        "hole-in-the-reef",
+        "three-moons-one-tide",
+        "everybody-float",
+    )
+    dc3_tracks = [
+        {
+            "number": i + 1,
+            "scene": scene,
+            "bpm": 122,
+            "meter": "7/8" if i == 1 else "4/4",
+            "color": ["#041019", "#56656b", "#d4a24c"],
+            "duration": 60,
+            "events": [
+                {
+                    "part": "piano",
+                    "kind": "note",
+                    "time": 1.0,
+                    "duration": 0.5,
+                    "midi": 72,
+                    "velocity": 0.6,
+                    "pan": 0.2,
+                    "voice": "right",
+                }
+            ],
+            "audio": f"data:audio/mpeg;base64,{_b64(f'DC{i + 1}'.encode())}",
+        }
+        for i, scene in enumerate(dc3_scenes)
+    ]
+    dc3_html = f"<script>window.DC3_ALBUM={json.dumps({'tracks': dc3_tracks})};</script>"
+    dc3 = extract_album(BUOYANT, tmp_path, _gz(dc3_html))
+    assert dc3.family == "undertow"
+    assert [t.scene for t in dc3.tracks] == list(dc3_scenes)
+    assert all(t.scene in _UNDERTOW_SCENES for t in dc3.tracks)
+
+    nl3_scenes = (
+        "canopy-gears",
+        "mycelium-switchboard",
+        "rain-corridor-shuttle",
+        "taproot-turbines",
+        "ring-lattice-carousel",
+        "river-clockwork-canopy",
+    )
+    nl3_tracks = [
+        {
+            "number": i + 1,
+            "scene": scene,
+            "bpm": 120,
+            "meter": "12/8" if i == 2 else "4/4",
+            "color": ["#0a120e", "#4e8c6f", "#f2c166"],
+            "duration": 60,
+            "events": [
+                {
+                    "part": "harp",
+                    "kind": "note",
+                    "time": 1.0,
+                    "duration": 0.5,
+                    "midi": 67,
+                    "velocity": 0.6,
+                    "pan": 0.1,
+                    "voice": "offbeat-route",
+                }
+            ],
+            "audio": f"data:audio/mpeg;base64,{_b64(f'NL{i + 1}'.encode())}",
+        }
+        for i, scene in enumerate(nl3_scenes)
+    ]
+    nl3_html = f"<script>window.NL3_ALBUM={json.dumps({'tracks': nl3_tracks})};</script>"
+    nl3 = extract_album(SUNLIGHT, tmp_path, _gz(nl3_html))
+    assert nl3.family == "pocket"
+    assert [t.scene for t in nl3.tracks] == list(nl3_scenes)
+    assert all(t.scene in _POCKET_SCENES for t in nl3.tracks)
 
 
 def test_drowning_audio_resolves_through_asset_manifest(tmp_path: Path) -> None:
