@@ -11,7 +11,7 @@ scope = "LP"
 status = "final"
 date = "2026-11-28"
 instrumental = true
-rendered = false
+rendered = true
 recording = "by-track"
 round1_order = ["Iris Current", "Mica Low", "Pax Lilt"]
 round2_order = ["Pax Lilt", "Mica Low", "Iris Current"]
@@ -95,3 +95,4 @@ Drowning Collective's dance record: eight hooks in six meters and eight harmonic
 ## Provenance
 
 - Made 2026-11-28 by the Drowning Collective swarm in Claude Code with anthropic/claude-opus-5-5, from the commission in `prompts/swarm.md`.
+- Rendered 2026-11-29 in Claude Code with anthropic/claude-opus-5-5 by `tools/render_drowning_collective_a03.py`: procedural synthesis of each track's Band decision, no samples or recordings. The player archive, scenes and cover are recorded in ADR 0002; the audio has had no human listening review.

@@ -34,7 +34,7 @@ uv sync --group dev
 
 ## Conventions
 
-- The established public scope is eight albums: the four completed A-01 albums, Nurse Log A-02 under Aven's single-album approval, and Drowning Collective A-02, Coupon Seance A-02, and Quiet Machinery A-02 under the 2026-11-18 make/bundle/PR instruction (ADR 0002). Coupon Seance A-03 is a separate, user-authorized local player addition dated 2026-11-28; do not publish it without Aven's merge approval. Its cover is agent-proposed until that approval. Do not add other albums or in-progress work. Existing A-01 selected covers and A-02 proposed covers are hash-pinned. Bundled media is CC0; code is MIT.
+- The established public scope is eight albums: the four completed A-01 albums, Nurse Log A-02 under Aven's single-album approval, and Drowning Collective A-02, Coupon Seance A-02, and Quiet Machinery A-02 under the 2026-11-18 make/bundle/PR instruction (ADR 0002). Coupon Seance A-03 (dated 2026-11-28) and Drowning Collective A-03, *Buoyant* (dated 2026-11-29), are separate, user-authorized local player additions; do not publish either without Aven's merge approval. Their covers are agent-proposed until that approval. Do not add other albums or in-progress work. Existing A-01 selected covers and A-02 proposed covers are hash-pinned. Bundled media is CC0; code is MIT.
 - Album artist and band are the same credit. The A-01 and A-02 sources have no distinct per-track musician credits; do not invent any. Albums made under the band/album spec record per-track member credits, with models, in their track docs.
 - Bands and visual groups are docs with a TOML card in `bands/` and `visual-groups/`; albums are `albums/<B-NN-band>/<A-NN-album>/album.md` plus a `tracks/` folder. `docs/spec/band-album-spec.md` is the contract, `templates/` are the starting points, and `clangor_visualis_machina.registry` (with `clangor_visualis_machina.notation`) is the validator. Change the spec, templates, validator and `prompts/swarm.md` together: `tests/test_registry.py` fails when the prompt's templates drift from `templates/`.
 - Test-scope docs (`scope = "test"`) live under `docs/spec/worked-test/`, never in `albums/`.
@@ -58,7 +58,7 @@ Do not add private band content or choose a code/media license on Aven's behalf.
 - `src/clangor_visualis_machina/` — CLI, album catalog, palettes, field programs, TTY runtime, and renderer.
 - `src/clangor_visualis_machina/albums/` — authorized public album HTML archives. Do not overwrite them.
 - `src/clangor_visualis_machina/artwork/` — the bundled album cover JPEGs (A-01 and A-02), hash-checked on load. Do not overwrite them.
-- `src/clangor_visualis_machina/viz/albums/undertow.py` — six Drowning Collective A-02 scenes; object score rows preserve Iris's separate `right`/`left` voices.
+- `src/clangor_visualis_machina/viz/albums/undertow.py` — six Drowning Collective A-02 scenes and eight A-03 (*Buoyant*) scenes; object score rows preserve Iris's separate `right`/`left` voices.
 - `src/clangor_visualis_machina/registry.py`, `src/clangor_visualis_machina/notation.py` — the band/album doc validator (`python -m clangor_visualis_machina.registry`) and its notation checks.
 - `bands/`, `visual-groups/` — band and visual group docs.
 - `albums/` — album and track docs, one folder per band and album.

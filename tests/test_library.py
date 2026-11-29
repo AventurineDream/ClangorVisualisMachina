@@ -102,6 +102,13 @@ _AUTHORIZED = (
         "coupon-seance-more-room-to-move.html.gz",
         (0, 258, 518, 787, 1033, 1291),
     ),
+    (
+        "Drowning Collective",
+        "Buoyant",
+        2067,
+        "drowning-collective-buoyant.html.gz",
+        (0, 287, 542, 804, 1054, 1300, 1550, 1821),
+    ),
 )
 
 
@@ -117,12 +124,21 @@ _DUSK_HTML_SHA256 = "9312ea491df87d3c75b0d9fe8d6011d084111682ab843120c2b7b7c3724
 _MORE_ROOM_ASSET = "coupon-seance-more-room-to-move.html.gz"
 _MORE_ROOM_GZ_SHA256 = "98cebbd5fe936a6e7aacb28f35560533921403da30f562e006222ef85c97cfaf"
 _MORE_ROOM_HTML_SHA256 = "d442a3956b13d8a7a92adfb8725290bf5e51355a152520b7dc1955890d28035e"
+_BUOYANT_ASSET = "drowning-collective-buoyant.html.gz"
+_49_432_193 = 49_432_193
+_5d071d6eb20517910d14f17083a2931383f7742623b036d091d1f36fa6d76609 = (
+    "5d071d6eb20517910d14f17083a2931383f7742623b036d091d1f36fa6d76609"
+)
+_68_449_382 = 68_449_382
+_b58a8a893698e582a2ffa366405e367326a4c02e3a8a2be0fadcc89f36b12149 = (
+    "b58a8a893698e582a2ffa366405e367326a4c02e3a8a2be0fadcc89f36b12149"
+)
 
 
 def test_public_catalog_is_the_authorized_albums() -> None:
     """Band is the album artist; the four A-01 albums and approved A-02/A-03 albums are listed."""
     validate_catalog()
-    assert len(ALBUMS) == 9
+    assert len(ALBUMS) == 10
     assert all(album.artist == album.band for album in ALBUMS)
     found = {
         (album.artist, album.title, album.duration_s, album.asset): tuple(
@@ -266,6 +282,47 @@ def test_haunt_catalog_metadata_and_archive_match_the_built_page() -> None:
     assert len(html) == 52_431_005
     assert hashlib.sha256(html).hexdigest() == _HAUNT_HTML_SHA256
     assert b'"made_with":{"model":"anthropic/claude-opus-5-5"' in html
+
+
+def test_buoyant_catalog_metadata_and_archive_match_the_built_page() -> None:
+    """Drowning Collective A-03: an LP whose movement starts include each side's gaps."""
+    buoyant = next(album for album in ALBUMS if album.asset == _BUOYANT_ASSET)
+    assert (buoyant.artist, buoyant.title, buoyant.duration_s) == (
+        "Drowning Collective",
+        "Buoyant",
+        2067,
+    )
+    data = files("clangor_visualis_machina").joinpath("albums", _BUOYANT_ASSET).read_bytes()
+    assert len(data) == _49_432_193
+    assert (
+        hashlib.sha256(data).hexdigest()
+        == _5d071d6eb20517910d14f17083a2931383f7742623b036d091d1f36fa6d76609
+    )
+    html = gzip.decompress(data)
+    assert len(html) == _68_449_382
+    assert (
+        hashlib.sha256(html).hexdigest()
+        == _b58a8a893698e582a2ffa366405e367326a4c02e3a8a2be0fadcc89f36b12149
+    )
+    marker = b"window.DC3_ALBUM="
+    start = html.index(marker) + len(marker)
+    album, _ = json.JSONDecoder().raw_decode(html[start:].decode("utf-8"))
+    assert (album["album"], album["band"], album["title"], album["scope"]) == (
+        "A-03",
+        "Drowning Collective",
+        "Buoyant",
+        "LP",
+    )
+    assert album["album_duration"] == buoyant.duration_s
+    assert album["made_with"] == {"model": "anthropic/claude-opus-5-5", "harness": "Claude Code"}
+    tracks = album["tracks"]
+    assert [t["title"] for t in tracks] == [t.title for t in buoyant.tracks]
+    assert [t["side"] for t in tracks] == ["A"] * 4 + ["B"] * 4
+    # Card lengths plus the lead-in on each side's first track (tracks 1 and 5).
+    assert [t["duration"] for t in tracks] == [285, 253, 259, 250, 244, 248, 268, 246]
+    assert all(t["audio"].startswith("data:audio/mpeg;base64,") for t in tracks)
+    voices = {e["voice"] for t in tracks for e in t["events"] if e["part"] == "piano"}
+    assert voices == {"right", "left"}
 
 
 def test_more_room_catalog_metadata_and_archive_match_the_built_page() -> None:
@@ -412,7 +469,7 @@ def test_sort_orders_artist_band_album_then_track_number_and_title() -> None:
         for entry in public
     ]
     assert keys == sorted(keys)
-    assert len(public) == 55
+    assert len(public) == 63
     titles = [entry.track.title for entry in public]
     assert titles.index("We Kept the Receipt") < titles.index("An Uneven Kindness")
     assert titles.index("The Water Learns Major") < titles.index("Under Six Feet of Moss")

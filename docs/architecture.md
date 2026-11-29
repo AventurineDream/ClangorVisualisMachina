@@ -2,7 +2,7 @@
 
 `aav play` with no show or scene opens the album library. `aav demo`, and `aav play` with `--show` or `--scene`, render abstract terminal programs. `preview`, `themes`, and `gallery` stay on that visual path.
 
-Nine albums are bundled in this local working tree: the established eight A-01/A-02 players plus the user-authorized Coupon Seance A-03 local addition. The A-03 audio is procedurally rendered and uses six score-driven haunt scenes; its cover is agent-proposed pending Aven's merge approval. Bundled media is CC0 and code is MIT (see LICENSE and LICENSE-CC0). Enter plays native audio with an audio-reactive mosaic scene; each offline archive supplies its own audio and score data.
+Ten albums are bundled in this local working tree: the established eight A-01/A-02 players plus the user-authorized Coupon Seance and Drowning Collective A-03 local additions. The A-03 audio is procedurally rendered; Coupon Seance's uses six score-driven haunt scenes and Drowning Collective's *Buoyant* eight undertow scenes. Both covers are agent-proposed pending Aven's merge approval. Bundled media is CC0 and code is MIT (see LICENSE and LICENSE-CC0). Enter plays native audio with an audio-reactive mosaic scene; each offline archive supplies its own audio and score data.
 
 ## Album library
 

@@ -98,6 +98,7 @@ _ALBUM_DATA: dict[str, tuple[str, str]] = {
     "nurse-log-the-forest-has-a-pocket.html.gz": ("pocket", "NL2_ALBUM"),
     "quiet-machinery-atlas-unlit-rooms.html.gz": ("rooms", "QUIET_MACHINERY"),
     "drowning-collective-the-shape-that-stays.html.gz": ("undertow", "DC2_ALBUM"),
+    "drowning-collective-buoyant.html.gz": ("undertow", "DC3_ALBUM"),
     "quiet-machinery-instruments-for-measuring-dusk.html.gz": ("dusk", "QM2_ALBUM"),
 }
 
@@ -185,8 +186,8 @@ def _track_audio(html: str, tracks: list[Any], family: str) -> list[tuple[str, f
 
     Coupon stores one album mix, so every movement shares it and starts at
     its `start`. Every other album stores one MP3 per movement. Both Nurse Log albums,
-    Quiet Machinery, Coupon Seance A-02 and A-03, and Drowning Collective A-02 inline a data
-    URI in each track's `audio`. Drowning Collective A-01 alone uses relative `audio` paths
+    Quiet Machinery, Coupon Seance A-02 and A-03, and Drowning Collective A-02 and A-03 inline a
+    data URI in each track's `audio`. Drowning Collective A-01 alone uses relative `audio` paths
     keyed into its `band02-assets` manifest.
     """
     if family == "coupon":

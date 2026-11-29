@@ -58,6 +58,7 @@ DC2 = "drowning-collective-the-shape-that-stays.html.gz"
 HAUNT = "coupon-seance-buy-one-haunt-one-free.html.gz"
 DUSK = "quiet-machinery-instruments-for-measuring-dusk.html.gz"
 MORE_ROOM = "coupon-seance-more-room-to-move.html.gz"
+BUOYANT = "drowning-collective-buoyant.html.gz"
 
 # Distinct payloads prove each movement gets its own file.
 NAMES = (b"ONE", b"TWO", b"THREE")
@@ -410,6 +411,69 @@ def test_more_room_album_reads_six_rooms_with_offline_audio(tmp_path: Path) -> N
     assert all(t.scene in _SCENES for t in native.tracks)
     assert native.tracks[4].score["meter"] == [12, 8]
     assert native.tracks[0].score["events"]["keys"][0][:5] == [3.5, 2, 74, 0.6, 0.3]
+
+
+def test_buoyant_reads_eight_undertow_scenes_with_separate_hands(tmp_path: Path) -> None:
+    """Drowning Collective A-03 reads `window.DC3_ALBUM` into `undertow`, hands kept apart."""
+    from clangor_visualis_machina.viz.albums.undertow import _SCENES as UNDERTOW
+
+    scenes = (
+        "borrowed-light",
+        "shoal-in-sevens",
+        "slack-water",
+        "up-for-air",
+        "lopsided-swim",
+        "hole-in-the-reef",
+        "three-moons-one-tide",
+        "everybody-float",
+    )
+    meters = ("4/4", "7/8", "5/4", "4/4", "9/8", "4/4", "7/4", "12/8")
+    rows = [
+        ("piano", "note", "right", 76),
+        ("piano", "note", "left", 52),
+        ("bass", "bass", "riff", 40),
+        ("drums", "hit", "kick", 36),
+        ("memory", "memory", "piano-memory", 76),
+    ]
+    tracks = [
+        {
+            "number": index + 1,
+            "side": "A" if index < 4 else "B",
+            "scene": scene,
+            "scene_label": scene.upper(),
+            "bpm": 120,
+            "meter": meters[index],
+            "palette": ["#041019", "#56656b", "#d4a24c"],
+            "duration": 60,
+            "sections": [{"name": "A1", "start": 1, "end": 60, "mode": "head", "intensity": 0.7}],
+            "events": [
+                {
+                    "part": part,
+                    "kind": kind,
+                    "voice": voice,
+                    "time": 2.0,
+                    "duration": 0.5,
+                    "midi": midi,
+                    "velocity": 0.6,
+                    "pan": 0,
+                }
+                for part, kind, voice, midi in rows
+            ],
+            "audio": f"data:audio/mpeg;base64,{_b64(f'B{index + 1}'.encode())}",
+        }
+        for index, scene in enumerate(scenes)
+    ]
+    html = f"<script>window.DC3_ALBUM={json.dumps({'tracks': tracks})};</script>"
+    native = extract_album(BUOYANT, tmp_path, _gz(html))
+    assert native.family == "undertow"
+    assert [t.audio.read_bytes() for t in native.tracks] == [f"B{n}".encode() for n in range(1, 9)]
+    assert [t.scene for t in native.tracks] == list(scenes)
+    assert all(t.scene in UNDERTOW for t in native.tracks)
+    score = native.tracks[7].score
+    assert score["meter"] == [12, 8]
+    assert {"right", "left"} <= set(score["voices"])
+    assert "kick" in score["kinds"]
+    assert score["sections"][0]["name"] == "A1"
 
 
 def test_drowning_audio_resolves_through_asset_manifest(tmp_path: Path) -> None:

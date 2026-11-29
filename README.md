@@ -4,7 +4,7 @@ A terminal album library and visual player, with multiple palettes and live Omar
 
 ## Status
 
-Active — album library plus the abstract visual player. Nine albums are bundled in this local working tree: the eight established A-01/A-02 players plus Coupon Seance A-03, *More Room to Move*, rendered procedurally under Aven's 2026-11-28 current-player instruction. The cover is agent-proposed; merge remains publication and cover approval. Code is MIT-licensed; bundled albums are CC0 (see License).
+Active — album library plus the abstract visual player. Ten albums are bundled in this local working tree: the eight established A-01/A-02 players plus two procedurally rendered A-03 additions, Coupon Seance's *More Room to Move* (Aven's 2026-11-28 current-player instruction) and Drowning Collective's *Buoyant* (her 2026-11-29 render instruction). Both A-03 covers are agent-proposed; merge remains publication and cover approval. Code is MIT-licensed; bundled albums are CC0 (see License).
 
 ## Quick start
 
@@ -132,4 +132,4 @@ Code in this repository is licensed under the MIT License — see [LICENSE](LICE
 
 ## Public scope
 
-The established public release scope is the four completed A-01 albums, Nurse Log A-02 under Aven's single-album approval, and the three A-02 albums authorized in ADR 0002. Coupon Seance A-03, *More Room to Move*, is additionally included in the current local player under Aven's direct 2026-11-28 instruction; its audio is procedurally rendered and its cover is agent-proposed. This local inclusion does not publish the album: Aven's merge remains publication approval and cover confirmation. Source sessions, stems, and unrelated candidate artwork stay out of the bundle. The eight previously approved albums and the A-03 local addition use the established CC0 media license; code remains MIT. In-progress and private material stays out of this repository. The visual demo uses original abstract terminal fields only.
+The established public release scope is the four completed A-01 albums, Nurse Log A-02 under Aven's single-album approval, and the three A-02 albums authorized in ADR 0002. Coupon Seance A-03, *More Room to Move*, is additionally included in the current local player under Aven's direct 2026-11-28 instruction, and Drowning Collective A-03, *Buoyant*, under her 2026-11-29 instruction; their audio is procedurally rendered and their covers are agent-proposed. These local inclusions do not publish the albums: Aven's merge remains publication approval and cover confirmation. Source sessions, stems, and unrelated candidate artwork stay out of the bundle. The eight previously approved albums and the A-03 local additions use the established CC0 media license; code remains MIT. In-progress and private material stays out of this repository. The visual demo uses original abstract terminal fields only.
