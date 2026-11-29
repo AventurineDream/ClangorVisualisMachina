@@ -34,7 +34,9 @@ DIRECTION:
 REVIEWS:
 # Optional: one review per previous album, up to 220 characters each, as  A-01: text | A-02: text
 SCOPE: album
-# album: 6 to 8 tracks, 25:00 to 30:00 in total. test: TRACKS tracks, any length.
+# album: 6 to 8 tracks, 25:00 to 30:00. EP: 2 to 5 tracks, 20:00 to 30:00. LP: 2 to 10 tracks,
+# 30:00 to 44:00. 2LP: 4 to 20 tracks, 44:00 to 1:28:00. EP, LP and 2LP are records: flip each side
+# by 22:00. test: TRACKS tracks, any length.
 TRACKS: 1
 # Test scope only.
 MODEL: provider/model
@@ -151,6 +153,10 @@ as a brief, not as text to quote.
 ### 2.7 Scope
 
 - `album`: 6 to 8 tracks totalling 25:00 to 30:00. Plan the bar counts so the lengths land there.
+- `EP`, `LP` and `2LP` are records. EP: 2 to 5 tracks, 20:00 to 30:00, on one or two sides. LP: 2 to
+  10 tracks, 30:00 to 44:00, on two sides. 2LP: 4 to 20 tracks, 44:00 to 1:28:00, on four sides. Every
+  side ends by 22:00, when the record is flipped, so plan which tracks go on each side, and give every
+  track card a `side` (A, B, C or D) in tracklist order.
 - `test`: exactly TRACKS tracks, any length. A test album is not a release, so pasted band and visual
   group docs stay unchanged.
 
@@ -342,7 +348,8 @@ Work in this order, and write your reply in the same order (section 5).
 1. **Plan.** Restate the commission. List the roster with each musician's exact instrument names, the
    composers, the visual members and `mastered_by`. Set the four orders. Plan each track: composers,
    key, meter, tempo, the form's sections and bars, and the length arithmetic. For a full album, add
-   up the planned lengths and change the forms until the total is between 25:00 and 30:00.
+   up the planned lengths and change the forms until the total fits the scope (section 2.7); for a
+   record, also add up each side and keep it at or under 22:00.
 2. **Each track, in order.** First write the track's session log: each composer pass in a phrase;
    then, for every take block of both rounds, the three takes in a few words each and who picked which
    take and why; the band decision; the title and why it fits; the mastering note; the visual take
@@ -391,7 +398,7 @@ END OF OUTPUT
   album has no title until after its last track. They belong in the `tracks/` folder next to the
   album's `album.md`. Band and visual group files use their full paths from section 3.2.
 - Band and visual group docs: print the whole doc when it is NEW. When it was pasted and the scope is
-  `album`, print it again with a discography row for this album and a Provenance bullet saying so,
+  `album`, `EP`, `LP` or `2LP`, print it again with a discography row for this album and a Provenance bullet saying so,
   and change nothing else. When the scope is `test`, don't print pasted docs.
 - The check line confirms, with numbers: the form's bars per section equal the chart's; each head's
   bar count and units per bar; each rhythm row's cells; the length arithmetic and its allowed range;
@@ -582,7 +589,7 @@ band = "B-NN"
 visual_group = "V-NN"
 title = "Album Title"
 slug = "album-title"
-scope = "album"  # album: 25:00 to 30:00 in total; test: any length
+scope = "album"  # album: 25:00-30:00; EP: 20:00-30:00; LP: 30:00-44:00; 2LP: 44:00-1:28:00; test
 status = "final"  # draft | final
 date = "YYYY-MM-DD"
 instrumental = true
@@ -644,7 +651,8 @@ One line of at most 160 characters, as the player's library shows it.
 - [ ] The tracklist matches the track cards.
 - [ ] Track and album titles were chosen after the music.
 - [ ] `made_with` lists every model in the track credits.
-- [ ] The total length fits the scope: 25:00 to 30:00 for `album`, any length for `test`.
+- [ ] The total length fits the scope (`album`, `EP`, `LP`, `2LP` or `test`), and every record
+  side ends by 22:00.
 - [ ] The concept, cover options and blurb describe only what the music does.
 
 ## Provenance
@@ -674,6 +682,7 @@ meter = "4/4"
 tempo = "1/4=90"
 length = "1:05"  # from the form: 20 bars of 4/4 at 1/4=90 (53 s) plus the 10 s coda
 composers = ["Member One"]
+side = "A"  # EP, LP and 2LP only: the record side, A to D; delete it otherwise
 
 # One credit per member per part, each with the model that did the work. Every instrument part is
 # a recording slot; composition, mastering and visuals are reserved part names.
@@ -930,7 +939,9 @@ Album
     track file in order.
 14. Mastery has at least 15 words; Cover has `**A:**`, `**B:**`, `**C:**` and
     `**Chosen:** <A, B or C> — <reason>`; the library blurb is one line of at most 160 characters.
-15. `made_with` contains every model in the track credits; a full album runs 25:00 to 30:00.
+15. `made_with` contains every model in the track credits; the total fits the scope (section 2.7),
+    and for `EP`, `LP` and `2LP` every track has a `side`, sides run A to D in order, and each side
+    is at most 22:00.
 
 Track
 

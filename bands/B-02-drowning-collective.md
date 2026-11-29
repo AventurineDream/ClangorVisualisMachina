@@ -92,6 +92,7 @@ through it.
 |---|---|---|---|---|---|
 | A-01 | Are We Fish? | 2026 | 27:00 | 6 | not recorded |
 | A-02 | The Shape That Stays | 2026 | 27:12 | 6 | openai-codex/gpt-6.1-sol |
+| A-03 | Buoyant | 2026 | 34:11 | 8 | anthropic/claude-opus-5-5 |
 
 ## Provenance
 
@@ -105,3 +106,5 @@ through it.
   A-02 signatures) and the description (rewritten after the personas from the band overview).
 - Derived in migration, for Aven to confirm: member influences, inferred from the documented sound.
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
+- Discography row for A-03, Buoyant, added 2026-11-28 by the Drowning Collective swarm in Claude Code
+  with anthropic/claude-opus-5-5; nothing else changed.

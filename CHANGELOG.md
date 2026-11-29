@@ -15,6 +15,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Add record scopes to the band and album spec: `EP` (2–5 tracks, 20:00–30:00), `LP` (2–10 tracks, 30:00–44:00) and `2LP` (4–20 tracks, 44:00–1:28:00). Their track cards carry a `side` (A to D), and the validator reports a track count, total or side order outside the scope and any side longer than 22:00, the record flip. `album` and `test` are unchanged. The templates, the swarm prompt and spec §7.1 say how.
+- Add the album docs for *Buoyant* (Drowning Collective A-03): an LP of eight instrumentals, 34:11, side A 17:26 and side B 16:45, made with the swarm prompt in Claude Code for the commission's direction (danceable, pop-leaning, still weird) and reviews (more harmonic variety and breathing room). Docs only: no audio, scenes or cover image yet. The band and visual group discographies list it.
 - Add `CONTRIBUTING.md`: code contributions are closed by default (issue first, pull request only after the owner's interest); forks are welcome.
 - Record the RtMidi MIDI-input spike in `docs/spikes/2026-11-21-rtmidi-omarchy.md`: `python-rtmidi` 1.5.8 loops notes over ALSA and JACK virtual ports without root on Omarchy; no hardware controller tested.
 - Add the band and album spec (`docs/spec/band-album-spec.md`) with templates for band, visual group, album and track docs (`templates/`). `uv run python -m clangor_visualis_machina.registry` validates every doc: its card, sections and process (orders, three takes per part per round, picks, decisions, credits with models) and its notation (form and length arithmetic, chord charts, rhythm grids, ABC heads), printing `path:line: message` per problem.

@@ -39,6 +39,14 @@ _PERSONA_WORDS = (60, 140)
 _DESCRIPTION_WORDS = (60, 160)
 _CONCEPT_WORDS = (80, 300)
 _ALBUM_SECONDS = (25 * 60, 30 * 60)
+# Record scopes (spec §7.1): total seconds, track counts and sides, each side at most 22:00.
+_RECORD_SCOPES = {
+    "EP": ((20 * 60, 30 * 60), (2, 5), (1, 2)),
+    "LP": ((30 * 60, 44 * 60), (2, 10), (2, 2)),
+    "2LP": ((44 * 60, 88 * 60), (4, 20), (4, 4)),
+}
+_SIDE_SECONDS = 22 * 60
+_SIDE = re.compile(r"^[A-D]$")
 # A stated track length may fall short of the bar sum by rounding, or run long by a ring-out tail.
 _LENGTH_SLACK = (5, 20)
 _TRACK_REVIEW_ITEMS = 9
@@ -415,7 +423,7 @@ _ALBUM_FIELDS = {
     "visual_group": _Field("str", pattern=_GROUP_ID),
     "title": _Field("str"),
     "slug": _Field("str", pattern=_SLUG),
-    "scope": _Field("str", choices=("album", "test")),
+    "scope": _Field("str", choices=("album", "EP", "LP", "2LP", "test")),
     "status": _Field("str", choices=("draft", "final")),
     "date": _Field("date"),
     "instrumental": _Field("bool", choices=(True,)),
@@ -446,6 +454,7 @@ _TRACK_FIELDS = {
     "tempo": _Field("str"),
     "length": _Field("str"),
     "composers": _Field("list", count=(1, 99)),
+    "side": _Field("str", required=False, pattern=_SIDE),
 }
 _CREDIT_FIELDS = {
     "member": _Field("str"),
@@ -846,6 +855,7 @@ class _TrackSummary:
     composers: list[str]
     models: set[str]
     scene: str
+    side: str
 
 
 def _check_album_dir(album_dir: Path, ctx: _Context) -> None:
@@ -1021,11 +1031,47 @@ def _check_album_against_tracks(
             ctx.add(
                 doc, 0, f"the album runs {format_clock(total)}; scope album needs 25:00 to 30:00"
             )
-    if _str(album, "scope") == "album" and _str(album, "status") == "final" and band_doc:
+    if _str(album, "scope") in _RECORD_SCOPES:
+        _check_record_sides(ctx, doc, _str(album, "scope"), summaries)
+    if _str(album, "scope") != "test" and _str(album, "status") == "final" and band_doc:
         rows = _discography(_Context(template=True), band_doc, _BAND_DISCOGRAPHY)
         listed = {cells[0] for _, cells in rows}
         if ident not in listed:
             ctx.add(doc, 0, f"{ident} is final but missing from the band's discography")
+
+
+def _check_record_sides(
+    ctx: _Context, doc: _Doc, scope: str, summaries: list[_TrackSummary]
+) -> None:
+    """An EP, LP or 2LP fits its length and track count, with every side flipped by 22:00."""
+    (low, high), (fewest, most), (min_sides, max_sides) = _RECORD_SCOPES[scope]
+    if not fewest <= len(summaries) <= most:
+        ctx.add(doc, doc.card_line, f"scope {scope} needs {fewest} to {most} tracks")
+    if all(t.seconds is not None for t in summaries):
+        total = sum(t.seconds or 0 for t in summaries)
+        if not low <= total <= high:
+            ctx.add(
+                doc,
+                0,
+                f"the album runs {format_clock(total)}; scope {scope} needs "
+                f"{format_clock(low)} to {format_clock(high)}",
+            )
+    if any(not t.side for t in summaries):
+        missing = ", ".join(str(t.number) for t in summaries if not t.side)
+        ctx.add(doc, 0, f"scope {scope} needs a `side` on every track card; missing: {missing}")
+        return
+    sides = list(dict.fromkeys(t.side for t in summaries))
+    expected = [chr(ord("A") + index) for index in range(len(sides))]
+    if sides != expected or [t.side for t in summaries] != sorted(t.side for t in summaries):
+        ctx.add(doc, 0, "track sides must run A, B, C, D in tracklist order, without gaps")
+        return
+    if not min_sides <= len(sides) <= max_sides:
+        count = f"{min_sides}" if min_sides == max_sides else f"{min_sides} or {max_sides}"
+        ctx.add(doc, 0, f"scope {scope} has {len(sides)} sides; it needs {count}")
+    for side in sides:
+        seconds = sum(t.seconds or 0 for t in summaries if t.side == side)
+        if seconds > _SIDE_SECONDS:
+            ctx.add(doc, 0, f"side {side} runs {format_clock(seconds)}; flip the record by 22:00")
 
 
 def _names(cell: str) -> set[str]:
@@ -1134,6 +1180,7 @@ def _check_track(
         composers=composers,
         models={_str(credit, "model") for credit in credits if _str(credit, "model")},
         scene=scene,
+        side=_str(track, "side"),
     )
 
 

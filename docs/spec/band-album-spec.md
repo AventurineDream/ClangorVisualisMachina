@@ -257,7 +257,7 @@ band = "B-01"                      # required: existing band
 visual_group = "V-01"              # required: existing visual group (the commission's visual theme)
 title = "…"                        # required, chosen after the last track
 slug = "…"                         # required
-scope = "album"                    # required: album (25:00–30:00 in total) | test (any length)
+scope = "album"                    # required: album | EP | LP | 2LP | test (§7.1)
 status = "final"                   # required: draft | final
 date = "2026-11-21"                # required: date finished, YYYY-MM-DD
 instrumental = true                # required: true
@@ -289,6 +289,22 @@ Sections, in order:
 | `## Self-review` | The album checklist from the template, every item checked (`- [x]`). |
 | `## Provenance` | Bullets: who made it, with which models and harness, and when. |
 
+### 7.1 Scopes and record sides
+
+| Scope | Tracks | Total | Sides |
+|---|---|---|---|
+| `album` | 6–8 (prompt guidance) | 25:00–30:00 | — |
+| `EP` | 2–5 | 20:00–30:00 | A, or A and B |
+| `LP` | 2–10 | 30:00–44:00 | A and B |
+| `2LP` | 4–20 | 44:00–1:28:00 | A, B, C and D |
+| `test` | any | any length | — |
+
+`EP`, `LP` and `2LP` are vinyl records. Every track card on them MUST carry a `side`; sides run A, B, C,
+D in tracklist order with no gaps, and each side's track lengths MUST add up to at most 22:00, when the
+record is flipped. The gaps between tracks come out of that 22:00 too, so the mastering member says in the
+album's `## Mastery` where each side ends and how long it runs. Every scope except `test` is a release: a
+`final` release MUST appear in its band's discography.
+
 ## 8. Track doc
 
 `albums/<band>/<album>/tracks/NN-<slug>.md`. Card:
@@ -305,6 +321,7 @@ meter = "4/4"                  # required: main meter
 tempo = "1/4=88"               # required: beat unit = beats per minute (ABC Q: syntax)
 length = "4:31"                # required: m:ss, from the form and tempo (§9.5)
 composers = ["…"]              # required: members with the composer role
+side = "A"                     # EP, LP and 2LP only, required there: record side A to D (§7.1)
 
 [[credits]]                    # one per member per part
 member = "…"
@@ -441,7 +458,7 @@ it.
 A bar of meter n/d at tempo `u=bpm` lasts (n/d ÷ u) × 60 ÷ bpm seconds: a 4/4 bar at `1/4=88` lasts
 2.73 s, a 7/8 bar at `1/8=208` lasts 2.02 s. The track's `length` is the sum over the form (free sections
 count their seconds), plus any written tail. It MUST fall between 5 seconds under and 20 seconds over that
-sum. An album with scope `album` MUST total 25:00–30:00.
+sum. An album with scope `album` MUST total 25:00–30:00; records follow §7.1.
 
 ## 10. Validation
 
@@ -458,7 +475,7 @@ instruments; persona, description and concept lengths; the 220- and 160-characte
 referenced band, visual group, member and track doc exists; that each instrument part is on the player's
 band card; composer passes; three takes and a valid pick per slot per round; decisions covering every slot;
 credits and model IDs for every member; form, chord, rhythm and ABC bar arithmetic; track and album
-length; scene fields; and a fully checked self-review.
+length; record track counts and sides (§7.1); scene fields; and a fully checked self-review.
 
 It cannot check that members were played by separate agents, that the work happened in the order logged,
 or that the music is good. Those are the honor system.

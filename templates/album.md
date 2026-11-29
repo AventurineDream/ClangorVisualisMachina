@@ -12,7 +12,7 @@ band = "B-NN"
 visual_group = "V-NN"
 title = "Album Title"
 slug = "album-title"
-scope = "album"  # album: 25:00 to 30:00 in total; test: any length
+scope = "album"  # album: 25:00-30:00; EP: 20:00-30:00; LP: 30:00-44:00; 2LP: 44:00-1:28:00; test
 status = "final"  # draft | final
 date = "YYYY-MM-DD"
 instrumental = true
@@ -74,7 +74,8 @@ One line of at most 160 characters, as the player's library shows it.
 - [ ] The tracklist matches the track cards.
 - [ ] Track and album titles were chosen after the music.
 - [ ] `made_with` lists every model in the track credits.
-- [ ] The total length fits the scope: 25:00 to 30:00 for `album`, any length for `test`.
+- [ ] The total length fits the scope (`album`, `EP`, `LP`, `2LP` or `test`), and every record
+  side ends by 22:00.
 - [ ] The concept, cover options and blurb describe only what the music does.
 
 ## Provenance
