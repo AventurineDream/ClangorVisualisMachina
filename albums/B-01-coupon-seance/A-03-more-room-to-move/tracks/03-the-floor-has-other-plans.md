@@ -198,7 +198,7 @@ The first-round bass leaves more breath between subdivisions than its harder rep
 
 ## Mastery
 
-The Night Operator retains finger contact and short bass releases, separates the keys' low mids from the bass body, and keeps the violin slightly wider. Break bars 3–4 receive no artificial tail or added ambience. The encoded MP3 measured −16.0 LUFS integrated, −1.9 dBTP true peak, and 12.6 LU LRA by FFmpeg EBU R128.
+The Night Operator retains finger contact and short bass releases, separates the low mids, and leaves the violin slightly wider. Humanized attacks answer one another without moving any onset; Break bars 3–4 receive no added tail. Final MP3 EBU R128: −16.0 LUFS integrated, −1.6 dBTP true peak, 13.3 LU LRA; mastering uses linear gain only.
 
 ## Visuals
 
@@ -246,7 +246,7 @@ The interrupted grid is more specific than the replacement rails: it preserves t
 - **Scene:** missing-landing
 - **Label:** OTHER / PLANS
 - **Palette:** #091322, #5c8291, #e9c17b
-- **Picture:** A staircase of incomplete orbital rings descends diagonally across the terminal; its lower grid has a deliberate central gap while the upper outline remains intact in silence.
+- **Picture:** Five laminated orbital landings descend across a crooked grid, each carrying three depth plates and short suspended supports; a narrow woven bow path crosses their diagonal. Break bars 3–4 remove the central landing and its middle grid span, leaving the vacancy consequential.
 - **Motion:** Full: bass phrases advance the staircase one landing, and violin phrases draw short side traces. Reduced: retain the landings and move only at eight-bar boundaries. Still: hold the section-entry staircase and its score-defined grid, including the missing landing in Break. Compute every position from the score and recorded notes, with no cumulative simulation. Separate dashed grid, solid rings and double-line bow traces in monochrome; brightness remains constant.
 
 | Source | Visual behavior |
