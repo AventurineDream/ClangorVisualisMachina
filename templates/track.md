@@ -17,6 +17,7 @@ meter = "4/4"
 tempo = "1/4=90"
 length = "1:05"  # from the form: 20 bars of 4/4 at 1/4=90 (53 s) plus the 10 s coda
 composers = ["Member One"]
+side = "A"  # EP, LP and 2LP only: the record side, A to D; delete it otherwise
 
 # One credit per member per part, each with the model that did the work. Every instrument part is
 # a recording slot; composition, mastering and visuals are reserved part names.

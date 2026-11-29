@@ -170,6 +170,27 @@ def test_filled_in_templates_pass_in_full(tmp_path: Path) -> None:
             id="album-too-short",
         ),
         pytest.param(
+            "album",
+            'scope = "test"',
+            'scope = "LP"',
+            "the album runs 1:05; scope LP needs 30:00 to 44:00",
+            id="lp-too-short",
+        ),
+        pytest.param(
+            "album",
+            'scope = "test"',
+            'scope = "LP"',
+            "scope LP needs 2 to 10 tracks",
+            id="lp-one-track",
+        ),
+        pytest.param(
+            "track",
+            'side = "A"',
+            'side = "E"',
+            "`side`",
+            id="side-not-a-to-d",
+        ),
+        pytest.param(
             "track",
             "- Take 3: How this take differs from takes 1 and 2.\n",
             "",
@@ -275,6 +296,21 @@ def test_each_broken_rule_is_reported(
     files = write_fixture(tmp_path)
     problems = problems_after(tmp_path, files[kind], old, new)
     assert any(expected in problem for problem in problems), problems
+
+
+def test_record_sides_flip_by_twenty_two_minutes(tmp_path: Path) -> None:
+    files = write_fixture(tmp_path)
+    problems_after(tmp_path, files["album"], 'scope = "test"', 'scope = "EP"')
+    assert not any(
+        "side" in problem for problem in problems_after(tmp_path, files["track"], "", "")
+    )
+    problems_after(tmp_path, files["track"], "| Coda | 10s |", "| Coda | 1400s |")
+    problems = problems_after(tmp_path, files["track"], 'length = "1:05"', 'length = "24:13"')
+    assert "side A runs 24:13; flip the record by 22:00" in problems, problems
+    problems = problems_after(tmp_path, files["track"], 'side = "A"', 'side = "B"')
+    assert "track sides must run A, B, C, D in tracklist order, without gaps" in problems, problems
+    problems = problems_after(tmp_path, files["track"], 'side = "B"', "")
+    assert any("needs a `side` on every track card" in problem for problem in problems), problems
 
 
 def test_cli_prints_located_problems_and_fails(

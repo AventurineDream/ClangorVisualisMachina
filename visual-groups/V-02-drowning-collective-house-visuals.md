@@ -69,6 +69,7 @@ silence on screen, and when a phrase changes speaker, what moves changes too.
 | Band | ID | Title | Year | Scenes |
 |---|---|---|---|---|
 | B-02 | A-02 | The Shape That Stays | 2026 | 6 |
+| B-02 | A-03 | Buoyant | 2026 | 8 |
 
 ## Provenance
 
@@ -80,3 +81,5 @@ silence on screen, and when a phrase changes speaker, what moves changes too.
   grammar, not its credits.
 - Written in migration: the group name (a placeholder for Aven to rename), personas, description,
   media and influences.
+- Discography row for A-03, Buoyant, added 2026-11-28 by the Drowning Collective swarm in Claude Code
+  with anthropic/claude-opus-5-5; nothing else changed.
