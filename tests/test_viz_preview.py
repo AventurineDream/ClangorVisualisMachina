@@ -6,6 +6,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from clangor_visualis_machina.catalog import ALBUMS
+from clangor_visualis_machina.native import _ALBUM_DATA
 from clangor_visualis_machina.viz import preview
 from clangor_visualis_machina.viz.audio import SILENT
 from clangor_visualis_machina.viz.scene import Movement
@@ -204,3 +206,14 @@ def test_still_cli_at_captures_requested_progress_not_warmup_start(monkeypatch):
     earlier.frame(17, 0, motion="still")
     np.testing.assert_array_equal(captures[0], preview._raster(requested))
     assert not np.array_equal(captures[0], preview._raster(earlier))
+
+
+def test_preview_families_name_every_catalog_album_by_index():
+    """Each positional preview family equals its album's archive family, so no index drifts.
+
+    Preview chooses a family by ALBUMS index; a missing or misordered entry would paint an
+    album with another album's scene, or raise IndexError at the newest catalog entry.
+    """
+    assert len(preview._FAMILIES) == len(ALBUMS)
+    for index, album in enumerate(ALBUMS):
+        assert preview._FAMILIES[index] == _ALBUM_DATA[album.asset][0]

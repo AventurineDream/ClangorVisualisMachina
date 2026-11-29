@@ -75,3 +75,17 @@ No selected A-01 cover existed, so Malachite generated four candidates per A-01 
 | Quiet Machinery, *The Atlas of Unlit Rooms* | `artwork/quiet-machinery-atlas-unlit-rooms.jpg` | 4 | 315,007 | `d479b0d15146192fa17fe76f4929c3e520b4bc1c56861a4ed9bc06294901244f` |
 
 Each A-01 catalog record names its own hash-pinned `CoverArt`. Unselected candidates, the generator's PNG output, contact sheets, and receipts stay out of the package. The four covers are covered by the CC0 amendment above; player code remains MIT.
+
+## Amendment 2026-11-28: local Coupon Seance A-03
+
+Aven authorized Coupon Seance, *More Room to Move* (A-03), for inclusion in the current local player on 2026-11-28. This covers only the finished offline player archive and its selected cover. It is not approval to merge or publish; Aven's merge remains publication approval. The six instrumental tracks and cover were rendered procedurally from the score, selected takes and cover direction A; no live recordings or samples were used. The encoded music has not had a human listening review.
+
+The local package assets are:
+
+| Asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `albums/coupon-seance-more-room-to-move.html.gz` | 27,134,244 | `98cebbd5fe936a6e7aacb28f35560533921403da30f562e006222ef85c97cfaf` |
+| Decompressed UTF-8 HTML | 50,706,704 | `d442a3956b13d8a7a92adfb8725290bf5e51355a152520b7dc1955890d28035e` |
+| `artwork/coupon-seance-more-room-to-move.jpg` | 69,810 | `996305da005216f1a5f7b28e1c02f987fb7bbe57258b53b19314c3bacc46c257` |
+
+The cover is a procedurally drawn 1024×1024 baseline RGB JPEG with JFIF headers and no EXIF metadata. The six card lengths total 25:49; five two-second inter-track gaps make the continuous presentation 25:59. FFmpeg EBU R128 measurements are −16.0 to −16.1 LUFS integrated and −1.3 to −2.3 dBTP true peak; loudness range is 5.0 to 12.6 LU, with track 4 intentionally more even at 5.0 LU. Tracks 1 and 6 use a look-ahead true-peak limiter on less than 0.12% of frames; the other four use linear gain. Both bundled assets are covered by the CC0 amendment above; player code remains MIT. No source archive, stems, or rejected cover candidates are included.

@@ -8,12 +8,12 @@ Build a reusable creative recipe and player tools for making audio-visual band w
 
 ## Roadmap
 
-Done: each band has terminal-friendly interpretations of its visuals, and the CLI player is built around them (eight albums bundled: every band's A-01 and A-02).
+Done: each band has terminal-friendly interpretations of its visuals, and the CLI player is built around them (nine albums in this local working tree: eight established A-01/A-02 players plus user-authorized Coupon Seance A-03).
 
 1. Continue the planned sequence through all 16 albums.
 2. Once the process is refined, open-source the reusable recipe and tell the project story.
 
-The open-source scope is the recipe and reusable tooling. Four completed A-01 albums are bundled in the player, plus the A-02 albums recorded in ADR 0002: *The Forest Has a Pocket* (Nurse Log), *The Shape That Stays* (Drowning Collective), *Buy One, Haunt One Free* (Coupon Seance), and *Instruments for Measuring Dusk* (Quiet Machinery). That is eight albums / 49 movements. The bundled albums are dedicated to the public domain under CC0 and the code is MIT-licensed (see LICENSE and LICENSE-CC0); bundling is not a listening-review approval. Other band details and albums stay outside that release.
+The established public release scope is the four completed A-01 albums plus the four A-02 albums recorded in ADR 0002: *The Forest Has a Pocket* (Nurse Log), *The Shape That Stays* (Drowning Collective), *Buy One, Haunt One Free* (Coupon Seance), and *Instruments for Measuring Dusk* (Quiet Machinery). Coupon Seance A-03, *More Room to Move*, is a local player addition authorized by Aven on 2026-11-28; merge remains publication and cover approval. The working tree therefore has nine albums and 55 movements. Bundled media is CC0 and code is MIT-licensed; other band details, in-progress albums, source sessions, and stems stay outside the release.
 
 ## CLI invitation and contribution policy
 

@@ -1,12 +1,11 @@
 """Typed public album catalog for the terminal library.
 
 `cli.py` lists this catalog with `aav tracks`. `library.py` paints it and
-opens one movement. Only completed albums authorized for public bundling belong
-here: the four A-01 albums, plus the A-02 albums whose dated approvals are recorded
-in decision 0002. In-progress, archive, and private albums stay
-out. Each band is both the album-artist credit and the band sort field:
-the sources have no distinct per-track musician credits, and none are
-invented. Times are seconds from the start of the album audio.
+opens one movement. It includes the eight established A-01/A-02 players and the
+user-authorized local Coupon Seance A-03 addition; Aven's merge remains publication approval.
+Each band is both the album-artist credit and the band sort field: the sources
+have no distinct per-track musician credits, and none are invented. Times are
+seconds from the start of the album sequence, including gaps.
 Only an album with a `CoverArt` record shows artwork. Every bundled album has one:
 the A-02 covers and the four A-01 covers Aven selected on 2026-11-18 (decision 0002).
 """
@@ -115,7 +114,7 @@ def _album(
     )
 
 
-# Authorized public archives only: four A-01 albums, plus the A-02 albums; every album
+# Authorized public archives only: four A-01 albums, plus the A-02 and A-03 albums; every album
 # and cover is recorded in docs/decisions/0002. Do not append other albums or artwork.
 ALBUMS: tuple[Album, ...] = (
     _album(
@@ -293,6 +292,28 @@ ALBUMS: tuple[Album, ...] = (
         cover=CoverArt(
             "quiet-machinery-instruments-for-measuring-dusk.jpg",
             "cd29193cde9fc0a53e40fd8b37fda8fa845ffc397dd0c39451fb19bf1db4c81a",
+        ),
+    ),
+    _album(
+        "Coupon Seance",
+        "More Room to Move",
+        1559,
+        "coupon-seance-more-room-to-move.html.gz",
+        (
+            (0, "A Little More Gravity"),
+            (258, "Leave Room for the Moon"),
+            (518, "The Floor Has Other Plans"),
+            (787, "One Step Outside"),
+            (1033, "Velvet Has a Memory"),
+            (1291, "Nobody Closes the Sky"),
+        ),
+        description=(
+            "Six crooked dance-floor invitations: clear hooks, traveling harmony, bass with "
+            "answers, and enough silence for the room to change shape."
+        ),
+        cover=CoverArt(
+            "coupon-seance-more-room-to-move.jpg",
+            "996305da005216f1a5f7b28e1c02f987fb7bbe57258b53b19314c3bacc46c257",
         ),
     ),
 )

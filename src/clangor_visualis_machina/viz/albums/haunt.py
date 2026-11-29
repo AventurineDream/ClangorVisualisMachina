@@ -1,25 +1,31 @@
-"""Paint Coupon Seance A-02's six haunted-store pictures for the mosaic Stage.
+"""Paint Coupon Seance's haunted pictures for the mosaic Stage: A-02's six and A-03's six.
 
-The album's orbit throughline is shared: rings whose register follows the bass, keys as
-points by pitch class, a bowed violin memory line, the theremin ghost line and price-gun
-blips. Each chapter adds its own structure: a perihelion sun, a ghost outline, a
-perspective aisle with ceiling tubes, a coin return, a layaway rail around a dying star,
-and an orbit that reopens into a spray of change. Geometry follows picture time; score
-notes place small marks that ramp in rather than step, bass onsets swell ring radius
-rather than brightness, and audio envelopes only move geometry or slow glow. Held
-pictures repeat exactly when picture dt is zero, and zero energy ignores every
-audio-driven and score-driven term. No state is global.
+A-02 shares one orbit throughline: rings whose register follows the bass, keys as points by
+pitch class, a bowed violin memory line, the theremin ghost line and price-gun blips. Each
+chapter adds its own structure: a perihelion sun, a ghost outline, a perspective aisle with
+ceiling tubes, a coin return, a layaway rail around a dying star, and an orbit that reopens
+into a spray of change. A-03's rooms drop the orbit for their own dashed rings, solid traces
+and squares: open ellipses, unequal moons, a missing landing, one open sector, a folded
+return and an unclosed horizon. Geometry follows picture time and score position, and
+score-driven positions glide rather than step. Note events place marks at one fixed gain from
+their onset until they are removed, so a mark has no attack or decay ramp; decay that wears
+memory away is drawn as shortening geometry. Velocity and audio levels never set a room's
+brightness. A-02 keeps its smoothed envelope terms, which A-03 does not use. Zero energy
+silences A-02's score-driven terms. A-03's Still picture is the section-entry instant, so
+marks present at entry stay drawn at fixed gain and nothing later moves.
+Held pictures repeat exactly when picture dt is zero. No state is global.
 """
 
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import replace
 
 import numpy as np
 
 from ..color import linear
-from ..draw import disc, ease_in_out, lines, points, ring
+from ..draw import disc, ease_in_out, lines, points, ring, segments, smoothstep
 from ..scene import Frame, Movement, Scene
 from ..score import NOTE
 from ..surface import Surface
@@ -160,6 +166,515 @@ def _meter_cells(meter):
     return tuple(range(num)), num
 
 
+# A-03 rooms: dash and dot counts per ring, dash and dot duty, and a mark's half-side in scene
+# units. Every mark shares one gain (_MARK), so note velocity never sets brightness.
+_DASHES = 28
+_DOTS = 44
+_DUTY = 0.56
+_DOT_DUTY = 0.3
+_SQUARE = 0.016
+_MARK = 0.9
+# Score-driven positions glide over these spans, so a note moves geometry instead of stepping it.
+_REGISTER_RAMP_S = 0.5
+_REGISTER_DECAY_S = 2.5
+_REGISTER_EPS = 0.05
+_LANDING_RAMP_S = 0.6
+# Track 6's Coda is its last 18 s; travel stops at Coda second 17, leaving the final second still.
+_CODA_S = 18.0
+_CODA_TRAVEL_END_S = 17.0
+# The Break gap is bars 3 and 4 of the section, as offsets in bars from its first bar.
+_GAP_BARS = (2, 4)
+_CURVE_S = np.linspace(0, 1, 33, dtype=np.float32)
+
+
+def _register(frame: Frame) -> float:
+    """Return the bass register in 0..1 across MIDI 36 to 52, moving continuously with notes.
+
+    Each bass note in the last eight seconds adds its pitch with a weight that ramps in over
+    _REGISTER_RAMP_S and decays over _REGISTER_DECAY_S, then fades to zero over the window's
+    last second. A new note therefore pulls the register gradually, and an epsilon pulls the
+    empty case toward 0.5 without a jump.
+
+    Args:
+        frame: Current frame; a missing score or no bass notes gives 0.5.
+
+    Returns:
+        A float in 0..1.
+    """
+    notes = _voiced(frame, "bass", 8.0)
+    if not len(notes):
+        return 0.5
+    age = frame.t - notes["onset"]
+    weight = (
+        _ramp_in(age, _REGISTER_RAMP_S)
+        * np.exp(-age / _REGISTER_DECAY_S)
+        * (1.0 - smoothstep(7.0, 8.0, age))
+    )
+    pitch = np.clip((notes["midi"] - 36) / 16, 0, 1)
+    total = float(np.sum(weight * pitch))
+    return (total + 0.5 * _REGISTER_EPS) / (float(np.sum(weight)) + _REGISTER_EPS)
+
+
+def _is_b_section(section) -> bool:
+    """Return True for a B section (B, B1, B2...), the bridge the A-03 rooms key to by name.
+
+    Args:
+        section: A score section; only its name is read.
+
+    Returns:
+        Whether the name is B with an optional number.
+    """
+    return re.fullmatch(r"B\d*", section.name) is not None
+
+
+def _form_position(frame: Frame, section) -> float:
+    """Return a section's place in the score's form: 0 for the first section, 1 for the last.
+
+    Only order is read. Stage scales section intensity by energy, but order is the same at Full,
+    Reduced and Still, so the doorway that follows order does not change with energy.
+
+    Args:
+        frame: Current frame, supplying the score's section list.
+        section: A section of that score; one missing from the list counts as the first.
+
+    Returns:
+        A float in 0..1.
+    """
+    sections = frame.score.sections
+    index = next((i for i, item in enumerate(sections) if item == section), 0)
+    return index / max(1, len(sections) - 1)
+
+
+# Section blends and the Still entry both settle over this span after a boundary.
+_BLEND_S = 2.0
+# Reduced (0 < energy < 1) factors from the copy: quarter travel in track 1, half in tracks 2,
+# 4 and 6.
+_REDUCED_QUARTER = 0.25
+_REDUCED_HALF = 0.5
+
+
+def _reduced(frame: Frame) -> bool:
+    """Return True at Reduced energy, the scene's reduced-motion setting (Stage passes 0.35).
+
+    Args:
+        frame: Current frame.
+
+    Returns:
+        Whether the frame's energy lies strictly between Still (0) and Full (1).
+    """
+    return 0.0 < frame.energy < 1.0
+
+
+def _entry_time(frame: Frame) -> float:
+    """Return the instant a Still picture holds: the current section's start plus the blend span.
+
+    Args:
+        frame: Current frame; without a section its own time is used.
+
+    Returns:
+        A movement second at which the blended section geometry has settled.
+    """
+    if frame.section is None:
+        return frame.t
+    return frame.section.start_s + _BLEND_S
+
+
+def _scored_frame(frame: Frame, still_t: float) -> Frame:
+    """Return the frame whose score time a room paints; zero energy paints at `still_t`.
+
+    Full and Reduced paint at the frame's own time. Still paints at `still_t`, the instant its
+    room holds (see `_Room._still_time`), so every mark and trace present then stays drawn at a
+    fixed gain and nothing after it moves. Note velocity and audio levels never enter brightness.
+
+    Args:
+        frame: Current frame.
+        still_t: Movement second that a Still picture holds, in seconds.
+
+    Returns:
+        The frame itself at nonzero energy, otherwise a copy timed at `still_t`.
+    """
+    if frame.energy:
+        return frame
+    return replace(frame, t=still_t)
+
+
+def _quantized(frame: Frame, span: float) -> Frame:
+    """Return the frame moved to the latest `span`-second boundary at Reduced energy.
+
+    Reduced rooms change their layout, landings and Break gap only at boundaries (eight bars), so
+    they paint from the boundary at or before the frame's time. Full and Still keep the frame.
+
+    Args:
+        frame: Current frame.
+        span: Boundary spacing in seconds, such as eight bars.
+
+    Returns:
+        The same frame at Full and Still, or a copy timed at the boundary at Reduced energy.
+    """
+    if not _reduced(frame):
+        return frame
+    return replace(frame, t=math.floor(frame.t / span) * span)
+
+
+def _latest_phrase_end(frame: Frame) -> float:
+    """Return the latest violin phrase end (onset plus gate) at or before the frame's time.
+
+    Args:
+        frame: Current frame; a missing score or phrase voice gives no phrases.
+
+    Returns:
+        A movement second, or -inf when no phrase has ended yet.
+    """
+    rows = _phrase_rows(frame, frame.t)
+    ends = rows["onset"] + rows["gate"]
+    done = ends[ends <= frame.t]
+    return float(done.max()) if len(done) else -math.inf
+
+
+def _ellipse_reach(reg: float, door: float, scale: float) -> float:
+    """Return track 1's open-ellipse offset from the centre, travelling `scale` of its Full range.
+
+    Bass register and the section's place in the form move the pair from rest (register 0.5,
+    doorway 0). `scale` is the travel fraction: 1 at Full and `_REDUCED_QUARTER` at Reduced, which
+    scales both terms so Reduced covers a quarter of the Full distance from rest.
+
+    Args:
+        reg: Bass register in 0..1 (see `_register`).
+        door: Doorway blend in 0..1 (see `_section_blend`).
+        scale: Travel fraction; 1 is Full.
+
+    Returns:
+        The offset in scene units; 0.39 at rest.
+    """
+    reg_m = 0.5 + scale * (reg - 0.5)
+    return 0.34 + 0.1 * reg_m + 0.06 * scale * door
+
+
+# Track 2's two diameters; the moons trade these radii as their B-section exchange runs 0 to 1.
+_MOON_BIG = 0.48
+_MOON_SMALL = 0.13
+
+
+def _moon_radii(exchange: float, scale: float) -> tuple[float, float]:
+    """Return the two moon radii for a B-section exchange, with diameter travel scaled.
+
+    The moons pivot about their mean radius as `exchange` runs 0 to 1. `scale` is the travel
+    fraction (1 at Full, 0.5 at Reduced), so Reduced swaps less far around the same centre.
+
+    Args:
+        exchange: Swap progress in 0..1; 0 is the first diameter order, 1 the swapped order.
+        scale: Diameter travel fraction; 1 is Full.
+
+    Returns:
+        (first radius, second radius) in scene units.
+    """
+    centre = (_MOON_BIG + _MOON_SMALL) / 2
+    half = (_MOON_BIG - _MOON_SMALL) / 2 * (1.0 - 2.0 * exchange) * scale
+    return centre + half, centre - half
+
+
+def _ribbon_span(gates: np.ndarray, scale: float) -> np.ndarray:
+    """Return track 4's ribbon arc spans in radians for note gates, shrunk by `scale`.
+
+    Args:
+        gates: Note gate lengths in seconds.
+        scale: Span fraction; 1 is Full and `_REDUCED_HALF` at Reduced.
+
+    Returns:
+        Spans clipped to 0.2..1.2 radians before scaling.
+    """
+    return scale * np.clip(gates * 0.8, 0.2, 1.2)
+
+
+def _coda_widen(frame: Frame, begin: float, stop: float) -> float:
+    """Return how far track 6's ellipses have widened: 0 before `begin`, 1 from `stop` on.
+
+    Full widens with a smoothstep from `begin` to `stop`, where Coda travel ends at second 17.
+    Reduced widens half as far, per the scene's copy.
+
+    Args:
+        frame: Current frame.
+        begin: Movement second where widening starts (the final section before the Coda).
+        stop: Movement second where widening ends and the ellipses hold.
+
+    Returns:
+        A float in 0..1 at Full and 0..0.5 at Reduced.
+    """
+    widen = float(smoothstep(begin, stop, min(frame.t, stop)))
+    return widen * _REDUCED_HALF if _reduced(frame) else widen
+
+
+# Coda landmarks in seconds from Coda start, from the Round 2 Take 1 score card: the Bb onset at
+# the start, the Ab resolution near second 16, and the release near second 17.
+_CODA_LANDMARKS_S = (0.0, 16.0, _CODA_TRAVEL_END_S)
+# The held bow arc is the latest completed violin feature, drawn from its left end to the arc's
+# end at `_BOW_START`, where the Coda extension leaves it.
+_FEATURE_START = (-0.6, 0.12)
+_FEATURE_CTRL = (0.0, 0.3)
+# The Coda extension curves from the arc's end to the tip the bow reaches at second 17.
+_BOW_START = (0.6, 0.12)
+_BOW_CTRL = (0.75, 0.3)
+_BOW_TIP = (0.9, 0.2)
+
+
+def _bow_progress(frame: Frame, coda: float) -> float:
+    """Return how far the final bow has travelled along its Coda path, 0 to 1.
+
+    Full moves the tip continuously: 0 at Coda start, 1 at second 17, and held after the release.
+    Reduced moves it only at the Coda landmarks, so it steps at the Bb onset, the Ab resolution
+    and the release. Still is timed at Coda entry, so it gives 0: no extension has begun.
+
+    Args:
+        frame: Current frame.
+        coda: Movement second where the Coda starts.
+
+    Returns:
+        A float in 0..1; 0 before the Coda.
+    """
+    local = frame.t - coda
+    if _reduced(frame):
+        local = max((m for m in _CODA_LANDMARKS_S if m <= local), default=0.0)
+    return float(np.clip(local / _CODA_TRAVEL_END_S, 0.0, 1.0))
+
+
+def _completed_feature(frame: Frame) -> np.ndarray:
+    """Return the violin feature notes that have ended by the frame's time.
+
+    The track 6 bow arc is drawn only once a feature note has finished, so a Still picture
+    timed at Coda start shows the last completed feature, not one still sounding. A note ends
+    at onset plus gate; one ending exactly at the frame's time counts as complete.
+
+    Args:
+        frame: Current frame; a missing score yields no notes.
+
+    Returns:
+        A NOTE array, possibly empty.
+    """
+    notes = _recent(frame, "violin", frame.t + 1.0)
+    done = notes[notes["onset"] + notes["gate"] <= frame.t]
+    return done[_is_voice(frame, done, "feature")]
+
+
+def _bow_extension(p: float) -> np.ndarray:
+    """Return the Coda bow extension as quadratic control points, starting at the arc's end.
+
+    The extension is the first `p` of the quadratic from `_BOW_START` through `_BOW_CTRL` to
+    `_BOW_TIP`, split by de Casteljau's rule, so the tip runs along one fixed path as the note
+    sounds and reaches `_BOW_TIP` at `p` = 1.
+
+    Args:
+        p: Travel fraction in 0..1 (see `_bow_progress`).
+
+    Returns:
+        A (3, 2) float array: the start, control and tip points of the partial curve.
+    """
+    p0, p1, p2 = (np.array(v, np.float64) for v in (_BOW_START, _BOW_CTRL, _BOW_TIP))
+    control = (1.0 - p) * p0 + p * p1
+    tip = (1.0 - p) ** 2 * p0 + 2.0 * (1.0 - p) * p * p1 + p * p * p2
+    return np.stack((p0, control, tip))
+
+
+def _seven_eight(section) -> float:
+    """Return 7 for a 7/8 B section (track 4's B1 and B2), otherwise 4 for fourfold spacing."""
+    return 7.0 if _is_b_section(section) else 4.0
+
+
+def _section_blend(frame: Frame, value, default: float) -> float:
+    """Blend a section value from the previous section over the first two seconds.
+
+    A boundary changes the room as motion rather than a step. Without a score or a current
+    section, `default` is used. Still paints the section-entry instant (see `_scored_frame`), so
+    the blend is read at that instant; note velocity and audio levels never enter.
+
+    Args:
+        frame: Current frame.
+        value: Callable mapping a Section to a float.
+        default: Value used when there is no score or section.
+
+    Returns:
+        The blended float in the value's range.
+    """
+    section = frame.section
+    if frame.score is None or section is None:
+        return float(default)
+    sections = frame.score.sections
+    index = next((i for i, item in enumerate(sections) if item == section), None)
+    current = float(value(section))
+    if not index:
+        return current
+    previous = float(value(sections[index - 1]))
+    ramp = float(smoothstep(section.start_s, section.start_s + _BLEND_S, frame.t))
+    return previous + (current - previous) * ramp
+
+
+def _section_named(frame: Frame, name: str):
+    """Return the first score section with this label, or None without a score or match.
+
+    Args:
+        frame: Current frame.
+        name: Section label as written in the score, such as "Break".
+
+    Returns:
+        The matching Section, or None.
+    """
+    if frame.score is None:
+        return None
+    return next((s for s in frame.score.sections if s.name == name), None)
+
+
+def _final_section_start(frame: Frame, before: float) -> float:
+    """Return the start of the last score section that begins before `before`.
+
+    Track 6 widens over its final sections, which end where the Coda begins. Without a score
+    there is no earlier section to widen across, so widening starts at `before`.
+
+    Args:
+        frame: Current frame.
+        before: Movement seconds where the Coda begins.
+
+    Returns:
+        A start time in movement seconds, at most `before`.
+    """
+    if frame.score is None:
+        return before
+    starts = [s.start_s for s in frame.score.sections if s.start_s < before]
+    return max(starts) if starts else before
+
+
+def _landing(frame: Frame) -> float:
+    """Return the staircase's continuous landing index from phrase bass onsets.
+
+    Each phrase bass note adds a smoothstep from 0 to 1 over _LANDING_RAMP_S after its onset,
+    so the index is continuous: a note slides the active landing down one step rather than
+    jumping. No score or no phrase voice gives 0.0.
+
+    Args:
+        frame: Current frame.
+
+    Returns:
+        A float that grows by one per phrase bass note once its ramp completes.
+    """
+    if frame.score is None or "phrase" not in frame.score.voices:
+        return 0.0
+    bass = frame.score.notes.get("bass")
+    if bass is None or not len(bass):
+        return 0.0
+    phrase = bass["voice"] == frame.score.voices.index("phrase")
+    onsets = bass["onset"][phrase].astype(np.float64)
+    u = np.clip((frame.t - onsets) / _LANDING_RAMP_S, 0.0, 1.0)
+    return float(np.sum(u * u * (3.0 - 2.0 * u)))
+
+
+def _break_gap(frame: Frame, bar_s: float):
+    """Return the Break's two-bar gap as (start, stop) movement seconds, or None without a Break.
+
+    The gap is bars 3 and 4 of the Break, measured from the section's start in bar lengths, so
+    it follows score time rather than picture progress.
+
+    Args:
+        frame: Current frame.
+        bar_s: One bar in seconds at the movement's prevailing meter.
+
+    Returns:
+        A (start, stop) pair, or None when the score has no Break section.
+    """
+    section = _section_named(frame, "Break")
+    if section is None:
+        return None
+    return section.start_s + _GAP_BARS[0] * bar_s, section.start_s + _GAP_BARS[1] * bar_s
+
+
+def _gap_weight(t: float, gap) -> float:
+    """Return 1 inside the gap and 0 outside, with a half-second transition at each edge.
+
+    The value shortens geometry such as a centre span or a ring's sweep; it never sets gain.
+
+    Args:
+        t: Movement seconds.
+        gap: (start, stop) pair from `_break_gap`, or None.
+
+    Returns:
+        A float in 0..1.
+    """
+    if gap is None:
+        return 0.0
+    start, stop = gap
+    return float(smoothstep(start, start + 0.5, t) - smoothstep(stop - 0.5, stop, t))
+
+
+def _voiced(frame: Frame, part: str, window: float, *voices: str) -> np.ndarray:
+    """Return recent notes of one part, keeping only the named voices when any are given.
+
+    Notes are read at the frame's score time, so a Still frame reads the notes present at its
+    section-entry instant (see `_scored_frame`); velocity and audio levels never set brightness.
+
+    Args:
+        frame: Current frame; a missing score yields no notes.
+        part: Score part name, such as keys or violin.
+        window: Look-back in movement seconds.
+        *voices: Voice names to keep; none keeps every voice.
+
+    Returns:
+        A read-only NOTE array, possibly empty.
+    """
+    notes = _recent(frame, part, window)
+    if not voices or not len(notes):
+        return notes
+    keep = np.zeros(len(notes), dtype=bool)
+    for name in voices:
+        keep |= _is_voice(frame, notes, name)
+    return notes[keep]
+
+
+def _ramp_in(age, span: float):
+    """Return a 0-to-1 ramp over `span` seconds after onset; it weights positions, never gain.
+
+    Args:
+        age: Seconds since onset; scalar or array.
+        span: Seconds the ramp takes to reach full weight.
+
+    Returns:
+        Weights in 0..1.
+    """
+    return smoothstep(0.0, span, age)
+
+
+def _mark_weight(age, span: float) -> np.ndarray:
+    """Return a mark's gain: the fixed _MARK while it is present, otherwise zero.
+
+    A mark is present from its onset (age >= 0) until age reaches `span`, then it is removed.
+    Gain never ramps in or out, and velocity never enters: the only time dependence is that
+    delayed removal. Memory that wears away is drawn as shortening geometry at the call site.
+
+    Args:
+        age: Seconds since onset, as an array.
+        span: Seconds the mark stays present after onset.
+
+    Returns:
+        Float32 weights, each exactly _MARK or 0.
+    """
+    age = np.asarray(age, dtype=np.float64)
+    return np.where((age >= 0) & (age < span), _MARK, 0.0).astype(np.float32)
+
+
+def _curves(p0: np.ndarray, control: np.ndarray, p1: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Return quadratic Bezier polylines, one row per stroke, each with 33 vertices.
+
+    Args:
+        p0: (n, 2) start points in scene units.
+        control: (n, 2) control points that set how far each stroke bows.
+        p1: (n, 2) end points in scene units.
+
+    Returns:
+        Two float32 (n, 33) arrays holding the x and y vertices.
+    """
+    s = _CURVE_S[None, :]
+    a, b, c = (1 - s) ** 2, 2 * (1 - s) * s, s**2
+    x = a * p0[:, :1] + b * control[:, :1] + c * p1[:, :1]
+    y = a * p0[:, 1:] + b * control[:, 1:] + c * p1[:, 1:]
+    return x.astype(np.float32), y.astype(np.float32)
+
+
 class _Haunt(Scene):
     """Own the shared orbit, ribbon, blip and key machinery for the six haunted scenes.
 
@@ -176,6 +691,9 @@ class _Haunt(Scene):
     GRID = 0.0
     # Ring brightness is a per-scene knob so a strong grid can dominate the aisle.
     RING_GAIN = 1.0
+    # A-03 rooms keep the score at zero energy: their Still picture is the section-entry instant
+    # (see `_scored_frame`); A-02 drops the score there.
+    KEEPS_SCORE_AT_ZERO_ENERGY = False
 
     def __init__(self, movement: Movement):
         super().__init__(movement)
@@ -598,7 +1116,7 @@ class _Haunt(Scene):
         if frame.dt == 0 and self._held is not None:
             surface.rgb[:] = self._held
             return
-        if not frame.energy:
+        if not frame.energy and not self.KEEPS_SCORE_AT_ZERO_ENERGY:
             frame = replace(frame, score=None, section=None)
         surface.rgb[:] = self._background
         self._signals(frame)
@@ -764,6 +1282,657 @@ class _Change(_Haunt):
         )
 
 
+class _Room(_Haunt):
+    """Own the A-03 room machinery; each subclass paints its room in `_paint`.
+
+    A-03 rooms keep the A-02 palette, background, vignette and hold, and replace the orbit
+    with dashed, solid and square geometry. Brightness is fixed: no audio level or note velocity
+    reaches the picture, and every mark is drawn at one gain (_MARK) from its onset until it is
+    removed. Decay that wears a mark away is drawn as shortening geometry, never as a gain ramp.
+    Score-driven positions (register, landings, section blends and the Break gap) move
+    continuously, so an onset never steps a shape. Still paints the room's held instant
+    (`_still_time`: the section-entry instant, or Coda start in track 6), so marks and traces
+    present then stay drawn and nothing later moves.
+    Section geometry reads section order, names, start times and phrase gates, never section
+    intensity (Stage scales it by energy) or note velocity. Reduced (0 < energy < 1) applies each
+    room's copied rule: quarter travel (track 1), half diameter travel and phrase-end arcs
+    (track 2), eight-bar boundary moves (tracks 3 and 4, with half-length ribbons in track 4),
+    half fold depth with phrase-boundary updates (track 5), and half widening with the bow tip
+    stepping at the Coda landmarks (track 6).
+    """
+
+    MARKS = ()
+    KEEPS_SCORE_AT_ZERO_ENERGY = True
+
+    def render(self, surface: Surface, frame: Frame) -> None:
+        """Paint one A-03 room at its score time; zero energy paints the room's held instant.
+
+        Args:
+            surface: Linear-light surface, mutated in place.
+            frame: Current frame; see `_still_time` for the Still time.
+        """
+        super().render(surface, _scored_frame(frame, self._still_time(frame)))
+
+    def _still_time(self, frame: Frame) -> float:
+        """Return the movement second a room's Still picture holds: its section-entry instant.
+
+        Args:
+            frame: Current frame.
+
+        Returns:
+            The entry second of the frame's section (see `_entry_time`).
+        """
+        return _entry_time(frame)
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        meter = movement.meter or (4, 4)
+        # bpm counts quarter notes, so one bar lasts meter[0] * 4 / meter[1] quarter notes.
+        self._bar_s = meter[0] * 4 / meter[1] * 60 / self.bpm
+        self._eight_bars = 8 * self._bar_s
+
+    def _paint(self, surface: Surface, frame: Frame, arc: float) -> None:
+        """Paint one room; every subclass overrides this."""
+        raise NotImplementedError
+
+    def _dashes(
+        self, surface, cx, cy, rx, ry, angle, start, stop, color, weight, count=_DASHES, duty=_DUTY
+    ):
+        """Stroke an ellipse arc from start to stop as evenly spaced dashes.
+
+        Args:
+            surface: Canvas to accumulate into.
+            cx: Centre x in scene units.
+            cy: Centre y in scene units, positive downward.
+            rx: Horizontal semi-axis before rotation, in scene units.
+            ry: Vertical semi-axis before rotation, in scene units.
+            angle: Clockwise rotation in radians.
+            start: First parameter angle of the dashed span, in radians.
+            stop: Last parameter angle of the dashed span, in radians.
+            color: Linear RGB tint.
+            weight: Scalar energy per sub-pixel of stroke length.
+            count: Number of dashes spread across the span.
+            duty: Inked fraction of each dash period.
+
+        Dash phase is fixed in parameter space, so the pattern never crawls with time.
+        """
+        span = (stop - start) / count
+        begin = start + span * np.arange(count, dtype=np.float32)[:, None]
+        x, y = _ellipse(cx, cy, rx, ry, angle, begin, begin + span * duty)
+        self._stroke(surface, x, y, color, weight)
+
+    def _arc(self, surface, cx, cy, rx, ry, angle, start, stop, color, weight) -> None:
+        """Stroke one solid ellipse arc from start to stop; see `_dashes` for the arguments."""
+        x, y = _ellipse(cx, cy, rx, ry, angle, start, stop)
+        self._stroke(surface, x, y, color, weight)
+
+    def _dash_line(self, surface, x0, y0, x1, y1, color, weight, count=22, duty=0.55) -> None:
+        """Stroke the straight line from (x0, y0) to (x1, y1) as evenly spaced dashes."""
+        span = 1 / count
+        begin = span * np.arange(count, dtype=np.float32)[:, None]
+        s = begin + np.array([0.0, span * duty], dtype=np.float32)[None, :]
+        self._stroke(surface, x0 + (x1 - x0) * s, y0 + (y1 - y0) * s, color, weight)
+
+    def _squares(self, surface, x, y, color, weight) -> None:
+        """Stroke small axis-aligned squares centred on (x, y), with one weight per square.
+
+        Args:
+            surface: Canvas to accumulate into.
+            x: Square centres x in scene units, shape (n,).
+            y: Square centres y in scene units, shape (n,).
+            color: Linear RGB tint.
+            weight: Energy per sub-pixel of outline length, shape (n,).
+        """
+        if not len(x):
+            return
+        h = _SQUARE
+        xs = np.stack((x - h, x + h, x + h, x - h), axis=-1).astype(np.float32)
+        ys = np.stack((y - h, y - h, y + h, y + h), axis=-1).astype(np.float32)
+        self._layer.fill(0)
+        lines(surface, self._layer, xs, ys, weight, closed=True)
+        surface.add(self._layer, color)
+
+    def _head_squares(self, surface, frame: Frame, cx, cy, rx, ry) -> None:
+        """Place head-voice keys as squares on an ellipse, one per pitch class, for 2.5 s."""
+        keys = _voiced(frame, "keys", 2.5, "head")
+        if not len(keys):
+            return
+        age = frame.t - keys["onset"]
+        theta = (keys["midi"] % 12) / 12 * _TAU
+        self._squares(
+            surface,
+            (cx + rx * np.cos(theta)).astype(np.float32),
+            (cy + ry * np.sin(theta)).astype(np.float32),
+            self.warm,
+            _mark_weight(age, 2.5),
+        )
+
+
+class _OpenEllipse(_Room):
+    """Track 1: two offset open ellipses around a doorway, with head squares and bow traces."""
+
+    def _paint(self, surface, frame, arc):
+        scale = _REDUCED_QUARTER if _reduced(frame) else 1.0
+        door = _section_blend(frame, lambda s: _form_position(frame, s), arc)
+        # Bass register sets the separation; the section's place in the form widens the doorway.
+        # Reduced moves both at a quarter of their Full travel from rest.
+        reach = _ellipse_reach(_register(frame), door, scale)
+        rx, ry, gap = 0.26, 0.42, 0.9
+        left, right = (-reach, _CY - 0.06), (reach, _CY + 0.06)
+        self._dashes(surface, *left, rx, ry, -0.2, gap, _TAU - gap, self.warm, 0.8)
+        self._dashes(
+            surface, *right, rx, ry, -0.2, math.pi + gap, math.pi + _TAU - gap, self.warm, 0.8
+        )
+        self._head_squares(surface, frame, left[0], left[1], rx, ry)
+        doorway = reach - rx
+        bows = _voiced(frame, "violin", self._eight_bars, "phrase", "feature")
+        if len(bows):
+            age = frame.t - bows["onset"]
+            y = _CY + np.clip((60 - bows["midi"]) / 24 * 0.5, -0.6, 0.6)
+            # Memory wears away by shortening: each bow contracts toward the doorway's centre
+            # over eight bars, at fixed gain, and the window then removes it.
+            keep = np.clip(1 - age / self._eight_bars, 0, 1)
+            xs = np.stack((-doorway * keep, doorway * keep), axis=-1)
+            ys = np.stack((y, y), axis=-1)
+            self._stroke(
+                surface,
+                xs.astype(np.float32),
+                ys.astype(np.float32),
+                self.warm,
+                _mark_weight(age, self._eight_bars),
+            )
+        glides = _voiced(frame, "ether", 1.5, "side-slip")
+        if len(glides):
+            age = frame.t - glides["onset"]
+            start = (-2.3 + (glides["midi"] % 12) / 12 * 0.8)[:, None]
+            x, y = _ellipse(0.0, _CY - 0.3, 0.14, 0.14, 0.0, start, start + 0.7)
+            self._stroke(surface, x, y, self.cool, _mark_weight(age, 1.5))
+
+
+class _UnequalMoons(_Room):
+    """Track 2: two unequal dotted rings, fixed in place, that swap diameters on each B section."""
+
+    def _paint(self, surface, frame, arc):
+        reg = _register(frame)
+        # Each B section (the bridge) swaps the two diameters; the blend turns it over 2 s.
+        exchange = _section_blend(frame, lambda s: float(_is_b_section(s)), arc)
+        cy = _CY + (reg - 0.5) * 0.12
+        centres = ((-0.42, cy - 0.32), (0.42, cy + 0.32))
+        # Track 2 Reduced halves the diameter travel: the rings swap less far around one centre.
+        radii = _moon_radii(exchange, _REDUCED_HALF if _reduced(frame) else 1.0)
+        gap_half = 0.42
+        for index, ((cx, y0), r) in enumerate(zip(centres, radii, strict=True)):
+            self._dashes(
+                surface,
+                cx,
+                y0,
+                r,
+                r * 0.9,
+                0.0,
+                -math.pi / 2 + gap_half,
+                -math.pi / 2 + _TAU - gap_half,
+                self.warm,
+                0.7,
+                count=_DOTS,
+                duty=_DOT_DUTY,
+            )
+            # Separate bow arcs remain composed in quiet; each ring keeps its upper quadrant open.
+            start = -math.pi / 2 - 1.15 if index == 0 else -math.pi / 2 + 0.45
+            stop = start + 0.62
+            outer = r + 0.08
+            self._arc(surface, cx, y0, outer, outer * 0.9, 0.0, start, stop, self.cool, 0.85)
+        keys = _voiced(frame, "keys", 2.5)
+        if len(keys):
+            age = frame.t - keys["onset"]
+            right = keys["midi"] % 2 == 1
+            center_x = np.where(right, centres[1][0], centres[0][0])
+            center_y = np.where(right, centres[1][1], centres[0][1])
+            r = np.where(right, radii[1], radii[0])
+            theta = math.pi * (0.15 + 0.7 * (keys["midi"] % 12) / 11)
+            self._squares(
+                surface,
+                (center_x + r * np.cos(theta)).astype(np.float32),
+                (center_y + 0.9 * r * np.sin(theta)).astype(np.float32),
+                self.warm,
+                _mark_weight(age, 2.5),
+            )
+        glides = _voiced(frame, "ether", 2.0, "side-slip")
+        if len(glides):
+            age = frame.t - glides["onset"]
+            a0, a1 = -math.pi / 2 + 0.5, -math.pi / 2 - 0.5
+            p0 = (
+                centres[0][0] + radii[0] * math.cos(a0),
+                centres[0][1] + 0.9 * radii[0] * math.sin(a0),
+            )
+            p1 = (
+                centres[1][0] + radii[1] * math.cos(a1),
+                centres[1][1] + 0.9 * radii[1] * math.sin(a1),
+            )
+            x, y = _curves(
+                np.array([p0], np.float32),
+                np.array([[0.0, _CY - 0.5]], np.float32),
+                np.array([p1], np.float32),
+            )
+            self._stroke(surface, x, y, self.cool, float(np.max(_mark_weight(age, 2.0))))
+        if _reduced(frame):
+            # Reduced redraws the arcs only at violin phrase ends and holds them until the next.
+            ref = _latest_phrase_end(frame)
+            phrases = _phrase_rows(frame, ref)
+            phrases = phrases[phrases["onset"] >= ref - 4 * self._bar_s]
+        else:
+            ref = frame.t
+            phrases = _voiced(frame, "violin", 4 * self._bar_s, "phrase")
+        if len(phrases):
+            age = ref - phrases["onset"]
+            left = phrases["midi"].astype(np.int64) % 2 == 0
+            cx = np.where(left, centres[0][0], centres[1][0])[:, None]
+            cy = np.where(left, centres[0][1], centres[1][1])[:, None]
+            outer = np.where(left, radii[0], radii[1])[:, None] + 0.07
+            start = np.where(left, -math.pi / 2 - 0.9, -math.pi / 2 + 0.2)[:, None]
+            x, y = _ellipse(cx, cy, outer, outer * 0.9, 0.0, start, start + 0.7)
+            self._stroke(surface, x, y, self.warm, _mark_weight(age, 4 * self._bar_s))
+
+
+class _MissingLanding(_Room):
+    """Track 3: a staircase of incomplete rings over a crooked grid, with a two-bar Break gap."""
+
+    def _paint(self, surface, frame, arc):
+        reg = _register(frame)
+        # Reduced keeps the landings and the Break gap fixed between eight-bar boundaries; the
+        # marks below keep the true time.
+        moves = _quantized(frame, self._eight_bars)
+        landing = min(4.0, _landing(moves))
+        gap = _break_gap(frame, self._bar_s)
+        hole = _gap_weight(moves.t, gap)
+        slant = 0.06 * (reg - 0.5)
+        rows = -0.6 + 0.3 * np.arange(5)
+
+        def on_row(y: float, x: float) -> float:
+            # Each row is a line through (0, y) with slope slant / 0.9, so its ends lie on it.
+            return y + slant * x / 0.9
+
+        for k, y in enumerate(rows):
+            if k != 2:
+                self._dash_line(surface, -0.9, on_row(y, -0.9), 0.9, on_row(y, 0.9), self.cool, 0.6)
+                continue
+            # Row 2 keeps its outer spans; the Break gap shortens its centre span toward zero at
+            # the same gain instead of dimming it.
+            for x0, x1 in ((-0.9, -0.12), (0.12, 0.9)):
+                self._dash_line(surface, x0, on_row(y, x0), x1, on_row(y, x1), self.cool, 0.6)
+            half = 0.12 * (1.0 - hole)
+            if half > 0.0:
+                self._dash_line(
+                    surface, -half, on_row(y, -half), half, on_row(y, half), self.cool, 0.6
+                )
+        centres = [(-0.62 + 0.31 * i, -0.6 + 0.3 * i) for i in range(5)]
+        # A tent around the continuous landing index sizes the active ring, so the landing glides
+        # down the staircase instead of jumping between rings. Gain stays fixed.
+        near = [max(0.0, 1.0 - abs(landing - i)) for i in range(5)]
+        radii = [0.17 + 0.1 * reg * n for n in near]
+        for i, ((cx, cy), r) in enumerate(zip(centres, radii, strict=True)):
+            # The Break gap removes ring 2 by shortening its sweep, not by dimming it.
+            sweep = (_TAU - 1.2) * ((1.0 - hole) if i == 2 else 1.0)
+            if sweep <= 0.0:
+                continue
+            start = -math.pi / 4 + 0.6
+            self._arc(surface, cx, cy, r, r * 0.5, -0.3, start, start + sweep, self.warm, 0.8)
+        keys = _voiced(frame, "keys", 2.0)
+        if len(keys):
+            age = frame.t - keys["onset"]
+            midi = keys["midi"].astype(np.int64)
+            x = -0.6 + 0.3 * ((midi // 5) % 5)
+            y = rows[midi % 5] + 0.03 * np.sin(keys["midi"])
+            self._squares(
+                surface,
+                x.astype(np.float32),
+                y.astype(np.float32),
+                self.warm,
+                _mark_weight(age, 2.0),
+            )
+        blips = _voiced(frame, "ether", 1.2, "blip")
+        if len(blips):
+            age = frame.t - blips["onset"]
+            # Blips whose onset falls inside the Break gap avoid ring 2 and its grid row.
+            if gap is None:
+                in_gap = np.zeros(len(blips), dtype=bool)
+            else:
+                in_gap = (blips["onset"] >= gap[0]) & (blips["onset"] < gap[1])
+            midi = blips["midi"].astype(np.int64)
+            target = np.where(in_gap, np.array([0, 1, 3, 4])[midi % 4], midi % 5)
+            ends_x = np.array(
+                [cx + r for (cx, _), r in zip(centres, radii, strict=True)], np.float32
+            )
+            ends_y = np.array([cy for _, cy in centres], np.float32)
+            self._squares(
+                surface, ends_x[target], ends_y[target], self.warm, _mark_weight(age, 1.2)
+            )
+        features = _voiced(frame, "violin", 2.0, "feature")
+        if len(features):
+            age = frame.t - features["onset"]
+            x0, y0 = centres[0][0], centres[0][1] - radii[0] * 0.5
+            x1, y1 = centres[4][0], centres[4][1] - radii[4] * 0.5
+            xs = np.array([[x0, x1], [x0, x1]], np.float32)
+            ys = np.array([[y0 - 0.025, y1 - 0.025], [y0 + 0.025, y1 + 0.025]], np.float32)
+            self._stroke(surface, xs, ys, self.warm, float(np.max(_mark_weight(age, 2.0))))
+
+
+class _OneOpenSector(_Room):
+    """Track 4: an offset wheel with one open wedge; its spokes glide from four cells to seven."""
+
+    def _paint(self, surface, frame, arc):
+        reg = _register(frame)
+        # The cell count glides between four and seven as a 7/8 B section opens. Spokes move with
+        # the blended count, and no key position rounds it. Reduced reads the layout only at
+        # eight-bar boundaries, so the count changes in steps there.
+        layout_frame = _quantized(frame, self._eight_bars)
+        layout = _section_blend(layout_frame, _seven_eight, 4.0)
+        cx, cy = 0.06, _CY + 0.02
+        radius = 0.46 + 0.14 * reg
+        wedge_mid, wedge_half = -math.pi / 4, 0.9
+        closed = _TAU - 2 * wedge_half
+        self._dashes(
+            surface,
+            cx,
+            cy,
+            radius,
+            radius * 0.9,
+            0.0,
+            wedge_mid + wedge_half,
+            wedge_mid + _TAU - wedge_half,
+            self.warm,
+            0.8,
+        )
+        # Spokes sit on a pitch of closed / (count + 0.5), starting half a pitch past the wedge's
+        # edge, so every spoke, even one still growing, stays inside the closed arc. A spoke's
+        # length grows with the count, so cells appear by extension at a fixed gain.
+        spokes = np.arange(7, dtype=np.float32)
+        grown = np.clip(layout - spokes, 0.0, 1.0)
+        pitch = closed / (layout + 0.5)
+        theta = wedge_mid + wedge_half + (spokes + 0.5) * pitch
+        reach = 0.8 + 0.18 * grown
+        x0 = cx + 0.8 * radius * np.cos(theta)
+        x1 = cx + reach * radius * np.cos(theta)
+        y0 = cy + 0.8 * radius * 0.9 * np.sin(theta)
+        y1 = cy + reach * radius * 0.9 * np.sin(theta)
+        weight = np.where(grown > 0.0, 0.4, 0.0).astype(np.float32)
+        self._layer.fill(0)
+        segments(surface, self._layer, x0, y0, x1, y1, weight)
+        surface.add(self._layer, self.warm)
+        keys = _voiced(frame, "keys", 3.0, "head")
+        if len(keys):
+            age = frame.t - keys["onset"]
+            # Keys sit on the twelve pitch classes of the wheel, whatever the cell count is.
+            theta = _TAU * (keys["midi"] % 12) / 12
+            self._squares(
+                surface,
+                (cx + 0.92 * radius * np.cos(theta)).astype(np.float32),
+                (cy + 0.92 * radius * 0.9 * np.sin(theta)).astype(np.float32),
+                self.warm,
+                _mark_weight(age, 3.0),
+            )
+        inner = _voiced(frame, "ether", 2.0, "side-slip")
+        if len(inner):
+            age = frame.t - inner["onset"]
+            self._arc(
+                surface,
+                cx,
+                cy,
+                0.6 * radius,
+                0.54 * radius,
+                0.0,
+                math.pi - 0.5,
+                math.pi + 0.5,
+                self.cool,
+                float(np.max(_mark_weight(age, 2.0))),
+            )
+        ribbons = _voiced(frame, "violin", 3.0, "head", "feature")
+        if len(ribbons):
+            age = frame.t - ribbons["onset"]
+            start = (0.9 + (ribbons["midi"].astype(np.int64) % 12) / 12 * 1.2)[:, None]
+            scale = _REDUCED_HALF if _reduced(frame) else 1.0
+            span = _ribbon_span(ribbons["gate"], scale)[:, None]
+            outer = radius + 0.08
+            x, y = _ellipse(cx, cy, outer, outer * 0.9, 0.0, start, start + span)
+            self._stroke(surface, x, y, self.warm, _mark_weight(age, 3.0))
+
+
+# The folded return's depth runs linearly from _FOLD_BASE at _FOLD_SHORT_S to _FOLD_BASE +
+# _FOLD_SPAN at _FOLD_LONG_S, measured in seconds of violin phrase gate.
+_FOLD_BASE = 0.12
+_FOLD_SPAN = 0.16
+_FOLD_SHORT_S = 0.5
+_FOLD_LONG_S = 3.0
+_FOLD_DEFAULT_S = 1.5
+# Full crossfades between consecutive phrase lengths over this span after each onset, so the
+# fold moves instead of stepping.
+_PHRASE_BLEND_S = 0.6
+
+
+def _phrase_rows(frame: Frame, ref_t: float) -> np.ndarray:
+    """Return the violin phrase notes that started at or before ref_t, in onset order.
+
+    These are score geometry, so they are read at every energy. `_voiced` drops notes at zero
+    energy, which is why the folded return does not use it.
+
+    Args:
+        frame: Current frame; a missing score or violin part yields no rows.
+        ref_t: Movement second; later onsets are excluded.
+
+    Returns:
+        A read-only NOTE array, possibly empty.
+    """
+    if frame.score is None:
+        return _NO_NOTES
+    notes = frame.score.notes.get("violin", _NO_NOTES)
+    notes = notes[notes["onset"] <= ref_t]
+    return notes[_is_voice(frame, notes, "phrase")]
+
+
+def _fold_depth_for(length: float) -> float:
+    """Return the fold depth for one phrase length, linear between the short and long gates.
+
+    Args:
+        length: Phrase gate in seconds.
+
+    Returns:
+        Depth in scene units, from _FOLD_BASE up to _FOLD_BASE + _FOLD_SPAN.
+    """
+    x = float(np.clip((length - _FOLD_SHORT_S) / (_FOLD_LONG_S - _FOLD_SHORT_S), 0.0, 1.0))
+    return _FOLD_BASE + _FOLD_SPAN * x
+
+
+def _fold_depth(frame: Frame) -> float:
+    """Return the folded return's depth in scene units, set by the violin phrase lengths.
+
+    Full follows the gate of the latest phrase note, crossfading from the previous phrase over
+    `_PHRASE_BLEND_S` after each onset. Reduced halves that depth and changes only at phrase
+    onsets, as the scene's motion copy asks. Still arrives already moved to the section's entry
+    instant (see `_scored_frame`), so the fold holds the depth it entered with. Section
+    intensity and note velocity are never read, so Stage's energy scaling cannot move the fold.
+
+    Args:
+        frame: Current frame. Without a score the depth is the default phrase length's.
+
+    Returns:
+        Depth in scene units, halved at Reduced energy.
+    """
+    if frame.score is None:
+        return _fold_depth_for(_FOLD_DEFAULT_S)
+    if 0.0 < frame.energy < 1.0:
+        rows = _phrase_rows(frame, frame.t)
+        length = float(rows["gate"][-1]) if len(rows) else _FOLD_DEFAULT_S
+        return 0.5 * _fold_depth_for(length)
+    ref = frame.t
+    rows = _phrase_rows(frame, ref)
+    if not len(rows):
+        return _fold_depth_for(_FOLD_DEFAULT_S)
+    length = float(rows["gate"][-1])
+    if len(rows) > 1:
+        previous = float(rows["gate"][-2])
+        onset = float(rows["onset"][-1])
+        ramp = float(smoothstep(onset, onset + _PHRASE_BLEND_S, ref))
+        length = previous + (length - previous) * ramp
+    return _fold_depth_for(length)
+
+
+class _FoldedReturn(_Room):
+    """Track 5: a broad fold inside an open ring, with bow seams that shorten over eight bars.
+
+    The fold's depth follows the violin phrase lengths (see `_fold_depth`), not section intensity.
+    """
+
+    def _paint(self, surface, frame, arc):
+        reg = _register(frame)
+        depth = _fold_depth(frame)
+        cy = _CY + (reg - 0.5) * 0.12
+        self._dashes(
+            surface,
+            0.0,
+            cy,
+            0.62,
+            0.52,
+            0.0,
+            math.pi / 2 + 0.6,
+            math.pi / 2 + _TAU - 0.6,
+            self.warm,
+            0.6,
+        )
+
+        def top(x):
+            return cy - 0.12 + depth * 2 * np.abs(x)
+
+        xs = np.linspace(-0.5, 0.5, 33, dtype=np.float32)
+        edges = np.stack((top(xs), top(xs) + 0.16)).astype(np.float32)
+        self._stroke(surface, np.stack((xs, xs)), edges, self.cool, 0.8)
+        keys = _voiced(frame, "keys", self._bar_s)
+        if len(keys):
+            age = frame.t - keys["onset"]
+            x = -0.45 + 0.9 * (keys["midi"].astype(np.int64) % 12) / 11
+            self._squares(
+                surface,
+                x.astype(np.float32),
+                top(x).astype(np.float32),
+                self.warm,
+                _mark_weight(age, self._bar_s),
+            )
+        seams = _voiced(frame, "violin", self._eight_bars, "phrase")
+        if len(seams):
+            age = frame.t - seams["onset"]
+            x = -0.45 + 0.9 * (seams["midi"].astype(np.int64) % 12) / 11
+            # A seam shortens from its top at fixed gain until the eight-bar window drops it.
+            keep = np.clip(1 - age / self._eight_bars, 0, 1)
+            top_y = top(x) + 0.03
+            xs = np.stack((x, x), axis=-1)
+            ys = np.stack((top_y, top_y + 0.10 * keep), axis=-1)
+            self._stroke(
+                surface,
+                xs.astype(np.float32),
+                ys.astype(np.float32),
+                self.warm,
+                _mark_weight(age, self._eight_bars),
+            )
+        inner = _voiced(frame, "ether", 3.0, "feature")
+        if len(inner):
+            age = frame.t - inner["onset"]
+            self._dashes(
+                surface,
+                0.0,
+                cy,
+                0.32,
+                0.3,
+                0.0,
+                0.6 * math.pi,
+                1.6 * math.pi,
+                self.cool,
+                float(np.max(_mark_weight(age, 3.0))),
+                count=6,
+                duty=0.5,
+            )
+
+
+class _UnclosedHorizon(_Room):
+    """Track 6: ellipses widen to Coda second 17; the held bow arc extends through the Coda."""
+
+    def _coda_start(self) -> float:
+        """Return the Coda's start: the movement's length less its free 18-second Coda."""
+        return self.movement.duration_s - _CODA_S
+
+    def _still_time(self, frame: Frame) -> float:
+        """Return Coda start once the Coda has begun, so its ellipses and bow freeze at entry.
+
+        Args:
+            frame: Current frame.
+
+        Returns:
+            Coda start when the frame is in the Coda, otherwise the section-entry instant.
+        """
+        coda = self._coda_start()
+        return coda if frame.t >= coda else super()._still_time(frame)
+
+    def _paint(self, surface, frame, arc):
+        reg = _register(frame)
+        coda = self._coda_start()
+        stop = coda + _CODA_TRAVEL_END_S
+        begin = _final_section_start(frame, coda)
+        widen = _coda_widen(frame, begin, stop)
+        rx, ry, gap = 0.26 + 0.06 * widen, 0.42 + 0.1 * widen, 0.7
+        centres = ((-0.42, _CY), (0.42, _CY))
+        for cx, cy in centres:
+            self._dashes(
+                surface,
+                cx,
+                cy,
+                rx,
+                ry,
+                0.0,
+                -math.pi / 2 + gap,
+                1.5 * math.pi - gap,
+                self.warm,
+                0.8,
+                count=24,
+                duty=0.6,
+            )
+        self._head_squares(surface, frame, centres[0][0], centres[0][1], rx, ry)
+        horizon = 0.62 + (reg - 0.5) * 0.08
+        xs = np.array([[-0.95, 0.95], [-0.95, 0.95]], np.float32)
+        ys = np.array([[horizon, horizon], [horizon + 0.03, horizon + 0.03]], np.float32)
+        self._stroke(surface, xs, ys, self.cool, 0.6)
+        glides = _voiced(frame, "ether", 2.0, "side-slip")
+        if len(glides):
+            age = frame.t - glides["onset"]
+            x, y = _curves(
+                np.array([[-0.35, -0.62]], np.float32),
+                np.array([[0.0, -0.5]], np.float32),
+                np.array([[0.35, -0.25]], np.float32),
+            )
+            self._stroke(surface, x, y, self.cool, float(np.max(_mark_weight(age, 2.0))))
+        phrases = _voiced(frame, "violin", 4 * self._bar_s, "phrase")
+        if len(phrases):
+            age = frame.t - phrases["onset"]
+            yv = _CY + np.clip((60 - phrases["midi"]) / 24 * 0.4, -0.5, 0.5)
+            n = len(yv)
+            x, y = _curves(
+                np.stack((np.full(n, -0.5), yv), axis=-1).astype(np.float32),
+                np.stack((np.zeros(n), yv - 0.15), axis=-1).astype(np.float32),
+                np.stack((np.full(n, 0.5), yv), axis=-1).astype(np.float32),
+            )
+            self._stroke(surface, x, y, self.warm, _mark_weight(age, 4 * self._bar_s))
+        # The held bow arc is the latest completed violin feature, drawn at fixed gain once its
+        # note has ended. The Coda extends the bow from the arc's end along `_bow_extension`.
+        if len(_completed_feature(frame)):
+            x, y = _curves(
+                np.array([_FEATURE_START], np.float32),
+                np.array([_FEATURE_CTRL], np.float32),
+                np.array([_BOW_START], np.float32),
+            )
+            self._stroke(surface, x, y, self.warm, float(_MARK))
+        p = _bow_progress(frame, coda)
+        if p > 0.0:
+            start, control, tip = _bow_extension(p).astype(np.float32)
+            x, y = _curves(start[None], control[None], tip[None])
+            self._stroke(surface, x, y, self.warm, float(_MARK))
+
+
 _SCENES = {
     "perihelion": _Perihelion,
     "haunt-free": _HauntFree,
@@ -771,11 +1940,17 @@ _SCENES = {
     "coin-return": _CoinReturn,
     "layaway": _Layaway,
     "change": _Change,
+    "open-ellipse": _OpenEllipse,
+    "unequal-moons": _UnequalMoons,
+    "missing-landing": _MissingLanding,
+    "one-open-sector": _OneOpenSector,
+    "folded-return": _FoldedReturn,
+    "unclosed-horizon": _UnclosedHorizon,
 }
 
 
 def build_scene(movement: Movement) -> Scene:
-    """Construct the seeded painter for one of Coupon Seance A-02's six movements.
+    """Construct the seeded painter for one of Coupon Seance's twelve haunt rooms.
 
     Args:
         movement: Haunt metadata, including the scene key, palette, BPM, meter and seed.

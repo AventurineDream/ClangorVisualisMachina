@@ -44,6 +44,7 @@ from clangor_visualis_machina.native import (
 from clangor_visualis_machina.nowplaying import Panel, layout, status_parts
 from clangor_visualis_machina.palette import builtin_palettes
 from clangor_visualis_machina.tty import _PlayerTerminatedError
+from clangor_visualis_machina.viz.albums.haunt import _SCENES
 from clangor_visualis_machina.viz.audio import AudioError, Segment, analyze
 from clangor_visualis_machina.viz.cover import ArtworkError
 from clangor_visualis_machina.viz.score import NOTE
@@ -56,6 +57,7 @@ POCKET = "nurse-log-the-forest-has-a-pocket.html.gz"
 DC2 = "drowning-collective-the-shape-that-stays.html.gz"
 HAUNT = "coupon-seance-buy-one-haunt-one-free.html.gz"
 DUSK = "quiet-machinery-instruments-for-measuring-dusk.html.gz"
+MORE_ROOM = "coupon-seance-more-room-to-move.html.gz"
 
 # Distinct payloads prove each movement gets its own file.
 NAMES = (b"ONE", b"TWO", b"THREE")
@@ -196,6 +198,68 @@ def _dusk_html(count: int = 2) -> str:
     return f"<script>window.QM2_ALBUM={json.dumps(album)};</script>"
 
 
+def _more_room_html(count: int = 6) -> str:
+    """Coupon Seance A-03 shape: `window.CS3_ALBUM` with six room tracks and inline MP3s."""
+    scenes = (
+        "open-ellipse",
+        "unequal-moons",
+        "missing-landing",
+        "one-open-sector",
+        "folded-return",
+        "unclosed-horizon",
+    )
+    meters = ("4/4", "4/4", "4/4", "4/4", "12/8", "4/4")
+    # Each track's (background, warm, cool) from its A-03 track card, in haunt palette order.
+    palettes = (
+        ["#071321", "#efd29a", "#507f99"],
+        ["#081221", "#f1d8a7", "#829bb3"],
+        ["#091322", "#e9c17b", "#5c8291"],
+        ["#0a1425", "#edcb83", "#7690ac"],
+        ["#101329", "#e6c59b", "#8b8da8"],
+        ["#081421", "#f0d7a4", "#839bac"],
+    )
+    tracks = [
+        {
+            "number": index + 1,
+            "scene": scenes[index],
+            "bpm": (120, 112, 108, 124, 90, 100)[index],
+            "meter": meters[index],
+            "color": palettes[index],
+            "duration": 60,
+            "events": [
+                {
+                    "part": "keys",
+                    "kind": "note",
+                    "time": 3.5,
+                    "duration": 2,
+                    "midi": 74,
+                    "velocity": 0.6,
+                    "pan": 0.3,
+                    "voice": "head",
+                },
+                {
+                    "part": "violin",
+                    "kind": "note",
+                    "time": 4,
+                    "duration": 1,
+                    "midi": 62,
+                    "velocity": 0.5,
+                    "pan": -0.2,
+                    "voice": "phrase",
+                },
+            ],
+            "audio": f"data:audio/mpeg;base64,{_b64(f'M{index + 1}'.encode())}",
+        }
+        for index in range(count)
+    ]
+    album = {
+        "band": "Coupon Seance",
+        "made_with": {"model": "anthropic/claude-opus-5-5"},
+        "tracks": tracks,
+    }
+    return f"<script>window.CS3_ALBUM={json.dumps(album)};</script>"
+
+
 def _aquatic_html() -> str:
     """Drowning shape: track `audio` paths keyed into `band02-assets`."""
     events = {"tracks": [{"audio": "../audio/mix.mp3"}, {"audio": "../track-02/audio/mix.mp3"}]}
@@ -328,6 +392,24 @@ def test_dusk_album_reads_its_own_window_and_keeps_object_rows(tmp_path: Path) -
     assert [t.scene for t in native.tracks] == ["survey", "sheets"]
     assert native.tracks[1].score["meter"] == [6, 8]
     assert native.tracks[0].score["events"]["marimba"][0][:5] == [3.5, 2, 74, 0.6, 0.3]
+
+
+def test_more_room_album_reads_six_rooms_with_offline_audio(tmp_path: Path) -> None:
+    """Coupon Seance A-03 reads `window.CS3_ALBUM` into `haunt`: six rooms, each with its MP3."""
+    native = extract_album(MORE_ROOM, tmp_path, _gz(_more_room_html()))
+    assert native.family == "haunt"
+    assert [t.audio.read_bytes() for t in native.tracks] == [f"M{n}".encode() for n in range(1, 7)]
+    assert [t.scene for t in native.tracks] == [
+        "open-ellipse",
+        "unequal-moons",
+        "missing-landing",
+        "one-open-sector",
+        "folded-return",
+        "unclosed-horizon",
+    ]
+    assert all(t.scene in _SCENES for t in native.tracks)
+    assert native.tracks[4].score["meter"] == [12, 8]
+    assert native.tracks[0].score["events"]["keys"][0][:5] == [3.5, 2, 74, 0.6, 0.3]
 
 
 def test_drowning_audio_resolves_through_asset_manifest(tmp_path: Path) -> None:

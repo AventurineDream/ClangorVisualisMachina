@@ -40,6 +40,8 @@ All notable changes to this project are documented here.
 - Bundle the four A-01 covers Aven selected on 2026-11-18 (Saturn 4, Fish 1, Ground 3, Atlas 4) as hash-pinned `CoverArt` records, byte-identical to their Drive selection receipts (ADR 0002 amendment). Every bundled album now shows a cover.
 - Add library sort modes for band and album, keeping the same highlighted movement when the order changes. On wide terminals, show the highlighted album's verified cover and description beside the track list.
 
+- Bundle Coupon Seance A-03, *More Room to Move*: six procedurally rendered instrumental movements, six score-driven haunt scenes, and an agent-proposed hash-pinned cover. Aven's 2026-11-28 instruction authorizes this local player addition; merge remains publication and cover approval.
+
 ### Changed
 
 - Polish the native player's presentation (#20). Covers are framed after a two-column margin and captioned with album title and artist, and are now resampled in linear light with Lanczos for crisper detail (from 46 columns for square art). A splash shows the cover and letter-spaced title while the album loads. Each movement opens with a four-second title card on a scrim, faded in truecolor full motion, and scene crossfades are eased. One album accent, from the cover's dominant hue or the movement palette, is lifted to 3:1 contrast and colors the caption, state label, title card, and rail. The rail gains a half-cell playhead and rising section ticks. The status row adds play/pause glyphs and movement position, and keeps state, clock, and `q back` from 30 columns.

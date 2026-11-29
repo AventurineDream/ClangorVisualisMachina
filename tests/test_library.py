@@ -95,6 +95,13 @@ _AUTHORIZED = (
         "quiet-machinery-instruments-for-measuring-dusk.html.gz",
         (0, 276, 546, 823, 1096, 1346),
     ),
+    (
+        "Coupon Seance",
+        "More Room to Move",
+        1559,
+        "coupon-seance-more-room-to-move.html.gz",
+        (0, 258, 518, 787, 1033, 1291),
+    ),
 )
 
 
@@ -107,12 +114,15 @@ _HAUNT_HTML_SHA256 = "fa9672cdba93f7bc3a19a8689f89ebc0af865b166297baa043394274b5
 _DUSK_ASSET = "quiet-machinery-instruments-for-measuring-dusk.html.gz"
 _DUSK_GZ_SHA256 = "881b22458e6d8bd1a04b5c330e5b276bd11a60036e559edb5841a2aff71c164b"
 _DUSK_HTML_SHA256 = "9312ea491df87d3c75b0d9fe8d6011d084111682ab843120c2b7b7c37240a177"
+_MORE_ROOM_ASSET = "coupon-seance-more-room-to-move.html.gz"
+_MORE_ROOM_GZ_SHA256 = "98cebbd5fe936a6e7aacb28f35560533921403da30f562e006222ef85c97cfaf"
+_MORE_ROOM_HTML_SHA256 = "d442a3956b13d8a7a92adfb8725290bf5e51355a152520b7dc1955890d28035e"
 
 
 def test_public_catalog_is_the_authorized_albums() -> None:
-    """Band is the album artist; four A-01 albums and the approved A-02 albums are listed."""
+    """Band is the album artist; the four A-01 albums and approved A-02/A-03 albums are listed."""
     validate_catalog()
-    assert len(ALBUMS) == 8
+    assert len(ALBUMS) == 9
     assert all(album.artist == album.band for album in ALBUMS)
     found = {
         (album.artist, album.title, album.duration_s, album.asset): tuple(
@@ -258,6 +268,56 @@ def test_haunt_catalog_metadata_and_archive_match_the_built_page() -> None:
     assert b'"made_with":{"model":"anthropic/claude-opus-5-5"' in html
 
 
+def test_more_room_catalog_metadata_and_archive_match_the_built_page() -> None:
+    """Coupon Seance A-03: local player metadata, exact audio page, and model provenance."""
+    more_room = next(album for album in ALBUMS if album.asset == _MORE_ROOM_ASSET)
+    assert (more_room.artist, more_room.band, more_room.title, more_room.duration_s) == (
+        "Coupon Seance",
+        "Coupon Seance",
+        "More Room to Move",
+        1559,
+    )
+    assert [track.title for track in more_room.tracks] == [
+        "A Little More Gravity",
+        "Leave Room for the Moon",
+        "The Floor Has Other Plans",
+        "One Step Outside",
+        "Velvet Has a Memory",
+        "Nobody Closes the Sky",
+    ]
+    starts = [track.start_s for track in more_room.tracks]
+    assert starts == [0, 258, 518, 787, 1033, 1291]
+    data = files("clangor_visualis_machina").joinpath("albums", _MORE_ROOM_ASSET).read_bytes()
+    assert len(data) == 27_134_244
+    assert hashlib.sha256(data).hexdigest() == _MORE_ROOM_GZ_SHA256
+    html = gzip.decompress(data)
+    assert len(html) == 50_706_704
+    assert hashlib.sha256(html).hexdigest() == _MORE_ROOM_HTML_SHA256
+    marker = b"window.CS3_ALBUM="
+    start = html.index(marker) + len(marker)
+    album, _ = json.JSONDecoder().raw_decode(html[start:].decode("utf-8"))
+    assert album["album"] == "A-03"
+    assert album["band"] == "Coupon Seance"
+    assert album["title"] == "More Room to Move"
+    assert album["album_duration"] == more_room.duration_s
+    assert album["made_with"] == {
+        "model": "openai-codex/gpt-6.1-sol",
+        "harness": "OhMyPi",
+    }
+    assert [track["title"] for track in album["tracks"]] == [
+        track.title for track in more_room.tracks
+    ]
+    assert [track["duration"] for track in album["tracks"]] == [
+        256,
+        258,
+        267,
+        244,
+        256,
+        268,
+    ]
+    assert all(track["audio"].startswith("data:audio/mpeg;base64,") for track in album["tracks"])
+
+
 def test_dusk_catalog_metadata_and_archive_match_the_built_page() -> None:
     """Quiet Machinery A-02: exact movements, the unaltered built page, and its model credit.
 
@@ -352,7 +412,7 @@ def test_sort_orders_artist_band_album_then_track_number_and_title() -> None:
         for entry in public
     ]
     assert keys == sorted(keys)
-    assert len(public) == 49
+    assert len(public) == 55
     titles = [entry.track.title for entry in public]
     assert titles.index("We Kept the Receipt") < titles.index("An Uneven Kindness")
     assert titles.index("The Water Learns Major") < titles.index("Under Six Feet of Moss")

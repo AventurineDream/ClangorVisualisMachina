@@ -1,7 +1,7 @@
 # Native scene guide
 
 Native album art is a new numpy-painted interpretation, not a port of the web
-player or the former terminal glyph scenes. The 49 movements across eight albums
+player or the former terminal glyph scenes. The 55 movements across nine bundled albums
 share album-specific materials and palettes. Audio bands and instrument notes move geometry; seeds
 keep repeat renders deterministic. Quiet passages and missing analysis retain
 composed scenes rather than substituting fabricated signals.

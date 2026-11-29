@@ -92,6 +92,7 @@ band's world so far runs from a discount-store orbit to a haunted second-hand sh
 |---|---|---|---|---|---|
 | A-01 | Saturn Has a Dollar Store | 2026 | 12:02 | 7 | not recorded |
 | A-02 | Buy One, Haunt One Free | 2026 | 26:43 | 6 | anthropic/claude-opus-5-5 |
+| A-03 | More Room to Move | 2026 | 25:49 | 6 | openai-codex/gpt-6.1-sol |
 
 ## Provenance
 
@@ -105,3 +106,4 @@ band's world so far runs from a discount-store orbit to a haunted second-hand sh
   A-02 signatures) and the description (rewritten after the personas from the band overview).
 - Derived in migration, for Aven to confirm: member influences, inferred from the documented sound.
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
+- Added A-03 More Room to Move to the discography on 2026-11-28 by Malachite in OhMyPi; all pre-existing content is unchanged.

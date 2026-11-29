@@ -142,6 +142,7 @@ from a fallen log: slowly, out of weight, with light coming in through the gaps.
 |---|---|---|---|---|---|
 | A-01 | The Ground Moves Anyway | 2026 | 28:00 | 6 | not recorded |
 | A-02 | The Forest Has a Pocket | 2026 | 26:44 | 6 | not recorded |
+| A-03 | Sunlight in the Rot | 2026 | 30:00 | 6 | gemini/Carbon |
 
 ## Provenance
 
@@ -155,3 +156,4 @@ from a fallen log: slowly, out of weight, with light coming in through the gaps.
   A-02 signatures) and the description (rewritten after the personas from the band overview).
 - Derived in migration, for Aven to confirm: member influences, inferred from the documented sound.
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
+- Added A-03 Sunlight in the Rot to the discography on 2026-11-28 by Antigravity with gemini/Carbon; all pre-existing content is unchanged.

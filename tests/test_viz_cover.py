@@ -34,6 +34,9 @@ _HAUNT_SHA256 = "4e0418ab45a0285967c980318bf976a11cf120f1a72243f05d7d49a8b5e3047
 _DUSK_ALBUM = "quiet-machinery-instruments-for-measuring-dusk.html.gz"
 _DUSK_ASSET = "quiet-machinery-instruments-for-measuring-dusk.jpg"
 _DUSK_SHA256 = "cd29193cde9fc0a53e40fd8b37fda8fa845ffc397dd0c39451fb19bf1db4c81a"
+_CS3_ALBUM = "coupon-seance-more-room-to-move.html.gz"
+_CS3_ASSET = "coupon-seance-more-room-to-move.jpg"
+_CS3_SHA256 = "996305da005216f1a5f7b28e1c02f987fb7bbe57258b53b19314c3bacc46c257"
 # The four A-01 covers Aven selected on 2026-11-18 (ADR 0002 amendment):
 # album asset -> (cover asset, receipt SHA-256, receipt bytes).
 _A01_RECEIPTS = {
@@ -92,8 +95,8 @@ def test_packaged_cover_is_the_approved_receipt_file() -> None:
     assert pixels.dtype == np.uint8
 
 
-def test_only_approved_covers_are_recorded_and_the_artwork_folder_holds_only_them() -> None:
-    """Bundled cover scope is exact, with each file matching its recorded bytes."""
+def test_catalog_cover_records_match_bundled_artwork() -> None:
+    """Bundled cover records must match the packaged JPEG bytes and names."""
     validate_catalog()
     covered = {
         album.asset: (album.cover.asset, album.cover.sha256)
@@ -105,6 +108,7 @@ def test_only_approved_covers_are_recorded_and_the_artwork_folder_holds_only_the
         _DC2_ALBUM: (_DC2_ASSET, _DC2_SHA256),
         _HAUNT_ALBUM: (_HAUNT_ASSET, _HAUNT_SHA256),
         _DUSK_ALBUM: (_DUSK_ASSET, _DUSK_SHA256),
+        _CS3_ALBUM: (_CS3_ASSET, _CS3_SHA256),
         **{album: (asset, sha256) for album, (asset, sha256, _) in _A01_RECEIPTS.items()},
     }
     names = sorted(
@@ -113,7 +117,7 @@ def test_only_approved_covers_are_recorded_and_the_artwork_folder_holds_only_the
         if not path.name.startswith(".") and path.name != "__pycache__"
     )
     assert names == sorted(
-        [_ASSET, _DC2_ASSET, _HAUNT_ASSET, _DUSK_ASSET]
+        [_ASSET, _DC2_ASSET, _HAUNT_ASSET, _DUSK_ASSET, _CS3_ASSET]
         + [asset for asset, _, _ in _A01_RECEIPTS.values()]
     )
     dc2 = files("clangor_visualis_machina").joinpath("artwork", _DC2_ASSET).read_bytes()
@@ -126,6 +130,9 @@ def test_only_approved_covers_are_recorded_and_the_artwork_folder_holds_only_the
     dusk = files("clangor_visualis_machina").joinpath("artwork", _DUSK_ASSET).read_bytes()
     assert hashlib.sha256(dusk).hexdigest() == _DUSK_SHA256
     assert load_cover(_DUSK_ASSET, _DUSK_SHA256).shape == (1024, 1024, 3)
+    cs3 = files("clangor_visualis_machina").joinpath("artwork", _CS3_ASSET).read_bytes()
+    assert hashlib.sha256(cs3).hexdigest() == _CS3_SHA256
+    assert load_cover(_CS3_ASSET, _CS3_SHA256).shape == (1024, 1024, 3)
 
 
 @pytest.mark.parametrize(("asset", "sha256", "size"), list(_A01_RECEIPTS.values()))

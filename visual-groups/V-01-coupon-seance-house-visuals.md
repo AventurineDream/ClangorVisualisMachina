@@ -69,6 +69,7 @@ started.
 | Band | ID | Title | Year | Scenes |
 |---|---|---|---|---|
 | B-01 | A-02 | Buy One, Haunt One Free | 2026 | 6 |
+| B-01 | A-03 | More Room to Move | 2026 | 6 |
 
 ## Provenance
 
@@ -79,3 +80,4 @@ started.
   roster. The A-01 scenes predate the group; they are its reference grammar, not its credits.
 - Written in migration: the group name (a placeholder for Aven to rename), personas, description,
   visual language, media and influences.
+- Added A-03 More Room to Move and its six scenes to the discography on 2026-11-28 by Malachite in OhMyPi with openai-codex/gpt-6.1-sol; all pre-existing content is unchanged.
