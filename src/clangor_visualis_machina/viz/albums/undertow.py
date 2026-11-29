@@ -699,10 +699,16 @@ class _ThreeMoons(_Buoyant):
     """Three pale bodies in a lopsided triangle; the key's body carries the looping current."""
 
     def _key(self, frame) -> int:
-        name = self._name(frame)
-        if name not in ("Cycle", "Outro") or frame.score is None:
+        """Return the key centre: the latest F, D flat or A bass root since the section began.
+
+        The Cycle's roots each sound for two bars, so the key holds until the next root rather
+        than for a fixed window; reading the score from the section start keeps seeks stateless.
+        """
+        sections, index = self._place(frame)
+        if index < 0 or sections[index].name not in ("Cycle", "Outro"):
             return 5
-        notes = frame.score.recent("bass", frame.t, 3.5)
+        since = frame.t - sections[index].start_s + 1e-6
+        notes = frame.score.recent("bass", frame.t, since)
         for midi in notes["midi"][::-1]:
             pc = int(midi) % 12
             if pc in _MOON_BODIES:

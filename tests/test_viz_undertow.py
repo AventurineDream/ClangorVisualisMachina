@@ -374,3 +374,29 @@ def test_slack_water_builds_a_row_of_points_in_the_stops():
     surface = Surface(80, 24, 2, 4)
     row = np.abs(surface.v + 0.62) < 0.05
     assert late[row][:, 1].sum() > early[row][:, 1].sum() + 0.05
+
+
+def test_three_moons_holds_the_key_body_through_a_long_cycle_root():
+    """A D flat root held for two bars keeps its body emphasized after six seconds."""
+    rows = [
+        dict(
+            part="bass",
+            kind="bass",
+            voice="cycle",
+            time=6.4,
+            duration=6.25,
+            midi=37,
+            velocity=0.7,
+            pan=0,
+        )
+    ]
+    held = _sectioned([("Hook1", 0, 0.1), ("Cycle", 0.1, 26)], rows)
+    empty = _sectioned([("Hook1", 0, 0.1), ("Cycle", 0.1, 26)], [])
+    t = 6.4 + 6.0  # still inside the held root, past any short onset window
+    with_root, without = (
+        _picture("three-moons-one-tide", t, held),
+        _picture("three-moons-one-tide", t, empty),
+    )
+    surface = Surface(80, 24, 2, 4)
+    near_db = (np.abs(surface.u / surface.half_w - 0.06) < 0.3) & (np.abs(surface.v + 0.34) < 0.32)
+    assert with_root[near_db].mean() > without[near_db].mean() + 0.003
