@@ -104,13 +104,24 @@ uv run python -m clangor_visualis_machina.viz.preview undertow 6 --motion still 
 ## Drowning Collective — *Buoyant*
 
 The band's dance record reuses the `undertow` material (mineral bodies, two piano currents, black
-cuts) in eight new compositions, keyed by the scene slugs in the A-03 track docs. Score sections
+cuts) in eight new compositions, keyed by the scene slugs in the A-03 track docs. Each shares one
+grammar so a groove can be read at a glance:
+
+- **Bodies** are engraved and lit from above, with a pale rim and a soft shadow on the floor.
+  Several bodies in one scene merge into one field, so they touch rather than overlap.
+- **Piano currents:** the left hand is a grey current low in the frame and the right hand a teal one
+  above it, each drawn note by note at its pitch with a faint memory of the last few seconds.
+- **Bass** is carved into a body or drawn as a channel, so held notes read as weight, not light.
+- **Beat slots** are one hollow ring per beat of the track's meter (four, seven, five, nine and so
+  on), filling as this bar's drum hits land. Snare and kick hits leave short cracks.
+
+Score sections
 drive their large gestures, eased in from the previous section so a seek rebuilds the same frame;
 still motion ignores sections and keeps each composition's default picture. Restrained amber
 appears only as a drawn line or rim in the sections a track names, never as a flash.
 
 1. **Borrowed Light:** a surface line bends toward a tilted body in every hook; an amber seam
-   lines the bend in Hook3 and Hook4, and kick cracks leave the verses' missing fourth slot empty.
+   lines the bend in Hook3 and Hook4, and the verses' missing fourth kick leaves its slot hollow.
 2. **Shoal in Sevens:** seven small bodies in groups of two, two and three, turned by the riff;
    the Outro removes one body per bar.
 3. **Slack Water:** a heavy body rocks 3+2 and freezes in the Stops, where each gap note leaves a
