@@ -666,7 +666,11 @@ class _Buoyant(_Undertow):
             if kinds is not None:
                 wanted = [frame.score.kinds.index(k) for k in kinds if k in frame.score.kinds]
                 notes = notes[np.isin(notes["kind"], wanted)]
-            phase = ((notes["onset"] - self._origin(frame)) / self.bar_s) % 1
+            # Only this bar's hits; one a few milliseconds early still fills its downbeat.
+            origin = self._origin(frame)
+            bar_start = origin + math.floor((frame.t - origin) / self.bar_s) * self.bar_s
+            notes = notes[notes["onset"] >= bar_start - 0.5 * self.bar_s / len(xs)]
+            phase = ((notes["onset"] - origin) / self.bar_s) % 1
             cells = np.round(phase * len(xs)).astype(int) % len(xs)
             age = frame.t - notes["onset"]
             weight = notes["vel"] * np.clip(age / 0.1, 0, 1) * np.clip(1 - age / self.bar_s, 0, 1)
@@ -833,9 +837,12 @@ class _ShoalInSevens(_Buoyant):
             width=0.034,
             guide=0.5,
         )
+        # On a narrow stage the formation shrinks so the seventh fish still fits by the edge.
+        k = max(0.3, min(1.0, (1.62 * hw - 0.19) / self._OFFSETS[-1]))
+        offsets = [dx * k for dx in self._OFFSETS]
         positions = []
-        for i, dx in enumerate(self._OFFSETS[:count]):
-            dy = 0.035 * math.sin(i * 1.7 + self.phase[i % 12])
+        for i, dx in enumerate(offsets[:count]):
+            dy = 0.035 * k * math.sin(i * 1.7 + self.phase[i % 12])
             positions.append((cx + dx * c - dy * s, cy + dx * s + dy * c))
         xs_, ys_ = [x for x, _ in positions], [y for _, y in positions]
         box = self._window(
@@ -844,9 +851,11 @@ class _ShoalInSevens(_Buoyant):
         view = _View(surface, self._grain, *box)
         shadows, fish, tails = [], [], []
         for i, (x, y) in enumerate(positions):
-            shadows.append(self._r(view, x + 0.03, y + 0.07, 0.17, 0.11, angle=heading))
-            fish.append(self._r(view, x, y, 0.17, 0.11, angle=heading, rough=0.04, seed=i))
-            tails.append(self._r(view, x - 0.21 * c, y - 0.21 * s, 0.07, 0.09, angle=heading))
+            rx, ry = 0.17 * k, 0.11 * k
+            shadows.append(self._r(view, x + 0.03 * k, y + 0.07 * k, rx, ry, angle=heading))
+            fish.append(self._r(view, x, y, rx, ry, angle=heading, rough=0.04, seed=i))
+            tail_x, tail_y = x - 0.21 * k * c, y - 0.21 * k * s
+            tails.append(self._r(view, tail_x, tail_y, 0.07 * k, 0.09 * k, angle=heading))
         self._shadow(view, self._merge(shadows)[0], 0.35)
         tail_r = self._merge(tails)[0]
         self._body(view, tail_r, 0 * tail_r, gain=0.7, rim=False)
@@ -855,11 +864,11 @@ class _ShoalInSevens(_Buoyant):
         for first, last in ((0, 1), (2, 3), (4, 6)):
             if last < len(positions):
                 (xa, ya), (xb, yb) = positions[first], positions[last]
-                arc_x = np.linspace(xa - 0.06, xb + 0.06, 24, dtype=np.float32)
-                arc_y = (ya + yb) / 2 + 0.19 + 0.03 * np.sin(np.linspace(0, math.pi, 24))
+                arc_x = np.linspace(xa - 0.06 * k, xb + 0.06 * k, 24, dtype=np.float32)
+                arc_y = (ya + yb) / 2 + 0.19 * k + 0.03 * np.sin(np.linspace(0, math.pi, 24))
                 self._stroke(surface, arc_x, arc_y.astype(np.float32), self.pale * 0.8, 0.7)
         self._slots(
-            surface, frame, [cx + dx for dx in self._OFFSETS], cy + 0.36, 0.05, color=self.teal
+            surface, frame, [cx + dx for dx in offsets], cy + 0.36 * k, 0.05, color=self.teal
         )
         xs = _span(hw, -1.02, 1.02, 96)
         self._hands(surface, frame, (xs, np.full_like(xs, -0.62)), (xs, np.full_like(xs, -0.36)))

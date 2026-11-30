@@ -93,6 +93,30 @@ def test_the_kick_leans_on_the_downbeat_more_than_on_beat_two():
     assert np.mean(downbeat) > np.mean(second) + 0.8
 
 
+def test_an_early_downbeat_keeps_its_downbeat_accent():
+    """Kicks the timing looseness pulled just before the bar line still lead their bar."""
+    _, timeline = _load(1)
+    starts = np.array([bar.start for bar in timeline.bars])
+    before = _arranged(1, humanized=False)
+    after = _arranged(1, humanized=True)
+    early, on_time, second = [], [], []
+    for a, b in zip(before, after, strict=True):
+        if a.kind != "kick":
+            continue
+        gain = 20 * np.log10(b.velocity / a.velocity)
+        nearest = starts[np.argmin(np.abs(starts - a.time))]
+        unit = timeline.bars[0].unit
+        if -0.01 < a.time - nearest < 0:
+            early.append(gain)
+        elif 0 <= a.time - nearest < 0.01:
+            on_time.append(gain)
+        elif abs(a.time - nearest - 2 * unit) < 0.01:
+            second.append(gain)
+    assert len(early) > 20 and len(on_time) > 20
+    assert np.mean(early) > np.mean(second) + 0.8
+    assert abs(np.mean(early) - np.mean(on_time)) < 0.6
+
+
 def _chords():
     """Eight equal four-note piano attacks in one 4/4 bar run, half a second apart."""
     bars = [

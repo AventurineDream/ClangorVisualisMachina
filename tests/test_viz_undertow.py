@@ -400,3 +400,41 @@ def test_three_moons_holds_the_key_body_through_a_long_cycle_root():
     surface = Surface(80, 24, 2, 4)
     near_db = (np.abs(surface.u / surface.half_w - 0.06) < 0.3) & (np.abs(surface.v + 0.34) < 0.32)
     assert with_root[near_db].mean() > without[near_db].mean() + 0.003
+
+
+def test_shoal_fits_all_seven_fish_on_a_narrow_stage():
+    """On the 44x22 stage an 80x24 terminal leaves beside the cover, no fish leaves the canvas."""
+    score = _sectioned([("Hook1", 0, 60)], [])
+    scene = build_scene(_movement(7))
+    surface = Surface(44, 22, 2, 4)
+    scene.render(surface, _frame(40, t=20.0, score=score, section=score.section(20.0)))
+    # A body is the only pigment bright and tall enough to fill three rows of the shoal's band.
+    band = (surface.v > -0.1) & (surface.v < 0.7)
+    body = ((surface.rgb.max(axis=2) > 0.12) & band).sum(axis=0) >= 3
+    columns = np.flatnonzero(body)
+    runs = 1 + np.count_nonzero(np.diff(columns) > 1)
+    assert runs >= 6  # seven fish, two of which may touch
+    assert columns.max() < surface.w - 4
+
+
+def test_beat_slots_forget_the_previous_bar():
+    """Just after a bar line, last bar's last kick no longer fills a ring (Borrowed Light)."""
+    bar = 4 * 60 / 122
+    rows = [
+        dict(
+            part="drums",
+            kind="hit",
+            voice="kick",
+            time=3.75 * bar,
+            duration=0.1,
+            midi=36,
+            velocity=0.9,
+            pan=0,
+        )
+    ]
+    score = _sectioned([("A1", 0, 40)], rows)
+    empty = _sectioned([("A1", 0, 40)], [])
+    t = 4 * bar + 0.15  # past the 0.6 s crack window, inside the old slot fade
+    assert np.allclose(
+        _picture("borrowed-light", t, score), _picture("borrowed-light", t, empty), atol=1e-4
+    )

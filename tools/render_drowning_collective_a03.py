@@ -112,6 +112,7 @@ DYNAMICS = {"ppp": 0.55, "pp": 0.6, "p": 0.68, "mp": 0.76, "mf": 0.84, "f": 0.93
 SECTION_DB = {"ppp": -13.0, "pp": -10.0, "p": -6.5, "mp": -3.0, "mf": 0.0, "f": 2.0, "ff": 3.5}
 SECTION_EASE_S = 0.6
 # Group starts in eighths per meter (the docs' groupings), for metric accents.
+METRIC_SNAP_S = 0.02  # wider than any attack's timing looseness (at most 4 ms)
 METER_GROUPS = {
     "4/4": (0, 4),
     "7/8": (0, 2, 4),
@@ -2114,9 +2115,12 @@ def humanize(a: Arr) -> None:
                 else:
                     shape = arch * math.sin(math.pi * position) - 0.7 * position
                 onset = attack[0].time
-                index_bar = max(0, bisect.bisect_right(starts, onset) - 1)
+                # Look the bar up a little late, so an attack the timing looseness pulled a few
+                # milliseconds early still counts as its own bar's downbeat.
+                probe = onset + METRIC_SNAP_S
+                index_bar = max(0, bisect.bisect_right(starts, probe) - 1)
                 metric = 0.0
-                if bars and bars[index_bar].start <= onset < bars[index_bar].end:
+                if bars and bars[index_bar].start <= probe < bars[index_bar].end:
                     bar = bars[index_bar]
                     metric = _metric_db(bar, (onset - bar.start) / bar.unit) * meter_scale
                 highest = max(e.midi for e in attack)
