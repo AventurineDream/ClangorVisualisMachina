@@ -10,12 +10,13 @@ Active — album library plus the abstract visual player. Eleven albums are bund
 
 ```bash
 uv sync --group dev
+uv run watch music
 uv run aav tracks
 uv run aav play
 uv run aav demo
 ```
 
-`play` with no `--show` or `--scene` needs an interactive TTY. Enter plays a movement with a new numpy-painted, audio-reactive mosaic scene. Playback needs `mpv` (preferred; its media position is the clock) or `ffplay`. `ffmpeg` enables cached audio analysis; without it, audio still plays and the transport explicitly reports quiet visuals.
+The default command to launch the CLI is `watch music` (or `aav play`). With no `--show` or `--scene`, it opens the interactive TTY album library with the 2-color Trumpet Mushroom header icon. Enter plays a movement with a numpy-painted, audio-reactive mosaic scene. Playback needs `mpv` (preferred; its media position is the clock) or `ffplay`. `ffmpeg` enables cached audio analysis; without it, audio still plays and the transport explicitly reports quiet visuals.
 
 `aav demo` is the abstract visual player. `aav play --show /path/to/show.toml` and `aav play --scene garden` stay on that visual player too.
 
@@ -32,11 +33,19 @@ uv run aav demo
 
 ### Library controls
 
-- `j` / `k` or `↑` / `↓`: select a track. The list wraps.
+- `j` / `k` or `↑` / `↓`: scroll bands vertically on the left (or scroll tracks on the Album Page).
+- `h` / `l` or `←` / `→`: scroll the highlighted band's albums horizontally in the middle and right third.
+- `Tab`: toggle Album Details and full movement list.
+- `Enter`: play the highlighted movement in the terminal.
+- `a` / `r` (`A` / `R`): add (install) or remove (uninstall) the highlighted album from the library.
+- `i`: view the list of albums available for installation.
+- `b` / `v`: open the dedicated Band Page or Album Page.
+- `c` / `p`: create a playlist or add the current movement / view the Playlists page.
+- `/`: live search across bands, albums, descriptions, and tracks.
+- `1`–`5` or `*`: leave or cycle a 1–5 star rating (`★☆☆☆☆`–`★★★★★`) on the highlighted album.
+- `x`: shuffle all installed movements in the library.
 - `s`: toggle sorting by band or album; the highlighted movement stays selected.
-- At 72 columns by 16 rows or larger, the highlighted song's album cover and description appear beside the list.
-- `Enter`: play that movement in the terminal.
-- `?`: help. `Esc`: close help. `q`: leave the library.
+- `?`: help. `Esc`: close help or return to the main 3-column library view. `q`: leave the library.
 
 ### Album playback controls
 

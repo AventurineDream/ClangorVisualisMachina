@@ -1,10 +1,11 @@
 """Command-line interface for the album library, themes, visual play, and icon.
 
-`tracks` prints the public catalog without a TTY. Bare `play` opens the
-album library. `demo`, and `play` with `--show` or `--scene`, keep the
-abstract visual player. `icons` lists, picks, and installs the piano-camera
-app icon. The library never rewrites bundled album archives or Omarchy
-configuration.
+The default command to launch the CLI is ``watch music`` (or ``aav play``).
+`tracks` prints the public catalog without a TTY. Bare `play` or `watch music`
+opens the album library. `demo`, and `play` with `--show` or `--scene`, keep
+the abstract visual player. `icons` lists, picks, and installs the piano-camera
+app icon; `menubar` manages the 2-color trumpet mushroom menubar shortcut. The
+library never rewrites bundled album archives or Omarchy configuration.
 """
 
 from __future__ import annotations
@@ -39,6 +40,8 @@ from clangor_visualis_machina.palette import Palette, PaletteError, builtin_pale
 from clangor_visualis_machina.session import Session
 from clangor_visualis_machina.show import PROGRAMS, ShowError, demo_show, load_show
 from clangor_visualis_machina.transport import Playhead
+
+DEFAULT_COMMAND = "watch music"
 
 
 def color_mode(env: dict[str, str] | None = None, *, stdout_tty: bool | None = None) -> str:
@@ -87,13 +90,16 @@ def _resolve_theme(name: str) -> tuple[Palette, str, object | None, str]:
 def _make_parser() -> argparse.ArgumentParser:
     """Build the CLI parser with shared options and focused subcommands."""
     parser = argparse.ArgumentParser(
-        prog="aav",
+        prog="watch music",
         description=(
-            "ClangorVisualisMachina. Play a bundled album in the terminal "
+            "ClangorVisualisMachina (`watch music`). Play a bundled album in the terminal "
             "or play abstract visual programs."
         ),
         epilog=(
-            "Library: j/k select, s sort, enter plays in the terminal, ? help, "
+            "Default launch command: `watch music`. "
+            "Library: j/k bands, h/l albums, tab album details, enter play, "
+            "a/r install/uninstall, b band page, v album page, i available, "
+            "p/c playlists, / search, 1-5/* rate, x shuffle, s sort, ? help, "
             "q quit. Album: j/l seek, k/space pause, arrows movement, f full, "
             "m motion, g glyphs, q back. Visual: space play/pause, arrows seek, "
             "t themes, m motion, ? help, q quit. Icons: `aav icons` lists the piano-camera "
@@ -105,6 +111,8 @@ def _make_parser() -> argparse.ArgumentParser:
         "command",
         nargs="?",
         choices=(
+            "watch",
+            "music",
             "play",
             "demo",
             "tracks",
@@ -115,7 +123,7 @@ def _make_parser() -> argparse.ArgumentParser:
             "menubar",
         ),
         default="play",
-        help="play opens the album library unless --show or --scene is set",
+        help="watch music / play opens the album library unless --show or --scene is set",
     )
     parser.add_argument(
         "--theme",
@@ -257,10 +265,10 @@ def _preview(session: Session, args: argparse.Namespace, *, gallery: bool = Fals
 def _uses_album_library(args: argparse.Namespace) -> bool:
     """Return whether this invocation opens the album library.
 
-    Bare `play` is the library. `--show` and `--scene` stay on the visual
-    player so an existing show file keeps its contract.
+    `watch music` and bare `play` open the library. `--show` and `--scene`
+    stay on the visual player so an existing show file keeps its contract.
     """
-    return args.command == "play" and args.show is None and args.scene is None
+    return args.command in {"play", "watch", "music"} and args.show is None and args.scene is None
 
 
 def _sync_followed_icon() -> None:
@@ -452,8 +460,30 @@ def _icons_command(args: list[str]) -> int:
         return 2
 
 
+def _normalize_watch_music_args(args_list: list[str]) -> list[str]:
+    """Normalize leading `watch music` tokens into standard CLI arguments."""
+    if len(args_list) >= 2 and args_list[0] == "watch" and args_list[1] == "music":
+        return args_list[2:]
+    if args_list and args_list[0] in {"watch", "music"}:
+        return args_list[1:]
+    return args_list
+
+
+def watch_main(argv: list[str] | None = None) -> int:
+    """Entry point for the `watch` script (`watch music` launches the CLI).
+
+    Args:
+        argv: Optional argument sequence; defaults to ``sys.argv[1:]``.
+
+    Returns:
+        Zero for success, 2 for invalid input or unavailable interactive mode.
+    """
+    args_list = list(sys.argv[1:] if argv is None else argv)
+    return main(_normalize_watch_music_args(args_list))
+
+
 def main(argv: list[str] | None = None) -> int:
-    """Dispatch `aav` commands; return a process exit code.
+    """Dispatch `watch music` / `aav` commands; return a process exit code.
 
     Args:
         argv: Optional argument sequence; defaults to the process command line.
@@ -461,13 +491,14 @@ def main(argv: list[str] | None = None) -> int:
     Returns:
         Zero for success, 2 for invalid input or unavailable interactive mode.
     """
-    args_list = list(sys.argv[1:] if argv is None else argv)
+    raw_args = list(sys.argv[1:] if argv is None else argv)
+    args_list = _normalize_watch_music_args(raw_args)
     if args_list and args_list[0] == "icons":
         return _icons_command(args_list[1:])
     if args_list and args_list[0] == "menubar":
         return menubar_main(args_list[1:])
     parser = _make_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(args_list)
     try:
         if args.command == "tracks":
             return _tracks()

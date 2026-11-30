@@ -19,6 +19,8 @@ classifiers = [
 dependencies = ["numpy>=2.0", "Pillow>=11.0"]
 
 [project.scripts]
+watch = "clangor_visualis_machina.cli:watch_main"
+watch-music = "clangor_visualis_machina.cli:main"
 aav = "clangor_visualis_machina.cli:main"
 aav-menubar = "clangor_visualis_machina.menubar:main"
 
