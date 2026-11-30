@@ -31,6 +31,8 @@ from clangor_visualis_machina.icons import (
     variant_description,
     variant_names,
 )
+from clangor_visualis_machina.menubar import main as menubar_main
+from clangor_visualis_machina.menubar import menubar_desktop_path
 from clangor_visualis_machina.omarchy import load_omarchy
 from clangor_visualis_machina.paint import FrameRequest, compose, render_ansi, render_plain
 from clangor_visualis_machina.palette import Palette, PaletteError, builtin_palettes
@@ -102,7 +104,16 @@ def _make_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "command",
         nargs="?",
-        choices=("play", "demo", "tracks", "themes", "preview", "gallery", "icons"),
+        choices=(
+            "play",
+            "demo",
+            "tracks",
+            "themes",
+            "preview",
+            "gallery",
+            "icons",
+            "menubar",
+        ),
         default="play",
         help="play opens the album library unless --show or --scene is set",
     )
@@ -330,7 +341,7 @@ def _icons_list() -> int:
             marker += "  ← followed (live theme)"
         print(f" {index:>2}  {name:<14} {variant_description(name)}{marker}")
     if menubar_files():
-        print("Menu bar: menubar/MenuBarIconTemplate.png (template image; no color variants)")
+        print("Menu bar: menubar/MenuBarIconTemplate.png (2-color trumpet mushroom)")
     return 0
 
 
@@ -407,6 +418,11 @@ def _icons_show() -> int:
         print(f"Menu-bar template: installed ({', '.join(str(size) for size in sizes)} px)")
     else:
         print("Menu-bar template: none — run `aav icons install`")
+    menubar_launcher = menubar_desktop_path()
+    print(
+        f"Menubar shortcut: {menubar_launcher} "
+        f"({'present' if menubar_launcher.is_file() else 'missing'})"
+    )
     print(f"Launcher: {launcher} ({'present' if launcher.is_file() else 'missing'})")
     return 0
 
@@ -448,6 +464,8 @@ def main(argv: list[str] | None = None) -> int:
     args_list = list(sys.argv[1:] if argv is None else argv)
     if args_list and args_list[0] == "icons":
         return _icons_command(args_list[1:])
+    if args_list and args_list[0] == "menubar":
+        return menubar_main(args_list[1:])
     parser = _make_parser()
     args = parser.parse_args(argv)
     try:

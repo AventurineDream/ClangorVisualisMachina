@@ -92,11 +92,13 @@ uv run aav icons            # list the nine variants
 uv run aav icons pick red-orange   # save the choice and install it
 uv run aav icons install    # install the saved variant (or the default)
 uv run aav icons show       # saved variant and install state
+uv run aav menubar show     # show the 2-color trumpet mushroom menubar shortcut
+uv run aav menubar install  # install the menubar shortcut and trumpet mushroom icon
 ```
 
-On Linux, `install` writes `~/.local/share/applications/clangor-visualis-machina.desktop` (which launches `aav play` in a terminal) and the chosen variant's iconset PNGs into `~/.local/share/icons/hicolor/` (plus the menu-bar template as `clangor-visualis-machina-menubar` at 18/36/54), then refreshes the desktop and icon caches when their tools exist. Only files this app owns are written; no desktop or Omarchy configuration is edited. The choice is saved in `~/.config/clangor-visualis-machina/icons.toml`.
+On Linux, `install` writes `~/.local/share/applications/clangor-visualis-machina.desktop` (which launches `aav play` in a terminal), `~/.local/share/applications/clangor-visualis-machina-menubar.desktop` (the menubar shortcut), and the chosen variant's iconset PNGs into `~/.local/share/icons/hicolor/` (plus the 2-color trumpet mushroom menu-bar icon as `clangor-visualis-machina-menubar` at 18/36/54 and scalable SVG), then refreshes the desktop and icon caches when their tools exist. Only files this app owns are written; no desktop or Omarchy configuration is edited. The choice is saved in `~/.config/clangor-visualis-machina/icons.toml`.
 
-macOS has no app bundle in this repository, so `install` there reports the chosen variant's .icns path instead of installing; the picker still saves the choice. The menu-bar template has no color variants, and nothing in this repository uses the installed copy yet.
+macOS has no app bundle in this repository, so `install` there reports the chosen variant's .icns path instead of installing; the picker still saves the choice. The menu-bar icon is a 2-color trumpet mushroom (`#e8a838` golden cap/stem and `#3b2314` umber hollow/gills) packaged in `clangor_visualis_machina.menubar`.
 
 Color frames sample the field twice per cell. `aav gallery` prints one stage frame for each built-in theme.
 

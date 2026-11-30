@@ -20,12 +20,19 @@ dependencies = ["numpy>=2.0", "Pillow>=11.0"]
 
 [project.scripts]
 aav = "clangor_visualis_machina.cli:main"
+aav-menubar = "clangor_visualis_machina.menubar:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-clangor_visualis_machina = ["demo/*.toml", "albums/*.html.gz", "artwork/*.jpg"]
+clangor_visualis_machina = [
+    "demo/*.toml",
+    "albums/*.html.gz",
+    "artwork/*.jpg",
+    "menubar/*.png",
+    "menubar/*.svg",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8", "pyte>=0.8.2"]
