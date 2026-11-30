@@ -482,7 +482,7 @@ or that the music is good. Those are the honor system.
 
 ## 11. Sources
 
-Built from the vault's Terminally Agentic AV notes (Scratchpad, Next Slice draft, Bands and Albums index,
+Built from the vault's ClangorVisualisMachina notes (Scratchpad, Next Slice draft, Bands and Albums index,
 all treated as input), the Drive band folders (`00_About`, READMEs and the B-00 template), and the four A-02
 band cards. Changes from those sources:
 

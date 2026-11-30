@@ -124,7 +124,7 @@ To make an album, fill in the Commission block at the top of [prompts/swarm.md](
 
 ## Documentation
 
-See [docs/README.md](docs/README.md) for the documentation map and [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution policy. Project tracking: `10_Projects/Active/Terminally Agentic AV/Terminally Agentic AV.md` in the project's vault (the vault keeps the project's earlier name). Repository: <https://github.com/AventurineDream/ClangorVisualisMachina>.
+See [docs/README.md](docs/README.md) for the documentation map and [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution policy. Project tracking: `10_Projects/Active/ClangorVisualisMachina/ClangorVisualisMachina.md` in the project's vault. Repository: <https://github.com/AventurineDream/ClangorVisualisMachina>.
 
 ## License
 

@@ -4,7 +4,7 @@
 
 ## Purpose and sources of truth
 
-This repository contains the terminal album library and reusable visual player tooling. Project direction and scope are in `docs/plans/PROJECT-ROADMAP.md`; implementation contracts are in `docs/architecture.md`. Band, visual group, album and track docs follow `docs/spec/band-album-spec.md`. Contribution policy is in `CONTRIBUTING.md`. The project's vault note is `10_Projects/Active/Terminally Agentic AV/Terminally Agentic AV.md` (the vault keeps the project's earlier name).
+This repository contains the terminal album library and reusable visual player tooling. Project direction and scope are in `docs/plans/PROJECT-ROADMAP.md`; implementation contracts are in `docs/architecture.md`. Band, visual group, album and track docs follow `docs/spec/band-album-spec.md`. Contribution policy is in `CONTRIBUTING.md`. The project's vault note is `10_Projects/Active/ClangorVisualisMachina/ClangorVisualisMachina.md`.
 
 ## Setup
 
