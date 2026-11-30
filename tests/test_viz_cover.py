@@ -43,6 +43,10 @@ _DC3_SHA256 = "5d2749b9d470340679e066af7fb304fe18b139dffa6e1b0d408d7a316681912e"
 _NL3_ALBUM = "nurse-log-sunlight-in-the-rot.html.gz"
 _NL3_ASSET = "nurse-log-sunlight-in-the-rot.jpg"
 _NL3_SHA256 = "2b4aaf41045bb8028ed7b95d608ef7ea128af976ad844e8a1297b2988e056bd8"
+# Quiet Machinery A-03's agent-proposed cover (ADR 0002 amendment); Aven's merge approves it.
+_QM3_ALBUM = "quiet-machinery-rooms-that-keep-time.html.gz"
+_QM3_ASSET = "quiet-machinery-rooms-that-keep-time.jpg"
+_QM3_SHA256 = "b76a0d86d44a1fdf9d667efa35a42cdab8918c29e6da5813e86a86821cb870d7"
 # The four A-01 covers Aven selected on 2026-11-18 (ADR 0002 amendment):
 # album asset -> (cover asset, receipt SHA-256, receipt bytes).
 _A01_RECEIPTS = {
@@ -117,6 +121,7 @@ def test_catalog_cover_records_match_bundled_artwork() -> None:
         _CS3_ALBUM: (_CS3_ASSET, _CS3_SHA256),
         _DC3_ALBUM: (_DC3_ASSET, _DC3_SHA256),
         _NL3_ALBUM: (_NL3_ASSET, _NL3_SHA256),
+        _QM3_ALBUM: (_QM3_ASSET, _QM3_SHA256),
         **{album: (asset, sha256) for album, (asset, sha256, _) in _A01_RECEIPTS.items()},
     }
     names = sorted(
@@ -125,7 +130,16 @@ def test_catalog_cover_records_match_bundled_artwork() -> None:
         if not path.name.startswith(".") and path.name != "__pycache__"
     )
     assert names == sorted(
-        [_ASSET, _DC2_ASSET, _HAUNT_ASSET, _DUSK_ASSET, _CS3_ASSET, _DC3_ASSET, _NL3_ASSET]
+        [
+            _ASSET,
+            _DC2_ASSET,
+            _HAUNT_ASSET,
+            _DUSK_ASSET,
+            _CS3_ASSET,
+            _DC3_ASSET,
+            _NL3_ASSET,
+            _QM3_ASSET,
+        ]
         + [asset for asset, _, _ in _A01_RECEIPTS.values()]
     )
     dc2 = files("clangor_visualis_machina").joinpath("artwork", _DC2_ASSET).read_bytes()
@@ -144,6 +158,10 @@ def test_catalog_cover_records_match_bundled_artwork() -> None:
     dc3 = files("clangor_visualis_machina").joinpath("artwork", _DC3_ASSET).read_bytes()
     assert hashlib.sha256(dc3).hexdigest() == _DC3_SHA256
     assert load_cover(_DC3_ASSET, _DC3_SHA256).shape == (1024, 1024, 3)
+    qm3 = files("clangor_visualis_machina").joinpath("artwork", _QM3_ASSET).read_bytes()
+    assert len(qm3) == 68_119
+    assert hashlib.sha256(qm3).hexdigest() == _QM3_SHA256
+    assert load_cover(_QM3_ASSET, _QM3_SHA256).shape == (1024, 1024, 3)
 
 
 @pytest.mark.parametrize(("asset", "sha256", "size"), list(_A01_RECEIPTS.values()))

@@ -108,3 +108,16 @@ Aven's 2026-11-29 follow-up ("The visuals need another pass … The same goes fo
 
 All eight 192 kbps MP3s measure −16.0 LUFS integrated, with true peaks of −1.2 to −1.8 dBTP (FFmpeg EBU R128). Loudness range is now 9.8 to 12.2 LU on the six dance tracks and 15.2 LU on each of the two side closers, up from 6.3 to 11.9 LU. That range costs limiting: linear gain alone would leave each track 4.0 to 6.8 LU short, and the house look-ahead true-peak limiter acts on 0.9% to 2.2% of frames, at most 4.3 to 6.9 dB. Shoal in Sevens, Slack Water and Everybody Float needed the −2.0 dBTP raw limiter ceiling; the others met the target at −1.6. Both bundled assets are covered by the CC0 amendment above; player code remains MIT. No stems, scratch renders or rejected cover drafts are included.
 
+## Amendment 2026-11-29: local Quiet Machinery A-03
+
+Aven invited an attempt at Quiet Machinery, *Rooms That Keep Time* (A-03), on 2026-11-29, directed the render ("Render it"), and then authorized merging it if it passes checks, with her listening review to follow. This covers only the finished offline player archive and its proposed cover. The six tracks were composed one at a time by meta/muse-spark-1.3 (recorded in the album docs' `made_with`) under the same Round 3 commission as the other A-03 albums, and rendered procedurally by `tools/render_quiet_machinery_a03.py`; no live recordings or samples were used. The encoded music has not had a human listening review.
+
+The local package assets are:
+
+| Asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `albums/quiet-machinery-rooms-that-keep-time.html.gz` | 33,330,010 | `391a052c2023336b144ce807d0f5bbdc5341b2258740ec0664ea36940a490a68` |
+| Decompressed UTF-8 HTML | 54,985,058 | `78c734a06f5a50565323aa26de8bd3287274a63d931996c466bd4466254ed444` |
+| `artwork/quiet-machinery-rooms-that-keep-time.jpg` | 68,119 | `b76a0d86d44a1fdf9d667efa35a42cdab8918c29e6da5813e86a86821cb870d7` |
+
+The cover is a procedurally drawn 1024×1024 baseline RGB JPEG with no EXIF metadata, from cover direction A: a black room with a circular aperture half-open on the back wall, six navigation marks along the floor, and one copper line of light through the slit. The six card lengths total 28:03; five two-second gaps make the presentation 28:13. All six 192 kbps MP3s are mastered by the house pipeline to −16 LUFS integrated (≤ −1.2 dBTP true peak). Both bundled assets remain CC0; code remains MIT. No source archive, stems or rejected cover candidates are included.

@@ -142,6 +142,7 @@ at once.
 |---|---|---|---|---|---|
 | A-01 | The Atlas of Unlit Rooms | 2026 | 27:00 | 6 | not recorded |
 | A-02 | Instruments for Measuring Dusk | 2026 | 26:36 | 6 | anthropic/claude-opus-5-5 |
+| A-03 | Rooms That Keep Time | 2026 | 28:03 | 6 | meta/muse-spark-1.3 |
 
 ## Provenance
 
