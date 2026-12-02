@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 - Set the package metadata licence to MIT, matching `LICENSE`.
 - Rework Coupon Seance A-03 with six layered orbital architectures, engraved annular material, woven bow filaments and distinct section-aware depth. Humanize every note's velocity with deterministic instrument-specific touch, phrase swells, chord voicing and softer releases; add bowed/theremin sustain-pressure contours and remeasure the encoded masters. Earlier albums remain unchanged.
 
+- Deepen Drowning Collective A-03, *Buoyant*. Its eight scenes are redrawn as engraved, lit bodies with rims and floor shadows, the two piano hands as separate currents with a fading memory, the bass as a carved channel, and one ring per beat of each meter that fills as the drums land, so each track's groove can be read off the screen; each scene stays within about 23 ms a frame at 200×56. The audio is re-rendered with the same notes and a deterministic human touch: phrase arches, meter-aware accents, singing chord tops, swelling bass and audible section dynamics. Loudness range rises from 6.3–11.9 LU to 9.8–15.2 LU at the same −16 LUFS, with more limiting, recorded in ADR 0002.
+
 ### Removed
 
 - Remove `tty.parse_keys`, a test-only wrapper around `KeyDecoder`.

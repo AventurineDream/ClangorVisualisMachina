@@ -98,11 +98,26 @@ The local package assets are:
 
 | Asset | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `albums/drowning-collective-buoyant.html.gz` | 49,432,193 | `5d071d6eb20517910d14f17083a2931383f7742623b036d091d1f36fa6d76609` |
-| Decompressed UTF-8 HTML | 68,449,382 | `b58a8a893698e582a2ffa366405e367326a4c02e3a8a2be0fadcc89f36b12149` |
+| `albums/drowning-collective-buoyant.html.gz` | 49,514,643 | `7c73997bc1a80f1eb2ebbca541f5bb7598cf8b424d35b076fb5d4eaba849557d` |
+| Decompressed UTF-8 HTML | 68,466,801 | `70057da286f9e6cec1a4377013a0c8c1ed7d5eb073e4cda7bd52d2898fbc106b` |
 | `artwork/drowning-collective-buoyant.jpg` | 35,560 | `5d2749b9d470340679e066af7fb304fe18b139dffa6e1b0d408d7a316681912e` |
 
 The cover is a procedurally drawn 1024×1024 baseline RGB JPEG with no EXIF metadata, from cover direction A: rounded mineral-grey bodies lifting off a black sea floor toward a thin amber line. The album is an LP. Side A runs tracks 1–4 and side B tracks 5–8; each side opens with a one-second lead-in, and two-, two- and three-second gaps of faint room tone follow its first three tracks. The eight card lengths total 34:11, and the continuous presentation runs 34:27. Hole in the Reef's two silent bars are the only digital silence. Everybody Float's card runs 19.4 s past its 25-second Coda, as spec §9.5 allows: its held E over D and their natural decay fill that time.
 
-All eight 192 kbps MP3s measure −16.0 LUFS integrated, with true peaks of −1.3 to −1.6 dBTP (FFmpeg EBU R128). Every track needed the house look-ahead true-peak limiter: linear gain alone would have left it 3.3 to 4.8 LU short. The limiter acts on 0.6% to 1.7% of frames, at most 4.8 dB. Loudness range is 6.3 to 11.9 LU, and 18.6 LU on Everybody Float, whose Coda decays to near silence. The track docs' Mastery notes ask for about 10 to 12 LU; the denser 4/4 and 7/4 tracks came out narrower. Both bundled assets are covered by the CC0 amendment above; player code remains MIT. No stems, scratch renders or rejected cover drafts are included.
+Aven's 2026-11-29 follow-up ("The visuals need another pass … The same goes for the volume dynamics") re-rendered the audio; the table above records that render, and no note's pitch, time or length changed. Every performed note now gets a deterministic touch: a phrase arch, a slow wander, metric accents from each meter's grouping (2+2+3, 3+2, 2+2+2+3 and so on, with an attack a few milliseconds early still counted as its bar's downbeat), a singing top note in each chord, and building tom fills. Each section's dynamic marks set a level curve, eased over 0.6 s, so a `p` intro sits about 10 dB under an `ff` hook and a crescendo climbs bar by bar. Held bass notes swell and relax, and a gentle peak compressor holds the piano's loudest chords.
 
+All eight 192 kbps MP3s measure −16.0 LUFS integrated, with true peaks of −1.2 to −1.8 dBTP (FFmpeg EBU R128). Loudness range is now 9.8 to 12.2 LU on the six dance tracks and 15.2 LU on each of the two side closers, up from 6.3 to 11.9 LU. That range costs limiting: linear gain alone would leave each track 4.0 to 6.8 LU short, and the house look-ahead true-peak limiter acts on 0.9% to 2.2% of frames, at most 4.3 to 6.9 dB. Shoal in Sevens, Slack Water and Everybody Float needed the −2.0 dBTP raw limiter ceiling; the others met the target at −1.6. Both bundled assets are covered by the CC0 amendment above; player code remains MIT. No stems, scratch renders or rejected cover drafts are included.
+
+## Amendment 2026-11-29: local Quiet Machinery A-03
+
+Aven invited an attempt at Quiet Machinery, *Rooms That Keep Time* (A-03), on 2026-11-29, directed the render ("Render it"), and then authorized merging it if it passes checks, with her listening review to follow. This covers only the finished offline player archive and its proposed cover. The six tracks were composed one at a time by meta/muse-spark-1.3 (recorded in the album docs' `made_with`) under the same Round 3 commission as the other A-03 albums, and rendered procedurally by `tools/render_quiet_machinery_a03.py`; no live recordings or samples were used. The encoded music has not had a human listening review.
+
+The local package assets are:
+
+| Asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `albums/quiet-machinery-rooms-that-keep-time.html.gz` | 33,330,010 | `391a052c2023336b144ce807d0f5bbdc5341b2258740ec0664ea36940a490a68` |
+| Decompressed UTF-8 HTML | 54,985,058 | `78c734a06f5a50565323aa26de8bd3287274a63d931996c466bd4466254ed444` |
+| `artwork/quiet-machinery-rooms-that-keep-time.jpg` | 68,119 | `b76a0d86d44a1fdf9d667efa35a42cdab8918c29e6da5813e86a86821cb870d7` |
+
+The cover is a procedurally drawn 1024×1024 baseline RGB JPEG with no EXIF metadata, from cover direction A: a black room with a circular aperture half-open on the back wall, six navigation marks along the floor, and one copper line of light through the slit. The six card lengths total 28:03; five two-second gaps make the presentation 28:13. All six 192 kbps MP3s are mastered by the house pipeline to −16 LUFS integrated (≤ −1.2 dBTP true peak). Both bundled assets remain CC0; code remains MIT. No source archive, stems or rejected cover candidates are included.

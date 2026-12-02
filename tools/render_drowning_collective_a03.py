@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import bisect
 import dataclasses
 import gzip
 import hashlib
@@ -104,8 +105,22 @@ HALL = {
     7: (1.7, 1.0),
     8: (2.2, 1.1),
 }
-# Velocity scale per Form dynamic mark, interpolated from a section's first mark to its last.
-DYNAMICS = {"ppp": 0.28, "pp": 0.36, "p": 0.5, "mp": 0.64, "mf": 0.78, "f": 0.9, "ff": 1.0}
+# Form dynamics act twice. Velocity (touch, and so timbre) narrows to a soft-to-hard range;
+# SECTION_DB moves the level of the whole mix, interpolated in dB from a section's first mark to
+# its last and eased across section boundaries, so "p to f" is a real crescendo in loudness.
+DYNAMICS = {"ppp": 0.55, "pp": 0.6, "p": 0.68, "mp": 0.76, "mf": 0.84, "f": 0.93, "ff": 1.0}
+SECTION_DB = {"ppp": -13.0, "pp": -10.0, "p": -6.5, "mp": -3.0, "mf": 0.0, "f": 2.0, "ff": 3.5}
+SECTION_EASE_S = 0.6
+# Group starts in eighths per meter (the docs' groupings), for metric accents.
+METRIC_SNAP_S = 0.02  # wider than any attack's timing looseness (at most 4 ms)
+METER_GROUPS = {
+    "4/4": (0, 4),
+    "7/8": (0, 2, 4),
+    "5/4": (0, 6),
+    "9/8": (0, 2, 4, 6),
+    "12/8": (0, 3, 6, 9),
+    "7/4": (0, 8),
+}
 DYNAMIC_RE = re.compile(r"\b(ppp|pp|mp|mf|ff|p|f)\b")
 # General MIDI drum numbers in the archive; the app's score normalizer maps 36/37/38/42/46.
 GM = {
@@ -549,6 +564,7 @@ class Span:
     mode: str
     intensity: float
     dynamics: tuple[float, float]
+    marks: tuple[str, str] = ("mf", "mf")
 
 
 @dataclasses.dataclass
@@ -587,8 +603,8 @@ def build_timeline(doc: Doc) -> Timeline:
     spans: list[Span] = []
     clock = 0.0
     for row in doc.form:
-        marks = DYNAMIC_RE.findall(row.texture)
-        dyn = (DYNAMICS[marks[0]], DYNAMICS[marks[-1]]) if marks else (0.78, 0.78)
+        marks = DYNAMIC_RE.findall(row.texture) or ["mf"]
+        dyn = (DYNAMICS[marks[0]], DYNAMICS[marks[-1]])
         start = clock
         if row.bars is None:
             clock += row.seconds or 0.0
@@ -605,7 +621,17 @@ def build_timeline(doc: Doc) -> Timeline:
                 )
                 clock += eighths * doc.eighth_s
         intensity = (dyn[0] + dyn[1]) / 2
-        spans.append(Span(row.name, start, clock, _mode(row.name), round(intensity, 3), dyn))
+        spans.append(
+            Span(
+                row.name,
+                start,
+                clock,
+                _mode(row.name),
+                round(intensity, 3),
+                dyn,
+                (marks[0], marks[-1]),
+            )
+        )
     if not clock - 5 <= doc.card_s <= clock + 20:
         raise RenderError(f"track {doc.number}: card {doc.card_s}s does not fit form {clock:.2f}s")
     spans[-1] = dataclasses.replace(spans[-1], end=float(doc.card_s))
@@ -2016,10 +2042,103 @@ TRACK_BUILDERS = {
 }
 
 
+def _metric_db(bar: Bar, eighth: float) -> float:
+    """Return a metric accent in dB: the downbeat leans, group starts lift, offbeats recede."""
+    eighth = round(eighth * 2) / 2
+    if eighth == 0:
+        return 1.0
+    groups = METER_GROUPS.get(bar.meter, (0,))
+    if eighth in groups:
+        return 0.5
+    if eighth != int(eighth):
+        return -1.0
+    on_beat = eighth % 2 == 0 if bar.meter.endswith("/4") else False
+    return -0.1 if on_beat else -0.5
+
+
+def humanize(a: Arr) -> None:
+    """Shape note velocities in place; pitches, onsets, gates and rests never change.
+
+    Each part and voice (each kit piece for the drums) is its own deterministic stream. Notes
+    struck together form one attack, and attacks form phrases that restart at a rest longer
+    than most of a beat, at a section change, or after four bars. A phrase leans toward its
+    middle and lets its ending go; a touch that wanders slowly from attack to attack keeps
+    repeats from sounding identical; each meter's own groupings (2+2+3, 3+2, 4+3...) set the
+    metric accents; the top of a piano chord sings over its inner voices; tom fills build. Bass
+    notes that land harder bite harder, as Mica Low's tone roughens under pressure.
+    """
+    streams: dict[tuple[str, str], list[Ev]] = {}
+    for ev in a.events:
+        key = (ev.part, ev.kind if ev.part == "drums" else ev.voice)
+        streams.setdefault(key, []).append(ev)
+    beat = 2 * a.doc.eighth_s
+    bars = a.tl.bars
+    starts = [bar.start for bar in bars]
+    for (part, voice), events in sorted(streams.items()):
+        events.sort(key=lambda e: (e.time, e.midi))
+        rng = random.Random(f"{ALBUM_ID}:{a.doc.number}:{part}:{voice}:touch-v2")
+        attacks: list[list[Ev]] = []
+        for ev in events:
+            if attacks and ev.time - attacks[-1][0].time < 0.012:
+                attacks[-1].append(ev)
+            else:
+                attacks.append([ev])
+        phrases: list[list[list[Ev]]] = []
+        span = None
+        phrase_start = last_end = -math.inf
+        for attack in attacks:
+            onset = attack[0].time
+            here = next((s for s in a.tl.spans if s.start <= onset < s.end), None)
+            if (
+                not phrases
+                or here is not span
+                or onset - last_end > 0.8 * beat
+                or onset - phrase_start >= 16 * beat
+            ):
+                phrases.append([])
+                phrase_start = onset
+            phrases[-1].append(attack)
+            span = here
+            last_end = max(e.time + e.duration for e in attack)
+        drums = part == "drums"
+        touch = {"piano": 0.55, "bass": 0.6, "memory": 0.3}.get(part, 0.45)
+        arch = 0.7 if drums else 1.5
+        meter_scale = {"hat": 1.6, "ride": 1.4, "rim": 1.2}.get(voice, 1.2 if drums else 0.8)
+        for phrase in phrases:
+            bias = rng.uniform(-0.6, 0.6)
+            wander = rng.uniform(-touch, touch)
+            for index, attack in enumerate(phrase):
+                position = index / max(1, len(phrase) - 1)
+                wander = 0.45 * wander + 0.55 * rng.uniform(-touch, touch)
+                if voice.startswith("tom"):
+                    shape = 2.2 * position - 0.8  # a fill builds toward its last stroke
+                else:
+                    shape = arch * math.sin(math.pi * position) - 0.7 * position
+                onset = attack[0].time
+                # Look the bar up a little late, so an attack the timing looseness pulled a few
+                # milliseconds early still counts as its own bar's downbeat.
+                probe = onset + METRIC_SNAP_S
+                index_bar = max(0, bisect.bisect_right(starts, probe) - 1)
+                metric = 0.0
+                if bars and bars[index_bar].start <= probe < bars[index_bar].end:
+                    bar = bars[index_bar]
+                    metric = _metric_db(bar, (onset - bar.start) / bar.unit) * meter_scale
+                highest = max(e.midi for e in attack)
+                for ev in attack:
+                    voicing = 0.0
+                    if part == "piano" and len(attack) > 1:
+                        voicing = 0.6 if ev.midi == highest else -0.4
+                    db = bias + shape + wander + metric + voicing + rng.uniform(-0.2, 0.2)
+                    ev.velocity = min(0.99, max(0.002, ev.velocity * 10 ** (db / 20)))
+                    if part == "bass" and ev.bite_to is None:
+                        ev.bite = min(1.0, ev.bite + 0.05 * max(0.0, db))
+
+
 def build_events(doc: Doc, timeline: Timeline) -> list[Ev]:
     """Realize one track, add the piano-derived texture, and return events in time order."""
     arrangement = Arr(doc, timeline)
     TRACK_BUILDERS[doc.number](arrangement)
+    humanize(arrangement)
     arrangement.memory()
     for start, end in arrangement.muted:
         arrangement.events = [e for e in arrangement.events if not start <= e.time < end]
@@ -2061,7 +2180,8 @@ def _piano(midi: float, vel: float, dur: float, pedal: bool) -> np.ndarray:
 
     Partials are slightly inharmonic (stretched upward) and decay faster as they rise; the
     lowest three use two detuned strings so the tone beats gently. Softer notes are darker.
-    The damper falls at the gate unless the pedal holds the note.
+    Every string starts at its own seeded phase, as real strings do, so a chord's partials do
+    not line up into one sharp peak. The damper falls at the gate unless the pedal holds it.
     """
     key = ("piano", midi, round(vel, 2), round(dur, 2), pedal)
     if key in _CACHE:
@@ -2074,6 +2194,7 @@ def _piano(midi: float, vel: float, dur: float, pedal: bool) -> np.ndarray:
     stretch = 0.00018 * 2 ** ((midi - 60) / 16)
     t60 = float(np.clip(7.5 * 2 ** (-(midi - 36) / 20), 0.55, 9.0))
     brightness = 0.35 + 1.05 * vel
+    phases = np.random.default_rng(int(midi * 131)).uniform(0, 2 * np.pi, (20, 2))
     tone = np.zeros(n)
     for k in range(1, 20):
         fk = f0 * k * math.sqrt(1 + stretch * k * k)
@@ -2084,9 +2205,12 @@ def _piano(midi: float, vel: float, dur: float, pedal: bool) -> np.ndarray:
         envelope = 0.62 * np.exp(-t / (decay * 0.22)) + 0.38 * np.exp(-t / decay)
         if k <= 3 and midi > 40:
             detune = 1.0 + 0.00045
-            wave = 0.5 * (np.sin(2 * np.pi * fk * t) + np.sin(2 * np.pi * fk * detune * t + k))
+            wave = 0.5 * (
+                np.sin(2 * np.pi * fk * t + phases[k, 0])
+                + np.sin(2 * np.pi * fk * detune * t + phases[k, 1])
+            )
         else:
-            wave = np.sin(2 * np.pi * fk * t + 0.7 * k)
+            wave = np.sin(2 * np.pi * fk * t + phases[k, 0])
         tone += amplitude * envelope * wave
     thump_n = int(0.012 * SAMPLE_RATE)
     rng = np.random.default_rng(int(midi * 7))
@@ -2127,6 +2251,8 @@ def _bass(ev: Ev) -> np.ndarray:
     tone = fundamental + (0.05 + 0.32 * bite) * upper
     attack = np.clip(t / 0.006, 0, 1)
     body = 0.82 + 0.18 * np.exp(-t / 0.25)
+    if ev.duration > 1.2:  # a held note leans in and lets go: pressure, not a flat sustain
+        body = body * (1 + 0.16 * np.sin(np.pi * np.clip(t / ev.duration, 0, 1)))
     release = np.clip((ev.duration + 0.08 - t) / 0.08, 0, 1)
     return (tone * attack * body * release * 0.5 * ev.velocity).astype(np.float32)
 
@@ -2280,7 +2406,8 @@ def render_audio(doc: Doc, timeline: Timeline, events: list[Ev]) -> np.ndarray:
     lead = round(LEAD_S.get(doc.number, 0.0) * SAMPLE_RATE)
     music = round(timeline.card_s * SAMPLE_RATE)
     total = lead + music + round(TAIL_S.get(doc.number, 0.0) * SAMPLE_RATE)
-    buses = {name: np.zeros((total, 2), np.float32) for name in ("dry", "send", "kick", "bass")}
+    names = ("dry", "piano", "send", "kick", "bass")
+    buses = {name: np.zeros((total, 2), np.float32) for name in names}
     for ev in events:
         mono = _render(ev) * PART_GAIN["kick" if ev.kind == "kick" else ev.part]
         start = lead + round(ev.time * SAMPLE_RATE)
@@ -2289,20 +2416,26 @@ def render_audio(doc: Doc, timeline: Timeline, events: list[Ev]) -> np.ndarray:
             continue
         left, right = _pan(ev.pan)
         stereo = np.stack((mono[:count] * left, mono[:count] * right), axis=1)
-        bus = "kick" if ev.kind == "kick" else "bass" if ev.part == "bass" else "dry"
+        bus = {"bass": "bass", "piano": "piano"}.get(ev.part, "dry")
+        if ev.kind == "kick":
+            bus = "kick"
         buses[bus][start : start + count] += stereo
         send = _SEND.get(ev.part if ev.part in ("piano", "memory") else ev.kind, 0.0)
         if send:
             buses["send"][start : start + count] += stereo * send * ev.wet
+    gain = section_gain(timeline, total, lead)
+    for bus in buses.values():
+        bus *= gain[:, None]
     if doc.number == 1:
         _duck_bass(buses, events, timeline, lead)
     if doc.number in (2, 7):
         cut = 60.0 if doc.number == 2 else 80.0
         for channel in range(2):
             buses["kick"][:, channel] = _highpass(buses["kick"][:, channel], cut)
+    buses["piano"] *= _peak_compressor(buses["piano"])[:, None]
     seconds, scale = HALL[doc.number]
     wet = _convolve(buses["send"], _hall(seconds, 300 + doc.number)) * (0.42 * scale)
-    mix = buses["dry"] + buses["kick"] + buses["bass"] + wet
+    mix = buses["dry"] + buses["piano"] + buses["kick"] + buses["bass"] + wet
     rng = np.random.default_rng(900 + doc.number)
     room = _spectral(rng.standard_normal(total), 120, 4000, tilt=3.0).astype(np.float32)
     room *= ROOM_TONE / max(float(np.sqrt(np.mean(room**2))), 1e-9)
@@ -2317,6 +2450,52 @@ def render_audio(doc: Doc, timeline: Timeline, events: list[Ev]) -> np.ndarray:
         mix[a - edge : a] *= np.linspace(1, 0, edge, dtype=np.float32)[:, None]
         mix[a:b] = 0
     return mix
+
+
+def _peak_compressor(bus: np.ndarray) -> np.ndarray:
+    """Return a gentle 3:1 gain curve for the piano bus's loudest half-percent of peaks.
+
+    The envelope is a 10 ms sliding maximum smoothed over 60 ms, read ahead of the sound, so
+    the reduction is in place before an attack arrives and fades after it; nothing below the
+    bus's 99.5th-percentile envelope is touched. This keeps the master limiter's work small
+    without flattening the phrase and section dynamics.
+    """
+    level = np.abs(bus).max(axis=1).astype(np.float64)
+    width = int(0.01 * SAMPLE_RATE) | 1
+    envelope = -house._sliding_min(-level, width)
+    envelope = house._boxcar(envelope, int(0.06 * SAMPLE_RATE) | 1)
+    sounding = envelope[envelope > 1e-4]
+    if not len(sounding):
+        return np.ones(len(bus), np.float32)
+    threshold = float(np.quantile(sounding, 0.995))
+    over = np.maximum(envelope / threshold, 1.0)
+    return (over ** (1 / 3 - 1)).astype(np.float32)
+
+
+def section_gain(timeline: Timeline, total: int, lead: int) -> np.ndarray:
+    """Return the linear section-gain envelope for a mix of `total` samples.
+
+    Each section moves in dB from its first Form mark to its last (SECTION_DB); boundaries are
+    eased over SECTION_EASE_S so a new section arrives as a breath, not a step. The lead-in and
+    trailing gap take their neighbouring section's level.
+    """
+    rate = 100
+    frames = math.ceil(total / SAMPLE_RATE * rate) + 1
+    times = np.arange(frames) / rate - lead / SAMPLE_RATE
+    curve = np.zeros(frames)
+    for span in timeline.spans:
+        a, b = SECTION_DB[span.marks[0]], SECTION_DB[span.marks[1]]
+        inside = (times >= span.start) & (times < span.end)
+        frac = (times[inside] - span.start) / max(span.end - span.start, 1e-6)
+        curve[inside] = a + (b - a) * frac
+    first, last = timeline.spans[0], timeline.spans[-1]
+    curve[times < first.start] = SECTION_DB[first.marks[0]]
+    curve[times >= last.end] = SECTION_DB[last.marks[1]]
+    width = int(SECTION_EASE_S * rate) | 1
+    padded = np.pad(curve, width // 2, mode="edge")
+    curve = np.convolve(padded, np.ones(width) / width, mode="valid")
+    samples = np.arange(total) / SAMPLE_RATE * rate
+    return (10 ** (np.interp(samples, np.arange(frames), curve) / 20)).astype(np.float32)
 
 
 def _duck_bass(buses, events, timeline, lead) -> None:

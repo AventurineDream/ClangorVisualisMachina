@@ -116,6 +116,13 @@ _AUTHORIZED = (
         "nurse-log-sunlight-in-the-rot.html.gz",
         (0, 294, 600, 906, 1200, 1506),
     ),
+    (
+        "Quiet Machinery",
+        "Rooms That Keep Time",
+        1693,
+        "quiet-machinery-rooms-that-keep-time.html.gz",
+        (0, 286, 569, 851, 1130, 1410),
+    ),
 )
 
 
@@ -132,16 +139,16 @@ _MORE_ROOM_ASSET = "coupon-seance-more-room-to-move.html.gz"
 _MORE_ROOM_GZ_SHA256 = "58c99e52fc2d16779bd05401221082ad0c1f1598d3a207200a74feeef6194f96"
 _MORE_ROOM_HTML_SHA256 = "507f4f6599a00f254529897f88150d93e2472f946ad88438c06fab1c5a2205ac"
 _BUOYANT_ASSET = "drowning-collective-buoyant.html.gz"
-_BUOYANT_GZ_BYTES = 49_432_193
-_BUOYANT_GZ_SHA256 = "5d071d6eb20517910d14f17083a2931383f7742623b036d091d1f36fa6d76609"
-_BUOYANT_HTML_BYTES = 68_449_382
-_BUOYANT_HTML_SHA256 = "b58a8a893698e582a2ffa366405e367326a4c02e3a8a2be0fadcc89f36b12149"
+_BUOYANT_GZ_BYTES = 49_514_643
+_BUOYANT_GZ_SHA256 = "7c73997bc1a80f1eb2ebbca541f5bb7598cf8b424d35b076fb5d4eaba849557d"
+_BUOYANT_HTML_BYTES = 68_466_801
+_BUOYANT_HTML_SHA256 = "70057da286f9e6cec1a4377013a0c8c1ed7d5eb073e4cda7bd52d2898fbc106b"
 
 
 def test_public_catalog_is_the_authorized_albums() -> None:
     """Band is the album artist; the four A-01 albums and approved A-02/A-03 albums are listed."""
     validate_catalog()
-    assert len(ALBUMS) == 11
+    assert len(ALBUMS) == 12
     assert all(album.artist == album.band for album in ALBUMS)
     found = {
         (album.artist, album.title, album.duration_s, album.asset): tuple(
@@ -466,7 +473,7 @@ def test_sort_orders_artist_band_album_then_track_number_and_title() -> None:
         for entry in public
     ]
     assert keys == sorted(keys)
-    assert len(public) == 69
+    assert len(public) == 75
     titles = [entry.track.title for entry in public]
     assert titles.index("We Kept the Receipt") < titles.index("An Uneven Kindness")
     assert titles.index("The Water Learns Major") < titles.index("Under Six Feet of Moss")

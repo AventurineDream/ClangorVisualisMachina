@@ -363,6 +363,28 @@ ALBUMS: tuple[Album, ...] = (
             "2b4aaf41045bb8028ed7b95d608ef7ea128af976ad844e8a1297b2988e056bd8",
         ),
     ),
+    _album(
+        "Quiet Machinery",
+        "Rooms That Keep Time",
+        1693,
+        "quiet-machinery-rooms-that-keep-time.html.gz",
+        (
+            (0, "Aperture Practice"),
+            (286, "Low Reed Weather"),
+            (569, "Ring Duration"),
+            (851, "Floor Load"),
+            (1130, "High Window"),
+            (1410, "Third Shift Dance"),
+        ),
+        description=(
+            "Quiet Machinery teaches its three-note cell to dance in six keys and meters, "
+            "one altered interval per room, silence left where it falls."
+        ),
+        cover=CoverArt(
+            "quiet-machinery-rooms-that-keep-time.jpg",
+            "b76a0d86d44a1fdf9d667efa35a42cdab8918c29e6da5813e86a86821cb870d7",
+        ),
+    ),
 )
 
 
