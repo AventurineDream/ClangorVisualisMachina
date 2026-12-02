@@ -716,6 +716,13 @@ _SCENES = {
     "faults": _Faults,
     "warm-room": _WarmRoom,
     "transmission": _Mast,
+    # Quiet Machinery A-03 "Rooms That Keep Time" names the same six
+    # painters after its rooms; alias them so both albums launch.
+    "aperture-room": _Survey,
+    "crossing-sheets": _Sheets,
+    "bell-room": _Bell,
+    "salt-fault": _Faults,
+    "antenna": _Mast,
 }
 
 
