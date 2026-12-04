@@ -1,0 +1,14 @@
+group = "V-04"
+material = "mineral"
+rotation = 0.65
+period = 42
+density = 8
+symmetry = 6
+
+[palette]
+background = "#151521"
+midground = "#30304b"
+primary = "#7779c6"
+secondary = "#9d516e"
+accent = "#518489"
+highlight = "#d7c2ad"

@@ -158,3 +158,41 @@ def shade(color, lightness: float = 1.0, chroma: float = 1.0) -> np.ndarray:
     lab = to_oklab(_rgb(color))
     lab *= np.array([lightness, chroma, chroma], dtype=np.float32)
     return from_oklab(lab)
+
+
+def hue_rotate_oklch(color, radians, *, chroma=1.0, max_luminance_delta=0.025) -> np.ndarray:
+    """Rotate hue at fixed OKLab lightness, in gamut and near the input luminance.
+
+    Angles and chroma multipliers broadcast over the input colors. If a
+    requested hue crosses a gamut or luminance boundary, reduce the amount
+    of change in the OKLab chromatic plane until it is displayable.
+    """
+    rgb = _rgb(color)
+    angle = np.asarray(radians, dtype=np.float32)
+    gain = np.asarray(chroma, dtype=np.float32)
+    if (
+        not np.isfinite(rgb).all()
+        or np.any((rgb < 0) | (rgb > 1))
+        or not np.isfinite(angle).all()
+        or not np.isfinite(gain).all()
+        or np.any(gain < 0)
+        or not 0 <= max_luminance_delta <= 1
+    ):
+        raise ValueError("hue rotation needs finite in-gamut color, angles, and nonnegative chroma")
+    light, a, b = np.moveaxis(to_oklab(rgb), -1, 0)
+    co, si = np.cos(angle), np.sin(angle)
+    goal_a, goal_b = gain * (a * co - b * si), gain * (a * si + b * co)
+    light, a, b, goal_a, goal_b = np.broadcast_arrays(light, a, b, goal_a, goal_b)
+    luminance = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    original = rgb @ luminance
+    low = np.zeros_like(light)
+    high = np.ones_like(light)
+    for _ in range(13):
+        step = (low + high) * 0.5
+        lab = np.stack((light, a + step * (goal_a - a), b + step * (goal_b - b)), axis=-1)
+        candidate = from_oklab(lab)
+        valid = np.all((candidate >= -1e-6) & (candidate <= 1 + 1e-6), axis=-1)
+        valid &= np.abs(candidate @ luminance - original) <= max_luminance_delta + 1e-7
+        low, high = np.where(valid, step, low), np.where(valid, high, step)
+    lab = np.stack((light, a + low * (goal_a - a), b + low * (goal_b - b)), axis=-1)
+    return np.clip(from_oklab(lab), 0, 1)
