@@ -17,6 +17,7 @@ house_visual_group = "V-NN"  # optional: delete if the band has no house visual 
 label = "Label Name"  # optional
 house_engineer = "Engineer Name"  # optional: the label's mastering persona
 production_layers = []  # optional: non-member sounds such as "rain" or "room air"
+# rig = "rigs/B-NN-band-slug.toml"  # optional Studio rig; use the band document stem
 
 [[members]]
 name = "Member One"

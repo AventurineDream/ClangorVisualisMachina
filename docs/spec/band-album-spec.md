@@ -194,6 +194,7 @@ house_visual_group = "V-05"      # optional: an existing visual group
 label = "…"                      # optional: the label the band records for
 house_engineer = "…"             # optional: label mastering persona allowed to master this band
 production_layers = ["…"]        # optional: non-member sounds, e.g. "rain"
+# rig = "rigs/B-NN-band-slug.toml"  # optional Studio rig; use the band document stem
 
 [[members]]                      # one table per member, in display order
 name = "…"                       # required, unique in the band
@@ -207,6 +208,9 @@ composer_rotation = ["…"]        # composers, in rotation order
 recording_order = ["…"]          # each musician once
 refinement_order = ["…"]         # same musicians; usually the reverse
 ```
+
+A declared Studio rig must use the band card filename stem, live under
+`bands/rigs/`, and define the same band ID and musician roster.
 
 Sections, in order:
 
