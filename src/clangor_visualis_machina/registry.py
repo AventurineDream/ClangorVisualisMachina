@@ -963,7 +963,8 @@ def _check_album(doc: _Doc, ctx: _Context, album_dir: Path | None) -> set[Path]:
         elif len(blurb[0][1]) > BLURB_LIMIT:
             length = len(blurb[0][1])
             ctx.add(doc, blurb[0][0], f"the library blurb is {length} characters; max 160")
-    _check_self_review(ctx, doc, _ALBUM_REVIEW_ITEMS)
+    review_items = _ALBUM_REVIEW_ITEMS + (2 if album.get("spec") == 2 else 0)
+    _check_self_review(ctx, doc, review_items)
     _check_provenance(ctx, doc)
     if ctx.template or album_dir is None or not album:
         return listed
