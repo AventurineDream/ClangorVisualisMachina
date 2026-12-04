@@ -13,7 +13,7 @@ import numpy as np
 
 from ..viz.score import normalize_track
 from .instruments import RATE
-from .mix import master, mix
+from .mix import decoded_audio, master, mix
 from .rig import BandRig
 from .score import PerformanceScore
 
@@ -26,7 +26,7 @@ def score_payload(score: PerformanceScore) -> dict:
             "voice": note.voice or note.member,
             "kind": note.instrument,
             "time": note.onset,
-            "duration": note.duration,
+            "duration": note.gate,
             "midi": note.midi,
             "velocity": note.velocity,
             "pan": note.pan,
@@ -88,10 +88,13 @@ def render_album(album: Path, output: Path, rig: BandRig | None = None) -> list[
         for stem, score in scores:
             try:
                 audio, member_rms = mix(score)
-                gap = _audit_audio(audio, member_rms)
+                mp3, loudness, gain = master(audio)
+                # Use the net loudness gain for stem estimates and actual encoded samples
+                # for the gap check, which also accounts for the limiter and codec.
+                member_rms = {member: rms * gain for member, rms in member_rms.items()}
+                gap = _audit_audio(decoded_audio(mp3), member_rms)
                 if gap > 4.0:
                     raise ValueError(f"{gap:.1f} seconds of continuous silence")
-                mp3, loudness = master(audio)
             except ValueError as error:
                 raise ValueError(f"{stem}: {error}") from error
             (staging / f"{stem}.mp3").write_bytes(mp3)
