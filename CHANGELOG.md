@@ -22,6 +22,8 @@ All notable changes to this project are documented here.
 
 - Render declarative performance scores to deterministic MP3 and native visualizer score JSON with `cvm render`. The audio audit reports encoded loudness, true peak, loudness range, quiet gaps, and member audibility.
 
+- Add reusable visual group styles, perceptual hue rotation, fractal fields, and a preview audit for color, geometry, cross-track variety, and flash safety.
+
 - Bundle Drowning Collective A-03, *Buoyant*: eight procedurally rendered instrumental tracks on two LP sides (34:27 with each side's lead-in and gaps), eight new score-driven `undertow` scenes, and an agent-proposed hash-pinned cover drawn from cover direction A. `tools/render_drowning_collective_a03.py` realizes each track's Band decision from its doc and masters it with the house limiter and MP3 code. Aven's 2026-11-29 instruction authorizes this local player addition; merge remains publication and cover approval, and the audio has had no human listening review.
 - Add record scopes to the band and album spec: `EP` (2–5 tracks, 20:00–30:00), `LP` (2–10 tracks, 30:00–44:00) and `2LP` (4–20 tracks, 44:00–1:28:00). Their track cards carry a `side` (A to D), and the validator reports a track count, total or side order outside the scope and any side longer than 22:00, the record flip. `album` and `test` are unchanged. The templates, the swarm prompt and spec §7.1 say how.
 - Add the album docs for *Buoyant* (Drowning Collective A-03): an LP of eight instrumentals, 34:11, side A 17:26 and side B 16:45, made with the swarm prompt in Claude Code for the commission's direction (danceable, pop-leaning, still weird) and reviews (more harmonic variety and breathing room). The band and visual group discographies list it.

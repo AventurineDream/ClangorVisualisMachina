@@ -7,7 +7,8 @@ import pytest
 
 from clangor_visualis_machina.cli import main
 from clangor_visualis_machina.studio.instruments import synthesize
-from clangor_visualis_machina.studio.score import Note
+from clangor_visualis_machina.studio.render import _intro, score_payload
+from clangor_visualis_machina.studio.score import Note, PerformanceScore
 from clangor_visualis_machina.viz.score import Score
 
 
@@ -69,7 +70,7 @@ member = "Pax"
 instrument = "drums"
 time = 0.8
 duration = 0.4
-midi = 36
+midi = 35
 velocity = 0.05
 """,
         encoding="utf-8",
@@ -90,3 +91,16 @@ velocity = 0.05
     assert len(stage_score.sounding("Iris", 0.4)) == 1
     assert not len(stage_score.sounding("Iris", 2.0))
     assert stage_score.level("drums", 0.9, kind="kick", voice="Pax") > 0
+
+
+def test_intro_distinguishes_performed_articulation():
+    note = Note("Player", "violin", 0, 2)
+    legato = PerformanceScore("Long bow", 3, (note,))
+    staccato = replace(legato, notes=(replace(note, articulation="staccato"),))
+    assert _intro(legato) != _intro(staccato)
+
+
+def test_harmonic_sidecar_exports_the_performed_pitch():
+    note = Note("Player", "violin", 0, 0.5, midi=60, articulation="harmonic")
+    score = Score.from_payload(score_payload(PerformanceScore("Harmonic", 1, (note,))))
+    assert score.sounding("Player", 0.2)["midi"].tolist() == [72]

@@ -97,6 +97,15 @@ class Note:
                 continue
             if type(value) not in (int, float) or not low <= value <= high:
                 raise ValueError(f"note {name} must be in [{low}, {high}]")
+        if self.sounding_midi > 127:
+            raise ValueError("harmonic target exceeds the MIDI pitch range")
+
+    @property
+    def sounding_midi(self) -> float:
+        """Return the target pitch shared by the synthesizer and the score export."""
+        unpitched = {"drums", "percussion", "rain", "room-air"}
+        transposes = self.articulation == "harmonic" and self.instrument not in unpitched
+        return self.midi + 12 if transposes else self.midi
 
     @property
     def gate(self) -> float:
