@@ -53,7 +53,7 @@ def _percussion(note: Note, t: np.ndarray, noise: np.ndarray) -> np.ndarray:
 
 def synthesize(note: Note, rng: np.random.Generator, phrase_seconds: float) -> np.ndarray:
     """Generate a band-limited mono voice with a declicked release."""
-    gate = note.duration * {"staccato": 0.52, "tenuto": 1, "muted": 0.65}.get(note.articulation, 1)
+    gate = note.gate
     tail = 0.45 if note.pedal or note.instrument in {"vibraphone", "piano-memory"} else 0.08
     t = np.arange(round((gate + tail) * RATE)) / RATE
     progress = np.minimum(t / gate, 1)

@@ -99,7 +99,7 @@ def _measure(data: bytes, input_options: list[str]) -> Loudness:
     return Loudness(*(float(measured[key]) for key in ("input_i", "input_tp", "input_lra")))
 
 
-def master(audio: np.ndarray) -> tuple[bytes, Loudness]:
+def master(audio: np.ndarray) -> tuple[bytes, Loudness, float]:
     """Master linearly when possible and check the decoded MP3 against both limits."""
     raw = ["-f", "f32le", "-ar", str(RATE), "-ac", "2"]
     source = audio.astype("<f4").tobytes()
@@ -136,10 +136,19 @@ def master(audio: np.ndarray) -> tuple[bytes, Loudness]:
         ).stdout
         measured = _measure(payload, ["-f", "mp3"])
         if abs(measured.lufs - TARGET_LUFS) <= 0.15 and measured.true_peak <= PEAK_LIMIT:
-            return payload, measured
+            return payload, measured, 10 ** ((measured.lufs - initial.lufs) / 20)
         gain += TARGET_LUFS - measured.lufs
         if measured.true_peak > PEAK_LIMIT:
             ceiling -= max(0.1, measured.true_peak - PEAK_LIMIT + 0.08)
     raise ValueError(
         f"encoded track missed mastering targets ({measured.lufs} LUFS, {measured.true_peak} dBTP)"
     )
+
+
+def decoded_audio(payload: bytes) -> np.ndarray:
+    """Read the delivered encoder output for quiet-gap measurements."""
+    result = _ffmpeg(
+        ["-f", "mp3", "-i", "pipe:0", "-ar", str(RATE), "-ac", "2", "-f", "f32le", "pipe:1"],
+        payload,
+    )
+    return np.frombuffer(result.stdout, dtype="<f4").reshape(-1, 2)

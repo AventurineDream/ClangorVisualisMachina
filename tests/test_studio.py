@@ -52,6 +52,8 @@ instrument = "piano"
 voice = "right"
 time = 0.1
 duration = 3.5
+articulation = "staccato"
+velocity = 0.05
 midi = 64
 
 [[notes]]
@@ -60,6 +62,7 @@ instrument = "sub-bass"
 time = 0.2
 duration = 4.5
 midi = 42
+velocity = 0.05
 
 [[notes]]
 member = "Pax"
@@ -67,6 +70,7 @@ instrument = "drums"
 time = 0.8
 duration = 0.4
 midi = 36
+velocity = 0.05
 """,
         encoding="utf-8",
     )
@@ -84,4 +88,5 @@ midi = 36
 
     stage_score = Score.from_payload(json.loads((outputs[0] / "01.score.json").read_text()))
     assert len(stage_score.sounding("Iris", 0.4)) == 1
+    assert not len(stage_score.sounding("Iris", 2.0))
     assert stage_score.level("drums", 0.9, kind="kick", voice="Pax") > 0

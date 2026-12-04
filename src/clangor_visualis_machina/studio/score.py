@@ -94,6 +94,11 @@ class Note:
                 raise ValueError(f"note {name} must be in [{low}, {high}]")
 
     @property
+    def gate(self) -> float:
+        """Return the performed note length before its release tail."""
+        return self.duration * {"staccato": 0.52, "muted": 0.65}.get(self.articulation, 1.0)
+
+    @property
     def onset(self) -> float:
         """Return the performed onset, clamped to the beginning of the track."""
         return max(0, self.time + self.microtiming)
