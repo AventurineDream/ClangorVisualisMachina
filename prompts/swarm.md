@@ -33,6 +33,10 @@ DIRECTION:
 # Up to 220 characters. May stay empty; the band then chooses its own direction.
 REVIEWS:
 # Optional: one review per previous album, up to 220 characters each, as  A-01: text | A-02: text
+VISUAL DIRECTION:
+# Optional direction for the visual group, up to 220 characters.
+VISUAL REVIEWS:
+# Optional past visual works, as A-01: text | A-02: text; up to 220 characters each.
 SCOPE: album
 # album: 6 to 8 tracks, 25:00 to 30:00. EP: 2 to 5 tracks, 20:00 to 30:00. LP: 2 to 10 tracks,
 # 30:00 to 44:00. 2LP: 4 to 20 tracks, 44:00 to 1:28:00. EP, LP and 2LP are records: flip each side
@@ -215,7 +219,8 @@ as a brief, not as text to quote.
   `order`; `visual_round2_order` reverses it.
 - `made_with` lists every model in any track's credits.
 - `[commission]`: `direction` is DIRECTION exactly (`""` when empty); `reviews` has one
-  `{ album = "A-NN", text = "…" }` per review, or is `[]`.
+  `{ album = "A-NN", text = "…" }` per review, or is `[]`. VISUAL DIRECTION and VISUAL REVIEWS
+  map to `visual_direction` and `visual_reviews` in the same shape.
 - `tracks` lists the track paths in order, and the `## Tracklist` table copies number, title, length,
   key, meter, tempo and composers from each track card exactly.
 

@@ -67,6 +67,9 @@ Coupon Seance open an all-night laundromat on the Moon's far side: a 7/8 bass dr
 
 ## Self-review
 
+- [x] The public provenance records the one-shot interaction.
+- [x] The release is a single-track pressing; its opening states the band’s pocket.
+
 - [x] The direction and reviews are the only human input, and the concept answers them.
 - [x] Every track doc passes its own self-review.
 - [x] The tracklist matches the track cards.
