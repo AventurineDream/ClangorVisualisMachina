@@ -20,6 +20,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Show the refined trumpet mushroom in Linux desktop trays using the StatusNotifier companion. The packaged shortcut installs independently of application icon variants.
+
 - Overhaul the interactive CLI album library (`library.py`, `cli.py`, `tty.py`): add `watch music` as the default CLI launch command, incorporate the 2-color Trumpet Mushroom icon into the library header, scroll bands vertically in the left third and the highlighted band's albums horizontally across the middle and right two-thirds, toggle album details with `Tab`, play with `Enter`, add dedicated Band (`B`) and Album (`V`) pages, and add library management (`A`/`R` install/uninstall albums, `I` view albums available for installation, `C`/`P` create/manage playlists, `/` search, `1`–`5`/`*` star ratings, and `X` shuffle all).
 - Package the menubar shortcut (`clangor_visualis_machina.menubar`, `aav menubar`, `aav-menubar`, and `clangor-visualis-machina-menubar.desktop`) and replace the menubar icon (`MenuBarIconTemplate.svg` and 18/36/54 px PNGs) with a simple 2-color trumpet mushroom (`#e8a838` golden cap/stem and `#3b2314` umber funnel hollow/gills).
 

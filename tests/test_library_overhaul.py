@@ -83,7 +83,7 @@ def test_library_incorporates_two_color_trumpet_mushroom_icon() -> None:
         color_mode="none",
     )
     mono_plain = render_plain(mono_rows)
-    assert "/\\_/\\" in mono_plain
+    assert "/\\___/\\" in mono_plain
 
 
 def test_vertical_band_and_horizontal_album_navigation_and_tab_details() -> None:
