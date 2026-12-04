@@ -59,7 +59,8 @@ def _intro(score: PerformanceScore) -> tuple:
                 note.instrument,
                 round(note.onset - first, 2),
                 round(note.midi, 1),
-                round(note.duration, 2),
+                round(note.gate, 2),
+                note.articulation,
             )
             for note in score.notes
             if note.onset < first + 4

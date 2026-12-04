@@ -7,7 +7,8 @@ import pytest
 
 from clangor_visualis_machina.cli import main
 from clangor_visualis_machina.studio.instruments import synthesize
-from clangor_visualis_machina.studio.score import Note
+from clangor_visualis_machina.studio.render import _intro
+from clangor_visualis_machina.studio.score import Note, PerformanceScore
 from clangor_visualis_machina.viz.score import Score
 
 
@@ -90,3 +91,10 @@ velocity = 0.05
     assert len(stage_score.sounding("Iris", 0.4)) == 1
     assert not len(stage_score.sounding("Iris", 2.0))
     assert stage_score.level("drums", 0.9, kind="kick", voice="Pax") > 0
+
+
+def test_intro_distinguishes_performed_articulation():
+    note = Note("Player", "violin", 0, 2)
+    legato = PerformanceScore("Long bow", 3, (note,))
+    staccato = replace(legato, notes=(replace(note, articulation="staccato"),))
+    assert _intro(legato) != _intro(staccato)
