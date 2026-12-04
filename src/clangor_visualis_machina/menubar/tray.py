@@ -140,6 +140,52 @@ async def _watcher_property(bus: MessageBus, name: str):
     return value.value
 
 
+async def _run_watcher(bus: MessageBus, stopped: asyncio.Event) -> None:
+    """Register again whenever the bar's watcher obtains a new bus owner."""
+    name, path = "org.freedesktop.DBus", "/org/freedesktop/DBus"
+    introspection = await bus.introspect(name, path)
+    controller = bus.get_proxy_object(name, path, introspection).get_interface(name)
+    changed = asyncio.Event()
+
+    def owner_changed(service, previous, current):
+        if service == _WATCHER and current:
+            changed.set()
+
+    controller.on_name_owner_changed(owner_changed)
+    changed.set()
+
+    async def wake_on_stop():
+        await stopped.wait()
+        changed.set()
+
+    stopping = asyncio.create_task(wake_on_stop())
+    try:
+        while not stopped.is_set():
+            await changed.wait()
+            changed.clear()
+            if stopped.is_set() or not await controller.call_name_has_owner(_WATCHER):
+                continue
+            try:
+                await _call(
+                    bus,
+                    Message(
+                        destination=_WATCHER,
+                        path=_WATCHER_PATH,
+                        interface=_WATCHER,
+                        member="RegisterStatusNotifierItem",
+                        signature="s",
+                        body=[_NAME],
+                    ),
+                )
+            except TrayError:
+                # A bar may vanish between the owner lookup and registration.
+                if await controller.call_name_has_owner(_WATCHER):
+                    raise
+    finally:
+        stopping.cancel()
+        controller.off_name_owner_changed(owner_changed)
+
+
 async def run() -> None:
     """Register on the session bus and stay live until stopped."""
     if not os.environ.get("DBUS_SESSION_BUS_ADDRESS"):
@@ -151,18 +197,7 @@ async def run() -> None:
             raise TrayError("the CVM tray companion is already running")
         stopped = asyncio.Event()
         bus.export(_ITEM_PATH, Item(stopped))
-        await _call(
-            bus,
-            Message(
-                destination=_WATCHER,
-                path=_WATCHER_PATH,
-                interface=_WATCHER,
-                member="RegisterStatusNotifierItem",
-                signature="s",
-                body=[_NAME],
-            ),
-        )
-        await stopped.wait()
+        await _run_watcher(bus, stopped)
         await bus.release_name(_NAME)
     finally:
         bus.disconnect()

@@ -69,6 +69,13 @@ def test_status_notifier_registers_pixels_and_quits():
             for w, h, data in await item.get_icon_pixmap():
                 assert len(data) == w * h * 4 and w in (18, 36, 54)
                 assert any(data[::4])
+            await bus.release_name(tray._WATCHER)
+            bus.unexport(tray._WATCHER_PATH)
+            replacement = Watcher()
+            bus.export(tray._WATCHER_PATH, replacement)
+            await bus.request_name(tray._WATCHER)
+            await asyncio.wait_for(replacement.registered.wait(), 2)
+            assert "active StatusNotifier host" in await tray.status()
             await item.call_secondary_activate(0, 0)
             await asyncio.wait_for(task, 2)
             bus.disconnect()
