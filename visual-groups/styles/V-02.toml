@@ -1,0 +1,14 @@
+group = "V-02"
+material = "current"
+rotation = 0.45
+period = 36
+density = 7
+symmetry = 5
+
+[palette]
+background = "#061b24"
+midground = "#153c53"
+primary = "#3d9e9b"
+secondary = "#5173bd"
+accent = "#a87596"
+highlight = "#9ddfc5"
