@@ -121,6 +121,14 @@ On Linux, `install` writes `~/.local/share/applications/clangor-visualis-machina
 
 macOS has no app bundle in this repository, so `install` there reports the chosen variant's .icns path instead of installing; the picker still saves the choice. The menu-bar icon is a 2-color trumpet mushroom (`#e8a838` golden cap/stem and `#3b2314` umber hollow/gills) packaged in `clangor_visualis_machina.menubar`.
 
+Run `cvm menubar tray` in a Linux desktop session to show the trumpet mushroom
+in a StatusNotifier tray. After `cvm menubar install`, the **ClangorVisualisMachina
+Menubar** desktop entry starts the same companion. Waybar needs its existing
+`tray` module enabled. The app installs its own icon and desktop entry and
+leaves Waybar and Omarchy settings to the user. Run `cvm menubar status` to
+check registration and host availability. Click the icon to open CVM, or use
+the tray host's secondary activation to stop it.
+
 Color frames sample the field twice per cell. `cvm gallery` prints one stage frame for each built-in theme.
 
 A show TOML file requires `title`, positive `duration` in seconds, and a non-empty list of `programs` (`garden`, `aperture`, `scan`, `tide`). Optional `detail` and integer `tempo` fields are shown in the player.

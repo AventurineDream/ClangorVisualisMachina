@@ -12,6 +12,7 @@ On Linux, installing the app icon or menubar shortcut writes the hicolor
 from __future__ import annotations
 
 import argparse
+import asyncio
 import os
 import subprocess
 import sys
@@ -35,9 +36,9 @@ MENUBAR_SIZES: tuple[int, ...] = (18, 36, 54)
 # Compact 3-row terminal art of the 2-color trumpet mushroom:
 # `C` = primary cap/stem color, `G` = secondary hollow/gill color, ` ` = background.
 _TERMINAL_MUSHROOM_MASK: tuple[str, ...] = (
-    " ▄█▀█▄ ",
-    "  ▀▓▀  ",
-    "   █   ",
+    "▄█▀▀▀█▄",
+    " ▀▓█▓▀ ",
+    "  ▄█▄  ",
 )
 
 
@@ -87,7 +88,7 @@ def _quote(value: str) -> str:
     return f'"{value}"' if " " in value else value
 
 
-def menubar_desktop_entry(executable: Path, *, command: str = "play") -> str:
+def menubar_desktop_entry(executable: Path, *, command: str = "menubar tray") -> str:
     """Build the freedesktop ``.desktop`` contents for the menubar shortcut.
 
     Args:
@@ -107,7 +108,7 @@ def menubar_desktop_entry(executable: Path, *, command: str = "play") -> str:
         "Comment=Menubar shortcut for the terminal album library and visual player\n"
         f"Exec={exec_line}\n"
         f"TryExec={quoted}\n"
-        "Terminal=true\n"
+        "Terminal=false\n"
         f"Icon={MENUBAR_ICON_NAME}\n"
         "Categories=AudioVideo;Player;\n"
     )
@@ -137,8 +138,8 @@ def trumpet_mushroom_cells(
     bg = background if background is not None else (palette.background if palette else "")
     if color_mode == "none":
         mono_lines = (
-            " /\\_/\\ ",
-            "  \\|/  ",
+            "/\\___/\\",
+            " \\ | / ",
             "   |   ",
         )
         return [[Cell(ch, "", "") for ch in row] for row in mono_lines]
@@ -177,24 +178,31 @@ def install_menubar_shortcut(
         executable: Optional CLI executable override.
         platform: Optional platform override (defaults to ``sys.platform``).
         refresh: Refresh desktop and icon caches when their tools exist.
-        root: Optional icon root override.
+        root: Legacy installer argument; the shortcut uses its packaged assets.
 
     Returns:
         Path to the written ``clangor-visualis-machina-menubar.desktop`` file.
     """
-    from clangor_visualis_machina.icons import install
+    from clangor_visualis_machina.icons import IconError, _cvm_executable, _refresh_caches
 
-    result = install(
-        env=env,
-        data_home=data_home,
-        executable=executable,
-        platform=platform,
-        refresh=refresh,
-        root=root,
-    )
-    if result.menubar_desktop_path is not None:
-        return result.menubar_desktop_path
-    return menubar_desktop_path(env=env, data_home=data_home)
+    if not (sys.platform if platform is None else platform).startswith("linux"):
+        raise IconError("the menubar shortcut installs on Linux")
+    launcher = _cvm_executable(executable=executable)
+    home = data_home if data_home is not None else _data_home(env)
+    icons = home / "icons" / "hicolor"
+    for size, suffix in zip(MENUBAR_SIZES, ("", "@2x", "@3x"), strict=True):
+        target = icons / f"{size}x{size}" / "apps" / f"{MENUBAR_ICON_NAME}.png"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(menubar_asset_bytes(f"MenuBarIconTemplate{suffix}.png"))
+    svg = icons / "scalable" / "apps" / f"{MENUBAR_ICON_NAME}.svg"
+    svg.parent.mkdir(parents=True, exist_ok=True)
+    svg.write_bytes(menubar_asset_bytes("MenuBarIconTemplate.svg"))
+    shortcut = menubar_desktop_path(data_home=home)
+    shortcut.parent.mkdir(parents=True, exist_ok=True)
+    shortcut.write_text(menubar_desktop_entry(launcher), encoding="utf-8")
+    if refresh:
+        _refresh_caches(shortcut.parent, icons)
+    return shortcut
 
 
 def launch_menubar_shortcut(
@@ -227,6 +235,8 @@ def _parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="action")
     subparsers.add_parser("show", help="show the menubar shortcut and trumpet mushroom icon state")
     subparsers.add_parser("install", help="install the menubar shortcut and trumpet mushroom icon")
+    subparsers.add_parser("tray", help="register a live StatusNotifier tray icon")
+    subparsers.add_parser("status", help="verify registration with the desktop tray host")
     subparsers.add_parser("launch", help="launch the player from the menubar shortcut")
     return parser
 
@@ -242,8 +252,16 @@ def main(argv: list[str] | None = None) -> int:
     """
     from clangor_visualis_machina.icons import IconError, installed_menubar
 
+    from .tray import TrayError, run, status
+
     parsed = _parser().parse_args(argv)
     try:
+        if parsed.action == "tray":
+            asyncio.run(run())
+            return 0
+        if parsed.action == "status":
+            print(asyncio.run(status()))
+            return 0
         if parsed.action == "install":
             shortcut = install_menubar_shortcut()
             sizes = installed_menubar()
@@ -268,7 +286,9 @@ def main(argv: list[str] | None = None) -> int:
         status = "present" if shortcut.is_file() else "missing"
         print(f"Menubar shortcut: {shortcut} ({status})")
         return 0
-    except (IconError, OSError) as error:
+    except KeyboardInterrupt:
+        return 130
+    except (IconError, OSError, TrayError) as error:
         print(f"cvm: {error}", file=sys.stderr)
         return 2
 
