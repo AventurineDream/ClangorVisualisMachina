@@ -162,6 +162,7 @@ _KEY_ACTIONS = {
     "g": "first",
     "end": "last",
     "G": "last",
+    "N": "commission",
     "enter": "open",
     "s": "sort",
     "S": "sort",
@@ -203,6 +204,8 @@ def apply_library_key(state: LibraryState, key: str, *, count: int) -> str:
         return "stay"
     if action == "esc":
         return "stay"
+    if action == "commission":
+        return action
     if action == "sort":
         state.sort_mode = "album" if state.sort_mode == "band" else "band"
         return "sort"
@@ -426,7 +429,7 @@ def _track_row(
 
 def _hint_text(width: int) -> str:
     """Choose a key legend that fits without clipping the quit key."""
-    wide = "j/k select    s sort band/album    enter play    ? help    q quit"
+    wide = "j/k select   s sort   enter play   N commission   ? help   q quit"
     mid = "j/k select  s sort  enter play  ? help  q quit"
     short = "j/k s enter ? q"
     if width >= len(wide):
@@ -782,6 +785,16 @@ def run_library(
             keys = decoder.feed(os.read(source.fileno(), 64)) if readable else decoder.flush()
             for key in keys:
                 action = apply_library_key(state, key, count=len(catalog))
+                if action == "commission":
+                    from clangor_visualis_machina.commission import main as commission
+
+                    term.leave()
+                    try:
+                        commission([])
+                    finally:
+                        term.enter()
+                    dirty = True
+                    last_size = (-1, -1)
                 if action == "sort":
                     catalog, state.selected = _resort_preserving_selection(
                         catalog, state.selected, state.sort_mode

@@ -102,7 +102,17 @@ def _make_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "command",
         nargs="?",
-        choices=("play", "demo", "tracks", "themes", "preview", "gallery", "icons", "render"),
+        choices=(
+            "play",
+            "demo",
+            "tracks",
+            "themes",
+            "preview",
+            "gallery",
+            "icons",
+            "render",
+            "commission",
+        ),
         default="play",
         help="play opens the album library unless --show or --scene is set",
     )
@@ -446,6 +456,10 @@ def main(argv: list[str] | None = None) -> int:
         Zero for success, 2 for invalid input or unavailable interactive mode.
     """
     args_list = list(sys.argv[1:] if argv is None else argv)
+    if args_list and args_list[0] == "commission":
+        from clangor_visualis_machina.commission import main as commission
+
+        return commission(args_list[1:])
     if args_list and args_list[0] == "render":
         from clangor_visualis_machina.studio.render import command
 

@@ -1,0 +1,63 @@
+name: Label album provenance
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+  issues: write
+  contents: read
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check submitted album cards as data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import re
+          import subprocess
+          import tomllib
+          from urllib.parse import quote
+
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+          pr = event["pull_request"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          number = pr["number"]
+          head = pr["head"]
+
+          def api(path, *args):
+              return subprocess.check_output(["gh", "api", path, *args])
+
+          pages = json.loads(api(f"repos/{repo}/pulls/{number}/files", "--paginate", "--slurp"))
+          for change in (item for page in pages for item in page):
+              path = change["filename"]
+              if change["status"] == "removed" or not re.fullmatch(r"albums/[^/]+/[^/]+/album\.md", path):
+                  continue
+              content = json.loads(api(
+                  f"repos/{head['repo']['full_name']}/contents/{quote(path)}?ref={head['sha']}"
+              ))
+              if content.get("encoding") != "base64":
+                  continue
+              text = base64.b64decode(content["content"]).decode()
+              match = re.search(r"^\x60\x60\x60toml\n(.*?)^\x60\x60\x60$", text, re.M | re.S)
+              try:
+                  provenance = tomllib.loads(match[1]).get("provenance", {}) if match else {}
+              except tomllib.TOMLDecodeError:
+                  continue
+              if provenance.get("custom_steering") is True:
+                  subprocess.run(
+                      ["gh", "label", "create", "custom-steered", "--repo", repo,
+                       "--color", "D4C5F9", "--description", "User guided with custom feedback"],
+                      check=False,
+                  )
+                  api(f"repos/{repo}/issues/{number}/labels", "--method", "POST",
+                      "-f", "labels[]=custom-steered")
+                  break
+          PY

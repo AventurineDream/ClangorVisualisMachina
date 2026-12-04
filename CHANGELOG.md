@@ -18,6 +18,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Generate fill-in-ready Spec v2 prompts with the Commission wizard and submit album source through the community media contribution path.
+
 - Preview Studio renders in the terminal and audit their scenes before packaging. The stock commission prompt now guides the author through rendering, review, and transparent revision choices.
 
 - Add opt-in album spec v2 with named scene palettes, visual commissions, public provenance, and scene complexity and variety checks.

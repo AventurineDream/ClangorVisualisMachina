@@ -1,0 +1,23 @@
+name: Album submission
+
+on:
+  pull_request:
+    paths: ['albums/**', 'bands/**', 'visual-groups/**']
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - run: uv run python -m clangor_visualis_machina.registry
+      - name: Check deterministic audio and run the visual audit
+        env:
+          BASE_REV: ${{ github.event.pull_request.base.sha }}
+        run: uv run python tools/check_album_submission.py "$BASE_REV"
