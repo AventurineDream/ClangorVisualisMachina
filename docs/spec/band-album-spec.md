@@ -22,6 +22,34 @@ To make a band, visual group or album in another agent harness, use the one-shot
 The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. "Characters" means Unicode characters,
 spaces included.
 
+
+## Spec v2
+
+New records declare `spec = 2` in `[album]`. Existing cards without a version
+retain spec v1. The musical commission uses `direction` and `reviews`. Use
+`visual_direction` and optional `visual_reviews` for the visual group. Each
+direction and review is limited to 220 characters. Reviews refer to previous
+work. An empty direction leaves creative decisions to the commissioned group.
+
+Use the public `[provenance]` table to record `interaction` as `one-shot`,
+`guided-choices`, or `custom-steered`. Always include `guided_revisions` (a list
+of selected polish choices), `custom_steering` (a boolean), and `steering_summary`
+(a plain-language description of at most 220 characters for custom steering,
+empty otherwise). Keep the existing Markdown provenance section for attribution.
+
+Each scene states six `role=#rrggbb` palette entries named `background`,
+`midground`, `primary`, `secondary`, `accent`, and `highlight`. A seventh
+`reactive` role is optional. State three or more distinct depth layers in
+`Layers` and at least four distinct moving groups in `Groups` with one group
+per musician. Write each group as `Musician / group name`. Specify the primary
+`Axis` as horizontal, vertical, diagonal, radial, orbital, or depth. Albums
+with multiple tracks use at least two axes.
+
+A band may include `## Musical DNA` after `## Sound` with its pocket, voicings,
+phrase habits, and characteristic meters. In the album self-review, check
+that track introductions differ within the first four bars and that meter
+or subdivision and harmonic movement vary across the record.
+
 ## 1. Process rules
 
 These rules are the album process. The validator checks what can be checked (§10); the rest is an honor
@@ -384,7 +412,7 @@ A take subsection holds exactly this:
 
 `### Group decision` does the same for visual members (`- June Orbit: Round 2, Take 3`). `### Scene` is
 bullets `**Scene:**` (a slug, unique on the album), `**Label:**` (upper case, e.g. `ARRIVAL / RINGS OPEN`),
-`**Palette:**` (three `#rrggbb` colors), `**Picture:**` and `**Motion:**` (full, reduced and still), plus a
+`**Palette:**` (six named color roles in v2, three `#rrggbb` colors in v1), `**Picture:**` and `**Motion:**` (full, reduced and still), plus a
 table `Source | Visual behavior` mapping parts or sections to what they move.
 
 ## 9. Notation

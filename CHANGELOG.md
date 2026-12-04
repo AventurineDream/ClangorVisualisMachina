@@ -18,6 +18,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Add opt-in album spec v2 with named scene palettes, visual commissions, public provenance, and scene complexity and variety checks.
+
 - Add locked Studio instrument rigs for the four active bands, including member dynamics, rhythmic pocket, room identity, and production layers.
 
 - Render declarative performance scores to deterministic MP3 and native visualizer score JSON with `cvm render`. The audio audit reports encoded loudness, true peak, loudness range, quiet gaps, and member audibility.
