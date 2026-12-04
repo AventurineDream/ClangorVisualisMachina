@@ -69,7 +69,7 @@ member = "Pax"
 instrument = "drums"
 time = 0.8
 duration = 0.4
-midi = 36
+midi = 35
 velocity = 0.05
 """,
         encoding="utf-8",
