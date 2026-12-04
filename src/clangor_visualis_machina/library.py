@@ -1,6 +1,6 @@
 """Interactive terminal album library, library management, pages, and playback dispatch.
 
-`cli.py` calls `run_library` for `watch music` and bare `aav play`. The frame
+`cli.py` calls `run_library` for bare `cvm` and `cvm play`. The frame
 is a fixed character grid painted with the active palette and topped with the
 2-color Trumpet Mushroom icon (`#e8a838` golden cap/stem and `#3b2314` deep
 umber hollow/gills). `NO_COLOR` uses the no-color renderer, and a `>` mark
@@ -1045,7 +1045,7 @@ def _header_rows(
         inst_count = sum(1 for a in all_albums if a.asset in state.installed_assets)
         avail_count = len(all_albums) - inst_count
         sub_bits = [
-            "cmd: watch music",
+            "cmd: cvm",
             f"installed: {inst_count}/{len(all_albums)}",
             f"available: {avail_count}",
         ]

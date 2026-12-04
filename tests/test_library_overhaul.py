@@ -1,9 +1,9 @@
-"""Tests for the watch music CLI command, 3-column library overhaul, pages, and management."""
+"""Tests for the cvm CLI command, 3-column library overhaul, pages, and management."""
 
 from __future__ import annotations
 
 from clangor_visualis_machina.catalog import catalog_entries
-from clangor_visualis_machina.cli import DEFAULT_COMMAND, main, watch_main
+from clangor_visualis_machina.cli import DEFAULT_COMMAND, main
 from clangor_visualis_machina.library import (
     LibraryState,
     add_to_playlist,
@@ -29,9 +29,9 @@ from clangor_visualis_machina.palette import builtin_palettes
 from clangor_visualis_machina.tty import KeyDecoder
 
 
-def test_watch_music_is_default_cli_launch_command(monkeypatch) -> None:
-    """`watch music` launches the interactive CLI album library by default."""
-    assert DEFAULT_COMMAND == "watch music"
+def test_cvm_is_default_cli_launch_command(monkeypatch) -> None:
+    """`cvm` launches the interactive CLI album library by default."""
+    assert DEFAULT_COMMAND == "cvm"
     calls: list[tuple[str, str]] = []
 
     def fake_library(palette, color_mode, **kwargs) -> int:
@@ -39,17 +39,13 @@ def test_watch_music_is_default_cli_launch_command(monkeypatch) -> None:
         return 0
 
     monkeypatch.setattr("clangor_visualis_machina.library.run_library", fake_library)
-    assert watch_main(["music", "--theme", "void"]) == 0
-    assert watch_main(["--theme", "phosphor", "--motion", "reduced"]) == 0
+    assert main(["--theme", "void"]) == 0
+    assert main(["--theme", "phosphor", "--motion", "reduced"]) == 0
     assert main(["watch", "music", "--theme", "tungsten"]) == 0
-    assert main(["watch", "--theme", "glacier"]) == 0
-    assert main(["music", "--theme", "marigold"]) == 0
     assert calls == [
         ("void", "full"),
         ("phosphor", "reduced"),
         ("tungsten", "full"),
-        ("glacier", "full"),
-        ("marigold", "full"),
     ]
 
 

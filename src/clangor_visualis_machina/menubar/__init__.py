@@ -211,17 +211,17 @@ def launch_menubar_shortcut(
     Returns:
         Process exit code (0 on success).
     """
-    from clangor_visualis_machina.icons import _aav_executable
+    from clangor_visualis_machina.icons import _cvm_executable
 
-    launcher = _aav_executable(executable=executable)
+    launcher = _cvm_executable(executable=executable)
     completed = runner([str(launcher), "play"], check=False)
     return int(getattr(completed, "returncode", 0))
 
 
 def _parser() -> argparse.ArgumentParser:
-    """Build the ``aav menubar`` command-line parser."""
+    """Build the ``cvm menubar`` command-line parser."""
     parser = argparse.ArgumentParser(
-        prog="aav menubar",
+        prog="cvm menubar",
         description="Manage or launch the 2-color trumpet mushroom menubar shortcut.",
     )
     subparsers = parser.add_subparsers(dest="action")
@@ -232,7 +232,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Dispatch ``aav menubar`` commands.
+    """Dispatch ``cvm menubar`` commands.
 
     Args:
         argv: Arguments after ``menubar`` (or full argv for ``aav-menubar``).
@@ -264,12 +264,12 @@ def main(argv: list[str] | None = None) -> int:
         if sizes:
             print(f"Menu-bar template: installed ({', '.join(str(size) for size in sizes)} px)")
         else:
-            print("Menu-bar template: none — run `aav menubar install`")
+            print("Menu-bar template: none — run `cvm menubar install`")
         status = "present" if shortcut.is_file() else "missing"
         print(f"Menubar shortcut: {shortcut} ({status})")
         return 0
     except (IconError, OSError) as error:
-        print(f"aav: {error}", file=sys.stderr)
+        print(f"cvm: {error}", file=sys.stderr)
         return 2
 
 
