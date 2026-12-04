@@ -2,6 +2,7 @@
 
 ```toml
 [album]
+spec = 2
 id = "A-03"
 band = "B-01"
 visual_group = "V-01"
@@ -25,6 +26,14 @@ tracks = ["tracks/01-rinse-hiccup-repeat.md"]
 [commission]
 direction = "An all-night laundromat on the far side of the Moon: the machines keep time and the lost socks keep the memories. Start funny, end tender."
 reviews = []
+visual_direction = "Let the washer doors and pale change-machine lights describe the track's mechanical jokes."
+visual_reviews = []
+
+[provenance]
+interaction = "one-shot"
+guided_revisions = []
+custom_steering = false
+steering_summary = ""
 ```
 
 ## Concept

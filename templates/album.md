@@ -1,4 +1,4 @@
-<!-- Album template, spec v1 (docs/spec/band-album-spec.md §1.4–§1.9, §7). Save as
+<!-- Album template, spec v2 (docs/spec/band-album-spec.md §1.4–§1.9, §7). Save as
 albums/B-NN-<band-slug>/A-NN-<slug>/album.md, next to a tracks/ folder of track docs. Write it last,
 after every track's band decision, mastery and visuals: the title comes after the music. Check it
 with `uv run python -m clangor_visualis_machina.registry`. -->
@@ -7,6 +7,7 @@ with `uv run python -m clangor_visualis_machina.registry`. -->
 
 ```toml
 [album]
+spec = 2
 id = "A-NN"
 band = "B-NN"
 visual_group = "V-NN"
@@ -30,6 +31,14 @@ tracks = ["tracks/01-track-title.md"]
 [commission]
 direction = "Up to 220 characters from the person commissioning the album; empty if none."
 reviews = [{ album = "A-NN", text = "Optional: up to 220 characters per previous album." }]
+visual_direction = ""
+visual_reviews = []
+
+[provenance]
+interaction = "one-shot"
+guided_revisions = []
+custom_steering = false
+steering_summary = ""
 ```
 
 ## Concept
@@ -69,7 +78,10 @@ One line of at most 160 characters, as the player's library shows it.
 
 <!-- Check an item only when it is true. Fix the doc first; never check a box to pass. -->
 
-- [ ] The direction and reviews are the only human input, and the concept answers them.
+- [ ] The music and visuals answer their respective commissions.
+- [ ] The provenance records all guided and custom steering.
+- [ ] Intros sound distinct in the first four bars. The record varies meter or subdivision,
+  harmonic motion, and primary scene motion axis across movements.
 - [ ] Every track doc passes its own self-review.
 - [ ] The tracklist matches the track cards.
 - [ ] Track and album titles were chosen after the music.

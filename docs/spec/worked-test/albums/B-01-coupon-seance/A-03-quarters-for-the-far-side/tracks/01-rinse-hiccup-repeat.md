@@ -257,7 +257,10 @@ June's slowing ring gives the scene its arrival and its stop, and it leaves the 
 
 - **Scene:** porthole-orbit
 - **Label:** PORTHOLE / ORBIT
-- **Palette:** #0a0f1e, #3d5a80, #e9c46a
+- **Palette:** background=#100e19, midground=#253655, primary=#d5ab6c, secondary=#889bc6, accent=#68bdb9, highlight=#f5dfbe
+- **Layers:** dust, washer doors, moving coins
+- **Groups:** Sid Spindle / coin flashes, Dale Rebate / drum rotations, Vera Rosin / sock ribbons, Sid Spindle / timer bars
+- **Axis:** orbital
 - **Picture:** A single wide ring sits left of center, a machine porthole read as an orbit. Its rim is drawn in heavy blue, with a gold point on it and fine pale traces along its inside from earlier phrases. When the music is quiet, the ring rests level with the point at the top, and the traces hold where they were drawn.
 - **Motion:** Full: the ring turns one notch per bar, tilts into an ellipse through each Ebmaj7 bar and levels on Dm9, and thickens with low bass notes. Traces fade over four bars. Reduced: the ring turns one notch every two bars, the tilt is half as deep, and traces fade over eight bars. Still: the frame for the current score position is held, with ring angle, points and traces fixed and no fades. Without color, rim, point and traces read by line weight alone.
 

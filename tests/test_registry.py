@@ -110,6 +110,33 @@ def test_filled_in_templates_pass_in_full(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
+    ("kind", "before", "after", "expected"),
+    [
+        ("album", 'visual_direction = ""', 'visual_direction = "' + "x" * 221 + '"', "max 220"),
+        (
+            "album",
+            "custom_steering = false",
+            "custom_steering = true",
+            "agree with the interaction",
+        ),
+        ("track", "highlight=#f4e0aa", "primary=#f4e0aa", "palette roles must be unique"),
+        (
+            "track",
+            "grain, figures, foreground light",
+            "grain, figures",
+            "three distinct depth layers",
+        ),
+        ("track", "Member Two / rings", "Unknown / rings", "one per musician"),
+    ],
+)
+def test_spec_v2_rejects_invalid_commission_or_scene(tmp_path, kind, before, after, expected):
+    files = write_fixture(tmp_path)
+    assert any(
+        expected in problem for problem in problems_after(tmp_path, files[kind], before, after)
+    )
+
+
+@pytest.mark.parametrize(
     ("kind", "old", "new", "expected"),
     [
         pytest.param(
