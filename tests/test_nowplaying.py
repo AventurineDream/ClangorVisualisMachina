@@ -17,6 +17,8 @@ from clangor_visualis_machina.colorutil import contrast_ratio
 from clangor_visualis_machina.nowplaying import (
     Layout,
     album_accent,
+    canvas_prefix,
+    playback_layout,
     splash,
     status_parts,
     title_card,
@@ -176,3 +178,26 @@ def test_title_card_darkens_the_picture_under_its_text_and_then_expires() -> Non
     assert title_card(_cells(20, 60), plan, 20, age_s=5.0, fade=True, **kwargs) == b""
     assert title_card(_cells(6, 60), plan, 6, age_s=1.0, fade=True, **kwargs) == b""
     assert title_card(None, plan, 20, age_s=1.0, fade=True, **kwargs) == b""
+
+
+@pytest.mark.parametrize(("color", "corner"), [("none", "+"), ("truecolor", "╭"), ("256", "╭")])
+def test_playback_frames_keep_a_blank_row_above_transport(color, corner):
+    width, height = 120, 36
+    plan, rows = playback_layout(width, height, 2, 1, fullscreen=False)
+    frame = canvas_prefix(
+        plan,
+        np.ones((16, 16, 3), dtype=np.float32) * 0.1,
+        rows,
+        "half",
+        color,
+        title="Record",
+        artist="Band",
+        palette=_PALETTE,
+        accent=_PALETTE.accent,
+    )
+    screen = _replay(frame, width, height)
+    assert screen.display[0][0] == corner
+    assert screen.display[0][plan.stage_left - 1] == corner
+    assert not screen.display[height - 3].strip()
+    full, rows = playback_layout(width, height, 2, 1, fullscreen=True)
+    assert (full.stage_left, full.stage_top, full.stage_cols, rows) == (0, 1, width, height)

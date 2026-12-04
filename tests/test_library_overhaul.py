@@ -266,3 +266,12 @@ def test_create_playlist_search_star_rating_and_shuffle_all() -> None:
     assert len(state.shuffled_queue) == len(entries)
     assert apply_library_key(state, "x", count=len(entries), entries=entries) == "stay"
     assert "Shuffled" in state.note
+
+
+def test_library_frames_bands_and_shelf_at_full_grid_width():
+    entries = catalog_entries()
+    palette = builtin_palettes()[0]
+    for color, corner in (("none", "+"), ("256", "╭"), ("truecolor", "╭")):
+        rows = compose_library(entries, 0, 120, 36, palette, color_mode=color)
+        assert len(rows) == 36 and all(len(row) == 120 for row in rows)
+        assert any(sum(cell.char == corner for cell in row) >= 2 for row in rows)

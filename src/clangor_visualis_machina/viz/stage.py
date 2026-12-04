@@ -47,6 +47,7 @@ class Stage:
         tier: Key from glyphs.TIERS.
         color_mode: truecolor, 256, or none.
         cell_aspect: Cell height divided by width in physical pixels.
+        top: One-based terminal row of the canvas top edge.
         left: Zero-based terminal column of the canvas left edge. A cover panel may
             share the rows to its left; the stage never writes into those columns.
 
@@ -69,10 +70,13 @@ class Stage:
         color_mode: str,
         cell_aspect: float = 2.0,
         left: int = 0,
+        top: int = 1,
     ):
         if left < 0:
             raise ValueError("left offset must be nonnegative")
-        self.left = left
+        if top < 1:
+            raise ValueError("top row must be positive")
+        self.left, self.top = left, top
         self.tier = tier
         self.color_mode = color_mode
         self.cell_aspect = cell_aspect
@@ -126,12 +130,15 @@ class Stage:
         self.cells = None
         self._redraw = False
 
-    def resize(self, cols: int, rows: int, *, left: int | None = None) -> None:
+    def resize(
+        self, cols: int, rows: int, *, left: int | None = None, top: int | None = None
+    ) -> None:
         """Change canvas dimensions and redraw the captured instant on the next frame.
 
         Args:
             cols: Positive width in character cells.
             rows: Positive height in character cells.
+            top: One-based row offset; None keeps the current offset.
             left: Zero-based column offset of the canvas; None keeps the current offset.
 
         Raises:
@@ -141,6 +148,10 @@ class Stage:
             if left < 0:
                 raise ValueError("left offset must be nonnegative")
             self.left = left
+        if top is not None:
+            if top < 1:
+                raise ValueError("top row must be positive")
+            self.top = top
         self.surface = self._surface(cols, rows)
         if self.scene is not None:
             self.scene.resize(self.surface)
@@ -260,7 +271,7 @@ class Stage:
         rendered = perf_counter()
         self.cells = fit(self.surface.rgb, self.tier, mono=self.color_mode == "none")
         fitted = perf_counter()
-        result = self.encoder.encode(self.cells, left=self.left)
+        result = self.encoder.encode(self.cells, top=self.top, left=self.left)
         encoded = perf_counter()
         self.timings = (rendered - start, fitted - rendered, encoded - fitted)
         return result
