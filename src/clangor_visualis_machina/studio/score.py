@@ -121,11 +121,14 @@ class PerformanceScore:
     room_seconds: float = 0.7
     seed: int = 0
     room_seed: int | None = None
+    scene: str = ""
 
     def __post_init__(self) -> None:
         """Validate track metadata and note bounds."""
         if not isinstance(self.title, str) or not self.title.strip():
             raise ValueError("score title must be a nonempty string")
+        if not isinstance(self.scene, str):
+            raise ValueError("scene must be a string")
         for name, low, high in (
             ("duration", 0.25, 3600),
             ("tempo", 20, 400),

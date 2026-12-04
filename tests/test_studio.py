@@ -8,6 +8,7 @@ import pytest
 from clangor_visualis_machina.cli import main
 from clangor_visualis_machina.studio.instruments import synthesize
 from clangor_visualis_machina.studio.score import Note
+from clangor_visualis_machina.viz.preview import main as preview
 from clangor_visualis_machina.viz.score import Score
 
 
@@ -90,3 +91,33 @@ velocity = 0.05
     assert len(stage_score.sounding("Iris", 0.4)) == 1
     assert not len(stage_score.sounding("Iris", 2.0))
     assert stage_score.level("drums", 0.9, kind="kick", voice="Pax") > 0
+    image = tmp_path / "preview.png"
+    assert (
+        preview(
+            [
+                "generic",
+                "1",
+                "--rendered",
+                str(outputs[0]),
+                "--size",
+                "30x10",
+                "--out",
+                str(image),
+            ]
+        )
+        == 0
+    )
+    assert image.read_bytes().startswith(b"\x89PNG")
+
+
+def test_round_three_snippets_fit_the_commission_limits():
+    from pathlib import Path
+
+    source = Path(__file__).resolve().parents[1] / "prompts" / "round-3-review-snippets.md"
+    reviews = [
+        line.split("|")[2].strip()
+        for line in source.read_text().splitlines()
+        if line.startswith(("| B-0", "| V-0"))
+    ]
+    assert len(reviews) == 8
+    assert all(review.startswith("A-03: ") and len(review[6:]) <= 220 for review in reviews)

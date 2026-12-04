@@ -18,6 +18,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Preview Studio renders in the terminal and audit their scenes before packaging. The stock commission prompt now guides the author through rendering, review, and transparent revision choices.
+
 - Add opt-in album spec v2 with named scene palettes, visual commissions, public provenance, and scene complexity and variety checks.
 
 - Add locked Studio instrument rigs for the four active bands, including member dynamics, rhythmic pocket, room identity, and production layers.
