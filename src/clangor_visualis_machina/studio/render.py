@@ -26,7 +26,7 @@ def score_payload(score: PerformanceScore) -> dict:
             "kind": note.instrument,
             "time": note.onset,
             "duration": note.gate,
-            "midi": note.midi,
+            "midi": note.sounding_midi,
             "velocity": note.velocity,
             "pan": note.pan,
         }
@@ -58,7 +58,7 @@ def _intro(score: PerformanceScore) -> tuple:
             (
                 note.instrument,
                 round(note.onset - first, 2),
-                round(note.midi, 1),
+                round(note.sounding_midi, 1),
                 round(note.gate, 2),
                 note.articulation,
             )
