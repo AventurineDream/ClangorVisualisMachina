@@ -965,7 +965,7 @@ def play_native(
     captured_clock: tuple[float, float] | None = None
     factory = player_factory or _player_for
     player: Any = None
-    mouse = source_stream.isatty() and hasattr(target, "isatty") and target.isatty()
+    mouse = os.isatty(fd) and hasattr(target, "isatty") and target.isatty()
     mouse = mouse and os.environ.get("TERM") != "dumb"
     decoder = KeyDecoder(mouse=mouse)
     hover_until = 0.0
@@ -1200,6 +1200,25 @@ def play_native(
                 timeout = min(timeout, remaining)
             readable, _, _ = select.select([fd], [], [], timeout)
             keys = decoder.feed(os.read(fd, 64)) if readable else decoder.flush()
+            # All-motion reporting can send several events before a frame is due.
+            # Coalesce passive events while retaining immediate key and click actions.
+            while (
+                mouse
+                and readable
+                and all(isinstance(event, MouseEvent) and not event.primary_click for event in keys)
+            ):
+                now = time.monotonic()
+                if full_screen and any(event.row >= max(1, height - 2) for event in keys):
+                    hover_until = now + 3
+                remaining_frame = started + period - now
+                if remaining_frame <= 0:
+                    keys = []
+                    break
+                remaining_escape = decoder.hold_remaining(now=now)
+                if remaining_escape is not None:
+                    remaining_frame = min(remaining_frame, remaining_escape)
+                readable, _, _ = select.select([fd], [], [], remaining_frame)
+                keys = decoder.feed(os.read(fd, 64)) if readable else decoder.flush()
             step = 0
             for key in keys:
                 seek_to = None
