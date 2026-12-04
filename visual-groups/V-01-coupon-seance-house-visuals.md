@@ -57,8 +57,7 @@ started.
 ## Visual language
 
 - **Motifs:** Orbital rings, bowed ribbons, crooked grids, memory lines, gravity and return.
-- **Palette:** Deep-space blacks and blues, a warm sun-core gold and receipt-paper white, with cool
-  fading light for violin and theremin traces.
+- **Palette:** Space-black background, deep violet midground, dusty rose primary, orbital indigo secondary, mint accent, and warm gold highlight.
 - **Motion:** Rings follow sections and the bass register, keys sit on the orbit as points, and
   bowed or theremin lines leave fading traces; audio moves geometry, never flashes light.
 - **Avoid:** Beat-synchronized flashing, literal store imagery on every album, and marks that no
