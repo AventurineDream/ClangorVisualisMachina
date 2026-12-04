@@ -1,0 +1,14 @@
+group = "V-03"
+material = "grain"
+rotation = 0.38
+period = 27
+density = 9
+symmetry = 4
+
+[palette]
+background = "#101916"
+midground = "#263933"
+primary = "#668945"
+secondary = "#a66e51"
+accent = "#5b7f99"
+highlight = "#dbc181"

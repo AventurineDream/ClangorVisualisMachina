@@ -149,6 +149,8 @@ def _parser() -> argparse.ArgumentParser:
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--live", action="store_true", help="wall-clock TTY preview without audio")
     modes.add_argument("--bench", action="store_true", help="time 120 sequential frames")
+    modes.add_argument("--audit", action="store_true", help="scan visual variety and flash safety")
+    parser.add_argument("--style", type=Path, help="preview with a visual group style TOML")
     modes.add_argument("--safety", action="store_true", help="scan the entire movement at 30 fps")
     parser.add_argument("--from", dest="start", type=float, default=0.0, metavar="S")
     return parser
@@ -162,7 +164,13 @@ def _stage(source: _Source, args: argparse.Namespace) -> Stage:
     tier = budget_tier(tier, cols, rows)
     aspect = cell_aspect(sys.stdout.fileno()) if sys.stdout.isatty() else 2.0
     stage = Stage(cols, rows, tier=tier, color_mode=args.color, cell_aspect=aspect)
-    stage.open(source.movement, source.features, source.score)
+    style = getattr(args, "style", None)
+    scene = None
+    if style:
+        from .styles import Style, StyleScene
+
+        scene = StyleScene(source.movement, Style.load(style))
+    stage.open(source.movement, source.features, source.score, scene=scene)
     return stage
 
 
@@ -288,6 +296,39 @@ def _safety(source: _Source, args: argparse.Namespace) -> dict:
     return report
 
 
+def _audit(sources, args: argparse.Namespace) -> int:
+    from .audit import VisualAudit
+    from .safety import FlashMeter
+
+    descriptors = []
+    reports = []
+    for source in sources:
+        stage = _stage(source, args)
+        variety = VisualAudit()
+        meter = FlashMeter()
+        duration = source.movement.duration_s
+        for index in range(math.ceil(duration * _FPS) + 1):
+            t = min(index / _FPS, duration)
+            stage.frame(t, t * _RATES[args.motion], motion=args.motion)
+            pixels = _raster(stage, safety=True)
+            meter.push(t, pixels)
+            if index % 6 == 0:
+                variety.push(pixels)
+        report, descriptor = variety.result()
+        descriptors.append(descriptor)
+        reports.append({"track": source.movement.title, **report, "flash": meter.report()})
+    distances = [
+        {
+            "tracks": [reports[i]["track"], reports[j]["track"]],
+            "distance": float(np.mean(np.linalg.norm(left - right, axis=-1))),
+        }
+        for i, left in enumerate(descriptors)
+        for j, right in enumerate(descriptors[i + 1 :], i + 1)
+    ]
+    print(json.dumps({"tracks": reports, "cross_track_distances": distances}, indent=2))
+    return int(not all(result["flash"]["passed"] for result in reports))
+
+
 def _interrupt(_signum: int, _frame: object) -> None:
     raise KeyboardInterrupt
 
@@ -349,6 +390,16 @@ def main(argv: list[str] | None = None) -> int:
     if not math.isfinite(args.start) or args.start < 0:
         parser.error("--from must be finite and nonnegative")
     try:
+        if args.audit:
+            if args.movement == "all":
+                first = _load(args.album, "1")
+                sources = [first]
+                sources.extend(
+                    _load(args.album, str(i)) for i in range(2, first.movement.count + 1)
+                )
+            else:
+                sources = [_load(args.album, args.movement)]
+            return _audit(sources, args)
         source = _load(args.album, args.movement)
         args.start = min(args.start, source.movement.duration_s)
         if args.live:
