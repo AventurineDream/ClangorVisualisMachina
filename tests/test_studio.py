@@ -1,0 +1,87 @@
+import json
+import shutil
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from clangor_visualis_machina.cli import main
+from clangor_visualis_machina.studio.instruments import synthesize
+from clangor_visualis_machina.studio.score import Note
+from clangor_visualis_machina.viz.score import Score
+
+
+@pytest.mark.parametrize("instrument", ["piano", "violin", "tenor-sax", "sub-bass"])
+def test_performed_notes_have_deterministic_expression(instrument):
+    note = Note("Player", instrument, 0, 0.55)
+    dry = synthesize(note, np.random.default_rng(3), 10)
+    repeated = synthesize(note, np.random.default_rng(3), 10)
+    expressed = synthesize(
+        replace(note, vibrato_depth=0.7, bite_to=0.9), np.random.default_rng(3), 10
+    )
+    assert np.array_equal(dry, repeated)
+    assert not np.allclose(dry, expressed)
+
+
+def test_winds_have_distinct_spectra():
+    spectra = []
+    for instrument in ["tenor-sax", "baritone-sax", "clarinet", "flute"]:
+        note = Note("Player", instrument, 0, 0.6)
+        voice = synthesize(note, np.random.default_rng(3), 10)
+        spectrum = np.abs(np.fft.rfft(voice))
+        spectra.append(spectrum / np.linalg.norm(spectrum))
+    assert all(
+        np.linalg.norm(left - right) > 0.15
+        for i, left in enumerate(spectra)
+        for right in spectra[i + 1 :]
+    )
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg required for MP3 encoding")
+def test_cli_deterministically_renders_master_and_stage_score(tmp_path):
+    performance = tmp_path / "performance"
+    performance.mkdir()
+    (performance / "01.toml").write_text(
+        """title = "Studio test"
+duration = 5
+seed = 13
+
+[[notes]]
+member = "Iris"
+instrument = "piano"
+voice = "right"
+time = 0.1
+duration = 3.5
+midi = 64
+
+[[notes]]
+member = "Mica"
+instrument = "sub-bass"
+time = 0.2
+duration = 4.5
+midi = 42
+
+[[notes]]
+member = "Pax"
+instrument = "drums"
+time = 0.8
+duration = 0.4
+midi = 36
+""",
+        encoding="utf-8",
+    )
+    outputs = [tmp_path / "first", tmp_path / "second"]
+    for output in outputs:
+        assert main(["render", str(tmp_path), "--output", str(output)]) == 0
+
+    for filename in ("01.mp3", "01.score.json", "audio-qa.json"):
+        assert (outputs[0] / filename).read_bytes() == (outputs[1] / filename).read_bytes()
+
+    [audit] = json.loads((outputs[0] / "audio-qa.json").read_text())
+    assert audit["lufs"] == pytest.approx(-16, abs=0.15)
+    assert audit["true_peak"] <= -1.2
+    assert audit["member_rms"]["Pax"] > 0
+
+    stage_score = Score.from_payload(json.loads((outputs[0] / "01.score.json").read_text()))
+    assert len(stage_score.sounding("Iris", 0.4)) == 1
+    assert stage_score.level("drums", 0.9, kind="kick", voice="Pax") > 0

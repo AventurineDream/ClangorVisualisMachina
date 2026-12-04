@@ -264,7 +264,7 @@ def normalize_track(family: str, track: Mapping[str, Any], html: str = "") -> di
                 pan,
                 _GM_DRUMS.get(int(midi), "") if part == "drums" else "",
             )
-    elif family in ("pocket", "undertow", "haunt", "dusk"):
+    elif family in ("pocket", "undertow", "haunt", "dusk", "studio"):
         # Source rows are objects whose times are already seconds, timing offsets included;
         # these families share this layout, so one routing branch serves them.
         for row in raw:
