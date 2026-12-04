@@ -95,8 +95,8 @@ def test_pick_saves_preference_and_installs(tmp_path: Path) -> None:
     desktop = result.desktop_path
     assert desktop == data / "applications" / "clangor-visualis-machina.desktop"
     text = desktop.read_text(encoding="utf-8")
-    assert "Exec=" in text and text.split("Exec=")[1].splitlines()[0].endswith("aav play")
-    assert "TryExec=" in text and text.split("TryExec=")[1].splitlines()[0].endswith("aav")
+    assert "Exec=" in text and text.split("Exec=")[1].splitlines()[0].endswith("cvm")
+    assert "TryExec=" in text and text.split("TryExec=")[1].splitlines()[0].endswith("cvm")
     assert "Terminal=true" in text
     assert "Icon=clangor-visualis-machina" in text
     assert len(result.icon_paths) == 7
