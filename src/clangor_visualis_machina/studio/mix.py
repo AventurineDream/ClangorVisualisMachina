@@ -62,7 +62,8 @@ def mix(score: PerformanceScore) -> tuple[np.ndarray, dict[str, float]]:
         length = max(1, round(score.room_seconds * RATE))
         t = np.arange(length) / RATE
         decay = np.exp(-6 * t / score.room_seconds)
-        ir = rng.standard_normal((length, 2)) * decay[:, None]
+        room_rng = np.random.default_rng(score.room_seed) if score.room_seed is not None else rng
+        ir = room_rng.standard_normal((length, 2)) * decay[:, None]
         ir /= max(1, np.linalg.norm(ir))
         dry += 0.42 * signal.fftconvolve(wet, ir, axes=0)[:frames]
     highpass = signal.butter(2, 30, "highpass", fs=RATE, output="sos")

@@ -1,0 +1,52 @@
+version = 1
+band = "B-02"
+room_seconds = 1.23
+room_seed = 2093
+
+[[members]]
+name = "Iris Current"
+instrument = "piano"
+pan = -0.18
+room_send = 0.44
+microtiming = -0.006
+brightness = 0.31
+pressure = 0.39
+bite = 0.06
+velocity = [0.17, 0.87]
+controls = ['articulation', 'pedal']
+
+[[members]]
+name = "Mica Low"
+instrument = "sub-bass"
+pan = 0
+room_send = 0.13
+microtiming = 0.023
+brightness = 0.61
+pressure = 0.54
+bite = 0.42
+velocity = [0.29, 0.94]
+controls = ['articulation', 'bite_to', 'glide_from', 'glide_seconds']
+
+[[members]]
+name = "Pax Lilt"
+instrument = "drums"
+pan = 0.11
+room_send = 0.23
+microtiming = -0.009
+brightness = 0.68
+pressure = 0.72
+bite = 0.28
+velocity = [0.31, 1]
+controls = ['articulation']
+
+[[layers]]
+name = "Piano memory"
+instrument = "piano-memory"
+pan = 0.28
+room_send = 0.65
+microtiming = 0
+brightness = 0.23
+pressure = 0.34
+bite = 0
+velocity = [0.03, 0.25]
+controls = ['articulation']

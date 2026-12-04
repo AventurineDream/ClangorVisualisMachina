@@ -18,6 +18,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Add locked Studio instrument rigs for the four active bands, including member dynamics, rhythmic pocket, room identity, and production layers.
+
 - Render declarative performance scores to deterministic MP3 and native visualizer score JSON with `cvm render`. The audio audit reports encoded loudness, true peak, loudness range, quiet gaps, and member audibility.
 
 - Bundle Drowning Collective A-03, *Buoyant*: eight procedurally rendered instrumental tracks on two LP sides (34:27 with each side's lead-in and gaps), eight new score-driven `undertow` scenes, and an agent-proposed hash-pinned cover drawn from cover direction A. `tools/render_drowning_collective_a03.py` realizes each track's Band decision from its doc and masters it with the house limiter and MP3 code. Aven's 2026-11-29 instruction authorizes this local player addition; merge remains publication and cover approval, and the audio has had no human listening review.

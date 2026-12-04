@@ -6,6 +6,10 @@ import math
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .rig import BandRig
 
 INSTRUMENTS = frozenset(
     [
@@ -17,6 +21,7 @@ INSTRUMENTS = frozenset(
         "marimba",
         "vibraphone",
         "violin",
+        "theremin",
         "tenor-sax",
         "baritone-sax",
         "clarinet",
@@ -110,6 +115,7 @@ class PerformanceScore:
     beats_per_bar: float = 4
     room_seconds: float = 0.7
     seed: int = 0
+    room_seed: int | None = None
 
     def __post_init__(self) -> None:
         """Validate track metadata and note bounds."""
@@ -130,16 +136,25 @@ class PerformanceScore:
                 raise ValueError(f"score {name} must be in [{low}, {high}]")
         if type(self.seed) is not int or not 0 <= self.seed < 2**32:
             raise ValueError("score seed must be an unsigned 32-bit integer")
+        if self.room_seed is not None and (
+            type(self.room_seed) is not int or not 0 <= self.room_seed < 2**32
+        ):
+            raise ValueError("room_seed must be an unsigned 32-bit integer")
         if not self.notes or any(note.onset + note.duration > self.duration for note in self.notes):
             raise ValueError("score must contain notes that fit within its duration")
 
     @classmethod
-    def load(cls, path: Path) -> PerformanceScore:
+    def load(cls, path: Path, rig: BandRig | None = None) -> PerformanceScore:
         """Read a TOML score whose events are specified as [[notes]] tables."""
         try:
             with path.open("rb") as source:
                 data = tomllib.load(source)
-            notes = tuple(Note(**row) for row in data.pop("notes"))
+            rows = data.pop("notes")
+            if rig is None:
+                notes = tuple(Note(**row) for row in rows)
+            else:
+                notes = tuple(rig.note(row) for row in rows)
+                data.update(room_seconds=rig.room_seconds, room_seed=rig.room_seed)
             return cls(notes=notes, **data)
         except (KeyError, TypeError, ValueError) as exc:
             raise ValueError(f"{path}: {exc}") from exc

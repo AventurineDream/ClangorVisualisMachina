@@ -14,6 +14,7 @@ import numpy as np
 from ..viz.score import normalize_track
 from .instruments import RATE
 from .mix import master, mix
+from .rig import BandRig
 from .score import PerformanceScore
 
 
@@ -67,12 +68,12 @@ def _intro(score: PerformanceScore) -> tuple:
     )
 
 
-def render_album(album: Path, output: Path) -> list[dict]:
+def render_album(album: Path, output: Path, rig: BandRig | None = None) -> list[dict]:
     """Render sorted performance/*.toml to a new directory after all tracks pass QA."""
     paths = sorted((album / "performance").glob("*.toml"))
     if not paths:
         raise ValueError(f"{album}: expected at least one performance/*.toml score")
-    scores = [(path.stem, PerformanceScore.load(path)) for path in paths]
+    scores = [(path.stem, PerformanceScore.load(path, rig)) for path in paths]
     intros = [_intro(score) for _, score in scores]
     if len(set(intros)) != len(intros):
         raise ValueError("two tracks share the same opening performance")
@@ -112,9 +113,11 @@ def command(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="cvm render", description=render_album.__doc__)
     parser.add_argument("album", type=Path)
     parser.add_argument("--output", type=Path, help="output directory, default: ALBUM/rendered")
+    parser.add_argument("--rig", type=Path, help="apply a locked band rig to all scores")
     args = parser.parse_args(argv)
     try:
-        report = render_album(args.album, args.output or args.album / "rendered")
+        rig = BandRig.load(args.rig) if args.rig else None
+        report = render_album(args.album, args.output or args.album / "rendered", rig)
     except (OSError, ValueError) as error:
         print(f"cvm render: {error}", file=sys.stderr)
         return 2

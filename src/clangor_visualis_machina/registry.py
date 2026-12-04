@@ -388,6 +388,7 @@ _BAND_FIELDS = {
     "house_visual_group": _Field("str", required=False, pattern=_GROUP_ID),
     "label": _Field("str", required=False),
     "house_engineer": _Field("str", required=False),
+    "rig": _Field("str", required=False),
     "production_layers": _Field("list", required=False, count=(0, 12)),
 }
 _BAND_MEMBER_FIELDS = {
@@ -736,6 +737,8 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
                 ctx.add(doc, doc.card_line, f"{name} has instruments but not the musician role")
             if "composer" in roles:
                 composers.append(name)
+        if not ctx.template and (rig := _str(band, "rig")):
+            _check_band_rig(ctx, doc, rig, _str(band, "id"), musicians)
         if len(musicians) < 2:
             ctx.add(doc, doc.card_line, "a band needs at least two musicians (spec §1.1)")
         if not set(musicians) & set(composers):
@@ -776,6 +779,31 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
             if model != "not recorded" and not _MODEL.match(model):
                 ctx.add(doc, line, f"made with {model!r}: use provider/model or 'not recorded'")
     _check_provenance(ctx, doc)
+
+
+def _check_band_rig(
+    ctx: _Context, doc: _Doc, reference: str, band_id: str, musicians: list[str]
+) -> None:
+    from .studio.rig import BandRig
+
+    band_path = Path(doc.path)
+    expected = f"rigs/{band_path.stem}.toml"
+    if reference != expected:
+        ctx.add(doc, doc.card_line, f"rig must be {expected}")
+        return
+    rig_dir = (band_path.parent / "rigs").resolve()
+    rig_path = (band_path.parent / reference).resolve()
+    if rig_path.parent != rig_dir:
+        ctx.add(doc, doc.card_line, "rig must resolve inside the bands/rigs directory")
+        return
+    try:
+        rig = BandRig.load(rig_path)
+        if rig.band != band_id:
+            raise ValueError(f"rig band ID {rig.band!r} does not match {band_id!r}")
+        if rig.members.keys() != set(musicians):
+            raise ValueError("rig members must match the band's musicians")
+    except ValueError as error:
+        ctx.add(doc, doc.card_line, str(error))
 
 
 def _check_group(doc: _Doc, ctx: _Context) -> None:
