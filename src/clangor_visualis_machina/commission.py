@@ -21,7 +21,7 @@ from .registry import _MODEL, DIRECTION_LIMIT
 from .releases import load_catalog
 
 _HARNESSES = ("Claude Code", "Codex CLI", "Gemini CLI", "Antigravity", "Other single-model harness")
-_SCOPES = ("album", "EP", "LP", "2LP", "test")
+_SCOPES = ("EP", "LP", "2LP", "test")
 _DATA = "share/clangor-visualis-machina"
 
 
@@ -288,7 +288,7 @@ def _wizard(root: Path) -> None:
     scope = _choose(
         "3. Release format",
         [Choice(item, "Local test" if item == "test" else item) for item in _SCOPES],
-        default="album",
+        default="LP",
     )
     print("Use a native single-model harness. Avoid model routers such as OMP and T3.")
     harness = _choose("Target harness", [Choice(item, item) for item in _HARNESSES])
