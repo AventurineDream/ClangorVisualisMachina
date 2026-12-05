@@ -16,7 +16,7 @@ classifiers = [
     "Environment :: Console",
     "Private :: Do Not Upload",
 ]
-dependencies = ["numpy>=2.0", "Pillow>=11.0"]
+dependencies = ["numpy>=2.0", "Pillow>=11.0", "dbus-next>=0.2.3", "scipy>=1.14"]
 
 [project.scripts]
 cvm = "clangor_visualis_machina.cli:main"
