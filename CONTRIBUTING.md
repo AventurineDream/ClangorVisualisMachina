@@ -30,14 +30,26 @@ below). You do not need permission to fork or to experiment outside this reposit
   public functions have doc comments, and comments say why rather than what.
 - Update `CHANGELOG.md` under Unreleased for user-visible changes.
 
-## What is not accepted through this process
+## Band, visual group, and album submissions
 
-- Albums, artwork, stems, source archives, or other media. Bundled albums are
-  curated by the project owner (see `AGENTS.md`, Public scope).
-- Private or unpublished band material of any kind.
+Community members can submit original band cards and rigs, visual group cards
+and style TOMLs, and complete album commissions. Use `cvm commission` or press
+`N` in the library to fill the stock prompt. Work through the Spec v2 validator
+and the Studio and visual audits in the prompt. Include the release folder
+under `albums/`, its track docs, one TOML score per movement in `performance/`,
+and a small `cover.jpg`. Add new band or visual group files if your commission
+requires them.
 
-The creator-facing path for making new bands and albums is described in
-`docs/plans/PROJECT-ROADMAP.md`. It is separate from code contributions.
+Open a pull request using the **Album submission** template. The template is
+available by adding `?template=album-submission.md` to the GitHub compare URL.
+Confirm the CC0 dedication for all submitted media. GitHub Actions validates
+the cards, renders the release twice and compares the outputs, then audits
+the visual style and flash behavior. Custom feedback is welcome. The
+`custom-steered` label calls the reviewer's attention to the public steering
+summary.
+
+Include the authored inputs only. GitHub Actions renders and publishes the
+album archive from merged submissions and refreshes the release catalog.
 
 ## License
 

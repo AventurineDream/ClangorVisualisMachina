@@ -121,6 +121,7 @@ def _make_parser() -> argparse.ArgumentParser:
             "menubar",
             "shell-init",
             "render",
+            "commission",
         ),
         default="play",
         help="cvm opens the album library unless --show or --scene is set",
@@ -473,6 +474,10 @@ def main(argv: list[str] | None = None) -> int:
     # Keep the paired invocation from the previous aav command form.
     if args_list[:2] == ["watch", "music"]:
         args_list = args_list[2:]
+    if args_list and args_list[0] == "commission":
+        from clangor_visualis_machina.commission import main as commission
+
+        return commission(args_list[1:])
     if args_list and args_list[0] == "render":
         from clangor_visualis_machina.studio.render import command
 

@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import re
 import select
 import signal
 import sys
@@ -33,12 +34,12 @@ import tempfile
 import termios
 import textwrap
 import tty
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from importlib.resources import files
 from pathlib import Path
 
-from clangor_visualis_machina import __version__
+from clangor_visualis_machina import __version__, releases
 from clangor_visualis_machina.catalog import (
     ALBUMS,
     Album,
@@ -82,6 +83,9 @@ def read_bundled_album(asset: str) -> bytes:
     Raises:
         AlbumError: `asset` is not in the public catalog, or it cannot be read.
     """
+    local = releases.installed_bundle(asset)
+    if local is not None:
+        return local.read_bytes()
     if asset not in bundled_assets():
         raise AlbumError(f"album asset {asset!r} is not in the public catalog")
     resource = files("clangor_visualis_machina").joinpath("albums", asset)
@@ -228,6 +232,9 @@ class LibraryState:
     playlist_return_page: str = "library"
     playlist_return_details: bool = False
     shuffled_queue: tuple[tuple[str, int], ...] = ()
+    release_catalog: dict[str, releases.ReleaseAlbum] | None = None
+    progress: Callable | None = None
+    download_cache: Path | None = None
 
 
 def _unique_albums(entries: Sequence[CatalogEntry]) -> tuple[Album, ...]:
@@ -335,6 +342,13 @@ def install_album(
                 title = entry.album.title
                 break
     already = target_asset in state.installed_assets
+    if not already and state.release_catalog is not None:
+        try:
+            release = state.release_catalog[target_asset]
+            releases.install(release, progress=state.progress or (lambda *_: None))
+        except (OSError, KeyError, releases.ReleaseError) as error:
+            state.note = f"Could not install {title}: {error}"
+            return False
     state.installed_assets.add(target_asset)
     state.note = f"{title} is already in library" if already else f"Added {title} to library"
     return not already
@@ -376,6 +390,23 @@ def uninstall_album(
     if target_asset not in state.installed_assets:
         state.note = f"{title} is not installed (press A to install)"
         return False
+    if state.release_catalog is not None:
+        try:
+            releases.uninstall(target_asset)
+            stem = _asset_stem(target_asset)
+            cache = album_cache_dir(state.download_cache)
+            for path in cache.glob(f"{stem}-*"):
+                if re.fullmatch(
+                    r"[0-9a-f]{16}(?:-t[0-9]+)?-r[0-9]+(?:\.(?:mp3|json)|-a[0-9]+\.npz)",
+                    path.name[len(stem) + 1 :],
+                ):
+                    path.unlink(missing_ok=True)
+        except OSError as error:
+            state.note = f"Could not remove {title}: {error}"
+            # An atomic rename may already have unpublished the install.
+            if releases.installed_bundle(target_asset) is None:
+                state.installed_assets.discard(target_asset)
+            return False
     state.installed_assets.remove(target_asset)
     state.note = f"Removed {title} from library (available to install with A)"
     return True
@@ -604,6 +635,7 @@ _KEY_ACTIONS = {
     "g": "first",
     "end": "last",
     "G": "last",
+    "N": "commission",
     "enter": "open",
     "s": "sort",
     "S": "sort",
@@ -815,6 +847,8 @@ def apply_library_key(
             state.search_query = ""
             state.note = "Cleared search filter"
         return "stay"
+    if action == "commission":
+        return action
     if action == "sort":
         state.sort_mode = "album" if state.sort_mode == "band" else "band"
         return "sort"
@@ -1003,11 +1037,11 @@ def _help_lines() -> tuple[str, ...]:
         "a / r         add (install) or remove (uninstall) album from library",
         "b / v / i     open Band Page / Album Page / Available albums",
         "C / p / P     new playlist / choose add destination / browse playlists",
+        "N             create a commission prompt",
         "/ · 1-5/* · x search · leave a 1-5 star rating · shuffle all",
         "home / end    first or last item",
-        "s             toggle band / album order",
+        "s / q         toggle band / album order or leave the library",
         "? / esc       this guide / close guide or return to main library",
-        "q             leave the library",
     )
 
 
@@ -1150,9 +1184,9 @@ def _hint_text(width: int) -> str:
     wide = (
         "↑↓ bands  ←→ albums  tab details  enter play  a/r add/remove  "
         "b/v pages  i avail  p add  P playlists  / search  * rate  x shuffle  "
-        "s sort  ? help  q quit"
+        "N commission  s sort  ? help  q quit"
     )
-    mid = "j/k bands  h/l albums  enter play  p add  P playlists  s sort  ? help  q quit"
+    mid = "j/k bands  h/l albums  enter play  p add  P lists  N commission  ? help  q"
     short = "j/k h/l tab a/r enter ? q"
     if width >= len(wide):
         return wide
@@ -1930,16 +1964,41 @@ def run_library(
     target = output_stream or sys.stdout
     if not source.isatty() or not target.isatty():
         raise RuntimeError("interactive library needs a TTY; use `aav tracks` for the catalog")
-    catalog = sort_entries_by(tuple(catalog_entries() if entries is None else entries), "band")
+    release_catalog = releases.load_catalog() if entries is None else None
+    if release_catalog:
+        catalog = sort_entries_by(
+            [
+                CatalogEntry(item.album, track)
+                for item in release_catalog.values()
+                for track in item.album.tracks
+            ],
+            "band",
+        )
+        installed = set(releases.installed_catalog(releases.data_root()))
+    else:
+        catalog = sort_entries_by(tuple(catalog_entries() if entries is None else entries), "band")
+        installed = {entry.album.asset for entry in catalog} | set(bundled_assets())
     state = LibraryState(
-        installed_assets={entry.album.asset for entry in catalog} | set(bundled_assets())
+        installed_assets=installed,
+        release_catalog=release_catalog or None,
+        download_cache=cache_home,
     )
-    data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
-    preferences_path = data_home / "clangor-visualis-machina" / "library.json"
+    preferences_path = releases.data_root().parent / "library.json"
     _load_library_preferences(state, preferences_path)
-    saved_preferences = _library_preferences(state)
+
+    def show_progress(filename, read, total):
+        width, height = _size(source.fileno())
+        progress = f" Downloading {filename} · {read * 100 // total}%"
+        row = render_ansi(
+            [_text_row(progress, width, palette.accent, palette.background)], color_mode
+        )
+        target.write(f"\x1b[?2026h\x1b[{height};1H{row}\x1b[?2026l")
+        target.flush()
+
+    state.progress = show_progress
     cover_cache: dict[str, object | None] = {}
     panel_cache: dict[tuple[str, int, int, int, str], bytes] = {}
+    saved_preferences = _library_preferences(state)
     term = _TTY(source, target)
     previous = signal.getsignal(signal.SIGTERM)
     decoder = KeyDecoder()
@@ -2025,6 +2084,9 @@ def run_library(
             readable, _, _ = select.select([source.fileno()], [], [], timeout)
             keys = decoder.feed(os.read(source.fileno(), 64)) if readable else decoder.flush()
             for key in keys:
+                installed_before = (
+                    state.installed_assets.copy() if key in ("a", "A", "r", "R") else None
+                )
                 if key in ("x", "X") and not (
                     state.show_help or state.search_active or state.page == "playlists"
                 ):
@@ -2037,6 +2099,12 @@ def run_library(
                     count=len(active_catalog),
                     entries=active_catalog,
                 )
+                if installed_before is not None:
+                    changed_assets = installed_before ^ state.installed_assets
+                    if changed_assets:
+                        for asset in changed_assets:
+                            cover_cache.pop(asset, None)
+                        panel_cache.clear()
                 updated = _library_preferences(state)
                 if updated != saved_preferences:
                     try:
@@ -2045,6 +2113,16 @@ def run_library(
                         state.note = f"Could not save library preferences: {error}"
                     else:
                         saved_preferences = updated
+                if action == "commission":
+                    from clangor_visualis_machina.commission import main as commission
+
+                    term.leave()
+                    try:
+                        commission([])
+                    finally:
+                        term.enter()
+                    dirty = True
+                    last_size = (-1, -1)
                 if state.search_query != previous_query:
                     active_catalog = (
                         search_entries(catalog, state.search_query)
