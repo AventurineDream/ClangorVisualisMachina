@@ -1935,12 +1935,19 @@ def run_library(
                 ):
                     state.search_query = ""
                     active_catalog = catalog
+                previous_query = state.search_query
                 action = apply_library_key(
                     state,
                     key,
                     count=len(active_catalog),
                     entries=active_catalog,
                 )
+                if state.search_query != previous_query:
+                    active_catalog = (
+                        search_entries(catalog, state.search_query)
+                        if state.search_query
+                        else catalog
+                    )
                 if action == "sort":
                     if state.search_query:
                         _, state.selected = _resort_preserving_selection(
