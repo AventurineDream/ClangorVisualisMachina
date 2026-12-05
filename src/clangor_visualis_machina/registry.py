@@ -388,6 +388,7 @@ _BAND_FIELDS = {
     "house_visual_group": _Field("str", required=False, pattern=_GROUP_ID),
     "label": _Field("str", required=False),
     "house_engineer": _Field("str", required=False),
+    "rig": _Field("str", required=False),
     "production_layers": _Field("list", required=False, count=(0, 12)),
 }
 _BAND_MEMBER_FIELDS = {
@@ -418,6 +419,7 @@ _GROUP_MEMBER_FIELDS = {
 }
 _GROUP_PROCESS_FIELDS = {"order": _Field("list", required=False)}
 _ALBUM_FIELDS = {
+    "spec": _Field("int", required=False, choices=(1, 2)),
     "id": _Field("str", pattern=_ALBUM_ID),
     "band": _Field("str", pattern=_BAND_ID),
     "visual_group": _Field("str", pattern=_GROUP_ID),
@@ -441,7 +443,18 @@ _ALBUM_FIELDS = {
 _COMMISSION_FIELDS = {
     "direction": _Field("str", empty_ok=True),
     "reviews": _Field("tables", required=False),
+    "visual_direction": _Field("str", required=False, empty_ok=True),
+    "visual_reviews": _Field("tables", required=False),
 }
+_INTERACTIONS = ("one-shot", "guided-choices", "custom-steered")
+_PROVENANCE_FIELDS = {
+    "interaction": _Field("str", choices=_INTERACTIONS),
+    "guided_revisions": _Field("list", count=(0, 99)),
+    "custom_steering": _Field("bool"),
+    "steering_summary": _Field("str", empty_ok=True),
+}
+_PALETTE_ROLES = {"background", "midground", "primary", "secondary", "accent", "highlight"}
+_MOTION_AXES = {"horizontal", "vertical", "radial", "orbital", "depth", "diagonal"}
 _REVIEW_FIELDS = {"album": _Field("str", pattern=_ALBUM_ID), "text": _Field("str")}
 _TRACK_FIELDS = {
     "album": _Field("str", pattern=_ALBUM_ID),
@@ -562,14 +575,18 @@ def _dicts(value: Any) -> list[dict[str, Any]]:
 
 
 def _check_sections(ctx: _Context, doc: _Doc, kind: str) -> None:
-    expected = _SECTIONS[kind]
+    required = _SECTIONS[kind]
+    expected = required
+    if kind == "band":
+        index = required.index("Discography")
+        expected = (*required[:index], "Musical DNA", *required[index:])
     titles = [section.title for section in doc.sections]
     for section in doc.sections:
         if section.title not in expected:
             ctx.add(doc, section.line, f"unknown section '## {section.title}'")
         elif titles.count(section.title) > 1:
             ctx.add(doc, section.line, f"section '## {section.title}' appears twice")
-    for title in expected:
+    for title in required:
         if title not in titles:
             ctx.add(doc, 0, f"missing section '## {title}'")
     present = [title for title in titles if title in expected]
@@ -736,6 +753,8 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
                 ctx.add(doc, doc.card_line, f"{name} has instruments but not the musician role")
             if "composer" in roles:
                 composers.append(name)
+        if not ctx.template and (rig := _str(band, "rig")):
+            _check_band_rig(ctx, doc, rig, _str(band, "id"), musicians)
         if len(musicians) < 2:
             ctx.add(doc, doc.card_line, "a band needs at least two musicians (spec §1.1)")
         if not set(musicians) & set(composers):
@@ -776,6 +795,31 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
             if model != "not recorded" and not _MODEL.match(model):
                 ctx.add(doc, line, f"made with {model!r}: use provider/model or 'not recorded'")
     _check_provenance(ctx, doc)
+
+
+def _check_band_rig(
+    ctx: _Context, doc: _Doc, reference: str, band_id: str, musicians: list[str]
+) -> None:
+    from .studio.rig import BandRig
+
+    band_path = Path(doc.path)
+    expected = f"rigs/{band_path.stem}.toml"
+    if reference != expected:
+        ctx.add(doc, doc.card_line, f"rig must be {expected}")
+        return
+    rig_dir = (band_path.parent / "rigs").resolve()
+    rig_path = (band_path.parent / reference).resolve()
+    if rig_path.parent != rig_dir:
+        ctx.add(doc, doc.card_line, "rig must resolve inside the bands/rigs directory")
+        return
+    try:
+        rig = BandRig.load(rig_path)
+        if rig.band != band_id:
+            raise ValueError(f"rig band ID {rig.band!r} does not match {band_id!r}")
+        if rig.members.keys() != set(musicians):
+            raise ValueError("rig members must match the band's musicians")
+    except ValueError as error:
+        ctx.add(doc, doc.card_line, str(error))
 
 
 def _check_group(doc: _Doc, ctx: _Context) -> None:
@@ -856,6 +900,7 @@ class _TrackSummary:
     models: set[str]
     scene: str
     side: str
+    motion_axis: str
 
 
 def _check_album_dir(album_dir: Path, ctx: _Context) -> None:
@@ -876,23 +921,19 @@ def _check_album(doc: _Doc, ctx: _Context, album_dir: Path | None) -> set[Path]:
     """Check an album doc and, outside template mode, every track it lists."""
     _check_sections(ctx, doc, "album")
     listed: set[Path] = set()
-    card = _card_tables(ctx, doc, {"album": ("table", True), "commission": ("table", True)})
+    card = _card_tables(
+        ctx,
+        doc,
+        {"album": ("table", True), "commission": ("table", True), "provenance": ("table", False)},
+    )
     album: dict[str, Any] = {}
     if card is not None:
         album = _check_fields(ctx, doc, card.get("album", {}), "[album]", _ALBUM_FIELDS)
         commission = _check_fields(
             ctx, doc, card.get("commission", {}), "[commission]", _COMMISSION_FIELDS
         )
-        direction = _str(commission, "direction")
-        if len(direction) > DIRECTION_LIMIT:
-            ctx.add(doc, doc.card_line, f"the direction is {len(direction)} characters; max 220")
-        for index, review in enumerate(_dicts(commission.get("reviews")), 1):
-            _check_fields(ctx, doc, review, f"[commission] review #{index}", _REVIEW_FIELDS)
-            text, reviewed = _str(review, "text"), _str(review, "album")
-            if len(text) > DIRECTION_LIMIT:
-                ctx.add(doc, doc.card_line, f"review #{index} is {len(text)} characters; max 220")
-            if not ctx.template and reviewed >= _str(album, "id"):
-                ctx.add(doc, doc.card_line, f"review #{index} must be of a previous album")
+        _check_commission(ctx, doc, album, commission)
+        _check_album_provenance(ctx, doc, album, card)
         for first, second in (
             ("round1_order", "round2_order"),
             ("visual_round1_order", "visual_round2_order"),
@@ -922,7 +963,8 @@ def _check_album(doc: _Doc, ctx: _Context, album_dir: Path | None) -> set[Path]:
         elif len(blurb[0][1]) > BLURB_LIMIT:
             length = len(blurb[0][1])
             ctx.add(doc, blurb[0][0], f"the library blurb is {length} characters; max 160")
-    _check_self_review(ctx, doc, _ALBUM_REVIEW_ITEMS)
+    review_items = _ALBUM_REVIEW_ITEMS + (2 if album.get("spec") == 2 else 0)
+    _check_self_review(ctx, doc, review_items)
     _check_provenance(ctx, doc)
     if ctx.template or album_dir is None or not album:
         return listed
@@ -939,7 +981,48 @@ def _check_album(doc: _Doc, ctx: _Context, album_dir: Path | None) -> set[Path]:
         if summary is not None:
             summaries.append(summary)
     _check_album_against_tracks(ctx, doc, album, album_dir, summaries)
+    if (
+        album.get("spec") == 2
+        and len(summaries) > 1
+        and len({summary.motion_axis for summary in summaries if summary.motion_axis}) < 2
+    ):
+        ctx.add(doc, doc.card_line, "spec v2 albums need at least two scene motion axes")
     return listed
+
+
+def _check_commission(ctx: _Context, doc: _Doc, album: dict, commission: dict) -> None:
+    if album.get("spec") == 2 and "visual_direction" not in commission:
+        ctx.add(doc, doc.card_line, "spec v2 requires visual_direction (empty is allowed)")
+    for key in ("direction", "visual_direction"):
+        direction = _str(commission, key)
+        if len(direction) > DIRECTION_LIMIT:
+            ctx.add(doc, doc.card_line, f"the {key} is {len(direction)} characters; max 220")
+    for key, label in (("reviews", "review"), ("visual_reviews", "visual review")):
+        for index, review in enumerate(_dicts(commission.get(key)), 1):
+            _check_fields(ctx, doc, review, f"[commission] {label} #{index}", _REVIEW_FIELDS)
+            text, reviewed = _str(review, "text"), _str(review, "album")
+            if len(text) > DIRECTION_LIMIT:
+                ctx.add(doc, doc.card_line, f"{label} #{index} is {len(text)} characters; max 220")
+            if not ctx.template and reviewed >= _str(album, "id"):
+                ctx.add(doc, doc.card_line, f"{label} #{index} must be of a previous album")
+
+
+def _check_album_provenance(ctx: _Context, doc: _Doc, album: dict, card: dict) -> None:
+    if album.get("spec") != 2 and "provenance" not in card:
+        return
+    values = _check_fields(ctx, doc, card.get("provenance", {}), "[provenance]", _PROVENANCE_FIELDS)
+    interaction = _str(values, "interaction")
+    custom = values.get("custom_steering")
+    steering = _str(values, "steering_summary")
+    guided = _strs(values, "guided_revisions")
+    if custom is not None and custom != (interaction == "custom-steered"):
+        ctx.add(doc, doc.card_line, "custom_steering must agree with the interaction")
+    if custom == (not bool(steering.strip())) or len(steering) > DIRECTION_LIMIT:
+        ctx.add(
+            doc, doc.card_line, "steering_summary is required only for custom steering; max 220"
+        )
+    if (interaction == "one-shot" and guided) or (interaction == "guided-choices" and not guided):
+        ctx.add(doc, doc.card_line, "guided_revisions must agree with the interaction")
 
 
 def _album_scope(ctx: _Context, doc: _Doc, album: dict[str, Any]) -> _AlbumScope | None:
@@ -1154,7 +1237,7 @@ def _check_track(
     _check_children(ctx, doc, visuals, _VISUALS)
     group_slots = [(member, "") for member in visual_members]
     group_pool = set(scope.group_members) if scope else None
-    scene = ""
+    scene, motion_axis = "", ""
     if visuals is not None:
         for title, key in (("Round 1", "visual_round1_order"), ("Round 2", "visual_round2_order")):
             _check_round(
@@ -1167,7 +1250,14 @@ def _check_track(
                 "the group",
             )
         _check_decision(ctx, doc, visuals.child("Group decision"), group_slots, with_part=False)
-        scene = _check_scene(ctx, doc, visuals.child("Scene"))
+        musicians = (
+            {name for name, roles in scope.band_members.items() if "musician" in roles}
+            if scope
+            else set()
+        )
+        scene, motion_axis = _check_scene(
+            ctx, doc, visuals.child("Scene"), orders.get("spec") == 2, musicians
+        )
     _check_self_review(ctx, doc, _TRACK_REVIEW_ITEMS)
     return _TrackSummary(
         number=track.get("number") if isinstance(track.get("number"), int) else 0,
@@ -1180,6 +1270,7 @@ def _check_track(
         composers=composers,
         models={_str(credit, "model") for credit in credits if _str(credit, "model")},
         scene=scene,
+        motion_axis=motion_axis,
         side=_str(track, "side"),
     )
 
@@ -1441,17 +1532,25 @@ def _check_decision(
         ctx.add(doc, section.line, f"{section.title} needs the reasons for the combination")
 
 
-def _check_scene(ctx: _Context, doc: _Doc, section: _Section | None) -> str:
+def _check_scene(
+    ctx: _Context, doc: _Doc, section: _Section | None, v2: bool, musicians: set[str]
+) -> tuple[str, str]:
     if section is None:
-        return ""
-    found = _labeled(ctx, doc, section, ("Scene", "Label", "Palette", "Picture", "Motion"))
+        return "", ""
+    fields = ("Scene", "Label", "Palette", "Picture", "Motion")
+    if v2:
+        fields += ("Layers", "Groups", "Axis")
+    found = _labeled(ctx, doc, section, fields)
     scene, label = found.get("Scene", "").strip("`"), found.get("Label", "")
     if scene and not _SLUG.match(scene):
         ctx.add(doc, section.line, f"scene {scene!r} must be a slug like perihelion-rings")
     if label and (label != label.upper() or not re.search(r"[A-Z]", label)):
         ctx.add(doc, section.line, "the scene label is upper case, like ARRIVAL / RINGS OPEN")
     palette = [color.strip().strip("`") for color in found.get("Palette", "").split(",")]
-    if found.get("Palette") and (len(palette) != 3 or not all(_HEX.match(c) for c in palette)):
+    if v2 or (ctx.template and any("=" in color for color in palette)):
+        _check_scene_roles(ctx, doc, section, palette)
+        _check_scene_depth(ctx, doc, section, found, musicians)
+    elif found.get("Palette") and (len(palette) != 3 or not all(_HEX.match(c) for c in palette)):
         ctx.add(doc, section.line, "the palette is three #rrggbb colors")
     motion = found.get("Motion", "").lower()
     if motion and not ("reduced" in motion and "still" in motion):
@@ -1459,7 +1558,39 @@ def _check_scene(ctx: _Context, doc: _Doc, section: _Section | None) -> str:
     table = _table(section)
     if table is None or table[0] != _SCENE_TABLE or len(table[1]) < 2:
         ctx.add(doc, section.line, "the scene needs a 'Source | Visual behavior' table, 2+ rows")
-    return scene
+    return scene, found.get("Axis", "").lower()
+
+
+def _check_scene_roles(ctx: _Context, doc: _Doc, section: _Section, colors: list[str]) -> None:
+    roles = set()
+    for color in colors:
+        key, _, value = color.partition("=")
+        key, value = key.strip(), value.strip()
+        if key in roles or not _HEX.fullmatch(value):
+            ctx.add(doc, section.line, "palette roles must be unique and use role=#rrggbb")
+        roles.add(key)
+    if not _PALETTE_ROLES <= roles <= _PALETTE_ROLES | {"reactive"}:
+        ctx.add(doc, section.line, "palette needs six named roles and optional reactive")
+
+
+def _check_scene_depth(
+    ctx: _Context, doc: _Doc, section: _Section, labels: dict[str, str], musicians: set[str]
+) -> None:
+    layers = {item.strip() for item in labels.get("Layers", "").split(",")} - {""}
+    if len(layers) < 3:
+        ctx.add(doc, section.line, "spec v2 needs at least three distinct depth layers")
+    groups = [item.strip().partition("/") for item in labels.get("Groups", "").split(",")]
+    names = {group.strip() for _, _, group in groups if group.strip()}
+    owners = {member.strip() for member, _, group in groups if group.strip()}
+    if (
+        len(names) < max(4, len(musicians))
+        or len(groups) != len(names)
+        or any(not member.strip() for member, _, _ in groups)
+        or (musicians and musicians != owners)
+    ):
+        ctx.add(doc, section.line, "spec v2 needs four moving groups and one per musician")
+    if labels.get("Axis", "").lower() not in _MOTION_AXES:
+        ctx.add(doc, section.line, "spec v2 needs a supported primary motion axis")
 
 
 # ---------------------------------------------------------------------------------------------

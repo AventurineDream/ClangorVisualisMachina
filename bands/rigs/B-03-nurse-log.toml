@@ -1,0 +1,88 @@
+version = 1
+band = "B-03"
+room_seconds = 0.46
+room_seed = 3073
+
+[[members]]
+name = "Briar Root"
+instrument = "sub-bass"
+pan = 0
+room_send = 0.07
+microtiming = 0.009
+brightness = 0.27
+pressure = 0.45
+bite = 0.11
+velocity = [0.22, 0.88]
+controls = ['articulation', 'bite_to', 'glide_from', 'glide_seconds']
+
+[[members]]
+name = "Hollis Chord"
+instrument = "fuzz-guitar"
+pan = -0.36
+room_send = 0.29
+microtiming = 0.021
+brightness = 0.67
+pressure = 0.62
+bite = 0.67
+velocity = [0.23, 0.86]
+controls = ['articulation', 'bite_to', 'glide_from', 'glide_seconds']
+
+[[members]]
+name = "Mira Fern"
+instrument = "harp"
+pan = 0.33
+room_send = 0.27
+microtiming = -0.018
+brightness = 0.75
+pressure = 0.31
+bite = 0.08
+velocity = [0.14, 0.82]
+controls = ['articulation']
+
+[[members]]
+name = "Tavi Reed"
+instrument = "tenor-sax"
+pan = -0.17
+room_send = 0.36
+microtiming = 0.005
+brightness = 0.61
+pressure = 0.77
+bite = 0.22
+velocity = [0.25, 0.92]
+controls = ['articulation', 'pressure', 'vibrato_depth', 'vibrato_rate', 'vibrato_delay']
+
+[[members]]
+name = "Quinn Reed"
+instrument = "baritone-sax"
+pan = 0.19
+room_send = 0.32
+microtiming = 0.012
+brightness = 0.37
+pressure = 0.83
+bite = 0.31
+velocity = [0.23, 0.9]
+controls = ['articulation', 'pressure', 'vibrato_depth', 'vibrato_rate', 'vibrato_delay']
+
+[[members]]
+name = "Oren Floor"
+instrument = "drums"
+pan = 0
+room_send = 0.06
+microtiming = -0.005
+brightness = 0.71
+pressure = 0.68
+bite = 0.15
+velocity = [0.38, 0.98]
+controls = ['articulation']
+
+[[layers]]
+name = "Rain"
+instrument = "rain"
+pan = 0.04
+room_send = 0.16
+microtiming = 0
+brightness = 0.39
+pressure = 0.4
+bite = 0
+velocity = [0.03, 0.39]
+controls = ['articulation']

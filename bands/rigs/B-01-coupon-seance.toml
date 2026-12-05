@@ -1,0 +1,41 @@
+version = 1
+band = "B-01"
+room_seconds = 0.81
+room_seed = 1001
+
+[[members]]
+name = "Sid Spindle"
+instrument = "tine-keys"
+pan = -0.25
+room_send = 0.32
+microtiming = -0.012
+brightness = 0.63
+pressure = 0.38
+bite = 0.26
+velocity = [0.21, 0.89]
+controls = ['articulation', 'pedal', 'vibrato_depth', 'vibrato_rate', 'glide_from']
+alternate_voices = { theremin = 'theremin' }
+
+[[members]]
+name = "Dale Rebate"
+instrument = "electric-bass"
+pan = 0
+room_send = 0.08
+microtiming = 0.017
+brightness = 0.68
+pressure = 0.58
+bite = 0.48
+velocity = [0.37, 0.96]
+controls = ['articulation', 'bite_to', 'glide_from', 'glide_seconds']
+
+[[members]]
+name = "Vera Rosin"
+instrument = "violin"
+pan = 0.27
+room_send = 0.41
+microtiming = 0.008
+brightness = 0.61
+pressure = 0.67
+bite = 0.15
+velocity = [0.21, 0.87]
+controls = ['articulation', 'pressure', 'vibrato_depth', 'vibrato_rate', 'vibrato_delay']
