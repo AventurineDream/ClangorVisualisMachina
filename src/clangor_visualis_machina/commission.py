@@ -255,7 +255,7 @@ def _wizard(root: Path) -> None:
     band_doc = group_doc = band_seed = group_seed = ""
     if band == "NEW":
         band_seed = _short_text("New band seed")
-        band_id = _next_id("B", list(bands))
+        band_id = _next_id("B", [*bands, *releases_by_band])
         band_value = f"NEW {band_id}"
         default_group = "NEW"
     else:
@@ -272,7 +272,7 @@ def _wizard(root: Path) -> None:
     )
     if group == "NEW":
         group_seed = _short_text("New visual group seed")
-        group_value = f"NEW {_next_id('V', list(groups))}"
+        group_value = f"NEW {_next_id('V', [*groups, *releases_by_group])}"
     else:
         _, group_doc = groups[group]
         group_value = group

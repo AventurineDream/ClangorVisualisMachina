@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 from subprocess import check_output, run
 
-from publish_studio_albums import _card
+from publish_studio_albums import _card, audit_visuals
 
 
 def _sha256(directory: Path) -> dict:
@@ -39,7 +39,9 @@ def main() -> None:
         if not (album / "cover.jpg").is_file():
             raise ValueError(f"{album} requires cover.jpg")
         band = next(Path("bands").glob(f"{card['band']}-*.md"))
-        rig = band.parent / _card(band)["band"]["rig"]
+        band_card = _card(band)["band"]
+        rig = band.parent / band_card["rig"]
+        family = band_card["slug"].replace("-", "_")
         style = Path("visual-groups/styles") / f"{card['visual_group']}.toml"
         with tempfile.TemporaryDirectory(prefix="cvm-submission-") as directory:
             first, second = Path(directory) / "first", Path(directory) / "second"
@@ -54,23 +56,7 @@ def main() -> None:
                 raise ValueError(f"{album} needs one performance score per track in title order")
             if _sha256(first) != _sha256(second):
                 raise ValueError(f"{album} render is nondeterministic")
-            run(
-                [
-                    sys.executable,
-                    "-m",
-                    "clangor_visualis_machina.viz.preview",
-                    "generic",
-                    "all",
-                    "--rendered",
-                    str(first),
-                    "--style",
-                    str(style),
-                    "--audit",
-                    "--size",
-                    "80x24",
-                ],
-                check=True,
-            )
+            audit_visuals(first, family, style)
 
 
 if __name__ == "__main__":

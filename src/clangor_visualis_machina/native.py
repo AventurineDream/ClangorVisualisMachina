@@ -75,6 +75,7 @@ from clangor_visualis_machina.viz.glyphs import TIER_ORDER, TIERS
 from clangor_visualis_machina.viz.scene import Movement
 from clangor_visualis_machina.viz.score import Score, normalize_track
 from clangor_visualis_machina.viz.stage import Stage
+from clangor_visualis_machina.viz.styles import Style, StyleScene
 
 # Bump when sidecar fields change; warm plays never reparse the archive.
 EXTRACT_REVISION = "3"
@@ -136,10 +137,12 @@ class NativeAlbum:
     Attributes:
         tracks: Movements in archive order.
         family: Scene registry family.
+        style_source: Optional visual group TOML stored with a Studio release.
     """
 
     tracks: tuple[TrackData, ...]
     family: str
+    style_source: str | None = None
     _features: dict[Path, Features | None] = field(default_factory=dict, compare=False, repr=False)
     _signals: dict[int, tuple[Features | None, Score]] = field(
         default_factory=dict, compare=False, repr=False
@@ -325,12 +328,15 @@ def _load_sidecar(path: Path, cache_dir: Path) -> NativeAlbum | None:
                     score=dict(item["score"]),
                 )
             )
-        family = str(data["family"])
+        family = data["family"]
+        style_source = data.get("style")
+        if style_source is not None:
+            Style.parse(style_source)
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    if not isinstance(family, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", family) or not tracks:
+    if not isinstance(family, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_]*", family) or not tracks:
         return None
-    return NativeAlbum(tracks=tuple(tracks), family=family)
+    return NativeAlbum(tracks=tuple(tracks), family=family, style_source=style_source)
 
 
 def _sidecar_bytes(album: NativeAlbum) -> bytes:
@@ -345,7 +351,9 @@ def _sidecar_bytes(album: NativeAlbum) -> bytes:
         }
         for track in album.tracks
     ]
-    return json.dumps({"family": album.family, "tracks": tracks}).encode("utf-8")
+    return json.dumps(
+        {"family": album.family, "tracks": tracks, "style": album.style_source}
+    ).encode("utf-8")
 
 
 def extract_album(
@@ -393,20 +401,27 @@ def extract_album(
     fallback_scenes, fallback_labels = _fallback_scenes(asset)
 
     legacy = bool(family)
+    style_source = None
     if legacy:
         album_data = _album_json(html, variable) if variable else None
     else:
         album_data = _album_json(html, "CVM_STUDIO_ALBUM")
         family = album_data.get("family", "studio") if album_data else "studio"
-        if not isinstance(family, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", family):
+        if not isinstance(family, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_]*", family):
             raise NativeError("invalid Studio archive scene family")
+        style_source = album_data.get("style") if album_data else None
+        if style_source is not None:
+            try:
+                Style.parse(style_source)
+            except ValueError as error:
+                raise NativeError(f"invalid Studio archive style: {error}") from error
     tracks = album_data.get("tracks") if album_data else None
-    if tracks is None and family == "coupon":
+    if tracks is None and legacy and family == "coupon":
         tracks = _coupon_tracks(html)
     if not isinstance(tracks, list) or not tracks:
         raise NativeError(f"{asset} has no track data for native playback")
 
-    if family == "aquatic" and album_data:
+    if legacy and family == "aquatic" and album_data:
         tracks = [
             {
                 **item,
@@ -414,7 +429,7 @@ def extract_album(
             }
             for item in tracks
         ]
-    if family == "coupon":
+    if legacy and family == "coupon":
         duration = re.search(r'const\s+ANALYSIS\s*=\s*\{[^}]*?"duration"\s*:\s*([\d.]+)', html)
         total = float(duration[1]) if duration else 0.0
         for index, item in enumerate(tracks):
@@ -423,11 +438,12 @@ def extract_album(
 
     paths: dict[str, Path] = {}
     built: list[TrackData] = []
-    for index, (payload, offset_s) in enumerate(_track_audio(html, tracks, family)):
+    audio_family = family if legacy else ""
+    for index, (payload, offset_s) in enumerate(_track_audio(html, tracks, audio_family)):
         path = paths.get(payload)
         if path is None:
             # Coupon's movements all map to one file; others get one each.
-            suffix = "" if family == "coupon" else f"-t{index + 1:02d}"
+            suffix = "" if audio_family == "coupon" else f"-t{index + 1:02d}"
             path = cache_dir / f"{stem}-{digest}{suffix}-r{EXTRACT_REVISION}.mp3"
             if not path.exists() or path.stat().st_size == 0:
                 _atomic_write(path, _decode_base64(payload))
@@ -449,7 +465,7 @@ def extract_album(
             if isinstance(item, dict)
             else TrackData(audio=path, offset_s=offset_s)
         )
-    album = NativeAlbum(tracks=tuple(built), family=family)
+    album = NativeAlbum(tracks=tuple(built), family=family, style_source=style_source)
     # Written last, after every MP3 is published, so a present sidecar
     # always points at complete audio.
     _atomic_write(sidecar, _sidecar_bytes(album))
@@ -1107,7 +1123,15 @@ def play_native(
                 movement = _movement(
                     playing_entry, album.family, data, native_index, len(album.tracks)
                 )
-                stage.open(movement, features, score)
+                if album.style_source is None:
+                    stage.open(movement, features, score)
+                else:
+                    stage.open(
+                        movement,
+                        features,
+                        score,
+                        scene=StyleScene(movement, Style.parse(album.style_source)),
+                    )
                 stage.repaint()
                 accent = nowplaying.album_accent(cover_rgb, movement.palette, palette)
                 note = _joined_notes(
