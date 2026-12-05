@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Align the Album panel with the library frames and keep its title and description visible in short terminals.
+
 - Browse the public release catalog and download albums on demand. Install verifies the archive and cover digests, offline playback uses the installed copy, and uninstall preserves library preferences.
 
 - Frame the terminal library and playback panels, enlarge album covers, and reveal the fullscreen transport on hover or keyboard interaction.
