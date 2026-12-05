@@ -1,10 +1,11 @@
 """Command-line interface for the album library, themes, visual play, and icon.
 
-`tracks` prints the public catalog without a TTY. Bare `play` opens the
-album library. `demo`, and `play` with `--show` or `--scene`, keep the
-abstract visual player. `icons` lists, picks, and installs the piano-camera
-app icon. The library never rewrites bundled album archives or Omarchy
-configuration.
+The ``cvm`` entry point opens the library by default.
+`tracks` prints the public catalog without a TTY. Bare `cvm` or `cvm play`
+opens the album library. `demo`, and `play` with `--show` or `--scene`, keep
+the abstract visual player. `icons` lists, picks, and installs the piano-camera
+app icon; `menubar` manages the 2-color trumpet mushroom menubar shortcut. The
+library never rewrites bundled album archives or Omarchy configuration.
 """
 
 from __future__ import annotations
@@ -31,12 +32,16 @@ from clangor_visualis_machina.icons import (
     variant_description,
     variant_names,
 )
+from clangor_visualis_machina.menubar import main as menubar_main
+from clangor_visualis_machina.menubar import menubar_desktop_path
 from clangor_visualis_machina.omarchy import load_omarchy
 from clangor_visualis_machina.paint import FrameRequest, compose, render_ansi, render_plain
 from clangor_visualis_machina.palette import Palette, PaletteError, builtin_palettes
 from clangor_visualis_machina.session import Session
 from clangor_visualis_machina.show import PROGRAMS, ShowError, demo_show, load_show
 from clangor_visualis_machina.transport import Playhead
+
+DEFAULT_COMMAND = "cvm"
 
 
 def color_mode(env: dict[str, str] | None = None, *, stdout_tty: bool | None = None) -> str:
@@ -85,16 +90,19 @@ def _resolve_theme(name: str) -> tuple[Palette, str, object | None, str]:
 def _make_parser() -> argparse.ArgumentParser:
     """Build the CLI parser with shared options and focused subcommands."""
     parser = argparse.ArgumentParser(
-        prog="aav",
+        prog=DEFAULT_COMMAND,
         description=(
             "ClangorVisualisMachina. Play a bundled album in the terminal "
             "or play abstract visual programs."
         ),
         epilog=(
-            "Library: j/k select, s sort, enter plays in the terminal, ? help, "
+            "Run `cvm shell-init` to opt into `watch music`. "
+            "Library: j/k bands, h/l albums, tab album details, enter play, "
+            "a/r install/uninstall, b band page, v album page, i available, "
+            "p/c playlists, / search, 1-5/* rate, x shuffle, s sort, ? help, "
             "q quit. Album: j/l seek, k/space pause, arrows movement, f full, "
             "m motion, g glyphs, q back. Visual: space play/pause, arrows seek, "
-            "t themes, m motion, ? help, q quit. Icons: `aav icons` lists the piano-camera "
+            "t themes, m motion, ? help, q quit. Icons: `cvm icons` lists the piano-camera "
             "variants; `pick` saves and installs one, `install` applies the saved choice, "
             "`follow` follows the live Omarchy theme, `show` reports it."
         ),
@@ -102,9 +110,20 @@ def _make_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "command",
         nargs="?",
-        choices=("play", "demo", "tracks", "themes", "preview", "gallery", "icons", "render"),
+        choices=(
+            "play",
+            "demo",
+            "tracks",
+            "themes",
+            "preview",
+            "gallery",
+            "icons",
+            "menubar",
+            "shell-init",
+            "render",
+        ),
         default="play",
-        help="play opens the album library unless --show or --scene is set",
+        help="cvm opens the album library unless --show or --scene is set",
     )
     parser.add_argument(
         "--theme",
@@ -217,7 +236,7 @@ def _themes(session: Session) -> int:
 def _preview(session: Session, args: argparse.Namespace, *, gallery: bool = False) -> int:
     """Print one composed frame or the complete theme gallery."""
     if args.width < 1 or args.height < 1:
-        print("aav: width and height must be positive", file=sys.stderr)
+        print("cvm: width and height must be positive", file=sys.stderr)
         return 2
     if gallery:
         rows: list[list] = []
@@ -246,8 +265,8 @@ def _preview(session: Session, args: argparse.Namespace, *, gallery: bool = Fals
 def _uses_album_library(args: argparse.Namespace) -> bool:
     """Return whether this invocation opens the album library.
 
-    Bare `play` is the library. `--show` and `--scene` stay on the visual
-    player so an existing show file keeps its contract.
+    Bare `cvm` and `cvm play` open the library. `--show` and `--scene`
+    stay on the visual player so an existing show file keeps its contract.
     """
     return args.command == "play" and args.show is None and args.scene is None
 
@@ -295,9 +314,9 @@ def _tracks() -> int:
 
 
 def _icons_parser() -> argparse.ArgumentParser:
-    """Build the `aav icons` parser with list, pick, install, follow, and show."""
+    """Build the `cvm icons` parser with list, pick, install, follow, and show."""
     parser = argparse.ArgumentParser(
-        prog="aav icons",
+        prog="cvm icons",
         description="List, choose, and install the piano-camera app icon.",
     )
     subparsers = parser.add_subparsers(dest="action")
@@ -323,14 +342,14 @@ def _icons_list() -> int:
             followed = resolve_variant(theme.palette, theme.slug)
         except PaletteError:
             followed = None
-    print("AAV ICONS   /   pick with `aav icons pick <variant>`\n")
+    print("AAV ICONS   /   pick with `cvm icons pick <variant>`\n")
     for index, name in enumerate(variant_names(), start=1):
         marker = "  ← saved" if name == saved else ""
         if name == followed:
             marker += "  ← followed (live theme)"
         print(f" {index:>2}  {name:<14} {variant_description(name)}{marker}")
     if menubar_files():
-        print("Menu bar: menubar/MenuBarIconTemplate.png (template image; no color variants)")
+        print("Menu bar: menubar/MenuBarIconTemplate.png (2-color trumpet mushroom)")
     return 0
 
 
@@ -397,7 +416,7 @@ def _icons_show() -> int:
         except PaletteError:
             print("Followed variant: unavailable (no Omarchy theme)")
     if installed is None:
-        print("Installed icon: none — run `aav icons install`")
+        print("Installed icon: none — run `cvm icons install`")
     elif installed == saved:
         print(f"Installed icon: {saved}")
     else:
@@ -406,13 +425,18 @@ def _icons_show() -> int:
     if sizes:
         print(f"Menu-bar template: installed ({', '.join(str(size) for size in sizes)} px)")
     else:
-        print("Menu-bar template: none — run `aav icons install`")
+        print("Menu-bar template: none — run `cvm icons install`")
+    menubar_launcher = menubar_desktop_path()
+    print(
+        f"Menubar shortcut: {menubar_launcher} "
+        f"({'present' if menubar_launcher.is_file() else 'missing'})"
+    )
     print(f"Launcher: {launcher} ({'present' if launcher.is_file() else 'missing'})")
     return 0
 
 
 def _icons_command(args: list[str]) -> int:
-    """Dispatch `aav icons` subcommands; return a process exit code.
+    """Dispatch `cvm icons` subcommands; return a process exit code.
 
     Args:
         args: Arguments after `icons`; an empty list lists the variants.
@@ -432,12 +456,12 @@ def _icons_command(args: list[str]) -> int:
             return _icons_follow()
         return _icons_show()
     except (IconError, OSError) as error:
-        print(f"aav: {error}", file=sys.stderr)
+        print(f"cvm: {error}", file=sys.stderr)
         return 2
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Dispatch `aav` commands; return a process exit code.
+    """Dispatch `cvm` commands; return a process exit code.
 
     Args:
         argv: Optional argument sequence; defaults to the process command line.
@@ -446,14 +470,23 @@ def main(argv: list[str] | None = None) -> int:
         Zero for success, 2 for invalid input or unavailable interactive mode.
     """
     args_list = list(sys.argv[1:] if argv is None else argv)
+    # Keep the paired invocation from the previous aav command form.
+    if args_list[:2] == ["watch", "music"]:
+        args_list = args_list[2:]
     if args_list and args_list[0] == "render":
         from clangor_visualis_machina.studio.render import command
 
         return command(args_list[1:])
+    if args_list and args_list[0] == "shell-init":
+        from clangor_visualis_machina.shell import shell_init
+
+        return shell_init(args_list[1:])
     if args_list and args_list[0] == "icons":
         return _icons_command(args_list[1:])
+    if args_list and args_list[0] == "menubar":
+        return menubar_main(args_list[1:])
     parser = _make_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(args_list)
     try:
         if args.command == "tracks":
             return _tracks()
@@ -472,5 +505,5 @@ def main(argv: list[str] | None = None) -> int:
 
         return run_player(session)
     except (PaletteError, ShowError, OSError, RuntimeError, ValueError) as error:
-        print(f"aav: {error}", file=sys.stderr)
+        print(f"cvm: {error}", file=sys.stderr)
         return 2

@@ -10,14 +10,27 @@ Active — album library plus the abstract visual player. Eleven albums are bund
 
 ```bash
 uv sync --group dev
-uv run aav tracks
-uv run aav play
-uv run aav demo
+uv run cvm
+uv run cvm tracks
+uv run cvm demo
 ```
 
-`play` with no `--show` or `--scene` needs an interactive TTY. Enter plays a movement with a new numpy-painted, audio-reactive mosaic scene. Playback needs `mpv` (preferred; its media position is the clock) or `ffplay`. `ffmpeg` enables cached audio analysis; without it, audio still plays and the transport explicitly reports quiet visuals.
+Run `cvm` to launch the album library. With no `--show` or `--scene`, it opens the interactive TTY album library with the 2-color Trumpet Mushroom header icon. Enter plays a movement with a numpy-painted, audio-reactive mosaic scene. Playback needs `mpv` (preferred; its media position is the clock) or `ffplay`. `ffmpeg` enables cached audio analysis; without it, audio still plays and the transport explicitly reports quiet visuals.
 
-`aav demo` is the abstract visual player. `aav play --show /path/to/show.toml` and `aav play --scene garden` stay on that visual player too.
+To use `watch music` after installing `cvm` on your PATH, load the optional
+function in your shell:
+
+| Shell | Command |
+| --- | --- |
+| Bash | `source <(cvm shell-init bash)` |
+| Zsh | `source <(cvm shell-init zsh)` |
+| Fish | `cvm shell-init fish \| source` |
+
+The function sends `watch music` arguments to `cvm` and forwards other
+arguments to the system `watch`. Add the applicable line to your shell
+startup file to enable it in new shells.
+
+`cvm demo` is the abstract visual player. `cvm play --show /path/to/show.toml` and `cvm play --scene garden` stay on that visual player too.
 
 ## Commands
 
@@ -32,24 +45,32 @@ uv run aav demo
 
 ### Library controls
 
-- `j` / `k` or `↑` / `↓`: select a track. The list wraps.
+- `j` / `k` or `↑` / `↓`: scroll bands vertically on the left (or scroll tracks on the Album Page).
+- `h` / `l` or `←` / `→`: scroll the highlighted band's albums horizontally in the middle and right third.
+- `Tab`: toggle Album Details and full movement list.
+- `Enter`: play the highlighted movement in the terminal.
+- `a` / `r` (`A` / `R`): add (install) or remove (uninstall) the highlighted album from the library.
+- `i`: view the list of albums available for installation.
+- `b` / `v`: open the dedicated Band Page or Album Page.
+- `c` / `p`: create a playlist or add the current movement / view the Playlists page.
+- `/`: live search across bands, albums, descriptions, and tracks.
+- `1`–`5` or `*`: leave or cycle a 1–5 star rating (`★☆☆☆☆`–`★★★★★`) on the highlighted album.
+- `x`: shuffle all installed movements in the library.
 - `s`: toggle sorting by band or album; the highlighted movement stays selected.
-- At 72 columns by 16 rows or larger, the highlighted song's album cover and description appear beside the list.
-- `Enter`: play that movement in the terminal.
-- `?`: help. `Esc`: close help. `q`: leave the library.
+- `?`: help. `Esc`: close help or return to the main 3-column library view. `q`: leave the library.
 
 ### Album playback controls
 
 - `Space` or `k`: pause or resume. `j` / `l`: seek backward or forward by 10 seconds.
 - `←` / `→`: previous or next movement. `n` / `p` and `↑` / `↓` remain alternatives.
-- `m`: hold the picture (still) or let it move again. `aav play --motion reduced` slows the picture to 0.22×, and `--motion still` starts held. Audio is unaffected.
+- `m`: hold the picture (still) or let it move again. `cvm play --motion reduced` slows the picture to 0.22×, and `--motion still` starts held. Audio is unaffected.
 - `f`: toggle full-screen visuals; the stage fills the terminal and hides the transport.
 - `q` / `Esc`: back to the library.
 - `g`: cycle octant, sextant, quadrant, half-block, braille, and ASCII mosaics.
 
-`aav tracks` prints the same catalog without a TTY, sorted by album artist, band, album title, then track number and title. Band is the album-artist credit. There are no separate per-track musician credits.
+`cvm tracks` prints the same catalog without a TTY, sorted by album artist, band, album title, then track number and title. Band is the album-artist credit. There are no separate per-track musician credits.
 
-`aav play --glyphs half` selects a tier; `--glyphs auto` (the default) honors
+`cvm play --glyphs half` selects a tier; `--glyphs auto` (the default) honors
 `AAV_GLYPHS`, otherwise selects octants for kitty, ASCII for Linux consoles/dumb
 terminals, and half-blocks elsewhere. Font support varies: cycle with `g` if a
 glyph is missing. Large canvases step down sampling resolution to bound work.
@@ -74,11 +95,11 @@ certification of flash safety; use reduced/still motion as needed.
 ### Theme and preview examples
 
 ```bash
-uv run aav themes
-uv run aav preview --theme phosphor --scene aperture --at 8 --width 96 --height 28
-uv run aav preview --theme newsprint --no-color
-uv run aav gallery --theme tungsten --width 80 --height 24
-uv run aav play --theme phosphor
+uv run cvm themes
+uv run cvm preview --theme phosphor --scene aperture --at 8 --width 96 --height 28
+uv run cvm preview --theme newsprint --no-color
+uv run cvm gallery --theme tungsten --width 80 --height 24
+uv run cvm play --theme phosphor
 ```
 
 Nine built-ins are included: tungsten, phosphor, broadcast, newsprint, signal, glacier, carbon, marigold, and void. `omarchy`, `sync`, and `system` load the active Omarchy theme read-only. If unavailable, playback falls back to tungsten. `AAV_THEME` sets the default; `--theme` overrides it. `NO_COLOR`, `TERM=dumb`, a terminal without advertised color, and `--no-color` disable color escapes. Interactive output still uses cursor/control sequences. Native scenes use album palettes; the active theme colors their transport text, and an accent from the album's cover or palette colors its rail and labels.
@@ -88,17 +109,27 @@ Nine built-ins are included: tungsten, phosphor, broadcast, newsprint, signal, g
 The piano-camera icon set lives under `assets/icons/piano-camera-icons-final/`: the default orange-on-teal set plus eight color variants, each with a 1024 PNG, SVG masters, a full AppIcon.iconset, and a macOS .icns, plus a menu-bar template icon.
 
 ```bash
-uv run aav icons            # list the nine variants
-uv run aav icons pick red-orange   # save the choice and install it
-uv run aav icons install    # install the saved variant (or the default)
-uv run aav icons show       # saved variant and install state
+uv run cvm icons            # list the nine variants
+uv run cvm icons pick red-orange   # save the choice and install it
+uv run cvm icons install    # install the saved variant (or the default)
+uv run cvm icons show       # saved variant and install state
+uv run cvm menubar show     # show the 2-color trumpet mushroom menubar shortcut
+uv run cvm menubar install  # install the menubar shortcut and trumpet mushroom icon
 ```
 
-On Linux, `install` writes `~/.local/share/applications/clangor-visualis-machina.desktop` (which launches `aav play` in a terminal) and the chosen variant's iconset PNGs into `~/.local/share/icons/hicolor/` (plus the menu-bar template as `clangor-visualis-machina-menubar` at 18/36/54), then refreshes the desktop and icon caches when their tools exist. Only files this app owns are written; no desktop or Omarchy configuration is edited. The choice is saved in `~/.config/clangor-visualis-machina/icons.toml`.
+On Linux, `install` writes `~/.local/share/applications/clangor-visualis-machina.desktop` (which launches `cvm` in a terminal), `~/.local/share/applications/clangor-visualis-machina-menubar.desktop` (the menubar shortcut), and the chosen variant's iconset PNGs into `~/.local/share/icons/hicolor/` (plus the 2-color trumpet mushroom menu-bar icon as `clangor-visualis-machina-menubar` at 18/36/54 and scalable SVG), then refreshes the desktop and icon caches when their tools exist. Only files this app owns are written; no desktop or Omarchy configuration is edited. The choice is saved in `~/.config/clangor-visualis-machina/icons.toml`.
 
-macOS has no app bundle in this repository, so `install` there reports the chosen variant's .icns path instead of installing; the picker still saves the choice. The menu-bar template has no color variants, and nothing in this repository uses the installed copy yet.
+macOS has no app bundle in this repository, so `install` there reports the chosen variant's .icns path instead of installing; the picker still saves the choice. The menu-bar icon is a 2-color trumpet mushroom (`#e8a838` golden cap/stem and `#3b2314` umber hollow/gills) packaged in `clangor_visualis_machina.menubar`.
 
-Color frames sample the field twice per cell. `aav gallery` prints one stage frame for each built-in theme.
+Run `cvm menubar tray` in a Linux desktop session to show the trumpet mushroom
+in a StatusNotifier tray. After `cvm menubar install`, the **ClangorVisualisMachina
+Menubar** desktop entry starts the same companion. Waybar needs its existing
+`tray` module enabled. The app installs its own icon and desktop entry and
+leaves Waybar and Omarchy settings to the user. Run `cvm menubar status` to
+check registration and host availability. Click the icon to open CVM, or use
+the tray host's secondary activation to stop it.
+
+Color frames sample the field twice per cell. `cvm gallery` prints one stage frame for each built-in theme.
 
 A show TOML file requires `title`, positive `duration` in seconds, and a non-empty list of `programs` (`garden`, `aperture`, `scan`, `tide`). Optional `detail` and integer `tempo` fields are shown in the player.
 
