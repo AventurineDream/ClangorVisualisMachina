@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 54 54">
-  <path id="trumpet-body" fill="#e8a838" d="M 5 15 C 5 8 15 6 27 9 C 39 6 49 8 49 15 C 49 20 42 24 37 30 C 34 34 33 40 34 48 C 34 50 20 50 20 48 C 21 40 20 34 17 30 C 12 24 5 20 5 15 Z"/>
-  <path id="trumpet-hollow" fill="#3b2314" d="M 12 14 C 16 10 22 10 27 12 C 32 10 38 10 42 14 C 38 18 32 19 27 18 C 22 19 16 18 12 14 Z"/>
-  <path id="gill-left" fill="none" stroke="#3b2314" stroke-width="2.6" stroke-linecap="round" d="M 13 21 C 18 25 21 31 22 39"/>
-  <path id="gill-center" fill="none" stroke="#3b2314" stroke-width="3.4" stroke-linecap="round" d="M 27 22 L 27 42"/>
-  <path id="gill-right" fill="none" stroke="#3b2314" stroke-width="2.6" stroke-linecap="round" d="M 41 21 C 36 25 33 31 32 39"/>
+  <path id="trumpet-body" fill="#e8a838" d="M 3 16 C 3 9 12 5 23 7 L 28 9 C 38 5 49 8 51 15 C 53 21 43 27 37 31 C 32 35 31 40 32 45 L 35 49 Q 27 52 19 49 L 22 45 C 24 38 20 35 16 31 C 10 26 3 23 3 16 Z"/>
+  <path id="trumpet-hollow" fill="#3b2314" d="M 9 16 C 14 10 23 12 27 13 C 34 10 43 11 46 16 C 41 20 34 23 28 23 C 20 23 13 21 9 16 Z"/>
+  <path id="gill-left" fill="none" stroke="#3b2314" stroke-width="2.6" stroke-linecap="round" d="M 13 24 Q 21 29 24 38"/>
+  <path id="gill-center" fill="none" stroke="#3b2314" stroke-width="3.4" stroke-linecap="round" d="M 27 26 Q 30 33 27 43"/>
+  <path id="gill-right" fill="none" stroke="#3b2314" stroke-width="2.6" stroke-linecap="round" d="M 42 23 Q 34 28 32 34"/>
 </svg>

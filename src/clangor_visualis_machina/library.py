@@ -536,8 +536,6 @@ def shuffle_all(
     """
     cat = tuple(catalog_entries() if entries is None else entries)
     pool = [entry for entry in cat if entry.album.asset in state.installed_assets]
-    if not pool:
-        pool = list(cat)
     rng = random.Random(seed)
     if len(pool) > 1:
         original_first = pool[0]
@@ -1436,9 +1434,10 @@ def _compose_available_page_body(
         f"{len(all_albums) - len(avail)} installed) — [A] Install  [R] Uninstall"
     )
     rows.append(_text_row(hdr, width, palette.accent, palette.background))
-    for album in all_albums:
-        if len(rows) >= body_height:
-            break
+    focus = next(i for i, album in enumerate(all_albums) if album.asset == focused.album.asset)
+    page_rows = body_height - 1
+    start = _window_start(focus, page_rows, len(all_albums))
+    for album in all_albums[start : start + page_rows]:
         is_sel = album.asset == focused.album.asset
         mark = ">" if is_sel else " "
         bg = palette.selection if is_sel else palette.background
@@ -1981,6 +1980,11 @@ def run_library(
             readable, _, _ = select.select([source.fileno()], [], [], timeout)
             keys = decoder.feed(os.read(source.fileno(), 64)) if readable else decoder.flush()
             for key in keys:
+                if key in ("x", "X") and not (
+                    state.show_help or state.search_active or state.playlist_input_active
+                ):
+                    state.search_query = ""
+                    active_catalog = catalog
                 action = apply_library_key(
                     state,
                     key,
@@ -1988,9 +1992,17 @@ def run_library(
                     entries=active_catalog,
                 )
                 if action == "sort":
-                    catalog, state.selected = _resort_preserving_selection(
-                        catalog, state.selected, state.sort_mode
-                    )
+                    if state.search_query:
+                        _, state.selected = _resort_preserving_selection(
+                            active_catalog, state.selected, state.sort_mode
+                        )
+                        catalog = sort_entries_by(catalog, state.sort_mode)
+                        active_catalog = search_entries(catalog, state.search_query)
+                    else:
+                        catalog, state.selected = _resort_preserving_selection(
+                            catalog, state.selected, state.sort_mode
+                        )
+                        active_catalog = catalog
                 dirty = True
                 if action == "quit":
                     active = False
@@ -2003,10 +2015,16 @@ def run_library(
                             "press A to install before playing"
                         )
                         continue
+                    indexed = {
+                        (row.album.asset, row.track.number): row
+                        for row in catalog
+                        if row.album.asset in state.installed_assets
+                    }
+                    queue = [indexed[key] for key in state.shuffled_queue if key in indexed]
                     try:
                         play_native(
                             entry,
-                            active_catalog,
+                            catalog,
                             palette,
                             color_mode,
                             motion=motion,
@@ -2014,6 +2032,7 @@ def run_library(
                             input_stream=source,
                             output_stream=target,
                             cache_home=cache_home,
+                            queue=queue if entry in queue else None,
                         )
                     except (AlbumError, NativeError, OSError) as error:
                         state.note = str(error)

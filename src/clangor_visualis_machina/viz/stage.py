@@ -102,18 +102,27 @@ class Stage:
         tier = TIERS[self.tier]
         return Surface(cols, rows, tier.sub_w, tier.sub_h, self.cell_aspect)
 
-    def open(self, movement: Movement, features: Features | None, score: Score | None) -> None:
+    def open(
+        self,
+        movement: Movement,
+        features: Features | None,
+        score: Score | None,
+        *,
+        scene: Scene | None = None,
+    ) -> None:
         """Replace the scene, fading from its last picture only in full motion.
 
         Args:
             movement: New composition metadata.
             features: Movement-relative audio analysis, or None for silent playback.
             score: Immutable movement score, or None.
+            scene: Optional painter selected explicitly for an authoring preview.
 
         Raises:
             Exception: Known album import and factory errors propagate.
         """
-        scene = build_scene(movement)
+        if scene is None:
+            scene = build_scene(movement)
         scene.resize(self.surface)
         self._fade_from = (
             self._picture.copy()

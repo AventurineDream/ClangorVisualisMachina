@@ -1,0 +1,14 @@
+group = "V-01"
+material = "etch"
+rotation = 0.78
+period = 25
+density = 8
+symmetry = 7
+
+[palette]
+background = "#150d1f"
+midground = "#4f255f"
+primary = "#ca827e"
+secondary = "#7b4dc1"
+accent = "#4c9692"
+highlight = "#f4ca88"
