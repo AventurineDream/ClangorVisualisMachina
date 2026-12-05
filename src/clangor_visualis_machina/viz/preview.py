@@ -26,7 +26,7 @@ import numpy as np
 from clangor_visualis_machina.catalog import ALBUMS, movement_duration_s
 from clangor_visualis_machina.native import NativeError, extract_album, movement_signals
 
-from .audio import Features
+from .audio import AudioError, Features, Segment, load_features
 from .caps import budget_tier, cell_aspect, detect_tier
 from .encode import SYNC_BEGIN, SYNC_END, displayed_cells
 from .glyphs import TIERS
@@ -113,6 +113,53 @@ def _load(album_name: str, movement_name: str) -> _Source:
     return _Source(movement, features, score)
 
 
+def _load_rendered(path: Path, family: str, movement_name: str) -> list[_Source]:
+    """Preview new scores in the Studio output directory through the native Stage."""
+    files = sorted(path.glob("*.score.json"))
+    if not files:
+        raise ValueError(f"{path}: no Studio score sidecars")
+    if movement_name == "all":
+        indices = range(len(files))
+    elif (
+        movement_name.isascii()
+        and movement_name.isdigit()
+        and 1 <= int(movement_name) <= len(files)
+    ):
+        indices = (int(movement_name) - 1,)
+    else:
+        raise ValueError(f"rendered movement must be 1..{len(files)} or all for an audit")
+    sources = []
+    for index in indices:
+        sidecar = files[index]
+        stem = sidecar.name.removesuffix(".score.json")
+        data = json.loads(sidecar.read_text(encoding="utf-8"))
+        score = Score.from_payload(data)
+        duration = float(data["duration"])
+        title = data.get("title") or stem
+        scene = data.get("scene") or stem
+        seed = int.from_bytes(hashlib.sha256(stem.encode()).digest()[:8], "big")
+        audio = path / f"{stem}.mp3"
+        try:
+            features = load_features(audio, [Segment(0, duration, score.bpm)])
+        except AudioError as error:
+            raise ValueError(f"{audio}: {error}") from error
+        movement = Movement(
+            family,
+            index,
+            len(files),
+            title,
+            scene,
+            title.upper(),
+            duration,
+            tuple(data.get("palette", ())),
+            score.bpm,
+            score.meter,
+            seed,
+        )
+        sources.append(_Source(movement, features, score))
+    return sources
+
+
 def _size(value: str) -> tuple[int, int]:
     try:
         cols, rows = (int(item) for item in value.lower().split("x"))
@@ -151,6 +198,9 @@ def _parser() -> argparse.ArgumentParser:
     modes.add_argument("--bench", action="store_true", help="time 120 sequential frames")
     modes.add_argument("--audit", action="store_true", help="scan visual variety and flash safety")
     parser.add_argument("--style", type=Path, help="preview with a visual group style TOML")
+    parser.add_argument(
+        "--rendered", type=Path, help="Studio output directory; use the scene family as ALBUM"
+    )
     modes.add_argument("--safety", action="store_true", help="scan the entire movement at 30 fps")
     parser.add_argument("--from", dest="start", type=float, default=0.0, metavar="S")
     return parser
@@ -390,7 +440,14 @@ def main(argv: list[str] | None = None) -> int:
     if not math.isfinite(args.start) or args.start < 0:
         parser.error("--from must be finite and nonnegative")
     try:
-        if args.audit:
+        if args.rendered:
+            if args.movement == "all" and not args.audit:
+                parser.error("all movements requires --audit")
+            sources = _load_rendered(args.rendered, args.album, args.movement)
+            if args.audit:
+                return _audit(sources, args)
+            source = sources[0]
+        elif args.audit:
             if args.movement == "all":
                 first = _load(args.album, "1")
                 sources = [first]
@@ -400,7 +457,8 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 sources = [_load(args.album, args.movement)]
             return _audit(sources, args)
-        source = _load(args.album, args.movement)
+        else:
+            source = _load(args.album, args.movement)
         args.start = min(args.start, source.movement.duration_s)
         if args.live:
             _live(source, args)

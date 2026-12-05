@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Browse the public release catalog and download albums on demand. Install verifies the archive and cover digests, offline playback uses the installed copy, and uninstall preserves library preferences.
+
 - Choose where to add a track, browse and rename playlists, and keep playlist changes between sessions.
 
 - Launch the library with `cvm`. Opt into the `watch music` shell function with `cvm shell-init` while keeping the system `watch` command available.
