@@ -155,8 +155,16 @@ def installed_catalog(root: Path) -> dict[str, ReleaseAlbum]:
     return entries
 
 
+def _latest_releases(root: Path, index: dict[str, ReleaseAlbum]) -> dict[str, ReleaseAlbum]:
+    entries = installed_catalog(root)
+    for name, release in index.items():
+        if name not in entries or release.record["version"] > entries[name].record["version"]:
+            entries[name] = release
+    return entries
+
+
 def load_catalog(*, root: Path | None = None, cache: Path | None = None, fetch=urlopen):
-    """Merge the best available index with the locally installed manifests."""
+    """Load downloadable releases, with local manifests as an offline fallback."""
     if root is None:
         root = data_root()
     if cache is None:
@@ -165,7 +173,7 @@ def load_catalog(*, root: Path | None = None, cache: Path | None = None, fetch=u
     try:
         cached = parse_index(cache.read_bytes())
         if time.time() - cache.stat().st_mtime < _DAY:
-            return cached | installed_catalog(root)
+            return _latest_releases(root, cached)
     except (OSError, ReleaseError):
         pass
     try:
@@ -183,7 +191,7 @@ def load_catalog(*, root: Path | None = None, cache: Path | None = None, fetch=u
         )
     except (OSError, ReleaseError):
         shipped = {}
-    return (remote or cached or shipped) | installed_catalog(root)
+    return _latest_releases(root, remote or cached or shipped)
 
 
 def _download(asset: Asset, destination: Path, fetch: Callable, progress: Callable) -> None:

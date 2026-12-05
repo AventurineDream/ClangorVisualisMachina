@@ -2010,16 +2010,22 @@ def run_library(
     if not source.isatty() or not target.isatty():
         raise RuntimeError("interactive library needs a TTY; use `aav tracks` for the catalog")
     release_catalog = releases.load_catalog() if entries is None else None
-    if release_catalog:
-        catalog = sort_entries_by(
+
+    def release_entries(installed_releases, sort_mode):
+        visible = release_catalog | installed_releases
+        return sort_entries_by(
             [
                 CatalogEntry(item.album, track)
-                for item in release_catalog.values()
+                for item in visible.values()
                 for track in item.album.tracks
             ],
-            "band",
+            sort_mode,
         )
-        installed = set(releases.installed_catalog(releases.data_root()))
+
+    if release_catalog:
+        installed_releases = releases.installed_catalog(releases.data_root())
+        catalog = release_entries(installed_releases, "band")
+        installed = set(installed_releases)
     else:
         catalog = sort_entries_by(tuple(catalog_entries() if entries is None else entries), "band")
         installed = {entry.album.asset for entry in catalog} | set(bundled_assets())
@@ -2155,6 +2161,29 @@ def run_library(
                         for asset in changed_assets:
                             cover_cache.pop(asset, None)
                         panel_cache.clear()
+                        if release_catalog:
+                            focused = (
+                                active_catalog[state.selected % len(active_catalog)]
+                                if active_catalog
+                                else None
+                            )
+                            installed_releases = releases.installed_catalog(releases.data_root())
+                            catalog = release_entries(installed_releases, state.sort_mode)
+                            active_catalog = (
+                                search_entries(catalog, state.search_query)
+                                if state.search_query
+                                else catalog
+                            )
+                            if focused is not None:
+                                state.selected = next(
+                                    (
+                                        index
+                                        for index, row in enumerate(active_catalog)
+                                        if row.album.asset == focused.album.asset
+                                        and row.track.number == focused.track.number
+                                    ),
+                                    min(state.selected, max(0, len(active_catalog) - 1)),
+                                )
                 updated = _library_preferences(state)
                 if updated != saved_preferences:
                     try:
