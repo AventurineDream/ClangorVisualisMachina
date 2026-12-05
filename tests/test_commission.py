@@ -104,3 +104,56 @@ def test_test_commission_uses_local_paths_and_reserves_checkout_ids(tmp_path, mo
     assert "SCOPE: test" in prompt
     assert "File: docs/spec/worked-test/" in prompt
     assert "File: albums/" not in prompt
+
+
+def test_commission_edits_answers_before_copying_to_agent(monkeypatch, capsys):
+    from clangor_visualis_machina.commission import main as commission
+
+    root = Path(__file__).resolve().parents[1]
+    index = parse_index((root / "catalog-index.json").read_bytes())
+    monkeypatch.setattr("clangor_visualis_machina.commission.load_catalog", lambda: index)
+    copied = []
+    prompts = []
+
+    def copy(prompt):
+        copied.append(prompt)
+        return True
+
+    monkeypatch.setattr("clangor_visualis_machina.commission._clipboard", copy)
+    answers = iter(
+        [
+            "1",
+            "",
+            "",
+            "2",
+            "",
+            "Old direction",
+            "",
+            "Keep these colors",
+            "",
+            "e",
+            "6",
+            "New direction",
+            "e",
+            "3",
+            "1",
+            "e",
+            "",
+            "",
+            "",
+        ]
+    )
+
+    def answer(prompt):
+        prompts.append(prompt)
+        return next(answers)
+
+    monkeypatch.setattr("builtins.input", answer)
+    assert commission(["--root", str(root)], pause_on_finish=True) == 0
+    assert len(copied) == 1
+    assert "DIRECTION: New direction" in copied[0]
+    assert "Old direction" not in copied[0]
+    assert "VISUAL DIRECTION: Keep these colors" in copied[0]
+    assert "SCOPE: EP" in copied[0]
+    assert "Prompt copied. Paste it into your agent and send it." in capsys.readouterr().out
+    assert prompts[-1] == "Press Enter to return to the library."

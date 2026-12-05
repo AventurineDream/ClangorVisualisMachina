@@ -13,7 +13,7 @@ import termios
 import tomllib
 import tty
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
@@ -218,7 +218,7 @@ def build_prompt(
     return template
 
 
-def _clipboard(prompt: str) -> None:
+def _clipboard(prompt: str) -> bool:
     candidates = (("wl-copy",), ("xclip", "-selection", "clipboard"), ("pbcopy",))
     for command in candidates:
         if shutil.which(command[0]):
@@ -234,11 +234,12 @@ def _clipboard(prompt: str) -> None:
                 )
             except (OSError, subprocess.SubprocessError):
                 continue
-            return
+            return True
     if not sys.stdout.isatty():
         raise ValueError("clipboard unavailable")
     encoded = base64.b64encode(prompt.encode()).decode()
     print(f"\x1b]52;c;{encoded}\x07", end="", flush=True)
+    return False
 
 
 def _next_id(prefix: str, used: list[str]) -> str:
@@ -246,7 +247,23 @@ def _next_id(prefix: str, used: list[str]) -> str:
     return f"{prefix}-{number:02d}"
 
 
-def _wizard(root: Path) -> None:
+def _choose_model(current: str = "") -> str:
+    model = _choose(
+        "Model ID · Search by name or enter a full provider/model ID",
+        [
+            Choice("openai-codex/gpt-6.1-sol", "GPT-6.1 Sol · openai-codex/gpt-6.1-sol"),
+            Choice("openai/gpt-5", "GPT-5 · openai/gpt-5"),
+            Choice("anthropic/claude-opus-5-5", "Claude Opus 5.5 · anthropic/claude-opus-5-5"),
+            Choice("google/gemini-2.5-pro", "Gemini 2.5 Pro · google/gemini-2.5-pro"),
+            Choice("Agent identifies model", "Let your agent identify its model"),
+        ],
+        default=current or "Agent identifies model",
+        accept=_MODEL.fullmatch,
+    )
+    return "" if model == "Agent identifies model" else model
+
+
+def _wizard(root: Path, *, pause_on_finish: bool) -> None:
     bands = _documents(root, "bands", "band")
     groups = _documents(root, "visual-groups", "visual_group")
     releases_by_band: dict[str, list[Choice]] = {}
@@ -268,68 +285,57 @@ def _wizard(root: Path) -> None:
         )
         for band, (card, _) in bands.items()
     ]
-    band = _choose("1. Band", [*choices, Choice("NEW", "+ New Band")])
-    band_doc = group_doc = band_seed = group_seed = ""
-    if band == "NEW":
-        band_seed = _short_text("New band seed")
-        band_id = _next_id("B", [*bands, *releases_by_band])
-        band_value = f"NEW {band_id}"
-        default_group = "NEW"
-    else:
-        card, band_doc = bands[band]
-        band_value = band
-        default_group = card.get("house_visual_group", "NEW")
-    group = _choose(
-        "2. Visual group",
-        [
-            *[Choice(key, f"{key} {card['name']}") for key, (card, _) in groups.items()],
-            Choice("NEW", "+ New Visual Group"),
-        ],
-        default=default_group,
-    )
-    if group == "NEW":
-        group_seed = _short_text("New visual group seed")
-        group_value = f"NEW {_next_id('V', [*groups, *releases_by_group])}"
-    else:
-        _, group_doc = groups[group]
-        group_value = group
+    band_options = [*choices, Choice("NEW", "+ New Band")]
+    group_options = [
+        *[Choice(key, f"{key} {card['name']}") for key, (card, _) in groups.items()],
+        Choice("NEW", "+ New Visual Group"),
+    ]
+    scope_options = [Choice(item, "Local test" if item == "test" else item) for item in _SCOPES]
+    harness_options = [Choice(item, item) for item in _HARNESSES]
+    band_id = _next_id("B", [*bands, *releases_by_band])
+    group_id = _next_id("V", [*groups, *releases_by_group])
 
-    scope = _choose(
-        "3. Release format",
-        [Choice(item, "Local test" if item == "test" else item) for item in _SCOPES],
-        default="LP",
-    )
+    def choose_band() -> tuple[str, str, str]:
+        band = _choose("1. Band", band_options)
+        if band == "NEW":
+            return f"NEW {band_id}", _short_text("New band seed"), "NEW"
+        return band, "", bands[band][0].get("house_visual_group", "NEW")
+
+    def choose_group(default: str) -> tuple[str, str]:
+        group = _choose("2. Visual group", group_options, default=default)
+        if group == "NEW":
+            return f"NEW {group_id}", _short_text("New visual group seed")
+        return group, ""
+
+    def next_album(band: str) -> str:
+        band_doc = bands.get(band, ({}, ""))[1]
+        used = re.findall(r"^\|\s*(A-\d{2,3})\s*\|", band_doc, re.M)
+        for directory in (root / "albums").glob(f"{band}-*/A-*"):
+            match = re.match(r"^(A-\d{2,3})-", directory.name)
+            if directory.is_dir() and match:
+                used.append(match[1])
+        return _next_id("A", [*used, *(work.value for work in releases_by_band.get(band, []))])
+
+    def recording_reviews(band: str) -> str:
+        return _review_notes(releases_by_band.get(band, []), "Review previous work (optional)")
+
+    def visual_reviews(group: str, album: str) -> str:
+        works = [work for work in releases_by_group.get(group, []) if work.value < album]
+        return _review_notes(works, "Previous visuals (optional)")
+
+    band, band_seed, default_group = choose_band()
+    group, group_seed = choose_group(default_group)
+    scope = _choose("3. Release format", scope_options, default="LP")
     print("Use a native single-model harness. Avoid model routers such as OMP and T3.")
-    harness = _choose("Target harness", [Choice(item, item) for item in _HARNESSES])
-    model = _choose(
-        "Model ID · Search by name or enter a full provider/model ID",
-        [
-            Choice("openai-codex/gpt-6.1-sol", "GPT-6.1 Sol · openai-codex/gpt-6.1-sol"),
-            Choice("openai/gpt-5", "GPT-5 · openai/gpt-5"),
-            Choice("anthropic/claude-opus-5-5", "Claude Opus 5.5 · anthropic/claude-opus-5-5"),
-            Choice("google/gemini-2.5-pro", "Gemini 2.5 Pro · google/gemini-2.5-pro"),
-            Choice("Agent identifies model", "Let your agent identify its model"),
-        ],
-        default="Agent identifies model",
-        accept=_MODEL.fullmatch,
-    )
-    if model == "Agent identifies model":
-        model = ""
-    recordings = releases_by_band.get(band, [])
-    local_albums = re.findall(r"^\|\s*(A-\d{2,3})\s*\|", band_doc, re.M)
-    for directory in (root / "albums").glob(f"{band}-*/A-*"):
-        match = re.match(r"^(A-\d{2,3})-", directory.name)
-        if directory.is_dir() and match:
-            local_albums.append(match[1])
-    album = _next_id("A", [*local_albums, *(work.value for work in recordings)])
+    harness = _choose("Target harness", harness_options)
+    model = _choose_model()
+    album = next_album(band)
     direction = _short_text("4. Musical direction (optional)")
-    reviews = _review_notes(recordings, "Review previous work (optional)")
+    reviews = recording_reviews(band)
     visual_direction = _short_text("5. Visual direction (optional)")
-    visual_works = [work for work in releases_by_group.get(group, []) if work.value < album]
-    visual_reviews = _review_notes(visual_works, "Previous visuals (optional)")
     work = Commission(
-        band_value,
-        group_value,
+        band,
+        group,
         album,
         scope,
         harness,
@@ -339,39 +345,127 @@ def _wizard(root: Path) -> None:
         direction,
         visual_direction,
         reviews,
-        visual_reviews,
+        visual_reviews(group, album),
     )
-    prompt = build_prompt((root / "prompts" / "swarm.md").read_text(), work, band_doc, group_doc)
-    print(f"\n{work.album} · {work.band} / {work.visual_group} · {work.scope}")
-    print(f"{work.harness} · {work.model or 'model identified by your agent'}")
+    template = (root / "prompts" / "swarm.md").read_text()
+
+    def edit(work: Commission) -> Commission:
+        fields = [
+            Choice("band", f"Band · {work.band} {work.band_seed}".rstrip()),
+            Choice("group", f"Visual group · {work.visual_group} {work.group_seed}".rstrip()),
+            Choice("scope", f"Release format · {work.scope}"),
+            Choice("harness", f"Target harness · {work.harness}"),
+            Choice("model", f"Model · {work.model or 'Agent identifies model'}"),
+            Choice("direction", f"Musical direction · {work.direction or 'None'}"),
+            Choice("reviews", f"Previous work reviews · {work.reviews or 'None'}"),
+            Choice("visual_direction", f"Visual direction · {work.visual_direction or 'None'}"),
+            Choice("visual_reviews", f"Previous visual reviews · {work.visual_reviews or 'None'}"),
+        ]
+        # The picker displays nine numbered items, so Enter provides the way back.
+        field = _choose("Edit a response", fields, default="return to summary")
+        match field:
+            case "band":
+                band, seed, _ = choose_band()
+                album = next_album(band)
+                if band != work.band and work.reviews:
+                    print("Previous work reviews were cleared because the band changed.")
+                kept_visual_reviews = " | ".join(
+                    review
+                    for review in work.visual_reviews.split(" | ")
+                    if review and review.split(":", 1)[0] < album
+                )
+                if kept_visual_reviews != work.visual_reviews:
+                    print("Visual reviews outside the new album's discography were cleared.")
+                return replace(
+                    work,
+                    band=band,
+                    band_seed=seed,
+                    album=album,
+                    reviews=work.reviews if band == work.band else "",
+                    visual_reviews=kept_visual_reviews,
+                )
+            case "group":
+                default = "NEW" if work.visual_group.startswith("NEW ") else work.visual_group
+                group, seed = choose_group(default)
+                if group != work.visual_group and work.visual_reviews:
+                    print("Previous visual reviews were cleared because the visual group changed.")
+                return replace(
+                    work,
+                    visual_group=group,
+                    group_seed=seed,
+                    visual_reviews=work.visual_reviews if group == work.visual_group else "",
+                )
+            case "scope":
+                return replace(work, scope=_choose("Release format", scope_options, work.scope))
+            case "harness":
+                return replace(
+                    work, harness=_choose("Target harness", harness_options, work.harness)
+                )
+            case "model":
+                return replace(work, model=_choose_model(work.model))
+            case "direction":
+                return replace(work, direction=_short_text("Musical direction (blank clears)"))
+            case "reviews":
+                print("Replace previous work reviews. Choose Continue to end the replacement.")
+                return replace(work, reviews=recording_reviews(work.band))
+            case "visual_direction":
+                return replace(
+                    work, visual_direction=_short_text("Visual direction (blank clears)")
+                )
+            case "visual_reviews":
+                print("Replace previous visual reviews. Choose Continue to end the replacement.")
+                return replace(work, visual_reviews=visual_reviews(work.visual_group, work.album))
+        return work
+
     while True:
+        print(f"\n{work.album} · {work.band} / {work.visual_group} · {work.scope}")
+        print(f"{work.harness} · {work.model or 'model identified by your agent'}")
         action = (
-            input("[Enter/y] Copy prompt   [p] Print prompt   [s] Save to file   [q] Quit: ")
+            input("[Enter/y] Copy prompt   [e] Edit answers   [p] Print   [s] Save   [q] Quit: ")
             .strip()
             .lower()
         )
+        if action == "q":
+            return
+        if action == "e":
+            work = edit(work)
+            continue
+        if action not in ("", "y", "p", "s"):
+            continue
+
+        band_doc = bands.get(work.band, ({}, ""))[1]
+        group_doc = groups.get(work.visual_group, ({}, ""))[1]
+        prompt = build_prompt(template, work, band_doc, group_doc)
         if action in ("", "y"):
             try:
-                _clipboard(prompt)
+                copied = _clipboard(prompt)
             except ValueError:
                 print("Clipboard unavailable. Print the prompt or save it to a file.")
                 continue
-            print("Prompt copied.")
-            return
-        if action == "p":
+            if copied:
+                print("Prompt copied. Paste it into your agent and send it.")
+            else:
+                print("Clipboard copy requested. Paste the prompt into your agent and send it.")
+                print("If pasting fails, print or save the prompt instead.")
+                continue
+        elif action == "p":
             print(prompt, end="")
-            return
-        if action == "s":
+            print("\nCopy the prompt above, paste it into your agent, and send it.")
+        else:
             target = Path(input("Save as: ").strip()).expanduser()
-            with target.open("x", encoding="utf-8") as output:
-                output.write(prompt)
-            print(f"Saved {target}")
-            return
-        if action == "q":
-            return
+            try:
+                with target.open("x", encoding="utf-8") as output:
+                    output.write(prompt)
+            except OSError as error:
+                print(f"Could not save the prompt: {error}")
+                continue
+            print(f"Saved {target}. Open it, then paste the prompt into your agent and send it.")
+        if pause_on_finish:
+            input("Press Enter to return to the library.")
+        return
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, *, pause_on_finish: bool = False) -> int:
     """Run the interactive commission wizard."""
     parser = argparse.ArgumentParser(prog="cvm commission", description=__doc__)
     parser.add_argument(
@@ -379,7 +473,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     try:
-        _wizard(args.root or _root())
+        _wizard(args.root or _root(), pause_on_finish=pause_on_finish)
     except (EOFError, KeyboardInterrupt):
         return 130
     except (OSError, KeyError, ValueError) as error:

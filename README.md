@@ -89,8 +89,9 @@ startup file to enable it in new shells.
 Run `cvm commission` or press uppercase `N` in the library. Choose an existing
 band and visual group or describe new ones, then choose the release format and
 answer the optional direction and feedback questions. Type a name or keyword to
-search a list, then pick its number. Copy, print, or save the completed prompt
-and paste it into your coding agent.
+search a list, then pick its number. At the summary, press `e` to edit an answer
+or Enter to copy the prompt. Paste it into your coding agent and send it. You
+can also print or save the prompt.
 
 ### Album playback controls
 

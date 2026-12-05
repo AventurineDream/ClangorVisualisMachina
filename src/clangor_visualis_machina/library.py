@@ -2207,7 +2207,7 @@ def run_library(
 
                     term.leave()
                     try:
-                        commission([])
+                        commission([], pause_on_finish=True)
                     finally:
                         term.enter()
                     dirty = True

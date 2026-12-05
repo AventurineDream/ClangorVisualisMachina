@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Edit Commission answers from the summary and see how to paste the completed prompt into your agent.
+
 - Choose EP, LP, or 2LP in Commission, with LP as the default release format, and search model IDs by name.
 
 - Align the Album panel with the library frames and keep its title and description visible in short terminals.
