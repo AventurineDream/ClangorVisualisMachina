@@ -74,7 +74,10 @@ startup file to enable it in new shells.
 - `a` / `r` (`A` / `R`): add (install) or remove (uninstall) the highlighted album from the library.
 - `i`: view the list of albums available for installation.
 - `b` / `v`: open the dedicated Band Page or Album Page.
-- `c` / `p`: create a playlist or add the current movement / view the Playlists page.
+- `C` names a new playlist. Press lowercase `p` on a track, choose a playlist with the
+  arrow keys, then confirm with Enter.
+- Uppercase `P` opens playlists. Highlight a playlist and press Enter to view it or
+  `R` to rename it. Escape goes back. Playlists are saved across sessions.
 - `/`: live search across bands, albums, descriptions, and tracks.
 - `1`–`5` or `*`: leave or cycle a 1–5 star rating (`★☆☆☆☆`–`★★★★★`) on the highlighted album.
 - `x`: shuffle all installed movements in the library.
