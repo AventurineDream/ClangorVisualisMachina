@@ -11,6 +11,7 @@ import signal
 import struct
 import termios
 import threading
+import time
 from pathlib import Path
 
 import numpy as np
@@ -24,15 +25,25 @@ from clangor_visualis_machina.tty import _PlayerTerminatedError
 from clangor_visualis_machina.viz.audio import analyze
 
 
-@pytest.mark.parametrize("terminate", [False, True], ids=["quit", "sigterm"])
-@pytest.mark.parametrize("full_screen", [False, True], ids=["windowed", "full-screen"])
+@pytest.mark.parametrize(
+    ("terminate", "full_screen", "hover"),
+    [
+        (False, False, False),
+        (True, False, False),
+        (False, True, False),
+        (True, True, False),
+        (False, True, True),
+    ],
+)
 def test_native_frame_over_pty_restores_terminal(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     terminate: bool,
     full_screen: bool,
+    hover: bool,
 ) -> None:
     """Render native frames, toggle/resize full screen, then restore the terminal."""
+    monkeypatch.setenv("TERM", "xterm-256color")
     master, slave = pty.openpty()
     fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 16, 60, 0, 0))
     original = termios.tcgetattr(slave)
@@ -52,9 +63,14 @@ def test_native_frame_over_pty_restores_terminal(
     monkeypatch.setattr("clangor_visualis_machina.native.load_features", lambda *_args: features)
     closed = threading.Event()
 
+    seeks = []
+
     class Player:
         def get(self, _name):
             return 0.1
+
+        def seek(self, seconds):
+            seeks.append(seconds)
 
         def close(self):
             closed.set()
@@ -63,6 +79,8 @@ def test_native_frame_over_pty_restores_terminal(
     rendered = threading.Event()
     screen_start: list[tuple[int, int]] = []
     resized = [False]
+    mouse_at = []
+    click_at = []
 
     def drain():
         while True:
@@ -78,6 +96,19 @@ def test_native_frame_over_pty_restores_terminal(
             elif full_screen and screen_start and not resized[0] and frames > screen_start[0][1]:
                 fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 20, 80, 0, 0))
                 resized[0] = True
+            elif hover and resized[0] and not rendered.is_set():
+                if not mouse_at:
+                    mouse_at.append(len(output))
+                    os.write(master, b"\x1b[<35;40;")
+                    os.write(master, b"19M")
+                elif not click_at and b"q back" in output[mouse_at[0] :]:
+                    click_at.append((time.monotonic(), len(output)))
+                    os.write(master, b"\x1b[<0;40;19M")
+                elif click_at and time.monotonic() - click_at[0][0] > 3.25:
+                    final_frame = output.split(b"\x1b[?2026h")[-1]
+                    if b"q back" not in final_frame:
+                        rendered.set()
+                        os.write(master, b"q")
             elif (
                 terminate
                 and ready
@@ -105,7 +136,7 @@ def test_native_frame_over_pty_restores_terminal(
         timed_out.set()
         os.write(master, b"q")
 
-    watchdog = threading.Timer(5, rescue)
+    watchdog = threading.Timer(8, rescue)
     watchdog.start()
     try:
         with (
@@ -153,7 +184,13 @@ def test_native_frame_over_pty_restores_terminal(
     assert closed.is_set()
     assert b"\x1b[?2026h" in output
     assert b"\x1b[?25h" in output
+    assert b"\x1b[?1003h\x1b[?1006h" in output
+    assert b"\x1b[?1003l\x1b[?1006l" in output
     assert b"q back" in output
     if full_screen:
         assert b"f full" in output
-        assert screen_start and b"q back" not in output[screen_start[0][0] :]
+        if hover:
+            assert seeks and seeks[0] == pytest.approx(60 * 39 / 79)
+            assert b"q back" in output[mouse_at[0] :]
+        else:
+            assert screen_start and b"q back" not in output[screen_start[0][0] :]
