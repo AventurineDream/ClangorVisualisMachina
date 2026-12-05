@@ -161,6 +161,13 @@ def build_prompt(
     template: str, request: Commission, band_doc: str = "", group_doc: str = ""
 ) -> str:
     """Fill labeled input lines and attach the two selected public reference docs."""
+    if request.scope == "test":
+        template = template.replace("albums/", "docs/spec/worked-test/")
+        template = (
+            "This is a local test commission. Keep all generated files under "
+            "docs/spec/worked-test/. Do not update public discographies or submit a release.\n\n"
+            + template
+        )
     lines = {
         "BAND": request.band,
         "BAND SEED": request.band_seed,
@@ -278,7 +285,11 @@ def _wizard(root: Path) -> None:
         _, group_doc = groups[group]
         group_value = group
 
-    scope = _choose("3. Release scope", [Choice(item, item) for item in _SCOPES], default="album")
+    scope = _choose(
+        "3. Release format",
+        [Choice(item, "Local test" if item == "test" else item) for item in _SCOPES],
+        default="album",
+    )
     print("Use a native single-model harness. Avoid model routers such as OMP and T3.")
     harness = _choose("Target harness", [Choice(item, item) for item in _HARNESSES])
     model = input("Model ID (Enter to let your agent identify it): ").strip()
@@ -286,7 +297,12 @@ def _wizard(root: Path) -> None:
         print("Enter a model ID like openai/gpt-5, or leave it blank.")
         model = input("Model ID: ").strip()
     recordings = releases_by_band.get(band, [])
-    album = _next_id("A", [work.value for work in recordings])
+    local_albums = re.findall(r"^\|\s*(A-\d{2,3})\s*\|", band_doc, re.M)
+    for directory in (root / "albums").glob(f"{band}-*/A-*"):
+        match = re.match(r"^(A-\d{2,3})-", directory.name)
+        if directory.is_dir() and match:
+            local_albums.append(match[1])
+    album = _next_id("A", [*local_albums, *(work.value for work in recordings)])
     direction = _short_text("4. Musical direction (optional)")
     reviews = _review_notes(recordings, "Previous recordings (optional)")
     visual_direction = _short_text("5. Visual direction (optional)")

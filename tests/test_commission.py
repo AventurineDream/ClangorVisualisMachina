@@ -66,3 +66,24 @@ def test_new_commission_can_search_and_print_with_published_ids_reserved(monkeyp
     assert "VISUAL GROUP: NEW V-06" in prompt
     assert "MODEL: Identify your actual provider/model" in prompt
     assert "BAND SEED: New music" in prompt
+
+
+def test_test_commission_uses_local_paths_and_reserves_checkout_ids(tmp_path, monkeypatch, capsys):
+    import shutil
+
+    root = Path(__file__).resolve().parents[1]
+    index = parse_index((root / "catalog-index.json").read_bytes())
+    monkeypatch.setattr("clangor_visualis_machina.commission.load_catalog", lambda: index)
+    for folder in ("bands", "visual-groups", "prompts"):
+        shutil.copytree(root / folder, tmp_path / folder)
+    (tmp_path / "albums/B-01-coupon-seance/A-04-local").mkdir(parents=True)
+    band = next((tmp_path / "bands").glob("B-01-*.md"))
+    band.write_text(band.read_text() + "\n| A-05 | An unreleased album |\n")
+    answers = iter(["1", "", "5", "2", "", "", "", "", "", "p"])
+    monkeypatch.setattr("builtins.input", lambda *_: next(answers))
+    assert main(["commission", "--root", str(tmp_path)]) == 0
+    prompt = capsys.readouterr().out
+    assert "ALBUM: A-06" in prompt
+    assert "SCOPE: test" in prompt
+    assert "File: docs/spec/worked-test/" in prompt
+    assert "File: albums/" not in prompt
