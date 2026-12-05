@@ -575,10 +575,12 @@ def test_library_frame_bounds_keep_the_selection_visible() -> None:
             plain = render_plain(rows)
             assert "\x1b" not in render_ansi(rows, "none")
             if width >= 2 and height >= 1:
-                assert any(line.startswith(">") for line in plain.splitlines())
+                assert any(line.lstrip("│").startswith(">") for line in plain.splitlines())
             if width >= 72 and height >= 1:
                 title = entries[selected % len(entries)].track.title
-                selected_rows = [line for line in plain.splitlines() if line.startswith(">")]
+                selected_rows = [
+                    line for line in plain.splitlines() if line.lstrip("│").startswith(">")
+                ]
                 assert len(selected_rows) == 1
                 assert title in selected_rows[0]
     help_rows = compose_library(

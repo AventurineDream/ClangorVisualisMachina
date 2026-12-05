@@ -771,6 +771,7 @@ def _play(
     color_mode: str = "none",
     player_exit_code: int | None = None,
     loading_seen: threading.Event | None = None,
+    queue: list[CatalogEntry] | None = None,
 ) -> tuple[list[FakePlayer], list[str]]:
     """Run `play_native` on a pipe preloaded with `keys`.
 
@@ -818,6 +819,7 @@ def _play(
             cache_home=tmp_path,
             source=_gz(html),
             player_factory=factory,
+            queue=queue,
         )
     finally:
         watchdog.cancel()
@@ -1531,23 +1533,50 @@ def _glyphs(screen: pyte.Screen, rows: range, cols: range) -> str:
     return "".join(screen.buffer[row][col].data for row in rows for col in cols)
 
 
+def _assert_playback_cover(screen: pyte.Screen, width: int, height: int) -> None:
+    plan, row_count = nowplaying.playback_layout(width, height, 2.0, 1.0, fullscreen=False)
+    cover = plan.cover
+    assert cover is not None
+    image_rows = range(cover.top - 1, cover.top - 1 + cover.rows)
+    image_cols = range(cover.left, cover.left + cover.cols)
+    assert _painted(screen, image_rows, image_cols) == cover.rows * cover.cols
+    stage_rows = range(plan.stage_top - 1, plan.stage_top - 1 + row_count)
+    stage_cols = range(plan.stage_left, plan.stage_left + plan.stage_cols)
+    assert _painted(screen, stage_rows, stage_cols) == row_count * plan.stage_cols
+    assert not screen.display[height - 3].strip()
+
+
+def test_shuffled_album_change_keeps_the_new_cover_and_stage_frames(tmp_path, monkeypatch):
+    def extract(asset, cache, source=None):
+        return extract_album(asset, cache, source if source is not None else _gz(_pocket_html(2)))
+
+    monkeypatch.setattr("clangor_visualis_machina.native.extract_album", extract)
+    queue = [CatalogEntry(album, album.tracks[0]) for album in (FOREST_ALBUM, POCKET_ALBUM)]
+    players, frames = _play(
+        tmp_path,
+        _forest_html(3),
+        1,
+        FOREST_ALBUM,
+        b"",
+        keys_after_frames={2: b"n", 8: b"q"},
+        color_mode="truecolor",
+        queue=queue,
+    )
+    assert len(players) == 2
+    screen = _replay(frames, 80, 24)
+    assert screen.display[0].count("╭") == 2
+    _assert_playback_cover(screen, 80, 24)
+
+
 def test_a02_shows_its_framed_captioned_cover_left_of_the_stage_in_color(tmp_path: Path) -> None:
     _, frames = _play(
         tmp_path, _pocket_html(2), 1, POCKET_ALBUM, b"", quit_after_frames=2, color_mode="truecolor"
     )
     screen = _replay(frames, 80, 24)
-    # A 32x16 panel after a two-column margin, centered with its caption on the 22
-    # canvas rows: rows 2-17 and columns 3-34 (one-based), caption on rows 19-20.
-    assert _painted(screen, range(1, 17), range(2, 34)) == 32 * 16
-    assert _painted(screen, range(0, 22), range(0, 2)) == 0
-    assert _painted(screen, range(0, 1), range(2, 34)) == 0
-    assert _painted(screen, range(17, 18), range(2, 34)) == 0
-    assert POCKET_ALBUM.title in screen.display[18]
-    assert POCKET_ALBUM.artist in screen.display[19]
-    assert _painted(screen, range(20, 22), range(2, 34)) == 0
-    # The two-column gap is erased; the stage keeps its 44 columns on the right.
-    assert _painted(screen, range(0, 22), range(34, 36)) == 0
-    assert _painted(screen, range(0, 22), range(36, 80)) == 22 * 44
+    _assert_playback_cover(screen, 80, 24)
+    assert screen.display[0][0] == "╭"
+    assert any(POCKET_ALBUM.title in row for row in screen.display[:22])
+    assert any(POCKET_ALBUM.artist in row for row in screen.display[:22])
     assert "PLAYING" in screen.display[23]
 
 
@@ -1556,7 +1585,7 @@ def test_a02_cover_is_glyphs_only_without_color(tmp_path: Path) -> None:
     assert not any(_SGR_SEQUENCE.search(frame) for frame in frames)
     screen = _replay(frames, 80, 24)
     assert _glyphs(screen, range(1, 17), range(2, 34)).strip()
-    assert _painted(screen, range(0, 22), range(34, 36)) == 0
+    assert screen.display[0][0] == "+"
     assert "PLAYING" in screen.display[23]
 
 
@@ -1574,9 +1603,10 @@ def test_albums_without_a_cover_keep_the_full_width_stage(tmp_path: Path) -> Non
     _, frames = _play(
         tmp_path, _forest_html(3), 1, FOREST_ALBUM, b"", quit_after_frames=2, color_mode="truecolor"
     )
-    assert not any("\x1b[2K" in frame for frame in frames)
     screen = _replay(frames, 80, 24)
-    assert _painted(screen, range(0, 22), range(0, 80)) == 22 * 80
+    assert screen.display[0].count("╭") == 1
+    assert _painted(screen, range(1, 20), range(1, 79)) == 19 * 78
+    assert not screen.display[21].strip()
 
 
 def test_resizing_the_panel_leaves_no_stale_pixels(
@@ -1594,14 +1624,8 @@ def test_resizing_the_panel_leaves_no_stale_pixels(
     )
     assert len(calls) >= 4, "the widening must happen before the quit"
     screen = _replay(frames, 100, 24)
-    # At 100 columns the panel grows to 38x19 and moves up to keep its caption:
-    # rows 1-19 and columns 3-40, caption on rows 21-22, stage from column 43.
-    assert _painted(screen, range(0, 19), range(2, 40)) == 38 * 19
-    assert _painted(screen, range(0, 22), range(0, 2)) == 0
-    assert _painted(screen, range(0, 22), range(40, 42)) == 0
-    assert _painted(screen, range(19, 20), range(2, 40)) == 0
-    assert POCKET_ALBUM.title in screen.display[20]
-    assert _painted(screen, range(0, 22), range(42, 100)) == 22 * 58
+    _assert_playback_cover(screen, 100, 24)
+    assert any(POCKET_ALBUM.title in row for row in screen.display[:22])
     assert "PLAYING" in screen.display[23]
 
 
@@ -1624,9 +1648,7 @@ def test_cover_remains_visible_after_movement_and_tier_changes(
     )
     screen = _replay(frames, 80, 24)
     assert expected_title in screen.display[23]
-    assert _painted(screen, range(1, 17), range(2, 34)) == 32 * 16
-    assert _painted(screen, range(0, 22), range(34, 36)) == 0
-    assert _painted(screen, range(0, 22), range(36, 80)) == 22 * 44
+    _assert_playback_cover(screen, 80, 24)
 
 
 def test_a_cover_that_fails_verification_is_omitted_with_a_note(
@@ -1637,8 +1659,8 @@ def test_a_cover_that_fails_verification_is_omitted_with_a_note(
 
     monkeypatch.setattr("clangor_visualis_machina.native.load_cover", refuse)
     _, frames = _play(tmp_path, _pocket_html(2), 1, POCKET_ALBUM, b"", quit_after_frames=2)
-    assert not any("\x1b[2K" in frame for frame in frames)
     screen = _replay(frames, 80, 24)
+    assert screen.display[0].count("+") == 2
     assert "cover art unavailable" in screen.display[23]
 
 
@@ -1663,10 +1685,9 @@ def test_each_movement_opens_with_a_title_card_over_the_stage(tmp_path: Path) ->
         tmp_path, _pocket_html(2), 1, POCKET_ALBUM, b"", quit_after_frames=2, color_mode="truecolor"
     )
     screen = _replay(frames, 80, 24)
-    # Lower left of the stage, one row above the canvas bottom: canvas rows 20-21.
-    assert "MOVEMENT 1 OF 2" in screen.display[19][36:]
-    assert POCKET_ALBUM.tracks[0].title in screen.display[20][36:]
-    assert _painted(screen, range(0, 22), range(36, 80)) == 22 * 44
+    assert "MOVEMENT 1 OF 2" in screen.display[17][35:]
+    assert POCKET_ALBUM.tracks[0].title in screen.display[18][35:]
+    _assert_playback_cover(screen, 80, 24)
 
 
 def test_an_expired_title_card_restores_the_picture_beneath_it(

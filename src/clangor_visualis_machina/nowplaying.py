@@ -99,6 +99,9 @@ class Layout:
     stage_cols: int
     cover: Panel | None
     caption: Panel | None = None
+    stage_top: int = 1
+    frame_rows: int = 0
+    margin_row: int = 0
 
 
 def layout(width: int, canvas_rows: int, aspect: float, ratio: float | None) -> Layout:
@@ -145,6 +148,53 @@ def layout(width: int, canvas_rows: int, aspect: float, ratio: float | None) -> 
             if captioned
             else None
         ),
+    )
+
+
+def playback_layout(
+    width: int, height: int, aspect: float, ratio: float | None, *, fullscreen: bool
+) -> tuple[Layout, int]:
+    """Reserve insets for panel borders and a blank row above the transport."""
+    if fullscreen:
+        return Layout(0, width, None), height
+    outer = max(1, height - (2 if height >= RAIL_MIN_ROWS else 1))
+    if width < 12 or outer < 7:
+        return layout(width, outer, aspect, ratio), outer
+    inner = outer - 3
+    plan = layout(width - 2, inner, aspect, ratio)
+
+    def lowered(panel: Panel | None) -> Panel | None:
+        if panel is None:
+            return None
+        return Panel(panel.top + 1, panel.left, panel.cols, panel.rows)
+
+    return (
+        Layout(
+            plan.stage_left + 1,
+            plan.stage_cols,
+            lowered(plan.cover),
+            lowered(plan.caption),
+            2,
+            inner + 2,
+            outer,
+        ),
+        inner,
+    )
+
+
+def _frame_panel(left: int, cols: int, rows: int, palette: Palette, color_mode: str) -> bytes:
+    """Paint the border at the supplied outer coordinates."""
+    tl, tr, bl, br, horiz, vert = "++++-|" if color_mode == "none" else "╭╮╰╯─│"
+
+    def row(top, column, text):
+        return _text_at(top, column, text, palette.border, color_mode)
+
+    return b"".join(
+        [
+            row(1, left, tl + horiz * (cols - 2) + tr),
+            *(row(i, left, vert) + row(i, left + cols - 1, vert) for i in range(2, rows)),
+            row(rows, left, bl + horiz * (cols - 2) + br),
+        ]
     )
 
 
@@ -273,10 +323,20 @@ def canvas_prefix(
         layout has no cover.
     """
     panel = plan.cover
-    if panel is None or cover is None:
+    if panel is None and not plan.frame_rows:
         return b""
     reset = b"" if color_mode == "none" else b"\x1b[0m"
-    erase = reset + b"".join(b"\x1b[%d;1H\x1b[2K" % row for row in range(1, canvas_rows + 1))
+    erase = reset + b"".join(
+        b"\x1b[%d;1H\x1b[2K" % row for row in range(1, (plan.margin_row or canvas_rows) + 1)
+    )
+    if plan.frame_rows:
+        erase += _frame_panel(
+            plan.stage_left - 1, plan.stage_cols + 2, plan.frame_rows, palette, color_mode
+        )
+        if panel is not None:
+            erase += _frame_panel(0, plan.stage_left - 1, plan.frame_rows, palette, color_mode)
+    if panel is None or cover is None:
+        return erase
     art = render_cover(
         cover,
         cols=panel.cols,
@@ -445,7 +505,7 @@ def title_card(
         if not 0 <= cell_row < cells.fg.shape[0]:
             continue
         padded = f"  {text}".ljust(plate)[: max(0, cells.fg.shape[1] - 2)]
-        out.append(f"\x1b[{line_row};{plan.stage_left + 3}H")
+        out.append(f"\x1b[{line_row + plan.stage_top - 1};{plan.stage_left + 3}H")
         if color_mode == "none":
             out.append(padded)
             continue

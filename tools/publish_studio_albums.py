@@ -139,6 +139,9 @@ def _publish_bundle(album_dir: Path, index: dict) -> bool:
         stem = f"{band['slug']}-{album['slug']}"
         bundle = staged / f"{stem}.html.gz"
         tracks = build_archive(rendered, bundle, album["title"], family)
+        titles = [_card(album_dir / track)["track"]["title"] for track in album["tracks"]]
+        if [track["title"] for track in tracks] != titles:
+            raise ValueError("performance scores must match the album track titles and order")
         cover = staged / f"{stem}.jpg"
         cover.write_bytes((album_dir / "cover.jpg").read_bytes())
         duration = sum(
