@@ -1,5 +1,5 @@
 <!--
-One-shot swarm prompt for ClangorVisualisMachina albums, spec v1 (docs/spec/band-album-spec.md).
+One-shot swarm prompt for ClangorVisualisMachina albums, spec v2 (docs/spec/band-album-spec.md).
 
 How to use it: fill in the Commission block, paste the band and visual group docs into their fences
 (or write NEW and a seed), then paste this whole file into any AI chat or agent as one message. If the
@@ -33,6 +33,10 @@ DIRECTION:
 # Up to 220 characters. May stay empty; the band then chooses its own direction.
 REVIEWS:
 # Optional: one review per previous album, up to 220 characters each, as  A-01: text | A-02: text
+VISUAL DIRECTION:
+# Optional direction for the visual group, up to 220 characters.
+VISUAL REVIEWS:
+# Optional past visual works, as A-01: text | A-02: text; up to 220 characters each.
 SCOPE: album
 # album: 6 to 8 tracks, 25:00 to 30:00. EP: 2 to 5 tracks, 20:00 to 30:00. LP: 2 to 10 tracks,
 # 30:00 to 44:00. 2LP: 4 to 20 tracks, 44:00 to 1:28:00. EP, LP and 2LP are records: flip each side
@@ -75,7 +79,7 @@ before their turn. Members notice things, disagree and choose, and their voices 
 environment can run separate agents, you may give each member to its own agent; the files come out
 the same either way.
 
-The commission is the only human input. Answer the direction and the reviews the way the band would:
+Use the musical direction and reviews for composition and recording. Use the visual direction and visual reviews for the scene. Record any subsequent steering in the album provenance.
 as a brief, not as text to quote.
 
 ## 2. The process
@@ -215,7 +219,8 @@ as a brief, not as text to quote.
   `order`; `visual_round2_order` reverses it.
 - `made_with` lists every model in any track's credits.
 - `[commission]`: `direction` is DIRECTION exactly (`""` when empty); `reviews` has one
-  `{ album = "A-NN", text = "…" }` per review, or is `[]`.
+  `{ album = "A-NN", text = "…" }` per review, or is `[]`. VISUAL DIRECTION and VISUAL REVIEWS
+  map to `visual_direction` and `visual_reviews` in the same shape.
 - `tracks` lists the track paths in order, and the `## Tracklist` table copies number, title, length,
   key, meter, tempo and composers from each track card exactly.
 
@@ -328,7 +333,10 @@ A take block is exactly four bullets:
 ```markdown
 - **Scene:** tidal-ledger
 - **Label:** TIDE / LEDGER
-- **Palette:** #0b1320, #3f6f8f, #e8c170
+- **Palette:** background=#0b1320, midground=#243951, primary=#3f6f8f, secondary=#998ab8, accent=#62b7b2, highlight=#e8c170
+- **Layers:** wash, engraved paths, sparks
+- **Groups:** Member One / sparks, Member Two / paths, Member One / springs, Member Two / bands
+- **Axis:** diagonal
 - **Picture:** What is on screen, and how it is composed when the music is quiet.
 - **Motion:** Full: how it moves. Reduced: slower and calmer. Still: the frame held.
 
@@ -338,7 +346,7 @@ A take block is exactly four bullets:
 | Mica Low — pitched electronic bass | What this part moves. |
 ```
 
-- The label is upper case, the palette is three `#rrggbb` colors, Motion covers full, reduced and
+- The label is upper case, the palette uses six named `role=#rrggbb` colors, Motion covers full, reduced and
   still, and the table has at least two rows.
 
 ## 4. Procedure
@@ -424,7 +432,7 @@ header exactly as it is.
 #### Template: band
 
 ````markdown
-<!-- Band template, spec v1 (docs/spec/band-album-spec.md §1.1, §1.3, §5). Save as
+<!-- Band template, spec v2 (docs/spec/band-album-spec.md §1.1, §1.3, §5). Save as
 bands/B-NN-<slug>.md, replace every placeholder, and check it with
 `uv run python -m clangor_visualis_machina.registry`. Comments like this one are guidance; the validator ignores
 them, so you may keep or delete them. -->
@@ -443,6 +451,7 @@ house_visual_group = "V-NN"  # optional: delete if the band has no house visual 
 label = "Label Name"  # optional
 house_engineer = "Engineer Name"  # optional: the label's mastering persona
 production_layers = []  # optional: non-member sounds such as "rain" or "room air"
+# rig = "rigs/B-NN-band-slug.toml"  # optional Studio rig; use the band document stem
 
 [[members]]
 name = "Member One"
@@ -489,6 +498,12 @@ Description paragraph.
 - **Avoid:** What the band does not do, such as adding an instrument nobody plays.
 - **Production layers:** None.
 
+## Musical DNA
+
+<!-- Optional. Keep this consistent with the Studio rig. -->
+
+Describe the band's signature meters, voicings, phrasing and playing pocket.
+
 ## Discography
 
 <!-- One row per album; "Made with" is every model, or "not recorded". A new band keeps the header
@@ -505,7 +520,7 @@ and no rows. -->
 #### Template: visual-group
 
 ````markdown
-<!-- Visual group template, spec v1 (docs/spec/band-album-spec.md §1.2, §1.3, §1.8, §6). Save
+<!-- Visual group template, spec v2 (docs/spec/band-album-spec.md §1.2, §1.3, §1.8, §6). Save
 as visual-groups/V-NN-<slug>.md, replace every placeholder, and check it with
 `uv run python -m clangor_visualis_machina.registry`. A visual group has two or three members. -->
 
@@ -558,7 +573,7 @@ Description paragraph.
 ## Visual language
 
 - **Motifs:** The forms this group returns to.
-- **Palette:** The color families its palettes come from.
+- **Palette:** Color families for background, midground, primary, secondary, accent, and highlight roles.
 - **Motion:** How sound and score move the picture; audio moves geometry, never flashes light.
 - **Avoid:** What this group does not draw.
 
@@ -575,7 +590,7 @@ Description paragraph.
 #### Template: album
 
 ````markdown
-<!-- Album template, spec v1 (docs/spec/band-album-spec.md §1.4–§1.9, §7). Save as
+<!-- Album template, spec v2 (docs/spec/band-album-spec.md §1.4–§1.9, §7). Save as
 albums/B-NN-<band-slug>/A-NN-<slug>/album.md, next to a tracks/ folder of track docs. Write it last,
 after every track's band decision, mastery and visuals: the title comes after the music. Check it
 with `uv run python -m clangor_visualis_machina.registry`. -->
@@ -584,6 +599,7 @@ with `uv run python -m clangor_visualis_machina.registry`. -->
 
 ```toml
 [album]
+spec = 2
 id = "A-NN"
 band = "B-NN"
 visual_group = "V-NN"
@@ -607,6 +623,14 @@ tracks = ["tracks/01-track-title.md"]
 [commission]
 direction = "Up to 220 characters from the person commissioning the album; empty if none."
 reviews = [{ album = "A-NN", text = "Optional: up to 220 characters per previous album." }]
+visual_direction = ""
+visual_reviews = []
+
+[provenance]
+interaction = "one-shot"
+guided_revisions = []
+custom_steering = false
+steering_summary = ""
 ```
 
 ## Concept
@@ -646,7 +670,10 @@ One line of at most 160 characters, as the player's library shows it.
 
 <!-- Check an item only when it is true. Fix the doc first; never check a box to pass. -->
 
-- [ ] The direction and reviews are the only human input, and the concept answers them.
+- [ ] The music and visuals answer their respective commissions.
+- [ ] The provenance records all guided and custom steering.
+- [ ] Intros sound distinct in the first four bars. The record varies meter or subdivision,
+  harmonic motion, and primary scene motion axis across movements.
 - [ ] Every track doc passes its own self-review.
 - [ ] The tracklist matches the track cards.
 - [ ] Track and album titles were chosen after the music.
@@ -663,7 +690,7 @@ One line of at most 160 characters, as the player's library shows it.
 #### Template: track
 
 ````markdown
-<!-- Track template, spec v1 (docs/spec/band-album-spec.md §1.5–§1.9, §8, §9). Save as
+<!-- Track template, spec v2 (docs/spec/band-album-spec.md §1.5–§1.9, §8, §9). Save as
 albums/B-NN-<band-slug>/A-NN-<album-slug>/tracks/NN-<slug>.md. Write it top to bottom: passes,
 composition, both recording rounds, band decision, mastery, then visuals. The title is chosen after
 the band decision. Check it with `uv run python -m clangor_visualis_machina.registry`. -->
@@ -876,7 +903,10 @@ Why the group chose this combination.
 
 - **Scene:** scene-slug
 - **Label:** SCENE / LABEL
-- **Palette:** #101820, #f0b45a, #7fd8e6
+- **Palette:** background=#101820, midground=#283758, primary=#f0b45a, secondary=#6979ce, accent=#7fd8e6, highlight=#f4e0aa
+- **Layers:** grain, figures, foreground light
+- **Groups:** Member One / filaments, Member Two / rings, Member One / bars, Member Two / sparks
+- **Axis:** orbital
 - **Picture:** What is on screen, and how it is composed when the music is quiet.
 - **Motion:** Full: how it moves. Reduced: slower and calmer. Still: the exact frame held.
 
@@ -967,6 +997,6 @@ Track
 24. Visuals is `### Round 1`, `### Round 2`, `### Group decision`, `### Scene`, with one
     `#### <member>` block per group member in each round, in the visual orders; picks are by another
     member or the group; the group decision has one line per member and its reasons.
-25. The scene has a slug unique on the album, an upper-case label, three `#rrggbb` colors, a Picture,
+25. The scene has a slug unique on the album, an upper-case label, six named palette roles, a Picture,
     Motion covering full, reduced and still, and a Source | Visual behavior table with at least two
     rows.

@@ -3,6 +3,7 @@
 ```toml
 [band]
 id = "B-04"
+rig = "rigs/B-04-quiet-machinery.toml"
 name = "Quiet Machinery"
 slug = "quiet-machinery"
 status = "active"

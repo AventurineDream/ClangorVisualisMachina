@@ -48,3 +48,19 @@ The command writes an MP3 and a native visualizer score JSON per movement, plus
 the audit. The default directory is `rendered/` inside the album. Use
 `--output` to render into another new directory. Repeat renders of the same
 input with the same dependency and FFmpeg versions produce identical files.
+
+## Band rigs
+
+Use `cvm render path/to/album --rig bands/rigs/B-02-drowning-collective.toml`.
+With a rig, use the exact member name in each score event and omit
+`instrument`, `pan`, `room_send`, and `microtiming`. The rig supplies those
+values and maps score velocity to the member's dynamic range. An event can
+also use a named production layer such as `Piano memory`. List only the
+overrides allowed by that voice's `controls` array.
+
+A band can reference its rig from its Markdown card with
+`rig = "rigs/B-NN-band-slug.toml"`. The registry checks the rig version, band
+ID, roster, expression bounds, and production layers. The room seed fixes
+the impulse response independently of the track seed. Change a band's room
+or a member's instrument and core settings in the rig alongside the band
+doc.

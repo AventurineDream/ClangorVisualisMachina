@@ -3,6 +3,7 @@
 ```toml
 [band]
 id = "B-03"
+rig = "rigs/B-03-nurse-log.toml"
 name = "Nurse Log"
 slug = "nurse-log"
 status = "active"

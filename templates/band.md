@@ -1,4 +1,4 @@
-<!-- Band template, spec v1 (docs/spec/band-album-spec.md §1.1, §1.3, §5). Save as
+<!-- Band template, spec v2 (docs/spec/band-album-spec.md §1.1, §1.3, §5). Save as
 bands/B-NN-<slug>.md, replace every placeholder, and check it with
 `uv run python -m clangor_visualis_machina.registry`. Comments like this one are guidance; the validator ignores
 them, so you may keep or delete them. -->
@@ -17,6 +17,7 @@ house_visual_group = "V-NN"  # optional: delete if the band has no house visual 
 label = "Label Name"  # optional
 house_engineer = "Engineer Name"  # optional: the label's mastering persona
 production_layers = []  # optional: non-member sounds such as "rain" or "room air"
+# rig = "rigs/B-NN-band-slug.toml"  # optional Studio rig; use the band document stem
 
 [[members]]
 name = "Member One"
@@ -62,6 +63,12 @@ Description paragraph.
 - **Keep:** What every album keeps.
 - **Avoid:** What the band does not do, such as adding an instrument nobody plays.
 - **Production layers:** None.
+
+## Musical DNA
+
+<!-- Optional. Keep this consistent with the Studio rig. -->
+
+Describe the band's signature meters, voicings, phrasing and playing pocket.
 
 ## Discography
 
