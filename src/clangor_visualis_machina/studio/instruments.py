@@ -80,12 +80,10 @@ def _pitched(
 ) -> np.ndarray:
     instrument = note.instrument
     vibrato = note.vibrato_depth * np.clip((t - note.vibrato_delay) * 4, 0, 1)
-    pitch = note.midi + vibrato * np.sin(TAU * note.vibrato_rate * t)
+    pitch = note.sounding_midi + vibrato * np.sin(TAU * note.vibrato_rate * t)
     if note.glide_from is not None or note.articulation == "slide":
         origin = note.glide_from if note.glide_from is not None else note.midi - 2
         pitch += (origin - note.midi) * np.clip(1 - t / note.glide_seconds, 0, 1) ** 2
-    if note.articulation == "harmonic":
-        pitch += 12
     frequency = 440 * np.exp2((pitch - 69) / 12)
     phase = TAU * np.cumsum(frequency) / RATE
     drift = 0.12 * np.sin(TAU * (note.onset + t) / phrase_seconds)
