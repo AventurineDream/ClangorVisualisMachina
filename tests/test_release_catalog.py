@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from clangor_visualis_machina import releases
+from clangor_visualis_machina.library import LibraryState, album_cache_dir, uninstall_album
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,3 +58,21 @@ def test_wrong_digest_leaves_no_partial_payload(tmp_path):
     with pytest.raises(releases.ReleaseError, match="SHA-256"):
         releases.install(album, root=tmp_path, fetch=lambda *_args, **_kwargs: io.BytesIO(corrupt))
     assert not list(tmp_path.iterdir())
+
+
+def test_uninstall_removes_only_the_albums_extracted_media_and_analysis(tmp_path, monkeypatch):
+    _, album = _sample()
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
+    cache = album_cache_dir(tmp_path)
+    cache.mkdir(parents=True)
+    asset = album.bundle.filename
+    stem = asset.removesuffix(".html.gz")
+    names = [f"{stem}-0123456789abcdff-t02-r3{suffix}" for suffix in (".mp3", ".json", "-a7.npz")]
+    unrelated = cache / f"{stem}-other-0123456789abcdff-r3-a7.npz"
+    for path in [unrelated, *(cache / name for name in names)]:
+        path.touch()
+    state = LibraryState(
+        installed_assets={asset}, release_catalog={asset: album}, download_cache=tmp_path
+    )
+    assert uninstall_album(state, asset, entries=())
+    assert list(cache.iterdir()) == [unrelated]

@@ -168,7 +168,7 @@ def _publish_bundle(album_dir: Path, index: dict) -> bool:
 
 def _publish_release(tag: str, title: str, bundle: Path, cover: Path, row: dict) -> None:
     existing = subprocess.run(
-        ["gh", "release", "view", tag, "--json", "databaseId,isDraft"],
+        ["gh", "release", "view", tag, "--json", "isDraft"],
         capture_output=True,
         check=False,
     )
@@ -177,7 +177,7 @@ def _publish_release(tag: str, title: str, bundle: Path, cover: Path, row: dict)
         detail = json.loads(existing.stdout)
         if not detail["isDraft"]:
             published = subprocess.check_output(
-                ["gh", "api", f"repos/{{owner}}/{{repo}}/releases/{detail['databaseId']}"]
+                ["gh", "api", f"repos/{{owner}}/{{repo}}/releases/tags/{tag}"]
             )
             observed = {
                 item["name"]: item.get("digest") for item in json.loads(published)["assets"]

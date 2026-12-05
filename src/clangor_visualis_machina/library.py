@@ -397,7 +397,8 @@ def uninstall_album(
             cache = album_cache_dir(state.download_cache)
             for path in cache.glob(f"{stem}-*"):
                 if re.fullmatch(
-                    r"[0-9a-f]{16}(?:-t[0-9]+)?-r[0-9]+\.(?:mp3|json)", path.name[len(stem) + 1 :]
+                    r"[0-9a-f]{16}(?:-t[0-9]+)?-r[0-9]+(?:\.(?:mp3|json)|-a[0-9]+\.npz)",
+                    path.name[len(stem) + 1 :],
                 ):
                     path.unlink(missing_ok=True)
         except OSError as error:
@@ -2080,6 +2081,9 @@ def run_library(
             readable, _, _ = select.select([source.fileno()], [], [], timeout)
             keys = decoder.feed(os.read(source.fileno(), 64)) if readable else decoder.flush()
             for key in keys:
+                installed_before = (
+                    state.installed_assets.copy() if key in ("a", "A", "r", "R") else None
+                )
                 if key in ("x", "X") and not (
                     state.show_help or state.search_active or state.page == "playlists"
                 ):
@@ -2091,6 +2095,12 @@ def run_library(
                     count=len(active_catalog),
                     entries=active_catalog,
                 )
+                if installed_before is not None:
+                    changed_assets = installed_before ^ state.installed_assets
+                    if changed_assets:
+                        for asset in changed_assets:
+                            cover_cache.pop(asset, None)
+                        panel_cache.clear()
                 updated = _library_preferences(state)
                 if updated != saved_preferences:
                     try:
