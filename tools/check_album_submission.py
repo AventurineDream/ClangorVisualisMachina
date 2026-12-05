@@ -48,10 +48,25 @@ def main() -> None:
     base = sys.argv[1]
     changed = check_output(["git", "diff", "--name-only", "-z", f"{base}...HEAD"]).decode()
     albums = _affected_albums(Path("."), {Path(name) for name in changed.split("\x00") if name})
+    previous_files = check_output(
+        ["git", "ls-tree", "-rz", "--name-only", base, "--", "albums"]
+    ).decode()
+    previous = {Path(name) for name in previous_files.split("\x00") if name}
+    previously_studio = {
+        path.parent.parent
+        for path in previous
+        if path.suffix == ".toml" and path.parent.name == "performance"
+    }
     for album in sorted(albums):
         if not (album / "album.md").is_file():
             continue
         card = _card(album / "album.md")["album"]
+        if (
+            card.get("spec") != 2
+            and album / "album.md" in previous
+            and album not in previously_studio
+        ):
+            continue
         if card.get("spec") != 2 or not any((album / "performance").glob("*.toml")):
             raise ValueError(f"{album} requires a Spec v2 card and a Studio score per track")
         if not (album / "cover.jpg").is_file():
