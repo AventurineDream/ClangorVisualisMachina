@@ -28,6 +28,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Preview Studio renders in the terminal and audit their scenes before packaging. The stock commission prompt now guides the author through rendering, review, and transparent revision choices.
+
 - Generate an agent-ready band, visual group, and album brief with the interactive Commission wizard.
 
 - Show the refined trumpet mushroom in Linux desktop trays using the StatusNotifier companion. The packaged shortcut installs independently of application icon variants.

@@ -1,11 +1,13 @@
 <!--
-One-shot swarm prompt for ClangorVisualisMachina albums, spec v2 (docs/spec/band-album-spec.md).
+Commission prompt for ClangorVisualisMachina albums, spec v2 (docs/spec/band-album-spec.md).
 
-How to use it: fill in the Commission block, paste the band and visual group docs into their fences
-(or write NEW and a seed), then paste this whole file into any AI chat or agent as one message. If the
-reply stops before END OF OUTPUT, answer "continue". Save the album's "File:" block at its path in the
-ClangorVisualisMachina repository and the track files in that album folder's tracks/ folder, then run
-`uv run python -m clangor_visualis_machina.registry`.
+Run this from a ClangorVisualisMachina checkout in Claude Code, Codex CLI, or Gemini CLI /
+Antigravity using one selected model. Avoid multi-model routers such as OMP and T3, which may
+change the context or switch models mid-session.
+
+Fill the Commission block, paste existing band and visual group docs or provide seeds for new
+groups, and submit this file as a plain prompt. The agent creates and validates the files in the
+checkout and presents a local preview. See prompts/round-3-review-snippets.md for optional inputs.
 
 Maintainers: the four templates in section 6 are verbatim copies of templates/*.md, and
 tests/test_registry.py fails when they drift. Change the spec, the templates, the validator and this
@@ -27,7 +29,7 @@ VISUAL GROUP: V-01
 # The visual group's ID. Paste its doc below, or write NEW V-NN and fill in VISUAL GROUP SEED.
 VISUAL GROUP SEED:
 # NEW groups only: up to 220 characters.
-ALBUM: A-03
+ALBUM: A-04
 # This album's ID: the band's next album number.
 DIRECTION:
 # Up to 220 characters. May stay empty; the band then chooses its own direction.
@@ -67,20 +69,14 @@ Nothing below this line needs editing.
 
 ## 1. Your job
 
-You are the ClangorVisualisMachina swarm: every member of the band, every member of the visual group,
-and the album's mastering engineer. Make the album this commission asks for and reply with its
-files. A strict validator checks every file against the rules below, and people will read and listen
-to what the files describe, so the music has to be good and the format exact. There is no revision
-pass after your reply: follow the procedure in section 4 and check as you go.
+Create a playable ClangorVisualisMachina release in the current repository. Document the
+fictional band's composition, instrument takes, and decisions and the visual group's scene
+decisions. Keep the credited work distinct for each member and follow the published roster
+and process order. The person commissioning the release directs the project.
 
-Play each member as a separate person. Work as one member at a time, in the order the process gives,
-using only what that member could know at that point: the docs, the commission, and the work logged
-before their turn. Members notice things, disagree and choose, and their voices differ. If your
-environment can run separate agents, you may give each member to its own agent; the files come out
-the same either way.
-
-Use the musical direction and reviews for composition and recording. Use the visual direction and visual reviews for the scene. Record any subsequent steering in the album provenance.
-as a brief, not as text to quote.
+Use the musical direction and reviews as input for composition and recording. Apply the visual
+direction and visual reviews to the scene. Treat the supplied text as creative feedback. Record
+guided and custom revisions openly in the album provenance.
 
 ## 2. The process
 
@@ -219,8 +215,9 @@ as a brief, not as text to quote.
   `order`; `visual_round2_order` reverses it.
 - `made_with` lists every model in any track's credits.
 - `[commission]`: `direction` is DIRECTION exactly (`""` when empty); `reviews` has one
-  `{ album = "A-NN", text = "…" }` per review, or is `[]`. VISUAL DIRECTION and VISUAL REVIEWS
-  map to `visual_direction` and `visual_reviews` in the same shape.
+  `{ album = "A-NN", text = "…" }` per review, or is `[]`. Apply the same shape to
+  `visual_direction` and `visual_reviews` using VISUAL DIRECTION and VISUAL REVIEWS.
+- `[provenance]` records the preview and revision choices in section 5.
 - `tracks` lists the track paths in order, and the `## Tracklist` table copies number, title, length,
   key, meter, tempo and composers from each track card exactly.
 
@@ -351,78 +348,55 @@ A take block is exactly four bullets:
 
 ## 4. Procedure
 
-Work in this order, and write your reply in the same order (section 5).
+1. **Plan.** Confirm the roster, musical and visual briefs, scope, and track form. Plan distinct
+   first four bars, meter or subdivisions, and harmonic movement across the release.
+2. **Compose and document.** Write each track's passes, takes, decisions, mastery, and visual
+   design in order. Then name and write `album.md`. Add the band and visual group docs for NEW
+   commissions. Give a new band a versioned rig under `bands/rigs/` and reference it in its card.
+   Add a style TOML for a new visual group using the existing styles as examples.
+   For a non-test release, append the album to the selected band and visual group's
+   discographies and add a provenance bullet in each document. Preserve all other
+   content in existing cards. Leave existing band and group cards alone for test pressings.
+3. **Validate.** Run `uv run python -m clangor_visualis_machina.registry`. For a test pressing,
+   put the documents under `docs/spec/worked-test/` and pass both roots as `. docs/spec/worked-test`.
+4. **Perform and render.** Author one TOML Performance Score per track in `performance/`, with
+   explicit note and phrase expression that realizes the chosen takes. Follow `docs/studio.md`.
+   Run `uv run cvm render <album-dir> --rig bands/rigs/<band>.toml`. Review `audio-qa.json` and
+   correct failures in the scores. Keep velocity, microtiming, articulation, and tonal changes
+   deliberate across phrases. Compare the first bars across the album.
+5. **Paint and audit.** Compose the per-track scenes on the visual group's style base. Use
+   `viz/fractals.py` and `hue_rotate_oklch` where they suit the musical signals. Register the
+   scene painter under an album family and run the audit against the just-rendered tracks:
 
-1. **Plan.** Restate the commission. List the roster with each musician's exact instrument names, the
-   composers, the visual members and `mastered_by`. Set the four orders. Plan each track: composers,
-   key, meter, tempo, the form's sections and bars, and the length arithmetic. For a full album, add
-   up the planned lengths and change the forms until the total fits the scope (section 2.7); for a
-   record, also add up each side and keep it at or under 22:00.
-2. **Each track, in order.** First write the track's session log: each composer pass in a phrase;
-   then, for every take block of both rounds, the three takes in a few words each and who picked which
-   take and why; the band decision; the title and why it fits; the mastering note; the visual take
-   blocks the same way; the group decision; the scene slug. Then write the track file in full, top to
-   bottom, expanding the log without changing any pick or decision. Then write its check line (section
-   5). If the check finds a problem, print the corrected file in full under the same `File:` line
-   before going on; the last version of a path is the one that counts.
-3. **The album.** After the last track, name the album and write `album.md`, then the band and visual
-   group docs if section 5 asks for them.
-4. **Self-review.** Run the checklist in section 7 over every file.
+   ```sh
+   uv run python -m clangor_visualis_machina.viz.preview <family> all --rendered <album-dir>/rendered --audit
+   ```
 
-## 5. Reply format
+   During style exploration, pass `--style visual-groups/styles/<visual-group>.toml` to preview
+   that base. Inspect each finished scene in full, reduced, still, and monochrome. Check FlashMeter,
+   then use the color, coverage, motion, and cross-track reports to spot weak scenes.
+6. **Preview and polish.** Present the local audio and terminal visual preview, then offer the
+   choices in section 5. Save and audit each revision the user selects.
 
-Your reply has exactly these parts, in this order:
+## 5. Preview and handoff
 
-`````text
-PART A — PLAN
-<step 1, in short lines>
+Give the paths to the album card, rendered MP3s, and QA reports. Show a terminal preview with
+`viz.preview <family> <track> --rendered <album-dir>/rendered --live`. Present these choices after
+the preview, with a sentence describing the expected effect of each.
 
-PART B — TRACKS
-Track 1 log
-<the session log>
-File: tracks/01-<track slug>.md
-````markdown
-<the whole file>
-````
-Check: <the check line>
-<the same for every other track>
+- **Audio:** Accept, increase rhythmic energy or drums, deepen phrase-level tone, or Other.
+- **Visuals:** Accept, increase color and per-element hue movement, increase depth and fractal
+  activity, or Other.
 
-PART C — ALBUM
-File: albums/<B-NN>-<band slug>/<A-NN>-<album slug>/album.md
-````markdown
-<the whole file>
-````
-<band and visual group File: blocks, when required>
+Record the selected published options in `guided_revisions` and use
+`interaction = "guided-choices"` when the user chooses that kind of revision. When the user
+provides free-form feedback under Other, use `interaction = "custom-steered"`, set
+`custom_steering = true`, and write a neutral summary in `steering_summary`. Custom steering
+remains eligible for submission. Keep `one-shot` for an accepted first pass. Re-run the registry,
+audio QA, and visual audit after edits, and summarize their actual results.
 
-PART D — SELF-REVIEW
-<the results>
-
-END OF OUTPUT
-`````
-
-- File blocks open with four backticks and `markdown` and close with four backticks, because the docs
-  contain three-backtick blocks. Each holds the complete file.
-- Track files are printed as `tracks/<NN>-<track slug>.md`, relative to the album folder, because the
-  album has no title until after its last track. They belong in the `tracks/` folder next to the
-  album's `album.md`. Band and visual group files use their full paths from section 3.2.
-- Band and visual group docs: print the whole doc when it is NEW. When it was pasted and the scope is
-  `album`, `EP`, `LP` or `2LP`, print it again with a discography row for this album and a Provenance bullet saying so,
-  and change nothing else. When the scope is `test`, don't print pasted docs.
-- The check line confirms, with numbers: the form's bars per section equal the chart's; each head's
-  bar count and units per bar; each rhythm row's cells; the length arithmetic and its allowed range;
-  parts × 2 rounds × 3 takes; picks made by someone other than the player; one decision per part; the
-  credits. For example, for the form in section 3.4:
-  `Check: form 36 bars (Intro 4, A1 16, Solo 16) + Coda 20 s = chart 36 ✓ · head A 16 bars × 8 units
-  ✓ · rhythm rows 8 cells ✓ · 20 × 2.0 s + 16 × 2.5 s + 20 s = 100 s → 1:40 (allowed 1:35–2:00) ✓ ·
-  3 parts × 2 rounds × 3 takes ✓ · picks ✓ · decision 3/3 ✓ · credits 1+3+1+2 ✓`.
-- PART D lists, for the album and each track, every checklist item from section 7 that you verified
-  and the one you found hardest to get right; then `Flags:` and anything the commission left open that
-  you had to decide, or `Flags: none`.
-- If you run out of room, stop after a complete file and its check line and write
-  `CONTINUE FROM: <the next file or part>`. When the user replies "continue", carry on from there
-  without repeating anything.
-- If your environment can write files, you may also save each file at its path, but print it too: the
-  reply is the record.
+If the current tool cannot run the checkout, return the complete files with their repository paths
+and indicate which validation commands still need to run before the local preview.
 
 ## 6. Templates
 
