@@ -45,7 +45,9 @@ def test_wizard_fills_spec_v2_prompt_and_saves(
     assert "VISUAL GROUP: V-01" in prompt
     assert "ALBUM: A-04" in prompt
     assert f"SCOPE: {scope}\n" in prompt
-    menu = capsys.readouterr().out.split("3. Release format\n")[1].split("Target harness")[0]
+    output = capsys.readouterr().out
+    assert "Review previous work (optional)" in output
+    menu = output.split("3. Release format\n")[1].split("Target harness")[0]
     assert menu.splitlines()[:4] == ["  1. EP", "  2. LP", "  3. 2LP", "  4. Local test"]
     assert f"MODEL: {model}\n" in prompt
     assert "VISUAL DIRECTION: More teal and amber." in prompt

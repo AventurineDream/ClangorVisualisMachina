@@ -323,7 +323,7 @@ def _wizard(root: Path) -> None:
             local_albums.append(match[1])
     album = _next_id("A", [*local_albums, *(work.value for work in recordings)])
     direction = _short_text("4. Musical direction (optional)")
-    reviews = _review_notes(recordings, "Previous recordings (optional)")
+    reviews = _review_notes(recordings, "Review previous work (optional)")
     visual_direction = _short_text("5. Visual direction (optional)")
     visual_works = [work for work in releases_by_group.get(group, []) if work.value < album]
     visual_reviews = _review_notes(visual_works, "Previous visuals (optional)")
