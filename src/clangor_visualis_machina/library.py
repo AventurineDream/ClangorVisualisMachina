@@ -1037,6 +1037,7 @@ def _help_lines() -> tuple[str, ...]:
         "a / r         add (install) or remove (uninstall) album from library",
         "b / v / i     open Band Page / Album Page / Available albums",
         "C / p / P     new playlist / choose add destination / browse playlists",
+        "N             create a commission prompt",
         "/ · 1-5/* · x search · leave a 1-5 star rating · shuffle all",
         "home / end    first or last item",
         "s             toggle band / album order",
@@ -1184,9 +1185,9 @@ def _hint_text(width: int) -> str:
     wide = (
         "↑↓ bands  ←→ albums  tab details  enter play  a/r add/remove  "
         "b/v pages  i avail  p add  P playlists  / search  * rate  x shuffle  "
-        "s sort  ? help  q quit"
+        "N commission  s sort  ? help  q quit"
     )
-    mid = "j/k bands  h/l albums  enter play  p add  P playlists  N commission  ? help  q quit"
+    mid = "j/k bands  h/l albums  enter play  p add  P lists  N commission  ? help  q"
     short = "j/k h/l tab a/r enter ? q"
     if width >= len(wide):
         return wide

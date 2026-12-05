@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -47,8 +48,10 @@ def main() -> None:
                     ["cvm", "render", str(album), "--rig", str(rig), "--output", str(output)],
                     check=True,
                 )
-            if len(tuple(first.glob("*.mp3"))) != len(card["tracks"]):
-                raise ValueError(f"{album} needs exactly one performance score per track")
+            scores = [json.loads(path.read_text()) for path in sorted(first.glob("*.score.json"))]
+            expected = [_card(album / path)["track"]["title"] for path in card["tracks"]]
+            if [score["title"] for score in scores] != expected:
+                raise ValueError(f"{album} needs one performance score per track in title order")
             if _sha256(first) != _sha256(second):
                 raise ValueError(f"{album} render is nondeterministic")
             run(

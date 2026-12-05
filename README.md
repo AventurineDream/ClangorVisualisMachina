@@ -67,6 +67,9 @@ startup file to enable it in new shells.
 
 ### Library controls
 
+Press `N` in the library or run `cvm commission` to fill and copy a Spec v2
+commission prompt. See [Contributing](CONTRIBUTING.md) for album submissions.
+
 - `j` / `k` or `↑` / `↓`: scroll bands vertically on the left (or scroll tracks on the Album Page).
 - `h` / `l` or `←` / `→`: scroll the highlighted band's albums horizontally in the middle and right third.
 - `Tab`: toggle Album Details and full movement list.
