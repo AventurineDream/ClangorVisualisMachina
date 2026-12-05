@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
-- Choose EP, LP, or 2LP in Commission, with LP as the default release format.
+- Choose EP, LP, or 2LP in Commission, with LP as the default release format, and search model IDs by name.
 
 - Align the Album panel with the library frames and keep its title and description visible in short terminals.
 

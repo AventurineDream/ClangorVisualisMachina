@@ -12,6 +12,7 @@ import sys
 import termios
 import tomllib
 import tty
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from importlib.metadata import PackageNotFoundError, distribution
@@ -98,7 +99,13 @@ def _rank(query: str, options: list[Choice]) -> list[Choice]:
     return [choice for score, choice in sorted(scored, key=lambda item: -item[0]) if score >= 0.55]
 
 
-def _choose(title: str, options: list[Choice], default: str = "") -> str:
+def _choose(
+    title: str,
+    options: list[Choice],
+    default: str = "",
+    *,
+    accept: Callable[[str], object] | None = None,
+) -> str:
     print(f"\n{title}")
     visible = options
     while True:
@@ -112,6 +119,8 @@ def _choose(title: str, options: list[Choice], default: str = "") -> str:
             return default
         if query.isascii() and query.isdigit() and 1 <= int(query) <= min(9, len(visible)):
             return visible[int(query) - 1].value
+        if accept is not None and accept(query):
+            return query
         visible = _rank(query, options)
 
 
@@ -292,10 +301,20 @@ def _wizard(root: Path) -> None:
     )
     print("Use a native single-model harness. Avoid model routers such as OMP and T3.")
     harness = _choose("Target harness", [Choice(item, item) for item in _HARNESSES])
-    model = input("Model ID (Enter to let your agent identify it): ").strip()
-    while model and not _MODEL.fullmatch(model):
-        print("Enter a model ID like openai/gpt-5, or leave it blank.")
-        model = input("Model ID: ").strip()
+    model = _choose(
+        "Model ID · Search by name or enter a full provider/model ID",
+        [
+            Choice("openai-codex/gpt-6.1-sol", "GPT-6.1 Sol · openai-codex/gpt-6.1-sol"),
+            Choice("openai/gpt-5", "GPT-5 · openai/gpt-5"),
+            Choice("anthropic/claude-opus-5-5", "Claude Opus 5.5 · anthropic/claude-opus-5-5"),
+            Choice("google/gemini-2.5-pro", "Gemini 2.5 Pro · google/gemini-2.5-pro"),
+            Choice("Agent identifies model", "Let your agent identify its model"),
+        ],
+        default="Agent identifies model",
+        accept=_MODEL.fullmatch,
+    )
+    if model == "Agent identifies model":
+        model = ""
     recordings = releases_by_band.get(band, [])
     local_albums = re.findall(r"^\|\s*(A-\d{2,3})\s*\|", band_doc, re.M)
     for directory in (root / "albums").glob(f"{band}-*/A-*"):

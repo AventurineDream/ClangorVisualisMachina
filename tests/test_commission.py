@@ -8,8 +8,17 @@ from clangor_visualis_machina.library import LibraryState, apply_library_key
 from clangor_visualis_machina.releases import parse_index
 
 
-@pytest.mark.parametrize(("format_choice", "scope"), [("1", "EP"), ("", "LP"), ("3", "2LP")])
-def test_wizard_fills_spec_v2_prompt_and_saves(tmp_path, monkeypatch, capsys, format_choice, scope):
+@pytest.mark.parametrize(
+    ("format_choice", "scope", "model_inputs", "model"),
+    [
+        ("1", "EP", ["openai/codex"], "openai/codex"),
+        ("", "LP", ["opus", "1"], "anthropic/claude-opus-5-5"),
+        ("3", "2LP", ["gemini", "1"], "google/gemini-2.5-pro"),
+    ],
+)
+def test_wizard_fills_spec_v2_prompt_and_saves(
+    tmp_path, monkeypatch, capsys, format_choice, scope, model_inputs, model
+):
     root = Path(__file__).resolve().parents[1]
     index = parse_index((root / "catalog-index.json").read_bytes())
     monkeypatch.setattr("clangor_visualis_machina.commission.load_catalog", lambda: index)
@@ -20,7 +29,7 @@ def test_wizard_fills_spec_v2_prompt_and_saves(tmp_path, monkeypatch, capsys, fo
             "",
             format_choice,
             "2",
-            "openai/codex",
+            *model_inputs,
             r"More bass with a \\ slide.",
             "",
             "More teal and amber.",
@@ -38,7 +47,7 @@ def test_wizard_fills_spec_v2_prompt_and_saves(tmp_path, monkeypatch, capsys, fo
     assert f"SCOPE: {scope}\n" in prompt
     menu = capsys.readouterr().out.split("3. Release format\n")[1].split("Target harness")[0]
     assert menu.splitlines()[:4] == ["  1. EP", "  2. LP", "  3. 2LP", "  4. Local test"]
-    assert "MODEL: openai/codex" in prompt
+    assert f"MODEL: {model}\n" in prompt
     assert "VISUAL DIRECTION: More teal and amber." in prompt
     assert "# Coupon Seance" in prompt
     assert "[provenance]" in prompt
