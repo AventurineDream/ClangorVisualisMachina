@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -34,8 +35,8 @@ class Style:
             data = tomllib.load(stream)
         try:
             ident, material = data["group"], data["material"]
-            if ident not in {"V-01", "V-02", "V-03", "V-04"}:
-                raise ValueError("expected a visual group ID from V-01 to V-04")
+            if not isinstance(ident, str) or not re.fullmatch(r"V-[0-9]{2,3}", ident):
+                raise ValueError("expected a visual group ID such as V-01")
             if material not in {"etch", "current", "grain", "mineral"}:
                 raise ValueError("unknown material")
             colors = tuple(linear(data["palette"][role]) for role in ROLES)

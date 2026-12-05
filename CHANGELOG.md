@@ -22,6 +22,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Preview Studio renders in the terminal and audit their scenes before packaging. The stock commission prompt now guides the author through rendering, review, and transparent revision choices.
 - Show the refined trumpet mushroom in Linux desktop trays using the StatusNotifier companion. The packaged shortcut installs independently of application icon variants.
 
 - Overhaul the interactive CLI album library (`library.py`, `cli.py`, `tty.py`): add `watch music` as the default CLI launch command, incorporate the 2-color Trumpet Mushroom icon into the library header, scroll bands vertically in the left third and the highlighted band's albums horizontally across the middle and right two-thirds, toggle album details with `Tab`, play with `Enter`, add dedicated Band (`B`) and Album (`V`) pages, and add library management (`A`/`R` install/uninstall albums, `I` view albums available for installation, `C`/`P` create/manage playlists, `/` search, `1`–`5`/`*` star ratings, and `X` shuffle all).
