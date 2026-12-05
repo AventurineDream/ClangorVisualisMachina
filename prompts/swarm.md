@@ -354,6 +354,9 @@ A take block is exactly four bullets:
    design in order. Then name and write `album.md`. Add the band and visual group docs for NEW
    commissions. Give a new band a versioned rig under `bands/rigs/` and reference it in its card.
    Add a style TOML for a new visual group using the existing styles as examples.
+   For a non-test release, append the album to the selected band and visual group's
+   discographies and add a provenance bullet in each document. Preserve all other
+   content in existing cards. Leave existing band and group cards alone for test pressings.
 3. **Validate.** Run `uv run python -m clangor_visualis_machina.registry`. For a test pressing,
    put the documents under `docs/spec/worked-test/` and pass both roots as `. docs/spec/worked-test`.
 4. **Perform and render.** Author one TOML Performance Score per track in `performance/`, with
