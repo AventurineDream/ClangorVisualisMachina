@@ -1,4 +1,4 @@
-<!-- Visual group template, spec v1 (docs/spec/band-album-spec.md §1.2, §1.3, §1.8, §6). Save
+<!-- Visual group template, spec v2 (docs/spec/band-album-spec.md §1.2, §1.3, §1.8, §6). Save
 as visual-groups/V-NN-<slug>.md, replace every placeholder, and check it with
 `uv run python -m clangor_visualis_machina.registry`. A visual group has two or three members. -->
 
@@ -51,7 +51,7 @@ Description paragraph.
 ## Visual language
 
 - **Motifs:** The forms this group returns to.
-- **Palette:** The color families its palettes come from.
+- **Palette:** Color families for background, midground, primary, secondary, accent, and highlight roles.
 - **Motion:** How sound and score move the picture; audio moves geometry, never flashes light.
 - **Avoid:** What this group does not draw.
 

@@ -57,8 +57,7 @@ silence on screen, and when a phrase changes speaker, what moves changes too.
 
 - **Motifs:** Thick pressure bodies, two fine currents, fractures, voids, black interruptions and
   remembered piano texture.
-- **Palette:** Deep water inks and mineral greys, a teal current, and restrained amber that the
-  music has to earn.
+- **Palette:** Deep ink background, mineral blue midground, teal primary, tidal blue secondary, marine orchid accent, and sea-glass highlight.
 - **Motion:** The piano's hands drive separate currents, the bass bends the field and the kit
   fractures it; audio moves geometry, never flashes light.
 - **Avoid:** Symmetry held for long, motion that fills a silence, and brightness synchronized to
