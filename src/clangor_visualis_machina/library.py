@@ -635,6 +635,7 @@ _KEY_ACTIONS = {
     "g": "first",
     "end": "last",
     "G": "last",
+    "N": "commission",
     "enter": "open",
     "s": "sort",
     "S": "sort",
@@ -846,6 +847,8 @@ def apply_library_key(
             state.search_query = ""
             state.note = "Cleared search filter"
         return "stay"
+    if action == "commission":
+        return action
     if action == "sort":
         state.sort_mode = "album" if state.sort_mode == "band" else "band"
         return "sort"
@@ -1034,11 +1037,11 @@ def _help_lines() -> tuple[str, ...]:
         "a / r         add (install) or remove (uninstall) album from library",
         "b / v / i     open Band Page / Album Page / Available albums",
         "C / p / P     new playlist / choose add destination / browse playlists",
+        "N             create a commission prompt",
         "/ · 1-5/* · x search · leave a 1-5 star rating · shuffle all",
         "home / end    first or last item",
-        "s             toggle band / album order",
+        "s / q         toggle band / album order or leave the library",
         "? / esc       this guide / close guide or return to main library",
-        "q             leave the library",
     )
 
 
@@ -1181,9 +1184,9 @@ def _hint_text(width: int) -> str:
     wide = (
         "↑↓ bands  ←→ albums  tab details  enter play  a/r add/remove  "
         "b/v pages  i avail  p add  P playlists  / search  * rate  x shuffle  "
-        "s sort  ? help  q quit"
+        "N commission  s sort  ? help  q quit"
     )
-    mid = "j/k bands  h/l albums  enter play  p add  P playlists  s sort  ? help  q quit"
+    mid = "j/k bands  h/l albums  enter play  p add  P lists  N commission  ? help  q"
     short = "j/k h/l tab a/r enter ? q"
     if width >= len(wide):
         return wide
@@ -1844,6 +1847,7 @@ def _library_panel_bytes(
     height: int,
     palette: Palette,
     color_mode: str,
+    has_note: bool = False,
 ) -> bytes:
     """Render highlighted-album art and its blurb in the reserved right panel."""
     from clangor_visualis_machina.viz.cover import render_cover
@@ -1853,9 +1857,12 @@ def _library_panel_bytes(
         return b""
     title = entry.album.title
     inner = panel_width - 2
-    border = _framed_rows([], panel_width, height - 2, palette, color_mode)
+    header, note, hint = _chrome(height, has_note=has_note)
+    bottom = height - note - hint
+    border = _framed_rows([], panel_width, bottom - header, palette, color_mode)
     frame = b"".join(
-        f"\x1b[{index + 2};{panel_start + 1}H".encode() + render_ansi([row], color_mode).encode()
+        f"\x1b[{header + index + 1};{panel_start + 1}H".encode()
+        + render_ansi([row], color_mode).encode()
         for index, row in enumerate(border)
     )
     title_row = _text_row(
@@ -1866,14 +1873,15 @@ def _library_panel_bytes(
     )
     out = [
         frame,
-        f"{chr(27)}[3;{panel_start + 2}H".encode() + render_ansi([title_row], color_mode).encode(),
+        f"{chr(27)}[{header + 2};{panel_start + 2}H".encode()
+        + render_ansi([title_row], color_mode).encode(),
     ]
-    top = 4
+    top = header + 3
     description_top = top
     if pixels is not None:
         pixel_height, pixel_width = pixels.shape[:2]
         ratio = pixel_width / pixel_height
-        rows = min(24, height - 8, int(inner / (2 * ratio)))
+        rows = min(24, bottom - top - 3, int(inner / (2 * ratio)))
         cols = min(inner, round(rows * 2 * ratio))
         if rows >= 6 and cols >= 12:
             left = panel_start + (panel_width - cols) // 2
@@ -1902,7 +1910,7 @@ def _library_panel_bytes(
     lines = textwrap.wrap(
         description, width=max(1, inner - 1), break_long_words=True, break_on_hyphens=False
     )
-    for offset, line in enumerate(lines[: max(0, height - description_top - 1)]):
+    for offset, line in enumerate(lines[: max(0, bottom - description_top)]):
         row = _text_row(f" {line}", inner, palette.foreground, palette.background)
         out.append(
             f"{chr(27)}[{description_top + offset};{panel_start + 2}H".encode()
@@ -2045,7 +2053,7 @@ def run_library(
 
     state.progress = show_progress
     cover_cache: dict[str, object | None] = {}
-    panel_cache: dict[tuple[str, int, int, int, str], bytes] = {}
+    panel_cache: dict[tuple[str, int, int, int, str, bool], bytes] = {}
     saved_preferences = _library_preferences(state)
     term = _TTY(source, target)
     previous = signal.getsignal(signal.SIGTERM)
@@ -2103,12 +2111,16 @@ def run_library(
                 )
                 panel = b""
                 if panel_start is not None and selected_entry is not None and not state.show_help:
+                    has_note = bool(
+                        state.note or state.search_active or state.playlist_input_active
+                    )
                     panel_key = (
                         selected_entry.album.asset,
                         panel_start,
                         width,
                         height,
                         color_mode,
+                        has_note,
                     )
                     if panel_key not in panel_cache:
                         panel_cache[panel_key] = _library_panel_bytes(
@@ -2119,6 +2131,7 @@ def run_library(
                             height=height,
                             palette=palette,
                             color_mode=color_mode,
+                            has_note=has_note,
                         )
                     panel = panel_cache[panel_key]
                 target.write(
@@ -2189,6 +2202,16 @@ def run_library(
                         state.note = f"Could not save library preferences: {error}"
                     else:
                         saved_preferences = updated
+                if action == "commission":
+                    from clangor_visualis_machina.commission import main as commission
+
+                    term.leave()
+                    try:
+                        commission([])
+                    finally:
+                        term.enter()
+                    dirty = True
+                    last_size = (-1, -1)
                 if state.search_query != previous_query:
                     active_catalog = (
                         search_entries(catalog, state.search_query)
