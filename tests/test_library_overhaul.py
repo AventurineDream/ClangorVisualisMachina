@@ -282,3 +282,15 @@ def test_create_playlist_search_star_rating_and_shuffle_all() -> None:
     assert len(state.shuffled_queue) == len(entries)
     assert apply_library_key(state, "x", count=len(entries), entries=entries) == "stay"
     assert "Shuffled" in state.note
+
+
+def test_playlist_picker_can_create_a_name_with_wide_characters():
+    entries = catalog_entries()
+    state = LibraryState()
+    for key in ("p", "enter", "夜", "enter"):
+        apply_library_key(state, key, count=len(entries), entries=entries)
+    assert state.page == "library"
+    assert list(state.playlists) == [state.active_playlist]
+    assert state.playlists[state.active_playlist] == [
+        (entries[0].album.asset, entries[0].track.number)
+    ]
