@@ -530,7 +530,28 @@ def test_library_sort_modes_keep_highlight_and_show_selected_album_details() -> 
     )
     assert highlighted.album.title.encode() in panel
     assert highlighted.album.description.split()[0].encode() in panel
-    assert b"[3;" in panel
+    assert b"[5;64H" in panel
+
+    for height, note in ((16, ""), (16, "Status"), (30, "Status")):
+        rows = compose_library(
+            by_band, selected, 120, height, palette, panel_start=54, note=note, color_mode="none"
+        )
+        album_panel = _library_panel_bytes(
+            highlighted,
+            art,
+            panel_start=54,
+            width=120,
+            height=height,
+            palette=palette,
+            color_mode="none",
+            has_note=bool(note),
+        )
+        border_rows = [index for index, row in enumerate(rows, 1) if row[0].char == "+"]
+        assert border_rows == [4, height - 1 - bool(note)]
+        for row in border_rows:
+            assert f"\x1b[{row};55H+".encode() in album_panel
+        assert f"\x1b[5;56H{highlighted.album.title}".encode() in album_panel
+        assert highlighted.album.description.split()[0].encode() in album_panel
 
 
 def test_tracks_listing_follows_catalog_order_without_ansi(capsys) -> None:
