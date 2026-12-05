@@ -18,6 +18,7 @@ MODES = {
     "harp": ((1, 2, 3, 4.002, 5.004), (1, 0.62, 0.19, 0.14, 0.08)),
     "marimba": ((1, 3.98, 9.08, 15.9), (1, 0.47, 0.19, 0.09)),
     "vibraphone": ((1, 4, 9.1, 14.4), (1, 0.15, 0.27, 0.07)),
+    "theremin": ((1, 2, 3, 5), (1, 0.08, 0.19, 0.05)),
     "violin": ((1, 2, 3, 4, 5, 6, 7, 8), (1, 0.76, 0.68, 0.32, 0.48, 0.30, 0.24, 0.16)),
     "tenor-sax": ((1, 2, 3, 4, 5, 6), (1, 0.86, 0.43, 0.37, 0.26, 0.21)),
     "baritone-sax": ((1, 2, 3, 4, 5, 6), (1, 0.38, 0.73, 0.13, 0.44, 0.16)),
@@ -27,7 +28,9 @@ MODES = {
     "sub-bass": ((1, 2, 3, 4, 5), (1, 0.15, 0.18, 0.08, 0.07)),
     "fuzz-guitar": ((1, 2, 3, 4, 5, 6, 7), (1, 0.59, 0.33, 0.22, 0.12, 0.08, 0.07)),
 }
-SUSTAINED = frozenset({"violin", "tenor-sax", "baritone-sax", "clarinet", "flute", "sub-bass"})
+SUSTAINED = frozenset(
+    {"violin", "theremin", "tenor-sax", "baritone-sax", "clarinet", "flute", "sub-bass"}
+)
 
 
 def _filtered_noise(noise: np.ndarray, band: tuple[float, float]) -> np.ndarray:

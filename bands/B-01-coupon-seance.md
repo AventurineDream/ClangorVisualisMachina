@@ -3,6 +3,7 @@
 ```toml
 [band]
 id = "B-01"
+rig = "rigs/B-01-coupon-seance.toml"
 name = "Coupon Seance"
 slug = "coupon-seance"
 status = "active"

@@ -1,4 +1,4 @@
-<!-- Track template, spec v1 (docs/spec/band-album-spec.md §1.5–§1.9, §8, §9). Save as
+<!-- Track template, spec v2 (docs/spec/band-album-spec.md §1.5–§1.9, §8, §9). Save as
 albums/B-NN-<band-slug>/A-NN-<album-slug>/tracks/NN-<slug>.md. Write it top to bottom: passes,
 composition, both recording rounds, band decision, mastery, then visuals. The title is chosen after
 the band decision. Check it with `uv run python -m clangor_visualis_machina.registry`. -->
@@ -211,7 +211,10 @@ Why the group chose this combination.
 
 - **Scene:** scene-slug
 - **Label:** SCENE / LABEL
-- **Palette:** #101820, #f0b45a, #7fd8e6
+- **Palette:** background=#101820, midground=#283758, primary=#f0b45a, secondary=#6979ce, accent=#7fd8e6, highlight=#f4e0aa
+- **Layers:** grain, figures, foreground light
+- **Groups:** Member One / filaments, Member Two / rings, Member One / bars, Member Two / sparks
+- **Axis:** orbital
 - **Picture:** What is on screen, and how it is composed when the music is quiet.
 - **Motion:** Full: how it moves. Reduced: slower and calmer. Still: the exact frame held.
 

@@ -3,6 +3,7 @@
 ```toml
 [band]
 id = "B-02"
+rig = "rigs/B-02-drowning-collective.toml"
 name = "Drowning Collective"
 slug = "drowning-collective"
 status = "active"
