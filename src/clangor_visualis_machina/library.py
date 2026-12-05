@@ -635,6 +635,7 @@ _KEY_ACTIONS = {
     "g": "first",
     "end": "last",
     "G": "last",
+    "N": "commission",
     "enter": "open",
     "s": "sort",
     "S": "sort",
@@ -846,6 +847,8 @@ def apply_library_key(
             state.search_query = ""
             state.note = "Cleared search filter"
         return "stay"
+    if action == "commission":
+        return action
     if action == "sort":
         state.sort_mode = "album" if state.sort_mode == "band" else "band"
         return "sort"
@@ -1034,11 +1037,11 @@ def _help_lines() -> tuple[str, ...]:
         "a / r         add (install) or remove (uninstall) album from library",
         "b / v / i     open Band Page / Album Page / Available albums",
         "C / p / P     new playlist / choose add destination / browse playlists",
+        "N             create a commission prompt",
         "/ · 1-5/* · x search · leave a 1-5 star rating · shuffle all",
         "home / end    first or last item",
-        "s             toggle band / album order",
+        "s / q         toggle band / album order or leave the library",
         "? / esc       this guide / close guide or return to main library",
-        "q             leave the library",
     )
 
 
@@ -1181,9 +1184,9 @@ def _hint_text(width: int) -> str:
     wide = (
         "↑↓ bands  ←→ albums  tab details  enter play  a/r add/remove  "
         "b/v pages  i avail  p add  P playlists  / search  * rate  x shuffle  "
-        "s sort  ? help  q quit"
+        "N commission  s sort  ? help  q quit"
     )
-    mid = "j/k bands  h/l albums  enter play  p add  P playlists  s sort  ? help  q quit"
+    mid = "j/k bands  h/l albums  enter play  p add  P lists  N commission  ? help  q"
     short = "j/k h/l tab a/r enter ? q"
     if width >= len(wide):
         return wide
@@ -2199,6 +2202,16 @@ def run_library(
                         state.note = f"Could not save library preferences: {error}"
                     else:
                         saved_preferences = updated
+                if action == "commission":
+                    from clangor_visualis_machina.commission import main as commission
+
+                    term.leave()
+                    try:
+                        commission([])
+                    finally:
+                        term.enter()
+                    dirty = True
+                    last_size = (-1, -1)
                 if state.search_query != previous_query:
                     active_catalog = (
                         search_entries(catalog, state.search_query)

@@ -84,6 +84,14 @@ startup file to enable it in new shells.
 - `s`: toggle sorting by band or album; the highlighted movement stays selected.
 - `?`: help. `Esc`: close help or return to the main 3-column library view. `q`: leave the library.
 
+### Commission
+
+Run `cvm commission` or press uppercase `N` in the library. Choose an existing
+band and visual group or describe new ones, then choose the release format and
+answer the optional direction and feedback questions. Type a name or keyword to
+search a list, then pick its number. Copy, print, or save the completed prompt
+and paste it into your coding agent.
+
 ### Album playback controls
 
 - `Space` or `k`: pause or resume. `j` / `l`: seek backward or forward by 10 seconds.
