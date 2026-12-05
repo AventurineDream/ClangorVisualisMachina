@@ -44,7 +44,7 @@ from typing import Any
 
 import numpy as np
 
-from clangor_visualis_machina import nowplaying
+from clangor_visualis_machina import nowplaying, releases
 from clangor_visualis_machina.catalog import (
     Album,
     CatalogEntry,
@@ -328,7 +328,7 @@ def _load_sidecar(path: Path, cache_dir: Path) -> NativeAlbum | None:
         family = str(data["family"])
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    if family not in {item[0] for item in _ALBUM_DATA.values()} or not tracks:
+    if not isinstance(family, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", family) or not tracks:
         return None
     return NativeAlbum(tracks=tuple(tracks), family=family)
 
@@ -374,11 +374,9 @@ def extract_album(
         NativeError: The HTML lacks audio, data, or a usable structure.
         OSError: The cache cannot be published.
     """
-    if asset not in bundled_assets():
+    if asset not in bundled_assets() and releases.installed_bundle(asset) is None:
         raise AlbumError(f"album asset {asset!r} is not in the public catalog")
     family, variable = _ALBUM_DATA.get(asset, ("", ""))
-    if family not in {item[0] for item in _ALBUM_DATA.values()}:
-        raise NativeError(f"no native scenes are defined for {asset}")
     data = read_bundled_album(asset) if source is None else source
     stem = _asset_stem(asset)
     digest = hashlib.sha256(data).hexdigest()[:16]
@@ -394,7 +392,14 @@ def extract_album(
         raise NativeError(f"{asset} is not gzip UTF-8 HTML") from error
     fallback_scenes, fallback_labels = _fallback_scenes(asset)
 
-    album_data = _album_json(html, variable) if variable else None
+    legacy = bool(family)
+    if legacy:
+        album_data = _album_json(html, variable) if variable else None
+    else:
+        album_data = _album_json(html, "CVM_STUDIO_ALBUM")
+        family = album_data.get("family", "studio") if album_data else "studio"
+        if not isinstance(family, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", family):
+            raise NativeError("invalid Studio archive scene family")
     tracks = album_data.get("tracks") if album_data else None
     if tracks is None and family == "coupon":
         tracks = _coupon_tracks(html)
@@ -428,6 +433,17 @@ def extract_album(
                 _atomic_write(path, _decode_base64(payload))
             paths[payload] = path
         item = tracks[index]
+        if not legacy and isinstance(item, dict):
+            built.append(
+                TrackData(
+                    audio=path,
+                    offset_s=offset_s,
+                    scene=str(item.get("scene", "")),
+                    scene_label=str(item.get("scene_label", "")),
+                    score=dict(item["score"]),
+                )
+            )
+            continue
         built.append(
             _track_data(item, index, path, offset_s, fallback_scenes, fallback_labels, family, html)
             if isinstance(item, dict)

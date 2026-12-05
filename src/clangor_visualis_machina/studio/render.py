@@ -33,10 +33,13 @@ def score_payload(score: PerformanceScore) -> dict:
         }
         for note in score.notes
     ]
-    return normalize_track(
-        "studio",
-        {"events": events, "bpm": score.tempo, "duration": score.duration},
-    )
+    return {
+        **normalize_track(
+            "studio", {"events": events, "bpm": score.tempo, "duration": score.duration}
+        ),
+        "title": score.title,
+        "scene": score.scene,
+    }
 
 
 def _audit_audio(audio: np.ndarray, member_rms: dict[str, float]) -> float:
