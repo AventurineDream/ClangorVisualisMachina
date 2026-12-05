@@ -6,6 +6,12 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Browse the public release catalog and download albums on demand. Install verifies the archive and cover digests, offline playback uses the installed copy, and uninstall preserves library preferences.
+
+- Choose where to add a track, browse and rename playlists, and keep playlist changes between sessions.
+
+- Launch the library with `cvm`. Opt into the `watch music` shell function with `cvm shell-init` while keeping the system `watch` command available.
+
 - Rename the project and repository from Terminally Agentic A/V (`AventurineDream/AgenticA-V`) to ClangorVisualisMachina. The Python package is now `clangor_visualis_machina` (distribution `clangor-visualis-machina`), and the app's files use `clangor-visualis-machina`: `~/.config/clangor-visualis-machina/icons.toml`, the `clangor-visualis-machina.desktop` launcher (menu name "ClangorVisualisMachina") and hicolor icon names, and the `~/.cache/clangor-visualis-machina` audio cache. Nothing is migrated: the old `~/.config/agentic-av/icons.toml` is ignored, so re-run `aav icons pick` or `aav icons install`; remove an old `~/.local/share/applications/agentic-av.desktop` and the `agentic-av*` hicolor icons by hand, or the app menu shows two launchers; the first play of each album re-extracts its cache, and `~/.cache/agentic-av` can be deleted. The `aav` command and the `AAV_*` environment variables are unchanged.
 - Set the package metadata licence to MIT, matching `LICENSE`.
 - Rework Coupon Seance A-03 with six layered orbital architectures, engraved annular material, woven bow filaments and distinct section-aware depth. Humanize every note's velocity with deterministic instrument-specific touch, phrase swells, chord voicing and softer releases; add bowed/theremin sustain-pressure contours and remeasure the encoded masters. Earlier albums remain unchanged.
@@ -25,6 +31,11 @@ All notable changes to this project are documented here.
 - Add opt-in album spec v2 with named scene palettes, visual commissions, public provenance, and scene complexity and variety checks.
 
 - Add locked Studio instrument rigs for the four active bands, including member dynamics, rhythmic pocket, room identity, and production layers.
+
+- Show the refined trumpet mushroom in Linux desktop trays using the StatusNotifier companion. The packaged shortcut installs independently of application icon variants.
+
+- Overhaul the interactive CLI album library (`library.py`, `cli.py`, `tty.py`): add `watch music` as the default CLI launch command, incorporate the 2-color Trumpet Mushroom icon into the library header, scroll bands vertically in the left third and the highlighted band's albums horizontally across the middle and right two-thirds, toggle album details with `Tab`, play with `Enter`, add dedicated Band (`B`) and Album (`V`) pages, and add library management (`A`/`R` install/uninstall albums, `I` view albums available for installation, `C`/`P` create/manage playlists, `/` search, `1`–`5`/`*` star ratings, and `X` shuffle all).
+- Package the menubar shortcut (`clangor_visualis_machina.menubar`, `aav menubar`, `aav-menubar`, and `clangor-visualis-machina-menubar.desktop`) and replace the menubar icon (`MenuBarIconTemplate.svg` and 18/36/54 px PNGs) with a simple 2-color trumpet mushroom (`#e8a838` golden cap/stem and `#3b2314` umber funnel hollow/gills).
 
 - Render declarative performance scores to deterministic MP3 and native visualizer score JSON with `cvm render`. The audio audit reports encoded loudness, true peak, loudness range, quiet gaps, and member audibility.
 

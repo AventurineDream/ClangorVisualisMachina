@@ -54,6 +54,8 @@ def _take_one(text: str) -> tuple[str | None, int, bool]:
         return "quit", 1, False
     if char in ("\r", "\n"):
         return "enter", 1, False
+    if char == "\t":
+        return "tab", 1, False
     if char in ("\x7f", "\x08"):
         return "backspace", 1, False
     if char.isprintable():

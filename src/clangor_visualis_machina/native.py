@@ -44,7 +44,7 @@ from typing import Any
 
 import numpy as np
 
-from clangor_visualis_machina import nowplaying
+from clangor_visualis_machina import nowplaying, releases
 from clangor_visualis_machina.catalog import (
     Album,
     CatalogEntry,
@@ -327,7 +327,7 @@ def _load_sidecar(path: Path, cache_dir: Path) -> NativeAlbum | None:
         family = str(data["family"])
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    if family not in {item[0] for item in _ALBUM_DATA.values()} or not tracks:
+    if not isinstance(family, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", family) or not tracks:
         return None
     return NativeAlbum(tracks=tuple(tracks), family=family)
 
@@ -373,11 +373,9 @@ def extract_album(
         NativeError: The HTML lacks audio, data, or a usable structure.
         OSError: The cache cannot be published.
     """
-    if asset not in bundled_assets():
+    if asset not in bundled_assets() and releases.installed_bundle(asset) is None:
         raise AlbumError(f"album asset {asset!r} is not in the public catalog")
     family, variable = _ALBUM_DATA.get(asset, ("", ""))
-    if family not in {item[0] for item in _ALBUM_DATA.values()}:
-        raise NativeError(f"no native scenes are defined for {asset}")
     data = read_bundled_album(asset) if source is None else source
     stem = _asset_stem(asset)
     digest = hashlib.sha256(data).hexdigest()[:16]
@@ -393,7 +391,14 @@ def extract_album(
         raise NativeError(f"{asset} is not gzip UTF-8 HTML") from error
     fallback_scenes, fallback_labels = _fallback_scenes(asset)
 
-    album_data = _album_json(html, variable) if variable else None
+    legacy = bool(family)
+    if legacy:
+        album_data = _album_json(html, variable) if variable else None
+    else:
+        album_data = _album_json(html, "CVM_STUDIO_ALBUM")
+        family = album_data.get("family", "studio") if album_data else "studio"
+        if not isinstance(family, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", family):
+            raise NativeError("invalid Studio archive scene family")
     tracks = album_data.get("tracks") if album_data else None
     if tracks is None and family == "coupon":
         tracks = _coupon_tracks(html)
@@ -427,6 +432,17 @@ def extract_album(
                 _atomic_write(path, _decode_base64(payload))
             paths[payload] = path
         item = tracks[index]
+        if not legacy and isinstance(item, dict):
+            built.append(
+                TrackData(
+                    audio=path,
+                    offset_s=offset_s,
+                    scene=str(item.get("scene", "")),
+                    scene_label=str(item.get("scene_label", "")),
+                    score=dict(item["score"]),
+                )
+            )
+            continue
         built.append(
             _track_data(item, index, path, offset_s, fallback_scenes, fallback_labels, family, html)
             if isinstance(item, dict)
@@ -865,6 +881,7 @@ def play_native(
     cache_home: Path | None = None,
     source: bytes | None = None,
     player_factory: Callable[[Path, float], Any] | None = None,
+    queue: Sequence[CatalogEntry] | None = None,
 ) -> str:
     """Play `entry`'s album natively in the terminal until q or Escape.
 
@@ -892,6 +909,7 @@ def play_native(
         cache_home: Optional cache root for materialized playback data.
         source: Optional gzip archive bytes for deterministic tests.
         player_factory: Optional ``(path, offset_s)`` audio-player factory.
+        queue: Optional ordered movements, which can span several installed albums.
 
     Returns:
         ``quit`` when the listener returns to the library.
@@ -914,15 +932,14 @@ def play_native(
     width, height = _size(fd)
     aspect = cell_aspect(fd)
     requested_tier = detect_tier(os.environ) if glyphs == "auto" else glyphs
-    cover_pixels, cover_note = _cover_pixels(entry.album)
-    cover: np.ndarray | None = None
-    ratio: float | None = None
-    cover_rgb: tuple[int, int, int] | None = None
-    if cover_pixels is not None:
-        # Prepared once: every later repaint fits the cover in a few milliseconds.
-        cover = prepare_cover(cover_pixels)
-        ratio = cover_pixels.shape[1] / cover_pixels.shape[0]
-        cover_rgb = cover_accent(cover_pixels)
+
+    def album_cover(record: Album):
+        pixels, note = _cover_pixels(record)
+        if pixels is None:
+            return None, None, None, note
+        return prepare_cover(pixels), pixels.shape[1] / pixels.shape[0], cover_accent(pixels), note
+
+    cover, ratio, cover_rgb, cover_note = album_cover(entry.album)
     # Without a cover the accent follows each movement's palette once it opens.
     accent = nowplaying.album_accent(cover_rgb, (), palette)
     splash_bytes = nowplaying.splash(
@@ -941,12 +958,17 @@ def play_native(
     )
     _write_output(target, SYNC_BEGIN + splash_bytes + SYNC_END)
     album = extract_album(entry.album.asset, cache_home, source)
-    entries = sorted(
-        (e for e in album_entries if e.album.asset == entry.album.asset),
-        key=lambda e: e.track.number,
-    ) or [entry]
-    entries = entries[: len(album.tracks)]
-    index = next((i for i, e in enumerate(entries) if e.track.number == entry.track.number), 0)
+    if queue:
+        entries = list(queue)
+    else:
+        entries = sorted(
+            (item for item in album_entries if item.album.asset == entry.album.asset),
+            key=lambda item: item.track.number,
+        ) or [entry]
+        entries = [item for item in entries if 1 <= item.track.number <= len(album.tracks)]
+    if not entries:
+        raise NativeError("no catalog movements match the extracted album")
+    index = next((i for i, item in enumerate(entries) if item == entry), 0)
     full_screen = False
     canvas_rows = max(1, height - (2 if height >= nowplaying.RAIL_MIN_ROWS else 1))
     layout = nowplaying.layout(width, canvas_rows, aspect, ratio)
@@ -979,23 +1001,35 @@ def play_native(
     try:
         while True:
             started = time.monotonic()
-            data = album.tracks[index]
+            playing_entry = entries[index]
+            if playing_entry.album.asset != entry.album.asset:
+                entry = playing_entry
+                album = extract_album(entry.album.asset, cache_home)
+                cover, ratio, cover_rgb, cover_note = album_cover(entry.album)
+                analysis_request = None
+                if not full_screen:
+                    layout = nowplaying.layout(width, canvas_rows, aspect, ratio)
+                    stage.resize(layout.stage_cols, canvas_rows, left=layout.stage_left)
+            native_index = playing_entry.track.number - 1
+            if not 0 <= native_index < len(album.tracks):
+                raise NativeError(f"{playing_entry.track.title} has no audio in its album")
+            data = album.tracks[native_index]
             if pending_open:
-                signal_data = album._signals.get(index)
+                signal_data = album._signals.get(native_index)
                 if (
                     signal_data is None
                     and analysis_request is not None
                     and analysis_request.done.is_set()
                 ):
                     request, analysis_request = analysis_request, None
-                    if request.index == index:
+                    if request.index == native_index:
                         if request.error is not None:
                             raise request.error
                         signal_data = request.result
                 if signal_data is None:
                     if analysis_request is None:
-                        analysis_request = _start_analysis_request(album, index)
-                    if analysis_request.index != index or not analysis_request.done.is_set():
+                        analysis_request = _start_analysis_request(album, native_index)
+                    if analysis_request.index != native_index or not analysis_request.done.is_set():
                         loading = nowplaying.status_row(
                             height,
                             width,
@@ -1060,7 +1094,9 @@ def play_native(
                 if signal_data is None:
                     raise NativeError("movement analysis completed without a result")
                 features, score = signal_data
-                movement = _movement(entries[index], album.family, data, index, len(entries))
+                movement = _movement(
+                    playing_entry, album.family, data, native_index, len(album.tracks)
+                )
                 stage.open(movement, features, score)
                 stage.repaint()
                 accent = nowplaying.album_accent(cover_rgb, movement.palette, palette)
@@ -1084,8 +1120,14 @@ def play_native(
                 dirty = repaint = True
                 captured_clock = None
             # No executor shutdown/join: analysis must never hold q or SIGTERM hostage.
-            next_index = (index + 1) % len(entries)
-            if (prefetch is None or not prefetch.is_alive()) and next_index not in album._signals:
+            next_entry = entries[(index + 1) % len(entries)]
+            next_index = next_entry.track.number - 1
+            if (
+                (prefetch is None or not prefetch.is_alive())
+                and next_entry.album.asset == playing_entry.album.asset
+                and 0 <= next_index < len(album.tracks)
+                and next_index not in album._signals
+            ):
                 prefetch = threading.Thread(
                     target=movement_signals,
                     args=(album, next_index),
@@ -1142,8 +1184,8 @@ def play_native(
                     stage.cells,
                     layout,
                     canvas_rows,
-                    number=index + 1,
-                    count=len(entries),
+                    number=playing_entry.track.number,
+                    count=len(album.tracks),
                     title=entries[index].track.title,
                     age_s=started - opened_at,
                     fade=motion == "full" and color_mode == "truecolor",
