@@ -3,9 +3,13 @@ from pathlib import Path
 from clangor_visualis_machina.cli import main
 from clangor_visualis_machina.commission import Choice, _rank
 from clangor_visualis_machina.library import LibraryState, apply_library_key
+from clangor_visualis_machina.releases import parse_index
 
 
 def test_wizard_fills_spec_v2_prompt_and_saves(tmp_path, monkeypatch):
+    root = Path(__file__).resolve().parents[1]
+    index = parse_index((root / "catalog-index.json").read_bytes())
+    monkeypatch.setattr("clangor_visualis_machina.commission.load_catalog", lambda: index)
     path = tmp_path / "commission.md"
     answers = iter(
         [
@@ -23,7 +27,7 @@ def test_wizard_fills_spec_v2_prompt_and_saves(tmp_path, monkeypatch):
         ]
     )
     monkeypatch.setattr("builtins.input", lambda *_: next(answers))
-    assert main(["commission", "--root", str(Path(__file__).resolve().parents[1])]) == 0
+    assert main(["commission", "--root", str(root)]) == 0
     prompt = path.read_text()
     assert "BAND: B-01" in prompt
     assert "VISUAL GROUP: V-01" in prompt

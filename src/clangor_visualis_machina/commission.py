@@ -17,8 +17,8 @@ from datetime import date
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 
-from .catalog import ALBUMS
 from .registry import _MODEL, DIRECTION_LIMIT
+from .releases import load_catalog
 
 _HARNESSES = ("Claude Code", "Codex CLI", "Gemini CLI", "Antigravity", "Other single-model harness")
 _SCOPES = ("album", "EP", "LP", "2LP", "test")
@@ -232,18 +232,23 @@ def _next_id(prefix: str, used: list[str]) -> str:
 def _wizard(root: Path) -> None:
     bands = _documents(root, "bands", "band")
     groups = _documents(root, "visual-groups", "visual_group")
-    counts = {
-        band: sum(album.band == card["name"] for album in ALBUMS)
-        for band, (card, _) in bands.items()
-    }
     releases_by_band: dict[str, list[Choice]] = {}
-    for band, (card, _) in bands.items():
-        releases_by_band[band] = [
-            Choice(f"A-{index:02d}", album.title)
-            for index, album in enumerate((item for item in ALBUMS if item.band == card["name"]), 1)
-        ]
+    releases_by_group: dict[str, list[Choice]] = {}
+    for release in load_catalog().values():
+        record = release.record
+        ident = record["album_id"]
+        releases_by_band.setdefault(record["band_id"], []).append(
+            Choice(ident, release.album.title)
+        )
+        releases_by_group.setdefault(record["visual_group_id"], []).append(
+            Choice(ident, f"{release.album.title} · {release.album.band}")
+        )
     choices = [
-        Choice(band, f"{band} {card['name']} · {', '.join(card['genres'])} · {counts[band]} albums")
+        Choice(
+            band,
+            f"{band} {card['name']} · {', '.join(card['genres'])} · "
+            f"{len(releases_by_band.get(band, []))} albums",
+        )
         for band, (card, _) in bands.items()
     ]
     band = _choose("1. Band", [*choices, Choice("NEW", "+ New Band")])
@@ -278,18 +283,17 @@ def _wizard(root: Path) -> None:
     model = input("Model (provider/model): ").strip()
     if not _MODEL.fullmatch(model):
         raise ValueError("model must be written as provider/model")
+    recordings = releases_by_band.get(band, [])
+    album = _next_id("A", [work.value for work in recordings])
     direction = _short_text("4. Musical direction (optional)")
-    reviews = _review_notes(releases_by_band.get(band, []), "Previous recordings (optional)")
+    reviews = _review_notes(recordings, "Previous recordings (optional)")
     visual_direction = _short_text("5. Visual direction (optional)")
-    visual_works = []
-    if group in groups:
-        group_card, _ = groups[group]
-        visual_works = releases_by_band.get(group_card.get("house_band", ""), [])
+    visual_works = [work for work in releases_by_group.get(group, []) if work.value < album]
     visual_reviews = _review_notes(visual_works, "Previous visuals (optional)")
     work = Commission(
         band_value,
         group_value,
-        f"A-{counts.get(band, 0) + 1:02d}",
+        album,
         scope,
         harness,
         model,
