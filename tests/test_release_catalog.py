@@ -52,6 +52,37 @@ def test_atomic_install_and_offline_uninstall_preserve_user_metadata(tmp_path):
     assert user_data.read_text() == '{"ratings":{"album":5}}'
 
 
+def test_reinstall_selects_newer_release_with_same_bundle_name(tmp_path):
+    payload, old = _sample()
+    root = tmp_path / "albums"
+    cache = tmp_path / "index.json"
+    new_payload = b"updated album"
+    new_record = {
+        **old.record,
+        "version": 2,
+        "bundle": {
+            **old.record["bundle"],
+            "size": len(new_payload),
+            "sha256": hashlib.sha256(new_payload).hexdigest(),
+        },
+    }
+    index = json.dumps({"schema": 1, "albums": [new_record]}).encode()
+    name = old.bundle.filename
+    releases.install(old, root=root, fetch=lambda *_args, **_kwargs: io.BytesIO(payload))
+    from_remote = releases.load_catalog(
+        root=root, cache=cache, fetch=lambda *_args, **_kwargs: io.BytesIO(index)
+    )
+    from_cache = releases.load_catalog(root=root, cache=cache)
+    assert from_remote[name].record["version"] == from_cache[name].record["version"] == 2
+    assert releases.installed_catalog(root)[name].record["version"] == 1
+    assert releases.uninstall(name, root=root)
+    releases.install(
+        from_cache[name], root=root, fetch=lambda *_args, **_kwargs: io.BytesIO(new_payload)
+    )
+    assert releases.installed_catalog(root)[name].record["version"] == 2
+    assert (root / name / name).read_bytes() == new_payload
+
+
 def test_wrong_digest_leaves_no_partial_payload(tmp_path):
     raw, album = _sample()
     corrupt = b"X" + raw[1:]
