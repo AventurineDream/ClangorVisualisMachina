@@ -291,3 +291,15 @@ def test_library_frames_bands_and_shelf_at_full_grid_width():
         rows = compose_library(entries, 0, 120, 36, palette, color_mode=color)
         assert len(rows) == 36 and all(len(row) == 120 for row in rows)
         assert any(sum(cell.char == corner for cell in row) >= 2 for row in rows)
+
+
+def test_playlist_picker_can_create_a_name_with_wide_characters():
+    entries = catalog_entries()
+    state = LibraryState()
+    for key in ("p", "enter", "夜", "enter"):
+        apply_library_key(state, key, count=len(entries), entries=entries)
+    assert state.page == "library"
+    assert list(state.playlists) == [state.active_playlist]
+    assert state.playlists[state.active_playlist] == [
+        (entries[0].album.asset, entries[0].track.number)
+    ]

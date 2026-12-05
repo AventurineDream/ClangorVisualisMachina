@@ -482,7 +482,7 @@ def add_to_playlist(
         chosen = cat[state.selected % len(cat)]
     playlist_name = (name or state.active_playlist or "Favorites").strip()
     if playlist_name not in state.playlists:
-        create_playlist(state, playlist_name)
+        playlist_name = create_playlist(state, playlist_name)
     state.active_playlist = playlist_name
     if chosen is not None:
         key = (chosen.album.asset, chosen.track.number)
@@ -674,7 +674,7 @@ def _playlist_key(state: LibraryState, key: str) -> str:
             state.playlist_input_active = False
             state.playlist_draft = state.playlist_rename = state.note = ""
         elif key == "enter":
-            name = state.playlist_draft.strip()
+            name = _single_column(state.playlist_draft).strip()
             old = state.playlist_rename
             if not name or (name != old and name in state.playlists):
                 state.note = "Enter a unique playlist name"
@@ -688,7 +688,7 @@ def _playlist_key(state: LibraryState, key: str) -> str:
                     state.active_playlist = name
                 state.note = f"Renamed playlist to '{name}'"
             else:
-                create_playlist(state, name)
+                name = create_playlist(state, name)
             state.playlist_focus = list(state.playlists).index(name)
             state.playlist_input_active = False
             state.playlist_draft = state.playlist_rename = ""
