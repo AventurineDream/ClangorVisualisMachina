@@ -21,6 +21,7 @@ import termios
 import time
 import tty
 from collections.abc import Callable
+from dataclasses import dataclass
 
 from clangor_visualis_machina.icons import IconError, load_follow_theme, sync_followed_icon
 from clangor_visualis_machina.omarchy import OmarchyTheme, load_omarchy
@@ -35,7 +36,32 @@ ESCAPE_HOLD_S = 0.05
 _CSI = {"A": "up", "B": "down", "C": "right", "D": "left", "H": "home", "F": "end"}
 
 
-def _take_one(text: str) -> tuple[str | None, int, bool]:
+@dataclass(frozen=True, slots=True)
+class MouseEvent:
+    """An SGR mouse event with one-based terminal coordinates."""
+
+    button: int
+    col: int
+    row: int
+    pressed: bool
+
+    @property
+    def primary_click(self) -> bool:
+        """Return whether this event starts a left-button press."""
+        return self.pressed and self.button & 0b1100011 == 0
+
+
+def _mouse(text: str) -> MouseEvent | None:
+    try:
+        button, col, row = map(int, text[3:-1].split(";"))
+        if min(col, row) > 0 and button >= 0:
+            return MouseEvent(button, col, row, text[-1] == "M")
+    except ValueError:
+        pass
+    return None
+
+
+def _take_one(text: str, *, mouse: bool = False) -> tuple[str | MouseEvent | None, int, bool]:
     """Take one action from the front of `text`.
 
     Returns:
@@ -49,6 +75,8 @@ def _take_one(text: str) -> tuple[str | None, int, bool]:
         if text[1] != "[":
             return "esc", 1, False
         end = _csi_end(text)
+        if mouse and text.startswith("\x1b[<") and text[end] in "Mm":
+            return _mouse(text[: end + 1]), end + 1, False
         return _CSI.get(text[end], "unknown"), end + 1, False
     if char == "\x03":
         return "quit", 1, False
@@ -85,20 +113,26 @@ class KeyDecoder:
     """
 
     def __init__(
-        self, *, clock: Callable[[], float] | None = None, hold_s: float = ESCAPE_HOLD_S
+        self,
+        *,
+        clock: Callable[[], float] | None = None,
+        hold_s: float = ESCAPE_HOLD_S,
+        mouse: bool = False,
     ) -> None:
         """Hold incomplete escapes until more bytes arrive or silence elapses.
 
         Args:
             clock: Monotonic time source in seconds. Tests inject this.
             hold_s: Silence, in seconds, before a lone Escape is emitted.
+            mouse: Decode SGR mouse reports for a caller using mouse tracking.
         """
+        self._mouse_reports = mouse
         self._clock = clock or time.monotonic
         self._hold_s = hold_s
         self._pending = ""
         self._held_since: float | None = None
 
-    def feed(self, data: bytes, *, now: float | None = None) -> list[str]:
+    def feed(self, data: bytes, *, now: float | None = None) -> list[str | MouseEvent]:
         """Append one read and return actions that are now complete.
 
         Args:
@@ -150,10 +184,10 @@ class KeyDecoder:
     def _moment(self, now: float | None) -> float:
         return self._clock() if now is None else now
 
-    def _take_complete(self) -> list[str]:
-        keys: list[str] = []
+    def _take_complete(self) -> list[str | MouseEvent]:
+        keys: list[str | MouseEvent] = []
         while self._pending:
-            key, consumed, incomplete = _take_one(self._pending)
+            key, consumed, incomplete = _take_one(self._pending, mouse=self._mouse_reports)
             if incomplete:
                 break
             if key is not None:
