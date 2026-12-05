@@ -3,6 +3,7 @@
 import gzip
 import hashlib
 import json
+import os
 from importlib.resources import files
 from pathlib import Path
 
@@ -30,6 +31,7 @@ from clangor_visualis_machina.library import (
 )
 from clangor_visualis_machina.paint import render_ansi, render_plain
 from clangor_visualis_machina.palette import builtin_palettes
+from clangor_visualis_machina.releases import parse_index
 from clangor_visualis_machina.viz.cover import load_cover
 
 _AUTHORIZED = (
@@ -163,12 +165,20 @@ def test_public_catalog_is_the_authorized_albums() -> None:
         for artist, title, duration, asset, starts in _AUTHORIZED
     }
     assert found == expected
-    names = sorted(
-        path.name
-        for path in files("clangor_visualis_machina").joinpath("albums").iterdir()
-        if not path.name.startswith(".")
+    index = parse_index(
+        files("clangor_visualis_machina").joinpath("catalog-index.json").read_bytes()
     )
-    assert names == sorted(album.asset for album in ALBUMS)
+    assert set(index) >= {album.asset for album in ALBUMS}
+
+
+def _archive(asset: str) -> bytes:
+    configured = os.environ.get("CVM_TEST_ALBUMS")
+    if configured:
+        return (Path(configured) / asset / asset).read_bytes()
+    local = files("clangor_visualis_machina").joinpath("albums", asset)
+    if local.is_file():
+        return local.read_bytes()
+    pytest.skip("stage release fixtures with tools/stage_album_fixtures.py")
 
 
 def test_pocket_catalog_metadata_and_archive_match_the_approved_source() -> None:
@@ -202,7 +212,7 @@ def test_pocket_catalog_metadata_and_archive_match_the_approved_source() -> None
         208,
         320,
     ]
-    data = files("clangor_visualis_machina").joinpath("albums", _POCKET_ASSET).read_bytes()
+    data = _archive(_POCKET_ASSET)
     assert len(data) == 49_982_951
     assert hashlib.sha256(data).hexdigest() == _POCKET_GZ_SHA256
     html = gzip.decompress(data)
@@ -238,7 +248,7 @@ def test_drowning_a02_metadata_and_archive_match_the_finished_album() -> None:
         232,
         316,
     ]
-    archive = files("clangor_visualis_machina").joinpath("albums", asset).read_bytes()
+    archive = _archive(asset)
     assert len(archive) == 38_275_169
     assert hashlib.sha256(archive).hexdigest() == (
         "e60a51ce7e5788c9a0b364c08a32e4a2ef5e81fa1a9eda6bb19e83504f090caa"
@@ -287,7 +297,7 @@ def test_haunt_catalog_metadata_and_archive_match_the_built_page() -> None:
         256,
         277,
     ]
-    data = files("clangor_visualis_machina").joinpath("albums", _HAUNT_ASSET).read_bytes()
+    data = _archive(_HAUNT_ASSET)
     assert len(data) == 38_493_904
     assert hashlib.sha256(data).hexdigest() == _HAUNT_GZ_SHA256
     html = gzip.decompress(data)
@@ -304,7 +314,7 @@ def test_buoyant_catalog_metadata_and_archive_match_the_built_page() -> None:
         "Buoyant",
         2067,
     )
-    data = files("clangor_visualis_machina").joinpath("albums", _BUOYANT_ASSET).read_bytes()
+    data = _archive(_BUOYANT_ASSET)
     assert len(data) == _BUOYANT_GZ_BYTES
     assert hashlib.sha256(data).hexdigest() == _BUOYANT_GZ_SHA256
     html = gzip.decompress(data)
@@ -350,7 +360,7 @@ def test_more_room_catalog_metadata_and_archive_match_the_built_page() -> None:
     ]
     starts = [track.start_s for track in more_room.tracks]
     assert starts == [0, 258, 518, 787, 1033, 1291]
-    data = files("clangor_visualis_machina").joinpath("albums", _MORE_ROOM_ASSET).read_bytes()
+    data = _archive(_MORE_ROOM_ASSET)
     assert len(data) == 27_227_059
     assert hashlib.sha256(data).hexdigest() == _MORE_ROOM_GZ_SHA256
     html = gzip.decompress(data)
@@ -411,7 +421,7 @@ def test_dusk_catalog_metadata_and_archive_match_the_built_page() -> None:
         250,
         250,
     ]
-    data = files("clangor_visualis_machina").joinpath("albums", _DUSK_ASSET).read_bytes()
+    data = _archive(_DUSK_ASSET)
     assert len(data) == 38_256_695
     assert hashlib.sha256(data).hexdigest() == _DUSK_GZ_SHA256
     html = gzip.decompress(data)
@@ -565,10 +575,12 @@ def test_library_frame_bounds_keep_the_selection_visible() -> None:
             plain = render_plain(rows)
             assert "\x1b" not in render_ansi(rows, "none")
             if width >= 2 and height >= 1:
-                assert any(line.startswith(">") for line in plain.splitlines())
+                assert any(line.lstrip("│").startswith(">") for line in plain.splitlines())
             if width >= 72 and height >= 1:
                 title = entries[selected % len(entries)].track.title
-                selected_rows = [line for line in plain.splitlines() if line.startswith(">")]
+                selected_rows = [
+                    line for line in plain.splitlines() if line.lstrip("│").startswith(">")
+                ]
                 assert len(selected_rows) == 1
                 assert title in selected_rows[0]
     help_rows = compose_library(
@@ -756,6 +768,7 @@ def test_library_sort_keeps_highlighted_song_for_native_playback(
                 input_stream=tty_in,
                 output_stream=tty_out,
                 cache_home=tmp_path,
+                entries=catalog_entries(),
             )
     finally:
         watchdog.cancel()

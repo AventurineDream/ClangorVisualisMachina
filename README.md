@@ -2,6 +2,28 @@
 
 A terminal album library and visual player, with multiple palettes and live Omarchy theme sync.
 
+
+## Album downloads
+
+Browse the release catalog with `cvm`. Press `I` to see available albums,
+`A` to install the highlighted release, and `R` to remove it. CVM downloads
+the archive and cover from GitHub Releases and verifies their sizes and
+SHA-256 checksums before publishing the install. Installed albums work offline.
+Removing a release frees its media without deleting ratings or playlists.
+
+The files live under `$XDG_DATA_HOME/clangor-visualis-machina/albums` with
+`~/.local/share` as the fallback. The cached catalog is stored under
+`$XDG_CACHE_HOME/clangor-visualis-machina` or `~/.cache`. The current bundled
+index lets a fresh offline install browse catalog metadata.
+
+To run the archive fidelity checks locally, stage the fixtures once and then
+use the standard test command:
+
+```sh
+uv run python tools/stage_album_fixtures.py /tmp/cvm-album-fixtures
+CVM_TEST_ALBUMS=/tmp/cvm-album-fixtures uv run pytest
+```
+
 ## Status
 
 Active — album library plus the abstract visual player. Eleven albums are bundled in this local working tree: the eight established A-01/A-02 players plus three procedurally rendered A-03 albums, Coupon Seance's *More Room to Move* (Aven's 2026-11-28 current-player instruction), Drowning Collective's *Buoyant* (her 2026-11-29 render instruction) and Nurse Log's *Sunlight in the Rot*. The A-03 covers are agent-proposed; merge remains publication and cover approval. Code is MIT-licensed; bundled albums are CC0 (see License).

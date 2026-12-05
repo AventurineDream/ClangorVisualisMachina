@@ -22,6 +22,7 @@ from importlib.resources import files
 import numpy as np
 from PIL import Image
 
+from clangor_visualis_machina.releases import data_root
 from clangor_visualis_machina.viz.encode import FrameEncoder
 from clangor_visualis_machina.viz.glyphs import TIERS, fit
 
@@ -87,7 +88,18 @@ def load_cover(asset: str, sha256: str) -> np.ndarray:
         ArtworkError: The file is unreadable, altered, or not a JPEG.
     """
     try:
-        data = files("clangor_visualis_machina").joinpath("artwork", asset).read_bytes()
+        installed = next(
+            (
+                path
+                for path in data_root().glob(f"*/{asset}")
+                if not path.parent.name.startswith(".")
+            ),
+            None,
+        )
+        if installed is not None:
+            data = installed.read_bytes()
+        else:
+            data = files("clangor_visualis_machina").joinpath("artwork", asset).read_bytes()
     except OSError as error:
         raise ArtworkError(f"cover {asset} is unreadable: {error}") from error
     return decode_cover(data, sha256)

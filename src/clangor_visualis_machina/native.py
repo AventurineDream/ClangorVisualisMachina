@@ -44,7 +44,7 @@ from typing import Any
 
 import numpy as np
 
-from clangor_visualis_machina import nowplaying
+from clangor_visualis_machina import nowplaying, releases
 from clangor_visualis_machina.catalog import (
     Album,
     CatalogEntry,
@@ -63,6 +63,7 @@ from clangor_visualis_machina.palette import Palette
 from clangor_visualis_machina.session import _REDUCED_FIELD_SCALE
 from clangor_visualis_machina.tty import (
     KeyDecoder,
+    MouseEvent,
     _on_sigterm,
     _size,
 )
@@ -327,7 +328,7 @@ def _load_sidecar(path: Path, cache_dir: Path) -> NativeAlbum | None:
         family = str(data["family"])
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    if family not in {item[0] for item in _ALBUM_DATA.values()} or not tracks:
+    if not isinstance(family, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", family) or not tracks:
         return None
     return NativeAlbum(tracks=tuple(tracks), family=family)
 
@@ -373,11 +374,9 @@ def extract_album(
         NativeError: The HTML lacks audio, data, or a usable structure.
         OSError: The cache cannot be published.
     """
-    if asset not in bundled_assets():
+    if asset not in bundled_assets() and releases.installed_bundle(asset) is None:
         raise AlbumError(f"album asset {asset!r} is not in the public catalog")
     family, variable = _ALBUM_DATA.get(asset, ("", ""))
-    if family not in {item[0] for item in _ALBUM_DATA.values()}:
-        raise NativeError(f"no native scenes are defined for {asset}")
     data = read_bundled_album(asset) if source is None else source
     stem = _asset_stem(asset)
     digest = hashlib.sha256(data).hexdigest()[:16]
@@ -393,7 +392,14 @@ def extract_album(
         raise NativeError(f"{asset} is not gzip UTF-8 HTML") from error
     fallback_scenes, fallback_labels = _fallback_scenes(asset)
 
-    album_data = _album_json(html, variable) if variable else None
+    legacy = bool(family)
+    if legacy:
+        album_data = _album_json(html, variable) if variable else None
+    else:
+        album_data = _album_json(html, "CVM_STUDIO_ALBUM")
+        family = album_data.get("family", "studio") if album_data else "studio"
+        if not isinstance(family, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", family):
+            raise NativeError("invalid Studio archive scene family")
     tracks = album_data.get("tracks") if album_data else None
     if tracks is None and family == "coupon":
         tracks = _coupon_tracks(html)
@@ -427,6 +433,17 @@ def extract_album(
                 _atomic_write(path, _decode_base64(payload))
             paths[payload] = path
         item = tracks[index]
+        if not legacy and isinstance(item, dict):
+            built.append(
+                TrackData(
+                    audio=path,
+                    offset_s=offset_s,
+                    scene=str(item.get("scene", "")),
+                    scene_label=str(item.get("scene_label", "")),
+                    score=dict(item["score"]),
+                )
+            )
+            continue
         built.append(
             _track_data(item, index, path, offset_s, fallback_scenes, fallback_labels, family, html)
             if isinstance(item, dict)
@@ -954,8 +971,7 @@ def play_native(
         raise NativeError("no catalog movements match the extracted album")
     index = next((i for i, item in enumerate(entries) if item == entry), 0)
     full_screen = False
-    canvas_rows = max(1, height - (2 if height >= nowplaying.RAIL_MIN_ROWS else 1))
-    layout = nowplaying.layout(width, canvas_rows, aspect, ratio)
+    layout, canvas_rows = nowplaying.playback_layout(width, height, aspect, ratio, fullscreen=False)
     tier = budget_tier(requested_tier, layout.stage_cols, canvas_rows)
     stage = Stage(
         layout.stage_cols,
@@ -964,13 +980,18 @@ def play_native(
         color_mode=color_mode,
         cell_aspect=aspect,
         left=layout.stage_left,
+        top=layout.stage_top,
     )
     anchor_scene = anchor_clock = 0.0
     scene_s = 0.0
     captured_clock: tuple[float, float] | None = None
     factory = player_factory or _player_for
     player: Any = None
-    decoder = KeyDecoder()
+    mouse = os.isatty(fd) and hasattr(target, "isatty") and target.isatty()
+    mouse = mouse and os.environ.get("TERM") != "dumb"
+    decoder = KeyDecoder(mouse=mouse)
+    hover_until = 0.0
+    overlay_drawn = False
     playing = True
     note = ""
     dirty = True
@@ -983,6 +1004,8 @@ def play_native(
     previous_sigterm = signal.getsignal(signal.SIGTERM)
     signal.signal(signal.SIGTERM, _on_sigterm)
     try:
+        if mouse:
+            _write_output(target, b"\x1b[?1003h\x1b[?1006h")
         while True:
             started = time.monotonic()
             playing_entry = entries[index]
@@ -992,8 +1015,12 @@ def play_native(
                 cover, ratio, cover_rgb, cover_note = album_cover(entry.album)
                 analysis_request = None
                 if not full_screen:
-                    layout = nowplaying.layout(width, canvas_rows, aspect, ratio)
-                    stage.resize(layout.stage_cols, canvas_rows, left=layout.stage_left)
+                    layout, canvas_rows = nowplaying.playback_layout(
+                        width, height, aspect, ratio, fullscreen=False
+                    )
+                    stage.resize(
+                        layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top
+                    )
             native_index = playing_entry.track.number - 1
             if not 0 <= native_index < len(album.tracks):
                 raise NativeError(f"{playing_entry.track.title} has no audio in its album")
@@ -1025,7 +1052,10 @@ def play_native(
                             # The previous movement's card would otherwise sit beside
                             # the new title for the whole wait: restore its picture.
                             stage.repaint()
-                            loading = stage.encoder.encode(stage.cells, left=stage.left) + loading
+                            loading = (
+                                stage.encoder.encode(stage.cells, top=stage.top, left=stage.left)
+                                + loading
+                            )
                             card_drawn = False
                         _write_output(target, SYNC_BEGIN + loading + SYNC_END)
                         timeout = 0.05
@@ -1046,19 +1076,15 @@ def play_native(
                                 playing = not playing
                             elif key in ("f", "F"):
                                 full_screen = not full_screen
-                                canvas_rows = (
-                                    height
-                                    if full_screen
-                                    else max(
-                                        1, height - (2 if height >= nowplaying.RAIL_MIN_ROWS else 1)
-                                    )
+                                layout, canvas_rows = nowplaying.playback_layout(
+                                    width, height, aspect, ratio, fullscreen=full_screen
                                 )
-                                layout = (
-                                    nowplaying.Layout(0, width, None)
-                                    if full_screen
-                                    else nowplaying.layout(width, canvas_rows, aspect, ratio)
+                                stage.resize(
+                                    layout.stage_cols,
+                                    canvas_rows,
+                                    left=layout.stage_left,
+                                    top=layout.stage_top,
                                 )
-                                stage.resize(layout.stage_cols, canvas_rows, left=layout.stage_left)
                                 # Match the playback loop so the new layout paints right away.
                                 dirty = repaint = True
                         if step:
@@ -1123,17 +1149,12 @@ def play_native(
             size = _size(fd)
             if size != (width, height):
                 width, height = size
-                canvas_rows = (
-                    height
-                    if full_screen
-                    else max(1, height - (2 if height >= nowplaying.RAIL_MIN_ROWS else 1))
+                layout, canvas_rows = nowplaying.playback_layout(
+                    width, height, aspect, ratio, fullscreen=full_screen
                 )
-                layout = (
-                    nowplaying.Layout(0, width, None)
-                    if full_screen
-                    else nowplaying.layout(width, canvas_rows, aspect, ratio)
+                stage.resize(
+                    layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top
                 )
-                stage.resize(layout.stage_cols, canvas_rows, left=layout.stage_left)
                 dirty = repaint = True
             desired_tier = budget_tier(requested_tier, layout.stage_cols, canvas_rows)
             if desired_tier != tier:
@@ -1147,6 +1168,11 @@ def play_native(
                 stage.repaint()
                 dirty = True
                 card_drawn = False
+            overlay_visible = full_screen and started < hover_until
+            if overlay_drawn and not overlay_visible:
+                stage.repaint()
+                dirty = True
+            overlay_drawn = overlay_visible
             if playing:
                 scene_s = max(0.0, anchor_scene + (elapsed - anchor_clock) * _MOTION_RATES[motion])
             held = not playing or motion == "still"
@@ -1194,7 +1220,7 @@ def play_native(
                 repaint = False
             transport = (
                 b""
-                if full_screen
+                if full_screen and not overlay_visible
                 else _transport_bytes(
                     entries[index],
                     movement,
@@ -1220,27 +1246,57 @@ def play_native(
                 timeout = min(timeout, remaining)
             readable, _, _ = select.select([fd], [], [], timeout)
             keys = decoder.feed(os.read(fd, 64)) if readable else decoder.flush()
+            # All-motion reporting can send several events before a frame is due.
+            # Coalesce passive events while retaining immediate key and click actions.
+            while (
+                mouse
+                and readable
+                and all(isinstance(event, MouseEvent) and not event.primary_click for event in keys)
+            ):
+                now = time.monotonic()
+                if full_screen and any(event.row >= max(1, height - 2) for event in keys):
+                    hover_until = now + 3
+                remaining_frame = started + period - now
+                if remaining_frame <= 0:
+                    keys = []
+                    break
+                remaining_escape = decoder.hold_remaining(now=now)
+                if remaining_escape is not None:
+                    remaining_frame = min(remaining_frame, remaining_escape)
+                readable, _, _ = select.select([fd], [], [], remaining_frame)
+                keys = decoder.feed(os.read(fd, 64)) if readable else decoder.flush()
             step = 0
             for key in keys:
+                seek_to = None
+                if isinstance(key, MouseEvent):
+                    if not full_screen or key.row < max(1, height - 2):
+                        continue
+                    hover_until = time.monotonic() + 3
+                    if (
+                        key.primary_click
+                        and height >= nowplaying.RAIL_MIN_ROWS
+                        and key.row == height - 1
+                    ):
+                        seek_to = duration * min(1.0, (key.col - 1) / max(1, width - 1))
+                    else:
+                        continue
                 if key in ("q", "Q", "esc", "quit"):
                     return "quit"
                 if key in (" ", "k", "K"):
                     playing = not playing
                     player.set_pause(not playing)
+                    if full_screen:
+                        hover_until = time.monotonic() + 3
                     anchor_clock, anchor_scene = elapsed, scene_s
                 elif key in ("f", "F"):
                     full_screen = not full_screen
-                    canvas_rows = (
-                        height
-                        if full_screen
-                        else max(1, height - (2 if height >= nowplaying.RAIL_MIN_ROWS else 1))
+                    hover_until = 0.0
+                    layout, canvas_rows = nowplaying.playback_layout(
+                        width, height, aspect, ratio, fullscreen=full_screen
                     )
-                    layout = (
-                        nowplaying.Layout(0, width, None)
-                        if full_screen
-                        else nowplaying.layout(width, canvas_rows, aspect, ratio)
+                    stage.resize(
+                        layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top
                     )
-                    stage.resize(layout.stage_cols, canvas_rows, left=layout.stage_left)
                     dirty = repaint = True
                 elif key in ("m", "M"):
                     motion = moving if motion == "still" else "still"
@@ -1249,9 +1305,13 @@ def play_native(
                 elif key in ("g", "G"):
                     requested_tier = TIER_ORDER[(TIER_ORDER.index(tier) + 1) % len(TIER_ORDER)]
                     dirty = True
-                elif key in ("j", "J", "l", "L"):
+                elif seek_to is not None or key in ("j", "J", "l", "L"):
                     delta = _SEEK_STEP_S if key in ("l", "L") else -_SEEK_STEP_S
-                    rel = min(duration, max(0.0, elapsed + delta))
+                    rel = (
+                        seek_to if seek_to is not None else min(duration, max(0.0, elapsed + delta))
+                    )
+                    if full_screen:
+                        hover_until = time.monotonic() + 3
                     try:
                         player.seek(data.offset_s + rel)
                     except NativeError as error:
@@ -1288,7 +1348,11 @@ def play_native(
     finally:
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
         try:
-            if player is not None:
-                player.close()
+            if mouse:
+                _write_output(target, b"\x1b[?1003l\x1b[?1006l")
         finally:
-            signal.signal(signal.SIGTERM, previous_sigterm)
+            try:
+                if player is not None:
+                    player.close()
+            finally:
+                signal.signal(signal.SIGTERM, previous_sigterm)

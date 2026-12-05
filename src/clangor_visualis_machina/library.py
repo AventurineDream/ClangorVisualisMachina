@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import re
 import select
 import signal
 import sys
@@ -33,12 +34,12 @@ import tempfile
 import termios
 import textwrap
 import tty
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from importlib.resources import files
 from pathlib import Path
 
-from clangor_visualis_machina import __version__
+from clangor_visualis_machina import __version__, releases
 from clangor_visualis_machina.catalog import (
     ALBUMS,
     Album,
@@ -82,6 +83,9 @@ def read_bundled_album(asset: str) -> bytes:
     Raises:
         AlbumError: `asset` is not in the public catalog, or it cannot be read.
     """
+    local = releases.installed_bundle(asset)
+    if local is not None:
+        return local.read_bytes()
     if asset not in bundled_assets():
         raise AlbumError(f"album asset {asset!r} is not in the public catalog")
     resource = files("clangor_visualis_machina").joinpath("albums", asset)
@@ -228,6 +232,9 @@ class LibraryState:
     playlist_return_page: str = "library"
     playlist_return_details: bool = False
     shuffled_queue: tuple[tuple[str, int], ...] = ()
+    release_catalog: dict[str, releases.ReleaseAlbum] | None = None
+    progress: Callable | None = None
+    download_cache: Path | None = None
 
 
 def _unique_albums(entries: Sequence[CatalogEntry]) -> tuple[Album, ...]:
@@ -335,6 +342,13 @@ def install_album(
                 title = entry.album.title
                 break
     already = target_asset in state.installed_assets
+    if not already and state.release_catalog is not None:
+        try:
+            release = state.release_catalog[target_asset]
+            releases.install(release, progress=state.progress or (lambda *_: None))
+        except (OSError, KeyError, releases.ReleaseError) as error:
+            state.note = f"Could not install {title}: {error}"
+            return False
     state.installed_assets.add(target_asset)
     state.note = f"{title} is already in library" if already else f"Added {title} to library"
     return not already
@@ -376,6 +390,23 @@ def uninstall_album(
     if target_asset not in state.installed_assets:
         state.note = f"{title} is not installed (press A to install)"
         return False
+    if state.release_catalog is not None:
+        try:
+            releases.uninstall(target_asset)
+            stem = _asset_stem(target_asset)
+            cache = album_cache_dir(state.download_cache)
+            for path in cache.glob(f"{stem}-*"):
+                if re.fullmatch(
+                    r"[0-9a-f]{16}(?:-t[0-9]+)?-r[0-9]+(?:\.(?:mp3|json)|-a[0-9]+\.npz)",
+                    path.name[len(stem) + 1 :],
+                ):
+                    path.unlink(missing_ok=True)
+        except OSError as error:
+            state.note = f"Could not remove {title}: {error}"
+            # An atomic rename may already have unpublished the install.
+            if releases.installed_bundle(target_asset) is None:
+                state.installed_assets.discard(target_asset)
+            return False
     state.installed_assets.remove(target_asset)
     state.note = f"Removed {title} from library (available to install with A)"
     return True
@@ -1602,6 +1633,24 @@ def _track_row(
     return row
 
 
+def _framed_rows(
+    rows: list[list[Cell]], width: int, height: int, palette: Palette, color_mode: str
+) -> list[list[Cell]]:
+    """Wrap a panel without changing its requested outside dimensions."""
+    tl, tr, bl, br, horiz, vert = "++++-|" if color_mode == "none" else "╭╮╰╯─│"
+    fg, bg = palette.border, palette.background
+    edge = Cell(vert, fg, bg)
+    body = [
+        [edge, *row[: width - 2], *([Cell(" ", fg, bg)] * max(0, width - 2 - len(row))), edge]
+        for row in (rows + [[] for _ in range(height - 2)])[: height - 2]
+    ]
+    return [
+        _text_row(tl + horiz * (width - 2) + tr, width, fg, bg),
+        *body,
+        _text_row(bl + horiz * (width - 2) + br, width, fg, bg),
+    ]
+
+
 def compose_library(
     entries: Sequence[CatalogEntry],
     selected: int,
@@ -1689,9 +1738,15 @@ def compose_library(
             )
         )
     body = max(0, height - header_h - note_rows - hint)
-    if active_state.page == "playlists":
-        rows.extend(
-            _compose_playlists_page_body(entries, list_width, body, palette, state=active_state)
+    page = active_state.page
+    shelf = page == "library" and not active_state.show_details
+    framed = (count or page == "playlists") and body >= 5 and list_width >= (51 if shelf else 22)
+    content_w = list_width - (3 if shelf else 2) if framed else list_width
+    content_h = body - 2 if framed else body
+    body_rows: list[list[Cell]] = []
+    if page == "playlists":
+        body_rows.extend(
+            _compose_playlists_page_body(entries, content_w, content_h, palette, state=active_state)
         )
     elif not count:
         empty_msg = (
@@ -1700,55 +1755,66 @@ def compose_library(
             else " No public albums"
         )
         if body > 0:
-            rows.append(_text_row(empty_msg, list_width, palette.muted, palette.background))
+            body_rows.append(_text_row(empty_msg, list_width, palette.muted, palette.background))
     elif active_state.page == "band":
-        rows.extend(
+        body_rows.extend(
             _compose_band_page_body(
                 visible_entries,
                 index,
-                list_width,
-                body,
+                content_w,
+                content_h,
                 palette,
                 state=active_state,
                 color_mode=color_mode,
             )
         )
     elif active_state.page == "album" or active_state.show_details:
-        rows.extend(
+        body_rows.extend(
             _compose_album_details_body(
                 visible_entries,
                 index,
-                list_width,
-                body,
+                content_w,
+                content_h,
                 palette,
                 state=active_state,
                 color_mode=color_mode,
             )
         )
     elif active_state.page == "available":
-        rows.extend(
+        body_rows.extend(
             _compose_available_page_body(
                 visible_entries,
                 index,
-                list_width,
-                body,
+                content_w,
+                content_h,
                 palette,
                 state=active_state,
                 color_mode=color_mode,
             )
         )
     else:
-        rows.extend(
+        body_rows.extend(
             _compose_three_column_body(
                 visible_entries,
                 index,
-                list_width,
-                body,
+                content_w,
+                content_h,
                 palette,
                 state=active_state,
                 color_mode=color_mode,
             )
         )
+    if framed and shelf:
+        left = max(18, min(26, content_w // 3))
+        bands = _framed_rows([row[:left] for row in body_rows], left + 2, body, palette, color_mode)
+        albums = _framed_rows(
+            [row[left + 1 :] for row in body_rows], list_width - left - 2, body, palette, color_mode
+        )
+        rows.extend(left_row + right_row for left_row, right_row in zip(bands, albums, strict=True))
+    elif framed:
+        rows.extend(_framed_rows(body_rows, list_width, body, palette, color_mode))
+    else:
+        rows.extend(body_rows)
     while len(rows) < height - note_rows - hint:
         rows.append(_blank(list_width, palette))
     if note_rows:
@@ -1786,20 +1852,29 @@ def _library_panel_bytes(
     if panel_width < 14 or height < 12:
         return b""
     title = entry.album.title
+    inner = panel_width - 2
+    border = _framed_rows([], panel_width, height - 2, palette, color_mode)
+    frame = b"".join(
+        f"\x1b[{index + 2};{panel_start + 1}H".encode() + render_ansi([row], color_mode).encode()
+        for index, row in enumerate(border)
+    )
     title_row = _text_row(
-        textwrap.shorten(title, width=panel_width, placeholder="…"),
-        panel_width,
+        textwrap.shorten(title, width=inner, placeholder="…"),
+        inner,
         palette.accent,
         palette.background,
     )
     out = [
-        f"{chr(27)}[2;{panel_start + 1}H".encode() + render_ansi([title_row], color_mode).encode()
+        frame,
+        f"{chr(27)}[3;{panel_start + 2}H".encode() + render_ansi([title_row], color_mode).encode(),
     ]
-    top = 3
+    top = 4
     description_top = top
     if pixels is not None:
-        rows = min(12, max(6, (height - 8) // 2))
-        cols = min(panel_width - 2, rows * 2)
+        pixel_height, pixel_width = pixels.shape[:2]
+        ratio = pixel_width / pixel_height
+        rows = min(24, height - 8, int(inner / (2 * ratio)))
+        cols = min(inner, round(rows * 2 * ratio))
         if rows >= 6 and cols >= 12:
             left = panel_start + (panel_width - cols) // 2
             out.append(
@@ -1817,20 +1892,20 @@ def _library_panel_bytes(
     if pixels is None:
         description_top += 1
         out.append(
-            f"{chr(27)}[{top};{panel_start + 1}H".encode()
+            f"{chr(27)}[{top};{panel_start + 2}H".encode()
             + render_ansi(
-                [_text_row("Art unavailable", panel_width, palette.muted, palette.background)],
+                [_text_row("Art unavailable", inner, palette.muted, palette.background)],
                 color_mode,
             ).encode()
         )
     description = entry.album.description or "No album description available."
     lines = textwrap.wrap(
-        description, width=max(1, panel_width - 2), break_long_words=True, break_on_hyphens=False
+        description, width=max(1, inner - 1), break_long_words=True, break_on_hyphens=False
     )
-    for offset, line in enumerate(lines[: max(0, height - description_top + 1)]):
-        row = _text_row(f" {line}", panel_width, palette.foreground, palette.background)
+    for offset, line in enumerate(lines[: max(0, height - description_top - 1)]):
+        row = _text_row(f" {line}", inner, palette.foreground, palette.background)
         out.append(
-            f"{chr(27)}[{description_top + offset};{panel_start + 1}H".encode()
+            f"{chr(27)}[{description_top + offset};{panel_start + 2}H".encode()
             + render_ansi([row], color_mode).encode()
         )
     return b"".join(out)
@@ -1925,21 +2000,53 @@ def run_library(
     """
     from clangor_visualis_machina.native import NativeError, play_native
     from clangor_visualis_machina.viz.cover import ArtworkError, load_cover
+    from clangor_visualis_machina.viz.encode import SYNC_BEGIN, SYNC_END
 
     source = input_stream or sys.stdin
     target = output_stream or sys.stdout
     if not source.isatty() or not target.isatty():
         raise RuntimeError("interactive library needs a TTY; use `aav tracks` for the catalog")
-    catalog = sort_entries_by(tuple(catalog_entries() if entries is None else entries), "band")
+    release_catalog = releases.load_catalog() if entries is None else None
+
+    def release_entries(installed_releases, sort_mode):
+        visible = release_catalog | installed_releases
+        return sort_entries_by(
+            [
+                CatalogEntry(item.album, track)
+                for item in visible.values()
+                for track in item.album.tracks
+            ],
+            sort_mode,
+        )
+
+    if release_catalog:
+        installed_releases = releases.installed_catalog(releases.data_root())
+        catalog = release_entries(installed_releases, "band")
+        installed = set(installed_releases)
+    else:
+        catalog = sort_entries_by(tuple(catalog_entries() if entries is None else entries), "band")
+        installed = {entry.album.asset for entry in catalog} | set(bundled_assets())
     state = LibraryState(
-        installed_assets={entry.album.asset for entry in catalog} | set(bundled_assets())
+        installed_assets=installed,
+        release_catalog=release_catalog or None,
+        download_cache=cache_home,
     )
-    data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
-    preferences_path = data_home / "clangor-visualis-machina" / "library.json"
+    preferences_path = releases.data_root().parent / "library.json"
     _load_library_preferences(state, preferences_path)
-    saved_preferences = _library_preferences(state)
+
+    def show_progress(filename, read, total):
+        width, height = _size(source.fileno())
+        progress = f" Downloading {filename} · {read * 100 // total}%"
+        row = render_ansi(
+            [_text_row(progress, width, palette.accent, palette.background)], color_mode
+        )
+        target.write(f"\x1b[?2026h\x1b[{height};1H{row}\x1b[?2026l")
+        target.flush()
+
+    state.progress = show_progress
     cover_cache: dict[str, object | None] = {}
     panel_cache: dict[tuple[str, int, int, int, str], bytes] = {}
+    saved_preferences = _library_preferences(state)
     term = _TTY(source, target)
     previous = signal.getsignal(signal.SIGTERM)
     decoder = KeyDecoder()
@@ -1957,8 +2064,8 @@ def run_library(
             if dirty or (width, height) != last_size:
                 use_panel = (
                     (state.show_details or state.page == "album") and width >= 72 and height >= 16
-                )
-                panel_start = width * 5 // 8 if use_panel else None
+                ) or (state.page == "library" and width >= 120 and height >= 28)
+                panel_start = width * 9 // 20 if use_panel else None
                 pixels = None
                 selected_entry = (
                     active_catalog[state.selected % len(active_catalog)] if active_catalog else None
@@ -2014,9 +2121,14 @@ def run_library(
                             color_mode=color_mode,
                         )
                     panel = panel_cache[panel_key]
-                target.write("\x1b[H" + _terminal_frame(frame) + "\x1b[J")
-                if panel:
-                    target.write(panel.decode("utf-8"))
+                target.write(
+                    SYNC_BEGIN.decode()
+                    + "\x1b[H"
+                    + _terminal_frame(frame)
+                    + "\x1b[J"
+                    + panel.decode("utf-8")
+                    + SYNC_END.decode()
+                )
                 target.flush()
                 dirty = False
                 last_size = (width, height)
@@ -2025,6 +2137,9 @@ def run_library(
             readable, _, _ = select.select([source.fileno()], [], [], timeout)
             keys = decoder.feed(os.read(source.fileno(), 64)) if readable else decoder.flush()
             for key in keys:
+                installed_before = (
+                    state.installed_assets.copy() if key in ("a", "A", "r", "R") else None
+                )
                 if key in ("x", "X") and not (
                     state.show_help or state.search_active or state.page == "playlists"
                 ):
@@ -2037,6 +2152,35 @@ def run_library(
                     count=len(active_catalog),
                     entries=active_catalog,
                 )
+                if installed_before is not None:
+                    changed_assets = installed_before ^ state.installed_assets
+                    if changed_assets:
+                        for asset in changed_assets:
+                            cover_cache.pop(asset, None)
+                        panel_cache.clear()
+                        if release_catalog:
+                            focused = (
+                                active_catalog[state.selected % len(active_catalog)]
+                                if active_catalog
+                                else None
+                            )
+                            installed_releases = releases.installed_catalog(releases.data_root())
+                            catalog = release_entries(installed_releases, state.sort_mode)
+                            active_catalog = (
+                                search_entries(catalog, state.search_query)
+                                if state.search_query
+                                else catalog
+                            )
+                            if focused is not None:
+                                state.selected = next(
+                                    (
+                                        index
+                                        for index, row in enumerate(active_catalog)
+                                        if row.album.asset == focused.album.asset
+                                        and row.track.number == focused.track.number
+                                    ),
+                                    min(state.selected, max(0, len(active_catalog) - 1)),
+                                )
                 updated = _library_preferences(state)
                 if updated != saved_preferences:
                     try:

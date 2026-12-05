@@ -1,0 +1,668 @@
+{
+  "schema": 1,
+  "albums": [
+    {
+      "band_id": "B-01",
+      "visual_group_id": "V-01",
+      "album_id": "A-01",
+      "version": 1,
+      "band": "Coupon Seance",
+      "title": "Saturn Has a Dollar Store",
+      "duration_s": 722,
+      "blurb": "A discount-store space opera follows a receipt-barcode spectrum, ringed planets, and a violin that remembers Earth.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Customs at the Edge of Saturn",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Rosin in the Subwoofer",
+          "start_s": 77.5715
+        },
+        {
+          "number": 3,
+          "title": "Saturn Has a Dollar Store",
+          "start_s": 198.7715
+        },
+        {
+          "number": 4,
+          "title": "Mall Cop on the Astral Plane",
+          "start_s": 301.7715
+        },
+        {
+          "number": 5,
+          "title": "The Violin Remembers Earth",
+          "start_s": 418.116375
+        },
+        {
+          "number": 6,
+          "title": "Return Policy for a Black Hole",
+          "start_s": 507.116625
+        },
+        {
+          "number": 7,
+          "title": "We Kept the Receipt",
+          "start_s": 622.831
+        }
+      ],
+      "bundle": {
+        "filename": "coupon-seance-saturn.html.gz",
+        "size": 23764671,
+        "sha256": "decca65ab1a2cc7cc61266d9a364fd206412095431e31f6a989a4e6faed5026a",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-saturn.html.gz"
+      },
+      "cover": {
+        "filename": "coupon-seance-saturn.jpg",
+        "size": 402633,
+        "sha256": "b44173b91ff51c4bada8fb601180858a414c931d049e429f4205049d608d1dbe",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-saturn.jpg"
+      }
+    },
+    {
+      "band_id": "B-02",
+      "visual_group_id": "V-02",
+      "album_id": "A-01",
+      "version": 1,
+      "band": "Drowning Collective",
+      "title": "Are We Fish?",
+      "duration_s": 1620,
+      "blurb": "Ink suspended in a water column: piano places pigment, bass heaves the membrane, and percussion disturbs the current.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "An Uneven Kindness",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "The Bass Asked First",
+          "start_s": 268
+        },
+        {
+          "number": 3,
+          "title": "Current Without a Shore",
+          "start_s": 520
+        },
+        {
+          "number": 4,
+          "title": "Where the Downbeat Went Under",
+          "start_s": 820
+        },
+        {
+          "number": 5,
+          "title": "Two Notes, Then Air",
+          "start_s": 1108
+        },
+        {
+          "number": 6,
+          "title": "The Water Learns Major",
+          "start_s": 1340
+        }
+      ],
+      "bundle": {
+        "filename": "drowning-collective-are-we-fish.html.gz",
+        "size": 84955166,
+        "sha256": "d1279a0b511b7a0ec108b234974a38284120101652b3c57724511f09921d30c0",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-are-we-fish.html.gz"
+      },
+      "cover": {
+        "filename": "drowning-collective-are-we-fish.jpg",
+        "size": 416511,
+        "sha256": "07eb2ef0caa9977f9f4f905dce13bb92fece2e6f0a049468c609dcff72c38385",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-are-we-fish.jpg"
+      }
+    },
+    {
+      "band_id": "B-03",
+      "visual_group_id": "V-03",
+      "album_id": "A-01",
+      "version": 1,
+      "band": "Nurse Log",
+      "title": "The Ground Moves Anyway",
+      "duration_s": 1680,
+      "blurb": "Doom, harp, and reeds move through a weighted Pacific Northwest rainforest as each chapter opens another part of the forest.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Under Six Feet of Moss",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Rain Has Teeth",
+          "start_s": 312
+        },
+        {
+          "number": 3,
+          "title": "The Root Ball Turns",
+          "start_s": 576
+        },
+        {
+          "number": 4,
+          "title": "Cedar Lung",
+          "start_s": 828
+        },
+        {
+          "number": 5,
+          "title": "Nurse Log, Open Hand",
+          "start_s": 1128
+        },
+        {
+          "number": 6,
+          "title": "The Ground Moves Anyway",
+          "start_s": 1356
+        }
+      ],
+      "bundle": {
+        "filename": "nurse-log-ground-moves-anyway.html.gz",
+        "size": 53217961,
+        "sha256": "e50aa5487b6a52b5634993825b919b9da1843b0edd32390d81505faba087d63a",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/nurse-log-ground-moves-anyway.html.gz"
+      },
+      "cover": {
+        "filename": "nurse-log-ground-moves-anyway.jpg",
+        "size": 779334,
+        "sha256": "76762a94a87b14db5f5b8a1cb2576fe3784cb9012eba710a33cad57c2ed8cbbd",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/nurse-log-ground-moves-anyway.jpg"
+      }
+    },
+    {
+      "band_id": "B-04",
+      "visual_group_id": "V-04",
+      "album_id": "A-01",
+      "version": 1,
+      "band": "Quiet Machinery",
+      "title": "The Atlas of Unlit Rooms",
+      "duration_s": 1620,
+      "blurb": "Six mostly-black rooms sculpted from weight, copper, glass, wind, and breath move from mineral fractures to a room that stays warm.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Copper Gravity",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Two Shadows Pass",
+          "start_s": 288
+        },
+        {
+          "number": 3,
+          "title": "The Bell Is a Body",
+          "start_s": 540
+        },
+        {
+          "number": 4,
+          "title": "Salt Geometry",
+          "start_s": 816
+        },
+        {
+          "number": 5,
+          "title": "An Empty Room Stays Warm",
+          "start_s": 1080
+        },
+        {
+          "number": 6,
+          "title": "Antenna for the Unlit",
+          "start_s": 1320
+        }
+      ],
+      "bundle": {
+        "filename": "quiet-machinery-atlas-unlit-rooms.html.gz",
+        "size": 50533966,
+        "sha256": "a6621992684a9def25df2b7d1aa953d58d1f14a4b34c49721f0a2f622a43e901",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-atlas-unlit-rooms.html.gz"
+      },
+      "cover": {
+        "filename": "quiet-machinery-atlas-unlit-rooms.jpg",
+        "size": 315007,
+        "sha256": "d479b0d15146192fa17fe76f4929c3e520b4bc1c56861a4ed9bc06294901244f",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-atlas-unlit-rooms.jpg"
+      }
+    },
+    {
+      "band_id": "B-03",
+      "visual_group_id": "V-03",
+      "album_id": "A-02",
+      "version": 1,
+      "band": "Nurse Log",
+      "title": "The Forest Has a Pocket",
+      "duration_s": 1604,
+      "blurb": "Centered bass, patient fuzz, harp, and two breathing saxophones find a modal-funk pocket among roots, rain, bark, canopy, and river.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "A Root Learns the Offbeat",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Rain in the Hinges",
+          "start_s": 272
+        },
+        {
+          "number": 3,
+          "title": "Bark, Bent Light",
+          "start_s": 532
+        },
+        {
+          "number": 4,
+          "title": "The Canopy Has Elbows",
+          "start_s": 784
+        },
+        {
+          "number": 5,
+          "title": "Five Spaces for a Fern",
+          "start_s": 1076
+        },
+        {
+          "number": 6,
+          "title": "The Forest Has a Pocket",
+          "start_s": 1284
+        }
+      ],
+      "bundle": {
+        "filename": "nurse-log-the-forest-has-a-pocket.html.gz",
+        "size": 49982951,
+        "sha256": "bd7887dc5884230721fa3be9cd508697b0231fe6bdb8ced521b8f9770fec50a3",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/nurse-log-the-forest-has-a-pocket.html.gz"
+      },
+      "cover": {
+        "filename": "nurse-log-the-forest-has-a-pocket.jpg",
+        "size": 370848,
+        "sha256": "e42821bc820a81a7f6b6e168dc772d1540aebfe256bfda23387bc9aecc9fdab6",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/nurse-log-the-forest-has-a-pocket.jpg"
+      }
+    },
+    {
+      "band_id": "B-02",
+      "visual_group_id": "V-02",
+      "album_id": "A-02",
+      "version": 1,
+      "band": "Drowning Collective",
+      "title": "The Shape That Stays",
+      "duration_s": 1632,
+      "blurb": "Two piano currents, a melodic low voice, and a displaced kit hold a small phrase in changing, asymmetric water.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "A Handhold in Moving Water",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "The Low Voice Keeps the Question",
+          "start_s": 268
+        },
+        {
+          "number": 3,
+          "title": "Five Ways Past the Same Shore",
+          "start_s": 516
+        },
+        {
+          "number": 4,
+          "title": "A Fault Held Gently",
+          "start_s": 808
+        },
+        {
+          "number": 5,
+          "title": "Leave the Basin Unfilled",
+          "start_s": 1084
+        },
+        {
+          "number": 6,
+          "title": "The Shape That Stays",
+          "start_s": 1316
+        }
+      ],
+      "bundle": {
+        "filename": "drowning-collective-the-shape-that-stays.html.gz",
+        "size": 38275169,
+        "sha256": "e60a51ce7e5788c9a0b364c08a32e4a2ef5e81fa1a9eda6bb19e83504f090caa",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-the-shape-that-stays.html.gz"
+      },
+      "cover": {
+        "filename": "drowning-collective-the-shape-that-stays.jpg",
+        "size": 404381,
+        "sha256": "15ebebe5901876171853a20858d7f828b989bbca8c3d4fd4d78f15f2a2933d4a",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-the-shape-that-stays.jpg"
+      }
+    },
+    {
+      "band_id": "B-01",
+      "visual_group_id": "V-01",
+      "album_id": "A-02",
+      "version": 1,
+      "band": "Coupon Seance",
+      "title": "Buy One, Haunt One Free",
+      "duration_s": 1603,
+      "blurb": "At perihelion, a second-hand shop gathers crooked keys, a haunting theremin, a bass with its own route home, and a violin keeping the receipt.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Doors Open at Perihelion",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Buy One, Haunt One Free",
+          "start_s": 271
+        },
+        {
+          "number": 3,
+          "title": "Price Check on Aisle Infinity",
+          "start_s": 530
+        },
+        {
+          "number": 4,
+          "title": "The Ghost in the Coin Return",
+          "start_s": 784
+        },
+        {
+          "number": 5,
+          "title": "Layaway for a Dying Star",
+          "start_s": 1070
+        },
+        {
+          "number": 6,
+          "title": "We Kept the Change",
+          "start_s": 1326
+        }
+      ],
+      "bundle": {
+        "filename": "coupon-seance-buy-one-haunt-one-free.html.gz",
+        "size": 38493904,
+        "sha256": "6d18ba3cd44f3ad2258907a8fc7719c372de9a7d6016e0f8fa71779d2ee96be9",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-buy-one-haunt-one-free.html.gz"
+      },
+      "cover": {
+        "filename": "coupon-seance-buy-one-haunt-one-free.jpg",
+        "size": 221166,
+        "sha256": "4e0418ab45a0285967c980318bf976a11cf120f1a72243f05d7d49a8b5e3047f",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-buy-one-haunt-one-free.jpg"
+      }
+    },
+    {
+      "band_id": "B-04",
+      "visual_group_id": "V-04",
+      "album_id": "A-02",
+      "version": 1,
+      "band": "Quiet Machinery",
+      "title": "Instruments for Measuring Dusk",
+      "duration_s": 1596,
+      "blurb": "Small dusk instruments measure the evening: a returning marimba cell, a patient bell, crossing reeds, and an antenna that finally lights.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "The Cell Returns at Dusk",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Two Reeds Cross the Sheet",
+          "start_s": 276
+        },
+        {
+          "number": 3,
+          "title": "A Bell Learns to Wait",
+          "start_s": 546
+        },
+        {
+          "number": 4,
+          "title": "Salt Fault, Seven Steps",
+          "start_s": 823
+        },
+        {
+          "number": 5,
+          "title": "The Warm Room Opens a Window",
+          "start_s": 1096
+        },
+        {
+          "number": 6,
+          "title": "Antenna, Lit",
+          "start_s": 1346
+        }
+      ],
+      "bundle": {
+        "filename": "quiet-machinery-instruments-for-measuring-dusk.html.gz",
+        "size": 38256695,
+        "sha256": "881b22458e6d8bd1a04b5c330e5b276bd11a60036e559edb5841a2aff71c164b",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-instruments-for-measuring-dusk.html.gz"
+      },
+      "cover": {
+        "filename": "quiet-machinery-instruments-for-measuring-dusk.jpg",
+        "size": 134913,
+        "sha256": "cd29193cde9fc0a53e40fd8b37fda8fa845ffc397dd0c39451fb19bf1db4c81a",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-instruments-for-measuring-dusk.jpg"
+      }
+    },
+    {
+      "band_id": "B-01",
+      "visual_group_id": "V-01",
+      "album_id": "A-03",
+      "version": 1,
+      "band": "Coupon Seance",
+      "title": "More Room to Move",
+      "duration_s": 1559,
+      "blurb": "Six crooked dance-floor invitations: clear hooks, traveling harmony, bass with answers, and enough silence for the room to change shape.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "A Little More Gravity",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Leave Room for the Moon",
+          "start_s": 258
+        },
+        {
+          "number": 3,
+          "title": "The Floor Has Other Plans",
+          "start_s": 518
+        },
+        {
+          "number": 4,
+          "title": "One Step Outside",
+          "start_s": 787
+        },
+        {
+          "number": 5,
+          "title": "Velvet Has a Memory",
+          "start_s": 1033
+        },
+        {
+          "number": 6,
+          "title": "Nobody Closes the Sky",
+          "start_s": 1291
+        }
+      ],
+      "bundle": {
+        "filename": "coupon-seance-more-room-to-move.html.gz",
+        "size": 27227059,
+        "sha256": "58c99e52fc2d16779bd05401221082ad0c1f1598d3a207200a74feeef6194f96",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-more-room-to-move.html.gz"
+      },
+      "cover": {
+        "filename": "coupon-seance-more-room-to-move.jpg",
+        "size": 69810,
+        "sha256": "996305da005216f1a5f7b28e1c02f987fb7bbe57258b53b19314c3bacc46c257",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-more-room-to-move.jpg"
+      }
+    },
+    {
+      "band_id": "B-02",
+      "visual_group_id": "V-02",
+      "album_id": "A-03",
+      "version": 1,
+      "band": "Drowning Collective",
+      "title": "Buoyant",
+      "duration_s": 2067,
+      "blurb": "Drowning Collective's dance record: eight hooks in six meters and eight harmonic worlds, with room to breathe, from Borrowed Light to Everybody Float.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Borrowed Light",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Shoal in Sevens",
+          "start_s": 287
+        },
+        {
+          "number": 3,
+          "title": "Slack Water",
+          "start_s": 542
+        },
+        {
+          "number": 4,
+          "title": "Up for Air",
+          "start_s": 804
+        },
+        {
+          "number": 5,
+          "title": "Lopsided Swim",
+          "start_s": 1054
+        },
+        {
+          "number": 6,
+          "title": "Hole in the Reef",
+          "start_s": 1300
+        },
+        {
+          "number": 7,
+          "title": "Three Moons, One Tide",
+          "start_s": 1550
+        },
+        {
+          "number": 8,
+          "title": "Everybody Float",
+          "start_s": 1821
+        }
+      ],
+      "bundle": {
+        "filename": "drowning-collective-buoyant.html.gz",
+        "size": 49514643,
+        "sha256": "7c73997bc1a80f1eb2ebbca541f5bb7598cf8b424d35b076fb5d4eaba849557d",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-buoyant.html.gz"
+      },
+      "cover": {
+        "filename": "drowning-collective-buoyant.jpg",
+        "size": 35560,
+        "sha256": "5d2749b9d470340679e066af7fb304fe18b139dffa6e1b0d408d7a316681912e",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-buoyant.jpg"
+      }
+    },
+    {
+      "band_id": "B-03",
+      "visual_group_id": "V-03",
+      "album_id": "A-03",
+      "version": 1,
+      "band": "Nurse Log",
+      "title": "Sunlight in the Rot",
+      "duration_s": 1810,
+      "blurb": "Nurse Log trades doom crawl for bright Lydian disco, 7/8 skips, and 12/8 express grooves, opening wide breath gaps inside six kinetic forest machines.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Dew on the Downbeat",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Spores in the Pocket",
+          "start_s": 294
+        },
+        {
+          "number": 3,
+          "title": "Fern Line Express",
+          "start_s": 600
+        },
+        {
+          "number": 4,
+          "title": "Root System Disco",
+          "start_s": 906
+        },
+        {
+          "number": 5,
+          "title": "Crooked Bark Step",
+          "start_s": 1200
+        },
+        {
+          "number": 6,
+          "title": "Clearings After Rain",
+          "start_s": 1506
+        }
+      ],
+      "bundle": {
+        "filename": "nurse-log-sunlight-in-the-rot.html.gz",
+        "size": 41848155,
+        "sha256": "bde232530728a1dd75026f99afca661cc877840d92540adb0937113e99718a7f",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/nurse-log-sunlight-in-the-rot.html.gz"
+      },
+      "cover": {
+        "filename": "nurse-log-sunlight-in-the-rot.jpg",
+        "size": 120837,
+        "sha256": "2b4aaf41045bb8028ed7b95d608ef7ea128af976ad844e8a1297b2988e056bd8",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/nurse-log-sunlight-in-the-rot.jpg"
+      }
+    },
+    {
+      "band_id": "B-04",
+      "visual_group_id": "V-04",
+      "album_id": "A-03",
+      "version": 1,
+      "band": "Quiet Machinery",
+      "title": "Rooms That Keep Time",
+      "duration_s": 1693,
+      "blurb": "Quiet Machinery teaches its three-note cell to dance in six keys and meters, one altered interval per room, silence left where it falls.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Aperture Practice",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Low Reed Weather",
+          "start_s": 286
+        },
+        {
+          "number": 3,
+          "title": "Ring Duration",
+          "start_s": 569
+        },
+        {
+          "number": 4,
+          "title": "Floor Load",
+          "start_s": 851
+        },
+        {
+          "number": 5,
+          "title": "High Window",
+          "start_s": 1130
+        },
+        {
+          "number": 6,
+          "title": "Third Shift Dance",
+          "start_s": 1410
+        }
+      ],
+      "bundle": {
+        "filename": "quiet-machinery-rooms-that-keep-time.html.gz",
+        "size": 33330010,
+        "sha256": "391a052c2023336b144ce807d0f5bbdc5341b2258740ec0664ea36940a490a68",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-rooms-that-keep-time.html.gz"
+      },
+      "cover": {
+        "filename": "quiet-machinery-rooms-that-keep-time.jpg",
+        "size": 68119,
+        "sha256": "b76a0d86d44a1fdf9d667efa35a42cdab8918c29e6da5813e86a86821cb870d7",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-rooms-that-keep-time.jpg"
+      }
+    }
+  ]
+}
