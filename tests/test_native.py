@@ -1720,12 +1720,13 @@ def test_an_expired_title_card_restores_the_picture_beneath_it(
 
 
 def test_studio_release_preserves_the_audited_style_and_digit_leading_family(tmp_path, monkeypatch):
-    from tools.publish_studio_albums import build_archive
-
     from clangor_visualis_machina.viz.styles import Style
 
     root = Path(__file__).resolve().parents[1]
-    style = next((root / "visual-groups/styles").glob("V-01.toml")).read_text()
+    monkeypatch.syspath_prepend(str(root / "tools"))
+    from publish_studio_albums import build_archive
+
+    style = (root / "visual-groups/styles/V-01.toml").read_text()
     rendered = tmp_path / "rendered"
     rendered.mkdir()
     (rendered / "track.score.json").write_text('{"title":"Track", "duration":10, "parts":[]}')

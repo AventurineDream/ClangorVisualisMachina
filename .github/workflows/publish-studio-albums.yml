@@ -3,7 +3,7 @@ name: Publish Studio albums
 on:
   push:
     branches: [main]
-    paths: ['albums/**', 'bands/rigs/**']
+    paths: ['albums/**', 'bands/**', 'visual-groups/styles/**']
   workflow_dispatch:
 
 permissions:

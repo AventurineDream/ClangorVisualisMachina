@@ -87,9 +87,9 @@ def build_archive(rendered: Path, target: Path, title: str, family: str, style: 
     return tracks
 
 
-def _source_digest(album_dir: Path, rig: Path, style: Path) -> str:
+def _source_digest(album_dir: Path, band: Path, rig: Path, style: Path) -> str:
     digest = hashlib.sha256()
-    for path in [rig, style, *sorted(album_dir.rglob("*"))]:
+    for path in [band, rig, style, *sorted(album_dir.rglob("*"))]:
         if path.is_file():
             digest.update(path.relative_to(ROOT).as_posix().encode())
             digest.update(hashlib.sha256(path.read_bytes()).digest())
@@ -125,7 +125,7 @@ def _publish_bundle(album_dir: Path, index: dict) -> bool:
     band = _card(band_doc)["band"]
     band_rig = band_doc.parent / band["rig"]
     style = ROOT / "visual-groups/styles" / f"{album['visual_group']}.toml"
-    digest = _source_digest(album_dir, band_rig, style)
+    digest = _source_digest(album_dir, band_doc, band_rig, style)
     rows = index["albums"]
     identity = (album["band"], album["id"])
     published = next((row for row in rows if (row["band_id"], row["album_id"]) == identity), None)
