@@ -999,8 +999,12 @@ def play_native(
                 cover, ratio, cover_rgb, cover_note = album_cover(entry.album)
                 analysis_request = None
                 if not full_screen:
-                    layout = nowplaying.layout(width, canvas_rows, aspect, ratio)
-                    stage.resize(layout.stage_cols, canvas_rows, left=layout.stage_left)
+                    layout, canvas_rows = nowplaying.playback_layout(
+                        width, height, aspect, ratio, fullscreen=False
+                    )
+                    stage.resize(
+                        layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top
+                    )
             native_index = playing_entry.track.number - 1
             if not 0 <= native_index < len(album.tracks):
                 raise NativeError(f"{playing_entry.track.title} has no audio in its album")

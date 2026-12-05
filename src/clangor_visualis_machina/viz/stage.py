@@ -126,7 +126,9 @@ class Stage:
         scene.resize(self.surface)
         self._fade_from = (
             self._picture.copy()
-            if self._picture is not None and self._last_motion == "full"
+            if self._picture is not None
+            and self._picture.shape == self.surface.rgb.shape
+            and self._last_motion == "full"
             else None
         )
         self._fade_elapsed = 0.0

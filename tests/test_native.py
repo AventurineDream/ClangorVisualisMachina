@@ -771,6 +771,7 @@ def _play(
     color_mode: str = "none",
     player_exit_code: int | None = None,
     loading_seen: threading.Event | None = None,
+    queue: list[CatalogEntry] | None = None,
 ) -> tuple[list[FakePlayer], list[str]]:
     """Run `play_native` on a pipe preloaded with `keys`.
 
@@ -818,6 +819,7 @@ def _play(
             cache_home=tmp_path,
             source=_gz(html),
             player_factory=factory,
+            queue=queue,
         )
     finally:
         watchdog.cancel()
@@ -1542,6 +1544,28 @@ def _assert_playback_cover(screen: pyte.Screen, width: int, height: int) -> None
     stage_cols = range(plan.stage_left, plan.stage_left + plan.stage_cols)
     assert _painted(screen, stage_rows, stage_cols) == row_count * plan.stage_cols
     assert not screen.display[height - 3].strip()
+
+
+def test_shuffled_album_change_keeps_the_new_cover_and_stage_frames(tmp_path, monkeypatch):
+    def extract(asset, cache, source=None):
+        return extract_album(asset, cache, source if source is not None else _gz(_pocket_html(2)))
+
+    monkeypatch.setattr("clangor_visualis_machina.native.extract_album", extract)
+    queue = [CatalogEntry(album, album.tracks[0]) for album in (FOREST_ALBUM, POCKET_ALBUM)]
+    players, frames = _play(
+        tmp_path,
+        _forest_html(3),
+        1,
+        FOREST_ALBUM,
+        b"",
+        keys_after_frames={2: b"n", 8: b"q"},
+        color_mode="truecolor",
+        queue=queue,
+    )
+    assert len(players) == 2
+    screen = _replay(frames, 80, 24)
+    assert screen.display[0].count("╭") == 2
+    _assert_playback_cover(screen, 80, 24)
 
 
 def test_a02_shows_its_framed_captioned_cover_left_of_the_stage_in_color(tmp_path: Path) -> None:
