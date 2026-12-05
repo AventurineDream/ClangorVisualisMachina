@@ -1,0 +1,88 @@
+version = 1
+band = "B-04"
+room_seconds = 1.01
+room_seed = 4013
+
+[[members]]
+name = "Calder Mallet"
+instrument = "marimba"
+pan = -0.27
+room_send = 0.29
+microtiming = -0.014
+brightness = 0.67
+pressure = 0.56
+bite = 0.49
+velocity = [0.19, 0.88]
+controls = ['articulation', 'bite_to', 'glide_from', 'glide_seconds']
+
+[[members]]
+name = "Vela Ring"
+instrument = "vibraphone"
+pan = 0.3
+room_send = 0.48
+microtiming = 0.012
+brightness = 0.59
+pressure = 0.42
+bite = 0.09
+velocity = [0.14, 0.81]
+controls = ['articulation', 'pedal']
+
+[[members]]
+name = "Noor Low"
+instrument = "sub-bass"
+pan = 0
+room_send = 0.05
+microtiming = 0.029
+brightness = 0.23
+pressure = 0.35
+bite = 0.02
+velocity = [0.15, 0.69]
+controls = ['articulation', 'bite_to', 'glide_from', 'glide_seconds']
+
+[[members]]
+name = "Sela Air"
+instrument = "flute"
+pan = 0.19
+room_send = 0.39
+microtiming = -0.007
+brightness = 0.44
+pressure = 0.82
+bite = 0.05
+velocity = [0.12, 0.8]
+controls = ['articulation', 'pressure', 'vibrato_depth', 'vibrato_rate', 'vibrato_delay']
+
+[[members]]
+name = "Merrit Reed"
+instrument = "clarinet"
+pan = -0.16
+room_send = 0.33
+microtiming = 0.013
+brightness = 0.37
+pressure = 0.65
+bite = 0.07
+velocity = [0.16, 0.81]
+controls = ['articulation', 'pressure', 'vibrato_depth', 'vibrato_rate', 'vibrato_delay']
+
+[[members]]
+name = "Rook Ground"
+instrument = "percussion"
+pan = 0.11
+room_send = 0.14
+microtiming = -0.017
+brightness = 0.59
+pressure = 0.71
+bite = 0.13
+velocity = [0.23, 0.93]
+controls = ['articulation']
+
+[[layers]]
+name = "Room air"
+instrument = "room-air"
+pan = 0
+room_send = 0.18
+microtiming = 0
+brightness = 0.27
+pressure = 0.4
+bite = 0
+velocity = [0.03, 0.32]
+controls = ['articulation']

@@ -57,7 +57,7 @@ open slowly as the band develops its recurring cell.
 
 - **Motifs:** Apertures, crossing sheets, bells, salt faults, warm rooms, antennas and navigation
   marks.
-- **Palette:** Mineral navy, oxidized blue, muted lilac and copper light on black.
+- **Palette:** Mineral navy background, graphite midground, saturated lilac primary, plum secondary, oxidized teal accent, and copper highlight.
 - **Motion:** Score events leave note traces, pressure and decay set the glow, and transitions are
   patient; audio moves geometry, never flashes light.
 - **Avoid:** Bright full-frame light, fast cuts, and decoration that no scored event made.

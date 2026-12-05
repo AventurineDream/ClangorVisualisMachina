@@ -56,8 +56,7 @@ part of the same forest.
 ## Visual language
 
 - **Motifs:** Roots, rain corridors, turning growth rings, rising canopy, spores and river.
-- **Palette:** Moss, bark and fog greys on near-black, with small warm lights for the harp and
-  reeds.
+- **Palette:** Forest-black background, bark midground, moss primary, rust secondary, slate accent, and amber highlight.
 - **Motion:** The bass anchors the floor, the harp traces branch routes, the reeds drift and the
   kit moves the spores; audio moves geometry, never flashes light.
 - **Avoid:** Bright flashes, cartoon foliage, and motion that runs ahead of the score.
