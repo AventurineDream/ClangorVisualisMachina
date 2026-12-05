@@ -397,7 +397,8 @@ def uninstall_album(
             cache = album_cache_dir(state.download_cache)
             for path in cache.glob(f"{stem}-*"):
                 if re.fullmatch(
-                    r"[0-9a-f]{16}(?:-t[0-9]+)?-r[0-9]+\.(?:mp3|json)", path.name[len(stem) + 1 :]
+                    r"[0-9a-f]{16}(?:-t[0-9]+)?-r[0-9]+(?:\.(?:mp3|json)|-a[0-9]+\.npz)",
+                    path.name[len(stem) + 1 :],
                 ):
                     path.unlink(missing_ok=True)
         except OSError as error:
@@ -512,7 +513,7 @@ def add_to_playlist(
         chosen = cat[state.selected % len(cat)]
     playlist_name = (name or state.active_playlist or "Favorites").strip()
     if playlist_name not in state.playlists:
-        create_playlist(state, playlist_name)
+        playlist_name = create_playlist(state, playlist_name)
     state.active_playlist = playlist_name
     if chosen is not None:
         key = (chosen.album.asset, chosen.track.number)
@@ -705,7 +706,7 @@ def _playlist_key(state: LibraryState, key: str) -> str:
             state.playlist_input_active = False
             state.playlist_draft = state.playlist_rename = state.note = ""
         elif key == "enter":
-            name = state.playlist_draft.strip()
+            name = _single_column(state.playlist_draft).strip()
             old = state.playlist_rename
             if not name or (name != old and name in state.playlists):
                 state.note = "Enter a unique playlist name"
@@ -719,7 +720,7 @@ def _playlist_key(state: LibraryState, key: str) -> str:
                     state.active_playlist = name
                 state.note = f"Renamed playlist to '{name}'"
             else:
-                create_playlist(state, name)
+                name = create_playlist(state, name)
             state.playlist_focus = list(state.playlists).index(name)
             state.playlist_input_active = False
             state.playlist_draft = state.playlist_rename = ""
@@ -2083,17 +2084,27 @@ def run_library(
             readable, _, _ = select.select([source.fileno()], [], [], timeout)
             keys = decoder.feed(os.read(source.fileno(), 64)) if readable else decoder.flush()
             for key in keys:
+                installed_before = (
+                    state.installed_assets.copy() if key in ("a", "A", "r", "R") else None
+                )
                 if key in ("x", "X") and not (
                     state.show_help or state.search_active or state.page == "playlists"
                 ):
                     state.search_query = ""
                     active_catalog = catalog
+                previous_query = state.search_query
                 action = apply_library_key(
                     state,
                     key,
                     count=len(active_catalog),
                     entries=active_catalog,
                 )
+                if installed_before is not None:
+                    changed_assets = installed_before ^ state.installed_assets
+                    if changed_assets:
+                        for asset in changed_assets:
+                            cover_cache.pop(asset, None)
+                        panel_cache.clear()
                 updated = _library_preferences(state)
                 if updated != saved_preferences:
                     try:
@@ -2112,6 +2123,12 @@ def run_library(
                         term.enter()
                     dirty = True
                     last_size = (-1, -1)
+                if state.search_query != previous_query:
+                    active_catalog = (
+                        search_entries(catalog, state.search_query)
+                        if state.search_query
+                        else catalog
+                    )
                 if action == "sort":
                     if state.search_query:
                         _, state.selected = _resort_preserving_selection(

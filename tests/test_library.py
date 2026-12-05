@@ -699,8 +699,12 @@ def test_motion_flag_reaches_native_playback(monkeypatch) -> None:
     assert seen == ["still", "full"]
 
 
+@pytest.mark.parametrize(
+    ("action", "requested"),
+    [(b"\r", ""), (b"/Price Check on Aisle Infinity\r\r", "Price Check on Aisle Infinity")],
+)
 def test_library_sort_keeps_highlighted_song_for_native_playback(
-    monkeypatch, tmp_path: Path
+    monkeypatch, tmp_path: Path, action: bytes, requested: str
 ) -> None:
     """Sort on a PTY, then ensure Enter keeps the song and reports playback errors."""
     import fcntl
@@ -728,7 +732,7 @@ def test_library_sort_keeps_highlighted_song_for_native_playback(
 
     def drain() -> None:
         cues = [first.encode("utf-8"), b"ALBUM SORT", b"install mpv or ffplay"]
-        keys = [b"s", b"\r", b"q"]
+        keys = [b"s", action, b"q"]
         while True:
             try:
                 output.extend(os.read(master, 65536))
@@ -770,6 +774,6 @@ def test_library_sort_keeps_highlighted_song_for_native_playback(
         reader.join(timeout=2)
         os.close(master)
     assert result == 0
-    assert calls == [f"{first}:reduced"]
+    assert calls == [f"{requested or first}:reduced"]
     assert b"install mpv or ffplay" in visible
     assert not timed_out.is_set()
