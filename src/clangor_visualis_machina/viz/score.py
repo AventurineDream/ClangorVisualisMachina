@@ -28,7 +28,18 @@ NOTE = np.dtype(
 )
 _EMPTY = np.empty(0, dtype=NOTE)
 _EMPTY.flags.writeable = False
-_GM_DRUMS = {36: "kick", 38: "snare", 37: "rim", 42: "hat", 46: "hat"}
+_GM_DRUMS = {
+    35: "kick",
+    36: "kick",
+    37: "rim",
+    38: "snare",
+    40: "snare",
+    42: "hat",
+    44: "hat",
+    46: "hat",
+    49: "crash",
+    51: "ride",
+}
 _AQUATIC_KINDS = ("note", "pad", "grain", "kick", "snare", "hat", "tom", "rim")
 _AQUATIC_VOICES = ("foundation", "upper", "lower", "harmony")
 
@@ -270,7 +281,8 @@ def normalize_track(family: str, track: Mapping[str, Any], html: str = "") -> di
         for row in raw:
             part = str(row["part"])
             if part == "drums":
-                kind = _GM_DRUMS.get(int(row["midi"]), "")
+                midi = round(row["midi"]) if family == "studio" else int(row["midi"])
+                kind = _GM_DRUMS.get(midi, "")
             else:
                 kind = str(row.get("kind", ""))
             add(
