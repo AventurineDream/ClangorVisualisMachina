@@ -23,6 +23,7 @@ Layout and pages:
 
 from __future__ import annotations
 
+import json
 import os
 import random
 import select
@@ -220,6 +221,12 @@ class LibraryState:
     search_query: str = ""
     playlist_input_active: bool = False
     playlist_draft: str = ""
+    playlist_focus: int = 0
+    playlist_view: str = ""
+    playlist_pending: CatalogEntry | None = None
+    playlist_rename: str = ""
+    playlist_return_page: str = "library"
+    playlist_return_details: bool = False
     shuffled_queue: tuple[tuple[str, int], ...] = ()
 
 
@@ -652,6 +659,86 @@ def _step_track_in_album(state: LibraryState, entries: Sequence[CatalogEntry], d
     state.selected = album_indices[(pos + delta) % len(album_indices)]
 
 
+def _leave_playlists(state: LibraryState) -> None:
+    state.page = state.playlist_return_page
+    state.show_details = state.playlist_return_details
+    state.playlist_pending = None
+    state.playlist_view = ""
+    state.playlist_focus = 0
+
+
+def _playlist_key(state: LibraryState, key: str) -> str:
+    """Keep playlist navigation and name editing separate from the album cursor."""
+    if state.playlist_input_active:
+        if key == "esc":
+            state.playlist_input_active = False
+            state.playlist_draft = state.playlist_rename = state.note = ""
+        elif key == "enter":
+            name = state.playlist_draft.strip()
+            old = state.playlist_rename
+            if not name or (name != old and name in state.playlists):
+                state.note = "Enter a unique playlist name"
+                return "stay"
+            if old:
+                state.playlists = {
+                    name if label == old else label: items
+                    for label, items in state.playlists.items()
+                }
+                if state.active_playlist == old:
+                    state.active_playlist = name
+                state.note = f"Renamed playlist to '{name}'"
+            else:
+                create_playlist(state, name)
+            state.playlist_focus = list(state.playlists).index(name)
+            state.playlist_input_active = False
+            state.playlist_draft = state.playlist_rename = ""
+            if state.playlist_pending is not None:
+                add_to_playlist(state, state.playlist_pending, name=name, entries=())
+                _leave_playlists(state)
+        elif key == "backspace":
+            state.playlist_draft = state.playlist_draft[:-1]
+        elif len(key) == 1 and key.isprintable() and len(state.playlist_draft) < 80:
+            state.playlist_draft += key
+        return "stay"
+    if key in ("q", "Q"):
+        return "quit"
+    if key in ("esc", "P"):
+        if state.playlist_view:
+            state.playlist_focus = list(state.playlists).index(state.playlist_view)
+            state.playlist_view = ""
+        else:
+            _leave_playlists(state)
+        state.note = ""
+        return "stay"
+    names = list(state.playlists)
+    count = (
+        len(state.playlists[state.playlist_view])
+        if state.playlist_view
+        else len(names) + int(state.playlist_pending is not None)
+    )
+    if key in ("j", "down", "k", "up") and count:
+        state.playlist_focus = (state.playlist_focus + (1 if key in ("j", "down") else -1)) % count
+    elif not state.playlist_view:
+        index = state.playlist_focus
+        if key in ("c", "C") or (key == "enter" and state.playlist_pending and index == len(names)):
+            state.playlist_input_active = True
+            state.note = ""
+        elif index < len(names):
+            name = names[index]
+            if key in ("r", "R") and state.playlist_pending is None:
+                state.playlist_input_active = True
+                state.playlist_rename = state.playlist_draft = name
+                state.note = ""
+            elif key == "enter":
+                if state.playlist_pending is not None:
+                    add_to_playlist(state, state.playlist_pending, name=name, entries=())
+                    _leave_playlists(state)
+                else:
+                    state.playlist_view = name
+                    state.playlist_focus = 0
+    return "stay"
+
+
 def apply_library_key(
     state: LibraryState,
     key: str,
@@ -705,26 +792,8 @@ def apply_library_key(
             return "stay"
         return "stay"
 
-    # Handle interactive playlist naming mode.
-    if state.playlist_input_active:
-        if key == "esc":
-            state.playlist_input_active = False
-            state.playlist_draft = ""
-            state.note = "Canceled playlist creation"
-            return "stay"
-        if key == "enter":
-            state.playlist_input_active = False
-            name = create_playlist(state, state.playlist_draft)
-            state.playlist_draft = ""
-            add_to_playlist(state, name=name, entries=entries)
-            return "stay"
-        if key == "backspace":
-            state.playlist_draft = state.playlist_draft[:-1]
-            return "stay"
-        if len(key) == 1 and key.isprintable():
-            state.playlist_draft += key
-            return "stay"
-        return "stay"
+    if state.playlist_input_active or state.page == "playlists":
+        return _playlist_key(state, key)
 
     action = _KEY_ACTIONS.get(key)
     if action is None:
@@ -772,17 +841,21 @@ def apply_library_key(
         state.page = "library" if state.page == "available" else "available"
         state.show_details = False
         return "stay"
-    if action == "playlist_page":
-        state.page = "library" if state.page == "playlists" else "playlists"
+    if action in {"playlist_page", "playlist_add_or_page", "playlist_create"}:
+        catalog = catalog_entries() if entries is None else entries
+        state.playlist_return_page = state.page
+        state.playlist_return_details = state.show_details
+        state.page = "playlists"
         state.show_details = False
-        return "stay"
-    if action == "playlist_add_or_page":
-        add_to_playlist(state, entries=entries)
-        return "stay"
-    if action == "playlist_create":
-        name = f"Playlist {len(state.playlists) + 1}"
-        create_playlist(state, name)
-        add_to_playlist(state, name=name, entries=entries)
+        state.playlist_focus = 0
+        state.note = ""
+        if action == "playlist_add_or_page":
+            if not catalog:
+                _leave_playlists(state)
+                return "stay"
+            state.playlist_pending = catalog[state.selected % len(catalog)]
+        if action == "playlist_create":
+            state.playlist_input_active = True
         return "stay"
     if action == "search":
         state.search_active = True
@@ -929,7 +1002,7 @@ def _help_lines() -> tuple[str, ...]:
         "tab           toggle album details & tracklist",
         "a / r         add (install) or remove (uninstall) album from library",
         "b / v / i     open Band Page / Album Page / Available albums",
-        "c / p         create playlist / add track or view playlists",
+        "C / p / P     new playlist / choose add destination / browse playlists",
         "/ · 1-5/* · x search · leave a 1-5 star rating · shuffle all",
         "home / end    first or last item",
         "s             toggle band / album order",
@@ -1076,9 +1149,10 @@ def _hint_text(width: int) -> str:
     """Choose a key legend that fits without clipping the quit key."""
     wide = (
         "↑↓ bands  ←→ albums  tab details  enter play  a/r add/remove  "
-        "b/v pages  i avail  c/p playlist  / search  * rate  x shuffle  s sort  ? help  q quit"
+        "b/v pages  i avail  p add  P playlists  / search  * rate  x shuffle  "
+        "s sort  ? help  q quit"
     )
-    mid = "j/k bands  h/l albums  tab details  a/r lib  enter play  s sort  ? help  q quit"
+    mid = "j/k bands  h/l albums  enter play  p add  P playlists  s sort  ? help  q quit"
     short = "j/k h/l tab a/r enter ? q"
     if width >= len(wide):
         return wide
@@ -1454,54 +1528,47 @@ def _compose_available_page_body(
 
 def _compose_playlists_page_body(
     entries: Sequence[CatalogEntry],
-    selected_index: int,
     width: int,
-    body_height: int,
+    height: int,
     palette: Palette,
     *,
     state: LibraryState,
 ) -> list[list[Cell]]:
-    """Compose the Playlists management view."""
-    if body_height <= 0:
+    """Show playlist names, their ordered tracks, or an explicit add destination."""
+    if not height:
         return []
-    focused = entries[selected_index]
-    rows: list[list[Cell]] = []
-    hdr = f" PLAYLISTS ({len(state.playlists)}) — [C] Create Playlist  [P] Add Current Track"
-    rows.append(_text_row(hdr, width, palette.accent, palette.background))
-    if not state.playlists:
-        rows.append(
-            _text_row(
-                "   No playlists yet — press C to create one with the selected movement.",
-                width,
-                palette.muted,
-                palette.background,
-            )
-        )
+    if state.playlist_view:
+        tracks = {(entry.album.asset, entry.track.number): entry for entry in entries}
+        options = [
+            f"{tracks[key].track.title} · {tracks[key].album.title}"
+            if key in tracks
+            else f"Unavailable movement {key[1]} · {key[0]}"
+            for key in state.playlists[state.playlist_view]
+        ]
+        heading = f"{state.playlist_view} · Esc back"
     else:
-        for p_name, items in state.playlists.items():
-            if len(rows) >= body_height - 1:
-                break
-            active_tag = " (active)" if p_name == state.active_playlist else ""
-            rows.append(
-                _text_row(
-                    f"   ♦ {p_name}{active_tag}: {len(items)} tracks",
-                    width,
-                    palette.foreground,
-                    palette.background,
-                )
-            )
-    if len(rows) < body_height:
+        options = [f"{name} ({len(items)})" for name, items in state.playlists.items()]
+        if state.playlist_pending is not None:
+            heading = f"↑↓ choose · Enter add · Esc cancel · {state.playlist_pending.track.title}"
+            options.append("+ New playlist")
+        else:
+            heading = "Playlists · Enter view · R rename · C new · Esc back"
+    rows = [_text_row(heading, width, palette.accent, palette.background)]
+    if not options and height > 1:
+        empty = "No tracks in this playlist" if state.playlist_view else "No playlists yet · C new"
+        rows.append(_text_row(empty, width, palette.muted, palette.background))
+    start = _window_start(state.playlist_focus, height - 1, len(options))
+    for index in range(start, min(len(options), start + height - 1)):
+        selected = index == state.playlist_focus
         rows.append(
             _text_row(
-                f"> Selected: {focused.album.band} - {focused.track.title}",
+                ("> " if selected else "  ") + options[index],
                 width,
                 palette.foreground,
-                palette.selection,
+                palette.selection if selected else palette.background,
             )
         )
-    while len(rows) < body_height:
-        rows.append(_blank(width, palette))
-    return rows[:body_height]
+    return rows
 
 
 def _track_row(
@@ -1617,6 +1684,11 @@ def compose_library(
     effective_note = note or active_state.note
     if active_state.search_active:
         effective_note = f"Search: /{active_state.search_query}_ (Enter apply, Esc clear)"
+    if active_state.playlist_input_active:
+        prompt = "Rename playlist" if active_state.playlist_rename else "Name new playlist"
+        effective_note = f"{prompt}: {active_state.playlist_draft}_ · Enter save · Esc cancel"
+        if active_state.note:
+            effective_note = f"{active_state.note} · {effective_note}"
     header_h, note_rows, hint = _chrome(height, has_note=bool(effective_note))
     rows: list[list[Cell]] = []
     if header_h:
@@ -1637,11 +1709,15 @@ def compose_library(
     body = max(0, height - header_h - note_rows - hint)
     page = active_state.page
     shelf = page == "library" and not active_state.show_details
-    framed = count and body >= 5 and list_width >= (51 if shelf else 22)
+    framed = (count or page == "playlists") and body >= 5 and list_width >= (51 if shelf else 22)
     content_w = list_width - (3 if shelf else 2) if framed else list_width
     content_h = body - 2 if framed else body
     body_rows: list[list[Cell]] = []
-    if not count:
+    if page == "playlists":
+        body_rows.extend(
+            _compose_playlists_page_body(entries, content_w, content_h, palette, state=active_state)
+        )
+    elif not count:
         empty_msg = (
             f" No matches for '{active_state.search_query}'"
             if active_state.search_query
@@ -1683,17 +1759,6 @@ def compose_library(
                 palette,
                 state=active_state,
                 color_mode=color_mode,
-            )
-        )
-    elif active_state.page == "playlists":
-        body_rows.extend(
-            _compose_playlists_page_body(
-                visible_entries,
-                index,
-                content_w,
-                content_h,
-                palette,
-                state=active_state,
             )
         )
     else:
@@ -1848,6 +1913,32 @@ class _TTY:
             self._alt = False
 
 
+def _library_preferences(state: LibraryState) -> bytes:
+    return json.dumps({"ratings": state.ratings, "playlists": state.playlists}).encode()
+
+
+def _load_library_preferences(state: LibraryState, path: Path) -> None:
+    try:
+        data = json.loads(path.read_bytes())
+        ratings = {
+            name: value
+            for name, value in data["ratings"].items()
+            if type(value) is int and 1 <= value <= 5
+        }
+        playlists = {
+            name: [
+                (asset, number)
+                for asset, number in items
+                if isinstance(asset, str) and type(number) is int and number > 0
+            ]
+            for name, items in data["playlists"].items()
+            if name.strip()
+        }
+    except (OSError, AttributeError, KeyError, TypeError, ValueError):
+        return
+    state.ratings, state.playlists = ratings, playlists
+
+
 def run_library(
     palette: Palette,
     color_mode: str,
@@ -1888,6 +1979,10 @@ def run_library(
     state = LibraryState(
         installed_assets={entry.album.asset for entry in catalog} | set(bundled_assets())
     )
+    data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
+    preferences_path = data_home / "clangor-visualis-machina" / "library.json"
+    _load_library_preferences(state, preferences_path)
+    saved_preferences = _library_preferences(state)
     cover_cache: dict[str, object | None] = {}
     panel_cache: dict[tuple[str, int, int, int, str], bytes] = {}
     term = _TTY(source, target)
@@ -1981,7 +2076,7 @@ def run_library(
             keys = decoder.feed(os.read(source.fileno(), 64)) if readable else decoder.flush()
             for key in keys:
                 if key in ("x", "X") and not (
-                    state.show_help or state.search_active or state.playlist_input_active
+                    state.show_help or state.search_active or state.page == "playlists"
                 ):
                     state.search_query = ""
                     active_catalog = catalog
@@ -1991,6 +2086,14 @@ def run_library(
                     count=len(active_catalog),
                     entries=active_catalog,
                 )
+                updated = _library_preferences(state)
+                if updated != saved_preferences:
+                    try:
+                        _atomic_write(preferences_path, updated)
+                    except OSError as error:
+                        state.note = f"Could not save library preferences: {error}"
+                    else:
+                        saved_preferences = updated
                 if action == "sort":
                     if state.search_query:
                         _, state.selected = _resort_preserving_selection(
