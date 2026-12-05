@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Choose where to add a track, browse and rename playlists, and keep playlist changes between sessions.
+
 - Launch the library with `cvm`. Opt into the `watch music` shell function with `cvm shell-init` while keeping the system `watch` command available.
 
 - Rename the project and repository from Terminally Agentic A/V (`AventurineDream/AgenticA-V`) to ClangorVisualisMachina. The Python package is now `clangor_visualis_machina` (distribution `clangor-visualis-machina`), and the app's files use `clangor-visualis-machina`: `~/.config/clangor-visualis-machina/icons.toml`, the `clangor-visualis-machina.desktop` launcher (menu name "ClangorVisualisMachina") and hicolor icon names, and the `~/.cache/clangor-visualis-machina` audio cache. Nothing is migrated: the old `~/.config/agentic-av/icons.toml` is ignored, so re-run `aav icons pick` or `aav icons install`; remove an old `~/.local/share/applications/agentic-av.desktop` and the `agentic-av*` hicolor icons by hand, or the app menu shows two launchers; the first play of each album re-extracts its cache, and `~/.cache/agentic-av` can be deleted. The `aav` command and the `AAV_*` environment variables are unchanged.

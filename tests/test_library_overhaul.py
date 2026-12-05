@@ -223,21 +223,41 @@ def test_create_playlist_search_star_rating_and_shuffle_all() -> None:
     rate_album(state, 3, album.asset, entries=entries)
     assert state.ratings[album.asset] == 3
 
-    # Create playlist and add tracks
-    assert apply_library_key(state, "c", count=len(entries), entries=entries) == "stay"
-    assert "Playlist 1" in state.playlists
-    assert len(state.playlists["Playlist 1"]) == 1
-    custom = create_playlist(state, "Late Night Mushrooms")
-    add_to_playlist(state, entries[1], name=custom, entries=entries)
-    assert len(state.playlists["Late Night Mushrooms"]) == 1
+    # Create a named playlist, choose it for a track, then browse and rename it.
+    def press(key):
+        return apply_library_key(state, key, count=len(entries), entries=entries)
 
-    # View Playlists page with P
-    assert apply_library_key(state, "P", count=len(entries), entries=entries) == "stay"
-    assert state.page == "playlists"
-    pl_plain = render_plain(compose_library(entries, state.selected, 100, 24, palette, state=state))
-    assert "PLAYLISTS" in pl_plain
-    assert "Late Night Mushrooms" in pl_plain
-    assert apply_library_key(state, "esc", count=len(entries), entries=entries) == "stay"
+    def view():
+        return render_plain(compose_library(entries, state.selected, 100, 24, palette, state=state))
+
+    press("c")
+    assert "Name new playlist" in view()
+    for key in "Late Night":
+        press(key)
+    press("enter")
+    assert state.playlists == {"Late Night": []}
+    custom = create_playlist(state, "Other")
+    add_to_playlist(state, entries[1], name=custom, entries=entries)
+    press("esc")
+    state.selected = 0
+    press("p")
+    assert "Enter add" in view()
+    assert state.playlists["Late Night"] == []
+    press("enter")
+    assert state.playlists["Late Night"] == [(entries[0].album.asset, entries[0].track.number)]
+    assert len(state.playlists["Other"]) == 1
+    press("P")
+    assert "R rename" in view()
+    press("enter")
+    assert entries[0].track.title in view()
+    press("esc")
+    press("R")
+    assert "Rename playlist" in view()
+    press("!")
+    press("enter")
+    assert list(state.playlists) == ["Late Night!", "Other"]
+    assert len(state.playlists["Late Night!"]) == 1
+    press("esc")
 
     # Search via / key and search_entries
     assert apply_library_key(state, "/", count=len(entries), entries=entries) == "stay"
