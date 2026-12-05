@@ -1040,9 +1040,8 @@ def _help_lines() -> tuple[str, ...]:
         "N             create a commission prompt",
         "/ · 1-5/* · x search · leave a 1-5 star rating · shuffle all",
         "home / end    first or last item",
-        "s             toggle band / album order",
+        "s / q         toggle band / album order or leave the library",
         "? / esc       this guide / close guide or return to main library",
-        "q             leave the library",
     )
 
 
