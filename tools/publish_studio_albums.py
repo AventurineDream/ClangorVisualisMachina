@@ -48,7 +48,7 @@ def _asset(path: Path, tag: str) -> dict:
     }
 
 
-def build_archive(rendered: Path, target: Path, title: str, family: str) -> list[dict]:
+def build_archive(rendered: Path, target: Path, title: str, family: str, style: str) -> list[dict]:
     """Write the existing gzip HTML playback format around rendered tracks and scores."""
     records = []
     tracks = []
@@ -71,7 +71,7 @@ def build_archive(rendered: Path, target: Path, title: str, family: str) -> list
     if not records:
         raise ValueError("album has no rendered tracks")
     payload = json.dumps(
-        {"family": family, "tracks": records}, separators=(",", ":"), sort_keys=True
+        {"family": family, "tracks": records, "style": style}, separators=(",", ":"), sort_keys=True
     )
     payload = payload.replace("<", "\\u003c")
     buttons = "".join(
@@ -87,13 +87,34 @@ def build_archive(rendered: Path, target: Path, title: str, family: str) -> list
     return tracks
 
 
-def _source_digest(album_dir: Path, rig: Path) -> str:
+def _source_digest(album_dir: Path, band: Path, rig: Path, style: Path) -> str:
     digest = hashlib.sha256()
-    for path in [rig, *sorted(album_dir.rglob("*"))]:
+    for path in [band, rig, style, *sorted(album_dir.rglob("*"))]:
         if path.is_file():
             digest.update(path.relative_to(ROOT).as_posix().encode())
             digest.update(hashlib.sha256(path.read_bytes()).digest())
     return digest.hexdigest()
+
+
+def audit_visuals(rendered: Path, family: str, style: Path) -> None:
+    """Audit the visual group style that native playback will use."""
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "clangor_visualis_machina.viz.preview",
+            family,
+            "all",
+            "--rendered",
+            str(rendered),
+            "--style",
+            str(style),
+            "--audit",
+            "--size",
+            "80x24",
+        ],
+        check=True,
+    )
 
 
 def _publish_bundle(album_dir: Path, index: dict) -> bool:
@@ -103,7 +124,8 @@ def _publish_bundle(album_dir: Path, index: dict) -> bool:
     band_doc = next((ROOT / "bands").glob(f"{album['band']}-*.md"))
     band = _card(band_doc)["band"]
     band_rig = band_doc.parent / band["rig"]
-    digest = _source_digest(album_dir, band_rig)
+    style = ROOT / "visual-groups/styles" / f"{album['visual_group']}.toml"
+    digest = _source_digest(album_dir, band_doc, band_rig, style)
     rows = index["albums"]
     identity = (album["band"], album["id"])
     published = next((row for row in rows if (row["band_id"], row["album_id"]) == identity), None)
@@ -121,24 +143,12 @@ def _publish_bundle(album_dir: Path, index: dict) -> bool:
             ["cvm", "render", str(album_dir), "--rig", str(band_rig), "--output", str(rendered)],
             check=True,
         )
-        subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "clangor_visualis_machina.viz.preview",
-                family,
-                "all",
-                "--rendered",
-                str(rendered),
-                "--audit",
-                "--size",
-                "80x24",
-            ],
-            check=True,
-        )
+        audit_visuals(rendered, family, style)
         stem = f"{band['slug']}-{album['slug']}"
         bundle = staged / f"{stem}.html.gz"
-        tracks = build_archive(rendered, bundle, album["title"], family)
+        tracks = build_archive(
+            rendered, bundle, album["title"], family, style.read_text(encoding="utf-8")
+        )
         titles = [_card(album_dir / track)["track"]["title"] for track in album["tracks"]]
         if [track["title"] for track in tracks] != titles:
             raise ValueError("performance scores must match the album track titles and order")

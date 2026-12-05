@@ -1717,3 +1717,29 @@ def test_an_expired_title_card_restores_the_picture_beneath_it(
         for col in range(36, 80):
             got, want = expired.buffer[row][col], never.buffer[row][col]
             assert (got.data, got.fg, got.bg) == (want.data, want.fg, want.bg), (row, col)
+
+
+def test_studio_release_preserves_the_audited_style_and_digit_leading_family(tmp_path, monkeypatch):
+    from clangor_visualis_machina.viz.styles import Style
+
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(root / "tools"))
+    from publish_studio_albums import build_archive
+
+    style = (root / "visual-groups/styles/V-01.toml").read_text()
+    rendered = tmp_path / "rendered"
+    rendered.mkdir()
+    (rendered / "track.score.json").write_text('{"title":"Track", "duration":10, "parts":[]}')
+    (rendered / "track.mp3").write_bytes(b"audio")
+    archive = tmp_path / "808-orchestra-test.html.gz"
+    build_archive(rendered, archive, "Test", "808_orchestra", style)
+    monkeypatch.setattr(
+        "clangor_visualis_machina.native.releases.installed_bundle", lambda _: archive
+    )
+
+    for _ in range(2):
+        album = extract_album(archive.name, cache_home=tmp_path, source=archive.read_bytes())
+        assert album.family == "808_orchestra"
+        assert album.style_source == style
+        assert Style.parse(album.style_source).ident == "V-01"
+        assert album.tracks[0].audio.read_bytes() == b"audio"

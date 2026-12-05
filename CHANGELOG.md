@@ -28,6 +28,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Document community media submissions and check their Studio renders, visual styles, and provenance in CI.
+
 - Preview Studio renders in the terminal and audit their scenes before packaging. The stock commission prompt now guides the author through rendering, review, and transparent revision choices.
 
 - Generate an agent-ready band, visual group, and album brief with the interactive Commission wizard.

@@ -85,5 +85,5 @@ def test_test_commission_uses_local_paths_and_reserves_checkout_ids(tmp_path, mo
     prompt = capsys.readouterr().out
     assert "ALBUM: A-06" in prompt
     assert "SCOPE: test" in prompt
-    assert "File: docs/spec/worked-test/" in prompt
+    assert "docs/spec/worked-test/<B-NN>" in prompt
     assert "File: albums/" not in prompt

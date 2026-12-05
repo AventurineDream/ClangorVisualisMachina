@@ -90,7 +90,7 @@ Run `cvm commission` or press uppercase `N` in the library. Choose an existing
 band and visual group or describe new ones, then choose the release format and
 answer the optional direction and feedback questions. Type a name or keyword to
 search a list, then pick its number. Copy, print, or save the completed prompt
-and paste it into your coding agent.
+and paste it into your coding agent. See [Contributing](CONTRIBUTING.md) for album submissions.
 
 ### Album playback controls
 
