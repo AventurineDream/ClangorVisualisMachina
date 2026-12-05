@@ -3,23 +3,25 @@
 The piano-camera icon set ships under
 ``assets/icons/piano-camera-icons-final/``: a ``default/`` set plus eight color
 variants, each with a 1024 PNG, SVG masters, a full AppIcon.iconset, and a
-macOS .icns. A separate ``menubar/`` template image has no color variants;
-macOS tints it, and there is no menu-bar consumer in this repository yet.
+macOS .icns. A separate ``menubar/`` icon is a simple 2-color trumpet mushroom
+(``#e8a838`` golden cap/stem and ``#3b2314`` umber funnel hollow/gills), also
+packaged in ``clangor_visualis_machina.menubar``.
 
-The picker is the ``aav icons`` command. It records the user's variant in
+The picker is the ``cvm icons`` command. It records the user's variant in
 ``$XDG_CONFIG_HOME/clangor-visualis-machina/icons.toml`` and, on Linux, installs the chosen
 set as the app's icon: a ``clangor-visualis-machina.desktop`` launcher plus the iconset
 PNGs in the freedesktop hicolor theme under ``$XDG_DATA_HOME``, the variant's
-``AppIcon.svg`` as the scalable hicolor icon, and the menu-bar template as
-``clangor-visualis-machina-menubar`` at 18/36/54. Only files this app owns are written; no
-desktop or Omarchy configuration is edited. macOS has no app bundle in this
-repository, so install there reports the .icns location instead of
+``AppIcon.svg`` as the scalable hicolor icon, the 2-color trumpet mushroom
+menubar icon as ``clangor-visualis-machina-menubar`` at 18/36/54 and scalable
+SVG, and a ``clangor-visualis-machina-menubar.desktop`` menubar shortcut. Only files this
+app owns are written; no desktop or Omarchy configuration is edited. macOS has no
+app bundle in this repository, so install there reports the .icns location instead of
 pretending to install.
 
-``aav icons follow`` turns on theme follow: the installed variant tracks
+``cvm icons follow`` turns on theme follow: the installed variant tracks
 the live Omarchy theme (an explicit theme-to-variant table first, then the
 closest plate/body colors for themes with no dedicated file). A manual
-``pick`` turns follow back off. Follow syncs at ``aav play`` startup and
+``pick`` turns follow back off. Follow syncs at ``cvm`` startup and
 when the live theme changes while the visual player runs.
 """
 
@@ -35,6 +37,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from clangor_visualis_machina.colorutil import parse_hex, relative_luminance
+from clangor_visualis_machina.menubar import menubar_desktop_entry
 from clangor_visualis_machina.omarchy import OmarchyTheme, load_omarchy
 from clangor_visualis_machina.palette import Palette
 
@@ -140,6 +143,8 @@ class InstallResult:
     menubar_paths: tuple[Path, ...] = ()
     svg_path: Path | None = None
     removed_stale: tuple[Path, ...] = ()
+    menubar_svg_path: Path | None = None
+    menubar_desktop_path: Path | None = None
 
 
 def icon_root(*, root: Path | None = None) -> Path:
@@ -202,6 +207,8 @@ def menubar_files(*, root: Path | None = None) -> tuple[Path, ...]:
         root: Optional icon set directory override, primarily for tests.
     """
     menubar = icon_root(root=root) / "menubar"
+    if not menubar.is_dir() and root is None:
+        menubar = Path(__file__).resolve().parent / "menubar"
     return tuple(path for path in (menubar / name for name in _MENUBAR_FILES) if path.is_file())
 
 
@@ -413,7 +420,7 @@ def sync_followed_icon(
         theme: Optional already-loaded Omarchy theme, to avoid reloading it.
         env: Optional environment mapping for XDG overrides.
         data_home: Optional XDG data home override, primarily for tests.
-        executable: Optional `aav` entry point override, primarily for tests.
+        executable: Optional `cvm` entry point override, primarily for tests.
         platform: Optional platform override (``sys.platform`` by default).
         refresh: Refresh the desktop and icon caches when their tools exist.
         root: Optional icon set directory override, primarily for tests.
@@ -524,17 +531,17 @@ def installed_menubar(
     )
 
 
-def _aav_executable(*, executable: Path | None) -> Path:
-    """Return the `aav` entry point for the running installation."""
+def _cvm_executable(*, executable: Path | None) -> Path:
+    """Return the `cvm` entry point for the running installation."""
     if executable is not None:
         return executable
-    sibling = Path(sys.executable).parent / "aav"
+    sibling = Path(sys.executable).parent / "cvm"
     if sibling.is_file():
         return sibling
-    found = shutil.which("aav")
+    found = shutil.which("cvm")
     if found:
         return Path(found)
-    raise IconError("cannot find the aav executable to launch from the desktop entry")
+    raise IconError("cannot find the cvm executable to launch from the desktop entry")
 
 
 def _quote(value: str) -> str:
@@ -591,7 +598,7 @@ def install(
             default when none is saved).
         env: Optional environment mapping for XDG overrides.
         data_home: Optional XDG data home override, primarily for tests.
-        executable: Optional `aav` entry point override, primarily for tests.
+        executable: Optional `cvm` entry point override, primarily for tests.
         platform: Optional platform override (``sys.platform`` by default).
         refresh: Refresh the desktop and icon caches when their tools exist.
         root: Optional icon set directory override, primarily for tests.
@@ -615,7 +622,7 @@ def install(
             f"icon install supports Linux desktop entries; {system} has no install target"
         )
     source = variant_dir(name, root=root)
-    launcher = _aav_executable(executable=executable)
+    launcher = _cvm_executable(executable=executable)
     home = data_home if data_home is not None else _data_home(env)
     apps_dir = home / "applications"
     icons_dir = home / "icons" / "hicolor"
@@ -626,7 +633,7 @@ def install(
         "Type=Application\n"
         "Name=ClangorVisualisMachina\n"
         "Comment=Terminal album library and visual player\n"
-        f"Exec={_quote(str(launcher))} play\n"
+        f"Exec={_quote(str(launcher))}\n"
         f"TryExec={_quote(str(launcher))}\n"
         "Terminal=true\n"
         "Icon=clangor-visualis-machina\n"
@@ -653,14 +660,29 @@ def install(
             continue
         removed_stale.append(stale)
     menubar_written: list[Path] = []
+    menubar_dir = icon_root(root=root) / "menubar"
+    if not menubar_dir.is_dir() and root is None:
+        menubar_dir = Path(__file__).resolve().parent / "menubar"
     for size, relative in _MENUBAR_HICOLOR.items():
-        source_file = icon_root(root=root) / "menubar" / relative
+        source_file = menubar_dir / relative
         if not source_file.is_file():
             continue
         target = icons_dir / f"{size}x{size}" / "apps" / "clangor-visualis-machina-menubar.png"
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source_file, target)
         menubar_written.append(target)
+    menubar_svg_target: Path | None = None
+    menubar_svg_source = menubar_dir / "MenuBarIconTemplate.svg"
+    if menubar_svg_source.is_file():
+        menubar_svg_target = (
+            icons_dir / "scalable" / "apps" / "clangor-visualis-machina-menubar.svg"
+        )
+        menubar_svg_target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(menubar_svg_source, menubar_svg_target)
+    menubar_desktop: Path | None = None
+    if menubar_written:
+        menubar_desktop = apps_dir / "clangor-visualis-machina-menubar.desktop"
+        menubar_desktop.write_text(menubar_desktop_entry(launcher), encoding="utf-8")
     refreshed = _refresh_caches(apps_dir, icons_dir) if refresh else False
     return InstallResult(
         variant=name,
@@ -670,6 +692,8 @@ def install(
         refreshed=refreshed,
         svg_path=svg_target,
         removed_stale=tuple(removed_stale),
+        menubar_svg_path=menubar_svg_target,
+        menubar_desktop_path=menubar_desktop,
     )
 
 
@@ -693,7 +717,7 @@ def pick_variant(
         name: Variant name, or ``default``.
         env: Optional environment mapping for XDG overrides.
         data_home: Optional XDG data home override, primarily for tests.
-        executable: Optional `aav` entry point override, primarily for tests.
+        executable: Optional `cvm` entry point override, primarily for tests.
         platform: Optional platform override (``sys.platform`` by default).
         refresh: Refresh the desktop and icon caches when their tools exist.
         root: Optional icon set directory override, primarily for tests.

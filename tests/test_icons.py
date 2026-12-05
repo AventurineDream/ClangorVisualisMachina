@@ -95,8 +95,8 @@ def test_pick_saves_preference_and_installs(tmp_path: Path) -> None:
     desktop = result.desktop_path
     assert desktop == data / "applications" / "clangor-visualis-machina.desktop"
     text = desktop.read_text(encoding="utf-8")
-    assert "Exec=" in text and text.split("Exec=")[1].splitlines()[0].endswith("aav play")
-    assert "TryExec=" in text and text.split("TryExec=")[1].splitlines()[0].endswith("aav")
+    assert "Exec=" in text and text.split("Exec=")[1].splitlines()[0].endswith("cvm")
+    assert "TryExec=" in text and text.split("TryExec=")[1].splitlines()[0].endswith("cvm")
     assert "Terminal=true" in text
     assert "Icon=clangor-visualis-machina" in text
     assert len(result.icon_paths) == 7
@@ -441,3 +441,97 @@ def test_cli_icons_follow_without_omarchy(tmp_path: Path, monkeypatch, capsys) -
     assert main(["icons", "follow"]) == 0
     assert "No Omarchy theme is available right now" in capsys.readouterr().out
     assert load_follow_theme(env=env) is True
+
+
+def test_menubar_icon_is_two_color_trumpet_mushroom_and_packaged() -> None:
+    """The menubar SVG and 18/36/54 PNGs are a 2-color trumpet mushroom."""
+    from PIL import Image
+
+    from clangor_visualis_machina.menubar import (
+        TRUMPET_MUSHROOM_COLORS,
+        TRUMPET_MUSHROOM_PRIMARY,
+        TRUMPET_MUSHROOM_SECONDARY,
+        menubar_asset_bytes,
+        menubar_svg,
+        trumpet_mushroom_cells,
+    )
+
+    svg = menubar_svg()
+    assert "trumpet-body" in svg
+    assert "trumpet-hollow" in svg
+    colors = {c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}", svg)}
+    assert colors == set(TRUMPET_MUSHROOM_COLORS)
+    assert (icon_root() / "menubar" / "MenuBarIconTemplate.svg").read_text(encoding="utf-8") == svg
+
+    expected_rgbs = {(232, 168, 56), (59, 35, 20)}
+    for size, name in (
+        (18, "MenuBarIconTemplate.png"),
+        (36, "MenuBarIconTemplate@2x.png"),
+        (54, "MenuBarIconTemplate@3x.png"),
+    ):
+        asset_path = icon_root() / "menubar" / name
+        assert menubar_asset_bytes(name) == asset_path.read_bytes()
+        image = Image.open(asset_path)
+        assert image.size == (size, size)
+        opaque_rgbs = {
+            image.getpixel((x, y))[:3]
+            for y in range(size)
+            for x in range(size)
+            if image.getpixel((x, y))[3] > 0
+        }
+        assert opaque_rgbs == expected_rgbs
+
+    badge = trumpet_mushroom_cells(color_mode="truecolor")
+    assert len(badge) == 3
+    assert all(len(row) == 7 for row in badge)
+    badge_colors = {cell.fg for row in badge for cell in row if cell.fg} | {
+        cell.bg for row in badge for cell in row if cell.bg
+    }
+    assert badge_colors == {TRUMPET_MUSHROOM_PRIMARY, TRUMPET_MUSHROOM_SECONDARY}
+
+
+def test_menubar_shortcut_install_and_cli(tmp_path: Path, monkeypatch, capsys) -> None:
+    """`aav menubar` shows, installs, and launches the packaged menubar shortcut."""
+    from clangor_visualis_machina.menubar import (
+        launch_menubar_shortcut,
+        menubar_desktop_path,
+    )
+
+    env = _xdg(tmp_path)
+    monkeypatch.setenv("XDG_CONFIG_HOME", env["XDG_CONFIG_HOME"])
+    monkeypatch.setenv("XDG_DATA_HOME", env["XDG_DATA_HOME"])
+    assert main(["menubar", "show"]) == 0
+    initial = capsys.readouterr().out
+    assert "2-color trumpet mushroom" in initial
+    assert "missing" in initial
+
+    assert main(["menubar", "install"]) == 0
+    installed_out = capsys.readouterr().out
+    assert "Installed 2-color trumpet mushroom menubar icon" in installed_out
+
+    shortcut = menubar_desktop_path(env=env)
+    assert shortcut.is_file()
+    desktop_text = shortcut.read_text(encoding="utf-8")
+    assert "Icon=clangor-visualis-machina-menubar" in desktop_text
+    assert "Name=ClangorVisualisMachina Menubar" in desktop_text
+    scalable_svg = (
+        Path(env["XDG_DATA_HOME"])
+        / "icons"
+        / "hicolor"
+        / "scalable"
+        / "apps"
+        / "clangor-visualis-machina-menubar.svg"
+    )
+    assert scalable_svg.is_file()
+
+    launched: list[list[str]] = []
+
+    class _FakeCompleted:
+        returncode = 0
+
+    def fake_runner(cmd: list[str], **_kwargs):
+        launched.append(cmd)
+        return _FakeCompleted()
+
+    assert launch_menubar_shortcut(executable=Path("/usr/bin/aav"), runner=fake_runner) == 0
+    assert launched == [["/usr/bin/aav", "play"]]
