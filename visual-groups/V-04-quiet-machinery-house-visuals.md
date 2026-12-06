@@ -67,6 +67,7 @@ open slowly as the band develops its recurring cell.
 | Band | ID | Title | Year | Scenes |
 |---|---|---|---|---|
 | B-04 | A-02 | Instruments for Measuring Dusk | 2026 | 6 |
+| B-03 | A-04 | Low Water Ward | 2026 | 3 |
 
 ## Provenance
 
@@ -78,3 +79,4 @@ open slowly as the band develops its recurring cell.
   grammar, not its credits.
 - Written in migration: the group name (a placeholder for Aven to rename), personas, description,
   media and influences.
+- Added B-03 A-04 Low Water Ward to the discography on 2026-12-05 by Rhodochrosite with meta/muse; all pre-existing content is unchanged.
