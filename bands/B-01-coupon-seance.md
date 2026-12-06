@@ -94,6 +94,7 @@ band's world so far runs from a discount-store orbit to a haunted second-hand sh
 | A-01 | Saturn Has a Dollar Store | 2026 | 12:02 | 7 | not recorded |
 | A-02 | Buy One, Haunt One Free | 2026 | 26:43 | 6 | anthropic/claude-opus-5-5 |
 | A-03 | More Room to Move | 2026 | 25:49 | 6 | openai-codex/gpt-6.1-sol |
+| A-04 | Antiphons for Heavy Shoes | 2026 | 21:54 | 4 | antigravity/carbon-4 |
 
 ## Provenance
 
@@ -108,3 +109,4 @@ band's world so far runs from a discount-store orbit to a haunted second-hand sh
 - Derived in migration, for Aven to confirm: member influences, inferred from the documented sound.
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
 - Added A-03 More Room to Move to the discography on 2026-11-28 by Malachite in OhMyPi; all pre-existing content is unchanged.
+- Added A-04 Antiphons for Heavy Shoes to the discography on 2026-12-05 by the ClangorVisualisMachina swarm in Antigravity with antigravity/carbon-4; nothing else changed.
