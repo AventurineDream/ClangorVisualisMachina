@@ -69,6 +69,7 @@ started.
 |---|---|---|---|---|
 | B-01 | A-02 | Buy One, Haunt One Free | 2026 | 6 |
 | B-01 | A-03 | More Room to Move | 2026 | 6 |
+| B-04 | A-04 | Soft Ground Overhead | 2026 | 12 |
 
 ## Provenance
 
@@ -80,3 +81,4 @@ started.
 - Written in migration: the group name (a placeholder for Aven to rename), personas, description,
   visual language, media and influences.
 - Added A-03 More Room to Move and its six scenes to the discography on 2026-11-28 by Malachite in OhMyPi with openai-codex/gpt-6.1-sol; all pre-existing content is unchanged.
+- Added Quiet Machinery's A-04 Soft Ground Overhead and its twelve scenes to the discography on 2026-12-05 by Claude Code with anthropic/claude-opus-5-5; all pre-existing content is unchanged.

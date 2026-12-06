@@ -144,6 +144,7 @@ at once.
 | A-01 | The Atlas of Unlit Rooms | 2026 | 27:00 | 6 | not recorded |
 | A-02 | Instruments for Measuring Dusk | 2026 | 26:36 | 6 | anthropic/claude-opus-5-5 |
 | A-03 | Rooms That Keep Time | 2026 | 28:03 | 6 | meta/muse-spark-1.3 |
+| A-04 | Soft Ground Overhead | 2026 | 45:26 | 12 | anthropic/claude-opus-5-5 |
 
 ## Provenance
 
@@ -157,3 +158,5 @@ at once.
   A-02 signatures) and the description (rewritten after the personas from the band overview).
 - Derived in migration, for Aven to confirm: member influences, inferred from the documented sound.
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
+- Added A-04 Soft Ground Overhead to the discography on 2026-12-05 by Claude Code with
+  anthropic/claude-opus-5-5; all pre-existing content is unchanged.
