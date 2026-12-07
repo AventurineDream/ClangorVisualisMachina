@@ -385,6 +385,25 @@ ALBUMS: tuple[Album, ...] = (
             "b76a0d86d44a1fdf9d667efa35a42cdab8918c29e6da5813e86a86821cb870d7",
         ),
     ),
+    _album(
+        "Nurse Log",
+        "Low Water Ward",
+        1276,
+        "nurse-log-low-water-ward.html.gz",
+        (
+            (0, "Intake at Low Water"),
+            (469, "Code Blue at Half Speed"),
+            (876, "Beacon at First Light"),
+        ),
+        description=(
+            "Swamp-hospital EP: a slow admission, an emergency that can't hurry, and a "
+            "limping recovery: fractal search visuals, cymbals in front."
+        ),
+        cover=CoverArt(
+            "nurse-log-low-water-ward.jpg",
+            "8ab1bd4e0222947d31a699453df7a08ab7e87f55e8e07ef1503baa102f2d19d4",
+        ),
+    ),
 )
 
 
