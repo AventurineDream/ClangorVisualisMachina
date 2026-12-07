@@ -67,6 +67,7 @@ part of the same forest.
 |---|---|---|---|---|
 | B-03 | A-02 | The Forest Has a Pocket | 2026 | 6 |
 | B-03 | A-03 | Sunlight in the Rot | 2026 | 6 |
+| B-02 | A-04 | Lanterns Under Load | 2026 | 8 |
 
 ## Provenance
 
@@ -79,3 +80,4 @@ part of the same forest.
 - Written in migration: the group name (a placeholder for Aven to rename), personas, description,
   media and influences.
 - Added A-03 Sunlight in the Rot and its six scenes to the discography on 2026-11-28 by Antigravity with gemini/Carbon; all pre-existing content is unchanged.
+- Added the B-02 A-04 discography row with eight scenes on 2026-12-05 in Codex CLI with openai-codex/gpt-6.1-sol.
