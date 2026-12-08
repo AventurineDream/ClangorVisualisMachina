@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 - Add Coupon Seance A-04 *Antiphons for Heavy Shoes* to the bundled library: a four-track EP of plainchant-calypso, Hijaz kopanitsa, iron-bell bembe, and 5/4 gong batucada with worn-paper vellum visuals, rendered procedurally from its score docs.
 
 - Add Drowning Collective A-04 *Lanterns Under Load* to the bundled library: an eight-track reggae/trap festival record with V-03 pocket visuals, rendered procedurally from its score docs.
+- Add Quiet Machinery A-04 *Soft Ground Overhead* to the bundled library: a twelve-track neo-soul 2LP with brightly coloured V-01 microorganism visuals, rendered procedurally from its score docs.
 - Add Nurse Log A-04 *Low Water Ward* to the bundled library: a three-track swamp-hospital EP with fractal dusk visuals, rendered procedurally from its score docs.
 
 ### Changed

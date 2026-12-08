@@ -449,6 +449,35 @@ ALBUMS: tuple[Album, ...] = (
             "1ed051c8d0fb0ed3a2e033b6a2d984f76d12d95049fd526daa51d6cf9e042c9b",
         ),
     ),
+    _album(
+        "Quiet Machinery",
+        "Soft Ground Overhead",
+        2748,
+        "quiet-machinery-soft-ground-overhead.html.gz",
+        (
+            (0, "Cumulus, Waist-Deep"),
+            (254, "Rope Thrown Upward"),
+            (502, "Every Step a Bell"),
+            (744, "Nimbus Pocket"),
+            (982, "Updraft, Downpull"),
+            (1173, "Hailstone Engine"),
+            (1362, "Static in the Overcast"),
+            (1545, "Seven Ways to Stop Sinking"),
+            (1738, "Lighter Than the Ground"),
+            (1980, "Fog Has a Floor"),
+            (2220, "Breathing Through Cloud"),
+            (2473, "Where the Sky Settles"),
+        ),
+        description=(
+            "Quiet Machinery sinks into neo-soul: twelve keys, funk ostinatos, hard "
+            "odd-meter drumming and a half-step rub in every track, with microbes "
+            "eating in colour."
+        ),
+        cover=CoverArt(
+            "quiet-machinery-soft-ground-overhead.jpg",
+            "8ffb2fb00036681147f518feb27105d7bd0a7627803821db9cd8752cb0a6d602",
+        ),
+    ),
 )
 
 

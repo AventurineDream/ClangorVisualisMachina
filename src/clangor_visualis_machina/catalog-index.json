@@ -810,6 +810,90 @@
         "sha256": "1ed051c8d0fb0ed3a2e033b6a2d984f76d12d95049fd526daa51d6cf9e042c9b",
         "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-lanterns-under-load.jpg"
       }
+    },
+    {
+      "band_id": "B-04",
+      "visual_group_id": "V-01",
+      "album_id": "A-04",
+      "version": 1,
+      "band": "Quiet Machinery",
+      "title": "Soft Ground Overhead",
+      "duration_s": 2748,
+      "blurb": "Quiet Machinery sinks into neo-soul: twelve keys, funk ostinatos, hard odd-meter drumming and a half-step rub in every track, with microbes eating in colour.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Cumulus, Waist-Deep",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Rope Thrown Upward",
+          "start_s": 254
+        },
+        {
+          "number": 3,
+          "title": "Every Step a Bell",
+          "start_s": 502
+        },
+        {
+          "number": 4,
+          "title": "Nimbus Pocket",
+          "start_s": 744
+        },
+        {
+          "number": 5,
+          "title": "Updraft, Downpull",
+          "start_s": 982
+        },
+        {
+          "number": 6,
+          "title": "Hailstone Engine",
+          "start_s": 1173
+        },
+        {
+          "number": 7,
+          "title": "Static in the Overcast",
+          "start_s": 1362
+        },
+        {
+          "number": 8,
+          "title": "Seven Ways to Stop Sinking",
+          "start_s": 1545
+        },
+        {
+          "number": 9,
+          "title": "Lighter Than the Ground",
+          "start_s": 1738
+        },
+        {
+          "number": 10,
+          "title": "Fog Has a Floor",
+          "start_s": 1980
+        },
+        {
+          "number": 11,
+          "title": "Breathing Through Cloud",
+          "start_s": 2220
+        },
+        {
+          "number": 12,
+          "title": "Where the Sky Settles",
+          "start_s": 2473
+        }
+      ],
+      "bundle": {
+        "filename": "quiet-machinery-soft-ground-overhead.html.gz",
+        "size": 63497567,
+        "sha256": "120916a3498a8695d68950dbbccad3cad2ba2e5b758fd9054e7bfc065e0d68fe",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-soft-ground-overhead.html.gz"
+      },
+      "cover": {
+        "filename": "quiet-machinery-soft-ground-overhead.jpg",
+        "size": 137707,
+        "sha256": "8ffb2fb00036681147f518feb27105d7bd0a7627803821db9cd8752cb0a6d602",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-soft-ground-overhead.jpg"
+      }
     }
   ]
 }

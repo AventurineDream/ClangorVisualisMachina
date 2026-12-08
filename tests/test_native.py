@@ -67,6 +67,7 @@ SUNLIGHT = "nurse-log-sunlight-in-the-rot.html.gz"
 LOW_WATER = "nurse-log-low-water-ward.html.gz"
 ANTIPHONS = "coupon-seance-antiphons-for-heavy-shoes.html.gz"
 LANTERNS = "drowning-collective-lanterns-under-load.html.gz"
+SOFT_GROUND = "quiet-machinery-soft-ground-overhead.html.gz"
 
 # Distinct payloads prove each movement gets its own file.
 NAMES = (b"ONE", b"TWO", b"THREE")
@@ -720,6 +721,63 @@ def test_lanterns_under_load_extracts_all_scenes(tmp_path: Path) -> None:
     assert dc4.family == "pocket"
     assert [t.scene for t in dc4.tracks] == list(scenes)
     assert all(t.scene in _POCKET_SCENES for t in dc4.tracks)
+
+
+def test_soft_ground_extracts_all_scenes(tmp_path: Path) -> None:
+    """Quiet Machinery A-04 extracts into the haunt family with its twelve microbe scenes."""
+    scenes = (
+        "amoeba-noon",
+        "rotifer-rope",
+        "volvox-bells",
+        "paramecia-pocket",
+        "euglena-updraft",
+        "phage-engine",
+        "diatom-static",
+        "tardigrade-seven",
+        "conjugation-light",
+        "slime-mold-floor",
+        "stentor-breath",
+        "settling-bloom",
+    )
+    tracks = [
+        {
+            "number": i + 1,
+            "scene": scene,
+            "bpm": 84,
+            "meter": "4/4",
+            "color": ["#0d0221", "#3a0ca3", "#ff3c8e", "#2ec4b6", "#ffd23f", "#c6ff4d"],
+            "duration": 60,
+            "events": [
+                {
+                    "part": "bass",
+                    "kind": "note",
+                    "time": 1.0,
+                    "duration": 0.4,
+                    "midi": 41,
+                    "velocity": 0.7,
+                    "pan": 0,
+                    "voice": "centered-root",
+                },
+                {
+                    "part": "marimba",
+                    "kind": "note",
+                    "time": 1.5,
+                    "duration": 0.3,
+                    "midi": 65,
+                    "velocity": 0.6,
+                    "pan": 0,
+                    "voice": "head",
+                },
+            ],
+            "audio": f"data:audio/mpeg;base64,{_b64(f'QM4-{i + 1}'.encode())}",
+        }
+        for i, scene in enumerate(scenes)
+    ]
+    html = f"<script>window.QM4_ALBUM={json.dumps({'tracks': tracks})};</script>"
+    qm4 = extract_album(SOFT_GROUND, tmp_path, _gz(html))
+    assert qm4.family == "haunt"
+    assert [t.scene for t in qm4.tracks] == list(scenes)
+    assert all(t.scene in _SCENES for t in qm4.tracks)
 
 
 def test_drowning_audio_resolves_through_asset_manifest(tmp_path: Path) -> None:

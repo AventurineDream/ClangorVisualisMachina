@@ -14,6 +14,7 @@ def main() -> None:
         "nurse-log-the-forest-has-a-pocket.html.gz",
         "nurse-log-low-water-ward.html.gz",
         "drowning-collective-lanterns-under-load.html.gz",
+        "quiet-machinery-soft-ground-overhead.html.gz",
         "drowning-collective-the-shape-that-stays.html.gz",
         "coupon-seance-buy-one-haunt-one-free.html.gz",
         "drowning-collective-buoyant.html.gz",

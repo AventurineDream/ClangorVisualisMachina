@@ -54,6 +54,7 @@ _FAMILIES = (
     "dusk",
     "vellum",
     "pocket",
+    "haunt",
 )
 
 
