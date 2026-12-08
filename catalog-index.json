@@ -746,6 +746,70 @@
         "sha256": "a13662a79d3724c9644e00a43021af49c717bbd16c1ea7716b687cf693e62b9b",
         "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-antiphons-for-heavy-shoes.jpg"
       }
+    },
+    {
+      "band_id": "B-02",
+      "visual_group_id": "V-03",
+      "album_id": "A-04",
+      "version": 1,
+      "band": "Drowning Collective",
+      "title": "Lanterns Under Load",
+      "duration_s": 2899,
+      "blurb": "Two piano voices, a melodic sub and a restless kit move from reggae offbeats to trap bursts and back to a last low cadence under the festival lanterns.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Hold the Lantern Low",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "The Ramp Has a Backbeat",
+          "start_s": 362
+        },
+        {
+          "number": 3,
+          "title": "The Lift Misses a Step",
+          "start_s": 734
+        },
+        {
+          "number": 4,
+          "title": "The Canopy Lets Go",
+          "start_s": 1084
+        },
+        {
+          "number": 5,
+          "title": "Soundcheck Below the Roots",
+          "start_s": 1450
+        },
+        {
+          "number": 6,
+          "title": "The River Borrows a Bar",
+          "start_s": 1808
+        },
+        {
+          "number": 7,
+          "title": "The Roof Holds",
+          "start_s": 2185
+        },
+        {
+          "number": 8,
+          "title": "The Last Ferry Waits",
+          "start_s": 2539
+        }
+      ],
+      "bundle": {
+        "filename": "drowning-collective-lanterns-under-load.html.gz",
+        "size": 66982384,
+        "sha256": "6b73f409bd703b0c9a18f17fa22b7e10a3348737899081e8ad148b16605d76b4",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-lanterns-under-load.html.gz"
+      },
+      "cover": {
+        "filename": "drowning-collective-lanterns-under-load.jpg",
+        "size": 244690,
+        "sha256": "1ed051c8d0fb0ed3a2e033b6a2d984f76d12d95049fd526daa51d6cf9e042c9b",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-lanterns-under-load.jpg"
+      }
     }
   ]
 }

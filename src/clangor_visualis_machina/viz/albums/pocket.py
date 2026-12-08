@@ -1,4 +1,4 @@
-"""Paint Nurse Log's groove-locked worlds for the mosaic Stage: A-02's six and A-03's six.
+"""Paint Nurse Log's groove-locked worlds and Drowning Collective A-04's festival.
 
 A-02 (*The Forest Has a Pocket*) draws a root lattice, hinged rain, a bent spiral, elbowed
 canopy, five fern spaces and a braided river. A-03 (*Sunlight in the Rot*) adds a dedicated
@@ -10,7 +10,10 @@ carousel with dangling seed-pod counterweights, and a three-channel braided rive
 clearing with six arched footbridges and distinct solo vessels. Geometry follows picture time and
 smoothed six-instrument envelopes (`bass`, `guitar`, `drums`, `harp`, `tenor`, `baritone`) plus
 section architecture; only a zero picture step holds exact pixels, and zero energy clears all
-audio, score, section and progress terms. No state is global.
+audio, score, section and progress terms. No state is global. Drowning Collective
+A-04 (*Lanterns Under Load*, V-03 visuals) adds
+eight festival scenes (`_Festival`): orange barrel-link monkeys and green toy soldiers
+sharing lanterns across dock, ramp, lift, canopy, rootwell, river, crown and ferry.
 """
 
 from __future__ import annotations
@@ -2812,6 +2815,466 @@ class _RiverClockworkCanopy(_RotMachine):
         return x.astype(np.float32), y.astype(np.float32)
 
 
+class _Festival(Scene):
+    """Paint Drowning Collective A-04's intergalactic toy-festival scenes (V-03 visuals).
+
+    Cedar Loom's rooted festival places (dock, ramp, lift, canopy, rootwell, river,
+    crown bench, ferry banks) hold two unmistakable toy crowds: orange barrel-link
+    monkeys drawn as open rings with hook arms and curled tails, and green army
+    figures drawn as squared bodies under helmet arcs on flat bases. Spore Atlas's
+    score routes move lanterns, garlands and wakes by piano/bass/drum events at
+    constant luminance; picture time only sways geometry within fixed bounds, so
+    reduced and still frames keep the same legible composition. Each subclass
+    picks one scene axis (orbital, diagonal, vertical, horizontal, depth, river,
+    radial, transverse) from its track doc.
+    """
+
+    MODE = 0
+    # Festival inks beyond the six authored palette roles: monkey orange, soldier
+    # green and garland brights keep the crowds distinguishable in every scene.
+    _MONKEY = linear("#ff8a3c")
+    _SOLDIER = linear("#58c96b")
+    _GARLAND = tuple(
+        linear(c) for c in ("#ffd166", "#ff6b9d", "#4dd8e6", "#b388ff", "#8be26b", "#ff9e57")
+    )
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        palette = movement.palette or _DEFAULT_PALETTE
+        roles = list(palette) + list(_DEFAULT_PALETTE)
+        self.deep, self.mid, self.lit = (linear(c) for c in roles[:3])
+        self.secondary = linear(roles[3]) if len(palette) > 3 else self._SOLDIER
+        self.accent = linear(roles[4]) if len(palette) > 4 else self._GARLAND[1]
+        self.highlight = linear(roles[5]) if len(palette) > 5 else self._GARLAND[0]
+        rng = np.random.default_rng(movement.seed)
+        self.stars = rng.uniform(0, 1, (150, 3)).astype(np.float32)
+        self.q = np.linspace(0, 1, 97, dtype=np.float32)
+        self._shape = None
+        self._held = None
+        self._mod = np.zeros(4, dtype=np.float32)
+
+    def resize(self, surface: Surface) -> None:
+        """Rebuild backdrop and scratch layers; no musical time advances."""
+        self._shape = surface.rgb.shape
+        self._half_w = surface.half_w
+        self._layer = surface.layer()
+        self._detail = surface.layer()
+        self._held = None
+        y = (surface.v + 1) * 0.5
+        self._background = np.empty_like(surface.rgb)
+        for channel in range(3):
+            self._background[..., channel] = np.interp(
+                y,
+                (0, 0.55, 1),
+                (self.deep[channel] * 0.8, self.mid[channel] * 0.32, self.deep[channel] * 0.35),
+            )
+
+    def seek(self) -> None:
+        """Drop held pixels and smoothed score levels after a clock jump."""
+        self._held = None
+        self._mod.fill(0)
+
+    def _signals(self, frame: Frame) -> None:
+        target = np.zeros(4, dtype=np.float32)
+        if frame.energy:
+            target[0] = frame.levels.slow_bass
+            target[1] = frame.levels.mid
+            target[2] = max(frame.levels.kick, frame.levels.snare, frame.levels.hat)
+            if frame.score is not None:
+                target[0] = max(target[0], frame.score.level("bass", frame.t, decay_s=0.9))
+                target[1] = max(target[1], frame.score.level("piano", frame.t, decay_s=0.7))
+                target[2] = max(target[2], frame.score.level("drums", frame.t, decay_s=0.25))
+            if frame.section is not None:
+                target[3] = frame.section.intensity
+        blend = -math.expm1(-max(frame.dt, 0) / 0.65)
+        self._mod += (target - self._mod) * blend
+        if frame.energy == 0:
+            self._mod.fill(0)
+
+    def _stroke(self, surface, x, y, color, weight=1.0, closed=False):
+        self._layer.fill(0)
+        lines(surface, self._layer, x, y, weight, closed=closed)
+        surface.add(self._layer, color)
+
+    def _segs(self, surface, x0, y0, x1, y1, color, weight=1.0):
+        self._layer.fill(0)
+        segments(surface, self._layer, x0, y0, x1, y1, weight)
+        surface.add(self._layer, color)
+
+    def _crowd(self, surface, xs, ys, size, phase):
+        """Draw the alternating crowd batched: monkey rings/hooks, soldier squares."""
+        xs = np.asarray(xs, dtype=np.float32)
+        ys = np.asarray(ys, dtype=np.float32)
+        bob = 0.02 * np.sin(phase * 1.6 + np.arange(len(xs)) * 1.7)
+        monkeys = np.arange(len(xs)) % 2 == 0
+        if monkeys.any():
+            cx, cy = xs[monkeys], ys[monkeys] + bob[monkeys]
+            a = np.linspace(0, 2 * np.pi, 25, dtype=np.float32)
+            rows_x, rows_y = [], []
+            for scale, dy in ((0.42, 0.0), (0.20, -0.62)):
+                rows_x.append(cx[:, None] + size * scale * np.cos(a)[None, :])
+                rows_y.append(cy[:, None] + size * (dy + scale * np.sin(a))[None, :])
+            hook = np.linspace(-0.4, 2.4, 13, dtype=np.float32)
+            for side in (-1, 1):
+                rows_x.append(cx[:, None] + side * size * (0.42 + 0.34 * np.cos(hook))[None, :])
+                rows_y.append(cy[:, None] + size * (-0.25 + 0.34 * np.sin(hook))[None, :])
+            tail = np.linspace(0, 4.2, 17, dtype=np.float32)
+            # Pad the tail row to the ring length with its final point.
+            tx = cx[:, None] - size * (0.42 + 0.16 * tail / 4.2 + 0.10 * np.cos(tail))[None, :]
+            ty = cy[:, None] + size * (0.35 + 0.10 * np.sin(tail))[None, :]
+            rows_x.append(np.pad(tx, ((0, 0), (0, 8)), mode="edge"))
+            rows_y.append(np.pad(ty, ((0, 0), (0, 8)), mode="edge"))
+            # Hook rows are shorter; pad them the same way before stacking.
+            rows_x[2] = np.pad(rows_x[2], ((0, 0), (0, 12)), mode="edge")
+            rows_y[2] = np.pad(rows_y[2], ((0, 0), (0, 12)), mode="edge")
+            rows_x[3] = np.pad(rows_x[3], ((0, 0), (0, 12)), mode="edge")
+            rows_y[3] = np.pad(rows_y[3], ((0, 0), (0, 12)), mode="edge")
+            self._layer.fill(0)
+            lines(surface, self._layer, np.vstack(rows_x), np.vstack(rows_y), 1.5, closed=True)
+            surface.add(self._layer, self._MONKEY)
+        if (~monkeys).any():
+            cx, cy = xs[~monkeys], ys[~monkeys] - bob[~monkeys]
+            a = np.linspace(np.pi, 2 * np.pi, 13, dtype=np.float32)
+            self._layer.fill(0)
+            lines(
+                surface,
+                self._layer,
+                cx[:, None] + size * 0.30 * np.cos(a)[None, :],
+                cy[:, None] + size * (-0.52 + 0.30 * np.sin(a))[None, :],
+                1.7,
+            )
+            surface.add(self._layer, self._SOLDIER)
+            # Square body, legs and flat base as one batched segment set.
+            rel = np.array(
+                [
+                    (-0.44, -0.50, 0.44, -0.50),
+                    (-0.27, -0.50, -0.27, 0.28),
+                    (0.27, -0.50, 0.27, 0.28),
+                    (-0.27, 0.28, 0.27, 0.28),
+                    (-0.16, 0.28, -0.16, 0.62),
+                    (0.16, 0.28, 0.16, 0.62),
+                    (-0.48, 0.68, 0.48, 0.68),
+                ],
+                dtype=np.float32,
+            )
+            x0 = (cx[:, None] + size * rel[None, :, 0]).ravel()
+            y0 = (cy[:, None] + size * rel[None, :, 1]).ravel()
+            x1 = (cx[:, None] + size * rel[None, :, 2]).ravel()
+            y1 = (cy[:, None] + size * rel[None, :, 3]).ravel()
+            self._segs(surface, x0, y0, x1, y1, self._SOLDIER, 1.9)
+
+    def _lanterns(self, surface, xs, ys, radius=0.035):
+        """Hang garland lanterns as batched colored points with a bright core."""
+        xs = np.asarray(xs, dtype=np.float32)
+        ys = np.asarray(ys, dtype=np.float32)
+        weight = 260.0 * radius * radius / max(surface.pixel_area, 1e-9) * 0.001
+        for i, color in enumerate(self._GARLAND):
+            pick = np.arange(len(xs)) % len(self._GARLAND) == i
+            if not pick.any():
+                continue
+            self._detail.fill(0)
+            points(surface, self._detail, xs[pick], ys[pick], weight)
+            surface.add(self._detail, color, 0.95)
+
+    def _paint(self, surface: Surface, frame: Frame) -> None:
+        tau = frame.tau
+        bass, piano, kit, section = (float(v) for v in self._mod)
+        hw = self._half_w
+        q = self.q
+        sway = 0.06 * math.sin(tau * 0.35) + 0.08 * piano
+        # Star canopy: seeded points drifting slowly, never gated by onsets.
+        sx = (self.stars[:, 0] * 2 - 1) * hw * 0.97
+        sy = self.stars[:, 1] * 1.7 - 0.95 + 0.01 * np.sin(tau * 0.2 + self.stars[:, 2] * 6.28)
+        self._detail.fill(0)
+        points(surface, self._detail, sx, sy, 0.02 + 0.05 * self.stars[:, 2])
+        surface.add(self._detail, self.highlight, 0.7)
+        # Colored root/canopy arcs frame every festival place.
+        arc_x = (q * 2 - 1) * hw * 0.98
+        for base, color in ((-0.92, self.accent), (0.95, self.secondary)):
+            self._stroke(
+                surface, arc_x, base + 0.10 * np.sin(q * 6.28 + tau * 0.3 + base), color, 1.3
+            )
+        mode = self.MODE
+        if mode == 0:  # Orbital berth: ring dock, open center, joined lantern rail.
+            a = np.linspace(0, 2 * np.pi, 129, dtype=np.float32)
+            rot = tau * 0.03 + 0.10 * bass
+            for radius, color, weight in (
+                (0.72, self.mid, 2.4),
+                (0.58, self.lit, 1.4),
+                (0.86, self.accent, 1.0),
+            ):
+                self._stroke(
+                    surface,
+                    radius * hw * 0.72 * np.cos(a + rot),
+                    0.08 + radius * 0.72 * np.sin(a + rot),
+                    color,
+                    weight,
+                    closed=True,
+                )
+            ang = np.linspace(0.15, 2 * np.pi - 0.15, 12) + rot
+            self._crowd(surface, 0.52 * hw * np.cos(ang), 0.08 + 0.52 * np.sin(ang), 0.11, tau)
+            la = np.linspace(0, 2 * np.pi, 13)[:-1] + rot * 1.6
+            self._lanterns(surface, 0.40 * hw * np.cos(la), 0.08 + 0.40 * np.sin(la))
+        elif mode == 1:  # Diagonal ramp with a fifth-step branch and two platforms.
+            x = (q * 2 - 1) * hw * 0.9
+            y = 0.62 - q * 1.05 + 0.03 * np.sin(q * 9 - tau * 0.5)
+            self._stroke(surface, x, y, self.lit, 2.6)
+            self._stroke(surface, x, y + 0.16, self.mid, 1.6)
+            step = 0.10 + 0.12 * section
+            bx = np.array([hw * 0.18, hw * 0.18 + step, hw * 0.55], dtype=np.float32)
+            by = np.array([0.05, 0.05 - step, -0.28], dtype=np.float32)
+            self._stroke(surface, bx, by, self.accent, 1.8)
+            xs = np.linspace(-0.78, 0.78, 9) * hw
+            self._crowd(surface, xs, 0.48 - (xs / hw + 0.78) * 0.62, 0.115, tau)
+            self._lanterns(surface, xs + 0.05 * hw, 0.30 - (xs / hw + 0.78) * 0.62)
+        elif mode == 2:  # Vertical lift shaft: gantry, wheel, stepped treads.
+            lift = 0.22 * math.sin(tau * 0.3) + 0.18 * bass
+            for side in (-1, 1):
+                x = side * hw * 0.42 + 0.02 * np.sin(q * 7 + side)
+                self._stroke(surface, x, q * 1.8 - 0.9, self.mid, 2.2)
+            self._stroke(
+                surface, (q * 2 - 1) * hw * 0.62, -0.78 + 0.05 * np.sin(q * 12), self.accent, 1.6
+            )
+            a = np.linspace(0, 2 * np.pi, 65, dtype=np.float32)
+            self._stroke(
+                surface,
+                0.20 * hw * np.cos(a + tau * 0.25),
+                lift + 0.20 * np.sin(a + tau * 0.25),
+                self.lit,
+                2.0,
+                closed=True,
+            )
+            for i in range(6):
+                y = 0.72 - i * 0.24 + 0.03 * kit * (1 if i % 2 else -1)
+                self._segs(
+                    surface,
+                    np.array([-hw * 0.30], dtype=np.float32),
+                    np.array([y], dtype=np.float32),
+                    np.array([hw * 0.30], dtype=np.float32),
+                    np.array([y], dtype=np.float32),
+                    self.highlight,
+                    1.5,
+                )
+            xs = np.array([-0.62, -0.30, 0.30, 0.62]) * hw
+            self._crowd(surface, xs, np.array([lift - 0.35, 0.55, 0.55, lift - 0.35]), 0.12, tau)
+            self._lanterns(
+                surface,
+                np.linspace(-0.5, 0.5, 7) * hw,
+                np.full(7, -0.62) + 0.03 * np.sin(tau + np.arange(7)),
+            )
+        elif mode == 3:  # Horizontal canopy tether over a root ledge.
+            x = (q * 2 - 1) * hw * 0.94
+            arch = -0.55 + 0.38 * (2 * q - 1) ** 2 + sway * np.sin(q * 6.28)
+            self._stroke(surface, x, arch, self.lit, 2.8)
+            self._stroke(
+                surface, x, arch + 0.18 + 0.04 * np.sin(q * 9 - tau * 0.4), self.accent, 1.5
+            )
+            self._stroke(surface, x, 0.68 + 0.03 * np.sin(q * 5 + tau * 0.3), self.mid, 2.4)
+            xs = np.linspace(-0.8, 0.8, 10) * hw
+            self._crowd(surface, xs, np.full(10, 0.50), 0.115, tau)
+            self._lanterns(surface, xs, -0.28 + 0.10 * (xs / hw) ** 2 + sway)
+            pods = np.linspace(-0.6, 0.6, 7) * hw + 0.08 * hw * bass
+            self._lanterns(surface, pods, np.full(7, 0.18), radius=0.028)
+        elif mode == 4:  # Depth rootwell: spectator tiers and widening depth rings.
+            for i in range(5):
+                y = -0.62 + i * 0.30
+                width = hw * (0.45 + i * 0.11)
+                x = (q * 2 - 1) * width
+                self._stroke(
+                    surface,
+                    x,
+                    y + 0.04 * np.sin(q * 8 + i + tau * 0.25),
+                    self.mid if i % 2 else self.lit,
+                    1.8,
+                )
+                if i % 2 == 0:
+                    xs = np.linspace(-0.8, 0.8, 6) * width
+                    self._crowd(surface, xs, np.full(6, y - 0.13), 0.085, tau + i)
+            a = np.linspace(0, 2 * np.pi, 97, dtype=np.float32)
+            for i, radius in enumerate((0.30, 0.48, 0.66)):
+                r = radius * (1 + 0.10 * bass * (i + 1) / 3)
+                self._stroke(
+                    surface,
+                    r * hw * 0.8 * np.cos(a),
+                    0.62 + r * 0.34 * np.sin(a),
+                    self.accent if i == 1 else self.highlight,
+                    1.4,
+                    closed=True,
+                )
+            self._lanterns(surface, np.linspace(-0.7, 0.7, 9) * hw, np.full(9, -0.82))
+        elif mode == 5:  # Seven-step river: ferry rows, wakes, rim dashes.
+            x = (q * 2 - 1) * hw * 0.94
+            for i, base in enumerate((0.30, 0.52, 0.74)):
+                self._stroke(
+                    surface,
+                    x,
+                    base + 0.05 * np.sin(q * 11 - tau * (0.5 + i * 0.2)),
+                    self.accent if i == 1 else self.mid,
+                    1.7,
+                )
+            ferry_x = hw * (0.45 * math.sin(tau * 0.16) + 0.15 * bass)
+            hull = np.array([-0.55, -0.42, 0.42, 0.55, -0.55], dtype=np.float32) * hw + ferry_x
+            self._stroke(
+                surface,
+                hull,
+                np.array([0.08, 0.24, 0.24, 0.08, 0.08], dtype=np.float32),
+                self.highlight,
+                2.2,
+                closed=True,
+            )
+            xs = np.linspace(-0.36, 0.36, 7) * hw + ferry_x
+            self._crowd(surface, xs, np.full(7, -0.08), 0.11, tau)
+            self._lanterns(surface, xs, np.full(7, -0.34))
+            dashes = np.linspace(-0.85, 0.85, 14) * hw
+            self._segs(
+                surface,
+                dashes,
+                np.full(14, 0.88),
+                dashes + hw * 0.05,
+                np.full(14, 0.88),
+                self.lit,
+                1.6,
+            )
+        elif mode == 6:  # Radial crown garland over a spiral root bench.
+            a = np.linspace(0, 2 * np.pi, 129, dtype=np.float32)
+            for radius, color in ((0.78, self.accent), (0.62, self.lit), (0.46, self.mid)):
+                wobble = 1 + 0.05 * np.sin(a * 7 + tau * 0.4) + 0.05 * kit
+                self._stroke(
+                    surface,
+                    radius * hw * 0.78 * wobble * np.cos(a),
+                    -0.05 + radius * 0.78 * wobble * np.sin(a),
+                    color,
+                    1.7,
+                    closed=True,
+                )
+            spiral = np.linspace(0, 4.5 * np.pi, 129, dtype=np.float32)
+            sr = 0.08 + 0.045 * spiral
+            self._stroke(
+                surface,
+                sr * hw * 0.8 * np.cos(spiral + 0.1 * math.sin(tau * 0.3)),
+                0.25 + sr * 0.55 * np.sin(spiral),
+                self.highlight,
+                1.8,
+            )
+            ang = np.linspace(0.2, 2 * np.pi - 0.2, 12)
+            self._crowd(surface, 0.55 * hw * np.cos(ang), -0.05 + 0.55 * np.sin(ang), 0.105, tau)
+            la = np.linspace(0, 2 * np.pi, 15)[:-1] + 0.08 * math.sin(tau * 0.3)
+            self._lanterns(surface, 0.70 * hw * np.cos(la), -0.05 + 0.70 * np.sin(la))
+        else:  # Two banks, one ferry: comb-root quays and a transverse channel.
+            for side in (-1, 1):
+                for i in range(6):
+                    x0 = side * hw * (0.62 + 0.05 * i)
+                    self._segs(
+                        surface,
+                        np.array([x0], dtype=np.float32),
+                        np.array([-0.75 + i * 0.28], dtype=np.float32),
+                        np.array([side * hw * 0.98], dtype=np.float32),
+                        np.array([-0.75 + i * 0.28], dtype=np.float32),
+                        self.mid,
+                        2.0,
+                    )
+            progress = float(np.clip(frame.progress, 0, 1)) if frame.energy else 0.5
+            ferry_x = hw * (-0.42 + 0.84 * progress + 0.03 * math.sin(tau * 0.4))
+            hull = np.array([-0.34, -0.24, 0.24, 0.34, -0.34], dtype=np.float32) * hw + ferry_x
+            self._stroke(
+                surface,
+                hull,
+                np.array([0.22, 0.38, 0.38, 0.22, 0.22], dtype=np.float32),
+                self.highlight,
+                2.2,
+                closed=True,
+            )
+            xs = np.linspace(-0.22, 0.22, 6) * hw + ferry_x
+            self._crowd(surface, xs, np.full(6, 0.02), 0.11, tau)
+            self._lanterns(
+                surface,
+                np.linspace(-0.8, 0.8, 11) * hw,
+                np.full(11, -0.55) + 0.05 * np.sin(np.arange(11) + tau * 0.5),
+            )
+            x = (q * 2 - 1) * hw * 0.6
+            self._stroke(surface, x, 0.62 + 0.04 * np.sin(q * 13 - tau * 0.6), self.accent, 1.6)
+            self._stroke(surface, x, 0.80 + 0.04 * np.cos(q * 11 - tau * 0.5), self.lit, 1.4)
+        # Score marks: recent piano notes ride the upper lane, bass the lower.
+        if frame.energy and frame.score is not None:
+            for part, lane, color in (
+                ("piano", -0.88, self.highlight),
+                ("bass", 0.92, self.accent),
+            ):
+                notes = frame.score.recent(part, frame.t, 2.2)[-28:]
+                if not len(notes):
+                    continue
+                age = frame.t - notes["onset"]
+                mx = (notes["midi"] - 60) / 36 * hw * 0.8
+                my = lane + 0.05 * np.sin(age * 3)
+                self._detail.fill(0)
+                points(
+                    surface, self._detail, mx, my, notes["vel"] * np.sin(np.pi * age / 2.2) * 0.5
+                )
+                surface.add(self._detail, color, 0.9)
+
+    def render(self, surface: Surface, frame: Frame) -> None:
+        """Paint one festival scene, holding exactly when picture dt is zero."""
+        if self._shape != surface.rgb.shape:
+            self.resize(surface)
+        if frame.dt == 0 and self._held is not None:
+            surface.rgb[:] = self._held
+            return
+        surface.rgb[:] = self._background
+        self._signals(frame)
+        self._paint(surface, frame)
+        if self._held is None:
+            self._held = np.empty_like(surface.rgb)
+        self._held[:] = surface.rgb
+
+
+class _BerthOfLowLanterns(_Festival):
+    """Orbital dock where monkeys and soldiers pass one lantern around open water."""
+
+    MODE = 0
+
+
+class _FifthStepApproach(_Festival):
+    """Diagonal root ramp whose Tilt grouping adds a bounded fifth-step branch."""
+
+    MODE = 1
+
+
+class _StepLiftCanopy(_Festival):
+    """Vertical lift shaft with a bass-driven wheel and kit-raised treads."""
+
+    MODE = 2
+
+
+class _CanopyTetherDrift(_Festival):
+    """Horizontal canopy ties and seed pods drifting over a root ledge."""
+
+    MODE = 3
+
+
+class _RootwellSoundcheck(_Festival):
+    """Depth-tiered rootwell amphitheater with bass-widened floor rings."""
+
+    MODE = 4
+
+
+class _SevenStepRiver(_Festival):
+    """Paper-lantern ferry crossing violet banks on horizontal piano lanes."""
+
+    MODE = 5
+
+
+class _CrownGarland(_Festival):
+    """Radial crown garland and spiral bench under an angular canopy."""
+
+    MODE = 6
+
+
+class _TwoBanksOneFerry(_Festival):
+    """Transverse ferry between comb-root quays, tied at either bank."""
+
+    MODE = 7
+
+
 _SCENES = {
     "root": _Root,
     "rain": _Rain,
@@ -2825,11 +3288,19 @@ _SCENES = {
     "taproot-turbines": _TaprootTurbines,
     "ring-lattice-carousel": _RingLatticeCarousel,
     "river-clockwork-canopy": _RiverClockworkCanopy,
+    "berth-of-low-lanterns": _BerthOfLowLanterns,
+    "fifth-step-approach": _FifthStepApproach,
+    "step-lift-canopy": _StepLiftCanopy,
+    "canopy-tether-drift": _CanopyTetherDrift,
+    "rootwell-soundcheck": _RootwellSoundcheck,
+    "seven-step-river": _SevenStepRiver,
+    "crown-garland": _CrownGarland,
+    "two-banks-one-ferry": _TwoBanksOneFerry,
 }
 
 
 def build_scene(movement: Movement) -> Scene:
-    """Construct the seeded painter for one of Nurse Log's twelve pocket/rot chapters.
+    """Construct the seeded painter for a pocket, rot or festival chapter.
 
     Args:
         movement: Pocket metadata, including the scene key, palette, BPM and stable seed.

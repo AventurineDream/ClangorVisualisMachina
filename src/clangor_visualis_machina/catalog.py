@@ -424,6 +424,31 @@ ALBUMS: tuple[Album, ...] = (
             "a13662a79d3724c9644e00a43021af49c717bbd16c1ea7716b687cf693e62b9b",
         ),
     ),
+    _album(
+        "Drowning Collective",
+        "Lanterns Under Load",
+        2899,
+        "drowning-collective-lanterns-under-load.html.gz",
+        (
+            (0, "Hold the Lantern Low"),
+            (362, "The Ramp Has a Backbeat"),
+            (734, "The Lift Misses a Step"),
+            (1084, "The Canopy Lets Go"),
+            (1450, "Soundcheck Below the Roots"),
+            (1808, "The River Borrows a Bar"),
+            (2185, "The Roof Holds"),
+            (2539, "The Last Ferry Waits"),
+        ),
+        description=(
+            "Two piano voices, a melodic sub and a restless kit move from reggae "
+            "offbeats to trap bursts and back to a last low cadence under the "
+            "festival lanterns."
+        ),
+        cover=CoverArt(
+            "drowning-collective-lanterns-under-load.jpg",
+            "1ed051c8d0fb0ed3a2e033b6a2d984f76d12d95049fd526daa51d6cf9e042c9b",
+        ),
+    ),
 )
 
 

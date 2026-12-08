@@ -53,6 +53,7 @@ _FAMILIES = (
     "dusk",
     "dusk",
     "vellum",
+    "pocket",
 )
 
 

@@ -66,6 +66,7 @@ BUOYANT = "drowning-collective-buoyant.html.gz"
 SUNLIGHT = "nurse-log-sunlight-in-the-rot.html.gz"
 LOW_WATER = "nurse-log-low-water-ward.html.gz"
 ANTIPHONS = "coupon-seance-antiphons-for-heavy-shoes.html.gz"
+LANTERNS = "drowning-collective-lanterns-under-load.html.gz"
 
 # Distinct payloads prove each movement gets its own file.
 NAMES = (b"ONE", b"TWO", b"THREE")
@@ -656,6 +657,69 @@ def test_antiphons_extracts_all_scenes(tmp_path: Path) -> None:
     assert all(t.scene in _VELLUM_SCENES for t in cs4.tracks)
     assert all(len(t.score["palette"]) == 6 for t in cs4.tracks)
     assert all(t.score["events"]["bass"] and t.score["events"]["violin"] for t in cs4.tracks)
+
+
+def test_lanterns_under_load_extracts_all_scenes(tmp_path: Path) -> None:
+    """Drowning Collective A-04 extracts into pocket with its eight festival scenes."""
+    scenes = (
+        "berth-of-low-lanterns",
+        "fifth-step-approach",
+        "step-lift-canopy",
+        "canopy-tether-drift",
+        "rootwell-soundcheck",
+        "seven-step-river",
+        "crown-garland",
+        "two-banks-one-ferry",
+    )
+    tracks = [
+        {
+            "number": i + 1,
+            "scene": scene,
+            "bpm": 96,
+            "meter": "4/4",
+            "color": ["#101631", "#263f59", "#ffc76a", "#86bc94", "#f28bab", "#7ce9ff"],
+            "duration": 60,
+            "events": [
+                {
+                    "part": "piano",
+                    "kind": "note",
+                    "time": 1.0,
+                    "duration": 0.4,
+                    "midi": 69,
+                    "velocity": 0.6,
+                    "pan": 0.22,
+                    "voice": "right",
+                },
+                {
+                    "part": "bass",
+                    "kind": "note",
+                    "time": 1.2,
+                    "duration": 0.8,
+                    "midi": 38,
+                    "velocity": 0.6,
+                    "pan": 0,
+                    "voice": "answer",
+                },
+                {
+                    "part": "drums",
+                    "kind": "rim",
+                    "time": 1.5,
+                    "duration": 0.1,
+                    "midi": 37,
+                    "velocity": 0.6,
+                    "pan": 0.08,
+                    "voice": "rim",
+                },
+            ],
+            "audio": f"data:audio/mpeg;base64,{_b64(f'DC4-{i + 1}'.encode())}",
+        }
+        for i, scene in enumerate(scenes)
+    ]
+    html = f"<script>window.DC4_ALBUM={json.dumps({'tracks': tracks})};</script>"
+    dc4 = extract_album(LANTERNS, tmp_path, _gz(html))
+    assert dc4.family == "pocket"
+    assert [t.scene for t in dc4.tracks] == list(scenes)
+    assert all(t.scene in _POCKET_SCENES for t in dc4.tracks)
 
 
 def test_drowning_audio_resolves_through_asset_manifest(tmp_path: Path) -> None:

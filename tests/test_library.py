@@ -141,6 +141,13 @@ _AUTHORIZED = (
         "coupon-seance-antiphons-for-heavy-shoes.html.gz",
         (0, 328, 660, 993),
     ),
+    (
+        "Drowning Collective",
+        "Lanterns Under Load",
+        2899,
+        "drowning-collective-lanterns-under-load.html.gz",
+        (0, 362, 734, 1084, 1450, 1808, 2185, 2539),
+    ),
 )
 
 
@@ -171,12 +178,17 @@ _ANTIPHONS_GZ_BYTES = 30_331_962
 _ANTIPHONS_GZ_SHA256 = "913b6485fb3a1dcab98bed0505d1ee12f8013c80834275dc30859e3725a23a5f"
 _ANTIPHONS_HTML_BYTES = 43_724_840
 _ANTIPHONS_HTML_SHA256 = "a941d4283e29c507ca163f7e214df5293024bbfff9d5726a8d4c62bda3190a1e"
+_LANTERNS_ASSET = "drowning-collective-lanterns-under-load.html.gz"
+_LANTERNS_GZ_BYTES = 66_982_384
+_LANTERNS_GZ_SHA256 = "6b73f409bd703b0c9a18f17fa22b7e10a3348737899081e8ad148b16605d76b4"
+_LANTERNS_HTML_BYTES = 95_662_974
+_LANTERNS_HTML_SHA256 = "b934eed4a3800c949bd5856fd4559e323a3a99868172806f48f745e22724e746"
 
 
 def test_public_catalog_is_the_authorized_albums() -> None:
     """Band is the album artist; the four A-01 albums and approved A-02/A-03 albums are listed."""
     validate_catalog()
-    assert len(ALBUMS) == 14
+    assert len(ALBUMS) == 15
     assert all(album.artist == album.band for album in ALBUMS)
     found = {
         (album.artist, album.title, album.duration_s, album.asset): tuple(
@@ -326,6 +338,62 @@ def test_antiphons_catalog_metadata_and_archive_match_the_rendered_album() -> No
         "depth",
     ]
     assert all(len(t["palette"]) == 6 for t in payload["tracks"])
+
+
+def test_lanterns_under_load_catalog_metadata_and_archive_match_the_rendered_album() -> None:
+    """Drowning Collective A-04 resolves exact audio-page bytes, scenes and durations."""
+    album = next(album for album in ALBUMS if album.asset == _LANTERNS_ASSET)
+    assert (album.artist, album.band, album.title) == (
+        "Drowning Collective",
+        "Drowning Collective",
+        "Lanterns Under Load",
+    )
+    assert album.duration_s == 2899
+    assert [track.title for track in album.tracks] == [
+        "Hold the Lantern Low",
+        "The Ramp Has a Backbeat",
+        "The Lift Misses a Step",
+        "The Canopy Lets Go",
+        "Soundcheck Below the Roots",
+        "The River Borrows a Bar",
+        "The Roof Holds",
+        "The Last Ferry Waits",
+    ]
+    starts = [track.start_s for track in album.tracks]
+    ends = [*starts[1:], album.duration_s]
+    assert [end - start for start, end in zip(starts, ends, strict=True)] == [
+        362,
+        372,
+        350,
+        366,
+        358,
+        377,
+        354,
+        360,
+    ]
+    data = _archive(_LANTERNS_ASSET)
+    assert len(data) == _LANTERNS_GZ_BYTES
+    assert hashlib.sha256(data).hexdigest() == _LANTERNS_GZ_SHA256
+    html = gzip.decompress(data)
+    assert len(html) == _LANTERNS_HTML_BYTES
+    assert hashlib.sha256(html).hexdigest() == _LANTERNS_HTML_SHA256
+    payload, _ = json.JSONDecoder().raw_decode(
+        html.decode("utf-8").split("window.DC4_ALBUM=", 1)[1]
+    )
+    assert payload["album"] == "A-04"
+    assert payload["album_duration"] == 2899
+    assert [t["duration"] for t in payload["tracks"]] == [360, 370, 348, 364, 356, 375, 352, 360]
+    assert [t["scene"] for t in payload["tracks"]] == [
+        "berth-of-low-lanterns",
+        "fifth-step-approach",
+        "step-lift-canopy",
+        "canopy-tether-drift",
+        "rootwell-soundcheck",
+        "seven-step-river",
+        "crown-garland",
+        "two-banks-one-ferry",
+    ]
+    assert all(len(t["color"]) == 6 for t in payload["tracks"])
     assert all(t["audio"].startswith("data:audio/mpeg;base64,") for t in payload["tracks"])
 
 
@@ -594,7 +662,7 @@ def test_sort_orders_artist_band_album_then_track_number_and_title() -> None:
         for entry in public
     ]
     assert keys == sorted(keys)
-    assert len(public) == 82
+    assert len(public) == 90
     titles = [entry.track.title for entry in public]
     assert titles.index("We Kept the Receipt") < titles.index("An Uneven Kindness")
     assert titles.index("The Water Learns Major") < titles.index("Under Six Feet of Moss")
