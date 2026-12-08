@@ -48,6 +48,7 @@ from clangor_visualis_machina.viz.albums.dusk import _SCENES as _DUSK_SCENES
 from clangor_visualis_machina.viz.albums.haunt import _SCENES
 from clangor_visualis_machina.viz.albums.pocket import _SCENES as _POCKET_SCENES
 from clangor_visualis_machina.viz.albums.undertow import _SCENES as _UNDERTOW_SCENES
+from clangor_visualis_machina.viz.albums.vellum import _SCENES as _VELLUM_SCENES
 from clangor_visualis_machina.viz.audio import AudioError, Segment, analyze
 from clangor_visualis_machina.viz.cover import ArtworkError
 from clangor_visualis_machina.viz.score import NOTE
@@ -64,6 +65,9 @@ MORE_ROOM = "coupon-seance-more-room-to-move.html.gz"
 BUOYANT = "drowning-collective-buoyant.html.gz"
 SUNLIGHT = "nurse-log-sunlight-in-the-rot.html.gz"
 LOW_WATER = "nurse-log-low-water-ward.html.gz"
+ANTIPHONS = "coupon-seance-antiphons-for-heavy-shoes.html.gz"
+LANTERNS = "drowning-collective-lanterns-under-load.html.gz"
+SOFT_GROUND = "quiet-machinery-soft-ground-overhead.html.gz"
 
 # Distinct payloads prove each movement gets its own file.
 NAMES = (b"ONE", b"TWO", b"THREE")
@@ -602,6 +606,178 @@ def test_low_water_ward_extracts_all_scenes(tmp_path: Path) -> None:
     assert nl4.family == "dusk"
     assert [t.scene for t in nl4.tracks] == list(scenes)
     assert all(t.scene in _DUSK_SCENES for t in nl4.tracks)
+
+
+def test_antiphons_extracts_all_scenes(tmp_path: Path) -> None:
+    """Coupon Seance A-04 extracts into the vellum family with its four paper scenes."""
+    scenes = (
+        "vellum-pan-yard",
+        "kopanitsa-parchment-wheel",
+        "radial-subfloor-papyrus",
+        "manila-gong-corridor",
+    )
+    tracks = [
+        {
+            "number": i + 1,
+            "scene": scene,
+            "scene_label": scene.upper(),
+            "bpm": (160, 140, 180, 150)[i],
+            "meter": ("4/4", "7/8", "12/8", "5/4")[i],
+            "color": ["#e8dec8", "#b89f82", "#e07a68", "#64b6a4", "#9e7cc8", "#e8b856"],
+            "duration": 60,
+            "events": [
+                {
+                    "part": "bass",
+                    "kind": "note",
+                    "time": 1.0,
+                    "duration": 0.4,
+                    "midi": 38,
+                    "velocity": 0.8,
+                    "pan": 0,
+                    "voice": "core-rhythm",
+                },
+                {
+                    "part": "violin",
+                    "kind": "bow",
+                    "time": 1.5,
+                    "duration": 0.6,
+                    "midi": 74,
+                    "velocity": 0.6,
+                    "pan": 0.35,
+                    "voice": "head",
+                },
+            ],
+            "audio": f"data:audio/mpeg;base64,{_b64(f'CS4-{i + 1}'.encode())}",
+        }
+        for i, scene in enumerate(scenes)
+    ]
+    html = f"<script>window.CS4_ALBUM={json.dumps({'tracks': tracks})};</script>"
+    cs4 = extract_album(ANTIPHONS, tmp_path, _gz(html))
+    assert cs4.family == "vellum"
+    assert [t.scene for t in cs4.tracks] == list(scenes)
+    assert all(t.scene in _VELLUM_SCENES for t in cs4.tracks)
+    assert all(len(t.score["palette"]) == 6 for t in cs4.tracks)
+    assert all(t.score["events"]["bass"] and t.score["events"]["violin"] for t in cs4.tracks)
+
+
+def test_lanterns_under_load_extracts_all_scenes(tmp_path: Path) -> None:
+    """Drowning Collective A-04 extracts into pocket with its eight festival scenes."""
+    scenes = (
+        "berth-of-low-lanterns",
+        "fifth-step-approach",
+        "step-lift-canopy",
+        "canopy-tether-drift",
+        "rootwell-soundcheck",
+        "seven-step-river",
+        "crown-garland",
+        "two-banks-one-ferry",
+    )
+    tracks = [
+        {
+            "number": i + 1,
+            "scene": scene,
+            "bpm": 96,
+            "meter": "4/4",
+            "color": ["#101631", "#263f59", "#ffc76a", "#86bc94", "#f28bab", "#7ce9ff"],
+            "duration": 60,
+            "events": [
+                {
+                    "part": "piano",
+                    "kind": "note",
+                    "time": 1.0,
+                    "duration": 0.4,
+                    "midi": 69,
+                    "velocity": 0.6,
+                    "pan": 0.22,
+                    "voice": "right",
+                },
+                {
+                    "part": "bass",
+                    "kind": "note",
+                    "time": 1.2,
+                    "duration": 0.8,
+                    "midi": 38,
+                    "velocity": 0.6,
+                    "pan": 0,
+                    "voice": "answer",
+                },
+                {
+                    "part": "drums",
+                    "kind": "rim",
+                    "time": 1.5,
+                    "duration": 0.1,
+                    "midi": 37,
+                    "velocity": 0.6,
+                    "pan": 0.08,
+                    "voice": "rim",
+                },
+            ],
+            "audio": f"data:audio/mpeg;base64,{_b64(f'DC4-{i + 1}'.encode())}",
+        }
+        for i, scene in enumerate(scenes)
+    ]
+    html = f"<script>window.DC4_ALBUM={json.dumps({'tracks': tracks})};</script>"
+    dc4 = extract_album(LANTERNS, tmp_path, _gz(html))
+    assert dc4.family == "pocket"
+    assert [t.scene for t in dc4.tracks] == list(scenes)
+    assert all(t.scene in _POCKET_SCENES for t in dc4.tracks)
+
+
+def test_soft_ground_extracts_all_scenes(tmp_path: Path) -> None:
+    """Quiet Machinery A-04 extracts into the haunt family with its twelve microbe scenes."""
+    scenes = (
+        "amoeba-noon",
+        "rotifer-rope",
+        "volvox-bells",
+        "paramecia-pocket",
+        "euglena-updraft",
+        "phage-engine",
+        "diatom-static",
+        "tardigrade-seven",
+        "conjugation-light",
+        "slime-mold-floor",
+        "stentor-breath",
+        "settling-bloom",
+    )
+    tracks = [
+        {
+            "number": i + 1,
+            "scene": scene,
+            "bpm": 84,
+            "meter": "4/4",
+            "color": ["#0d0221", "#3a0ca3", "#ff3c8e", "#2ec4b6", "#ffd23f", "#c6ff4d"],
+            "duration": 60,
+            "events": [
+                {
+                    "part": "bass",
+                    "kind": "note",
+                    "time": 1.0,
+                    "duration": 0.4,
+                    "midi": 41,
+                    "velocity": 0.7,
+                    "pan": 0,
+                    "voice": "centered-root",
+                },
+                {
+                    "part": "marimba",
+                    "kind": "note",
+                    "time": 1.5,
+                    "duration": 0.3,
+                    "midi": 65,
+                    "velocity": 0.6,
+                    "pan": 0,
+                    "voice": "head",
+                },
+            ],
+            "audio": f"data:audio/mpeg;base64,{_b64(f'QM4-{i + 1}'.encode())}",
+        }
+        for i, scene in enumerate(scenes)
+    ]
+    html = f"<script>window.QM4_ALBUM={json.dumps({'tracks': tracks})};</script>"
+    qm4 = extract_album(SOFT_GROUND, tmp_path, _gz(html))
+    assert qm4.family == "haunt"
+    assert [t.scene for t in qm4.tracks] == list(scenes)
+    assert all(t.scene in _SCENES for t in qm4.tracks)
 
 
 def test_drowning_audio_resolves_through_asset_manifest(tmp_path: Path) -> None:

@@ -404,6 +404,80 @@ ALBUMS: tuple[Album, ...] = (
             "8ab1bd4e0222947d31a699453df7a08ab7e87f55e8e07ef1503baa102f2d19d4",
         ),
     ),
+    _album(
+        "Coupon Seance",
+        "Antiphons for Heavy Shoes",
+        1320,
+        "coupon-seance-antiphons-for-heavy-shoes.html.gz",
+        (
+            (0, "Vespers at the Pan Yard"),
+            (328, "Ison for Eleven Ankles"),
+            (660, "Twelve Strikes on the Subfloor"),
+            (993, "Five-Legged Gong Parade"),
+        ),
+        description=(
+            "Plainchant into calypso, Hijaz drones in 7/8 and 11/8, iron-bell dub bembe "
+            "and a 5/4 gong batucada: Coupon Seance at full bass weight and sprint speed."
+        ),
+        cover=CoverArt(
+            "coupon-seance-antiphons-for-heavy-shoes.jpg",
+            "a13662a79d3724c9644e00a43021af49c717bbd16c1ea7716b687cf693e62b9b",
+        ),
+    ),
+    _album(
+        "Drowning Collective",
+        "Lanterns Under Load",
+        2899,
+        "drowning-collective-lanterns-under-load.html.gz",
+        (
+            (0, "Hold the Lantern Low"),
+            (362, "The Ramp Has a Backbeat"),
+            (734, "The Lift Misses a Step"),
+            (1084, "The Canopy Lets Go"),
+            (1450, "Soundcheck Below the Roots"),
+            (1808, "The River Borrows a Bar"),
+            (2185, "The Roof Holds"),
+            (2539, "The Last Ferry Waits"),
+        ),
+        description=(
+            "Two piano voices, a melodic sub and a restless kit move from reggae "
+            "offbeats to trap bursts and back to a last low cadence under the "
+            "festival lanterns."
+        ),
+        cover=CoverArt(
+            "drowning-collective-lanterns-under-load.jpg",
+            "1ed051c8d0fb0ed3a2e033b6a2d984f76d12d95049fd526daa51d6cf9e042c9b",
+        ),
+    ),
+    _album(
+        "Quiet Machinery",
+        "Soft Ground Overhead",
+        2748,
+        "quiet-machinery-soft-ground-overhead.html.gz",
+        (
+            (0, "Cumulus, Waist-Deep"),
+            (254, "Rope Thrown Upward"),
+            (502, "Every Step a Bell"),
+            (744, "Nimbus Pocket"),
+            (982, "Updraft, Downpull"),
+            (1173, "Hailstone Engine"),
+            (1362, "Static in the Overcast"),
+            (1545, "Seven Ways to Stop Sinking"),
+            (1738, "Lighter Than the Ground"),
+            (1980, "Fog Has a Floor"),
+            (2220, "Breathing Through Cloud"),
+            (2473, "Where the Sky Settles"),
+        ),
+        description=(
+            "Quiet Machinery sinks into neo-soul: twelve keys, funk ostinatos, hard "
+            "odd-meter drumming and a half-step rub in every track, with microbes "
+            "eating in colour."
+        ),
+        cover=CoverArt(
+            "quiet-machinery-soft-ground-overhead.jpg",
+            "8ffb2fb00036681147f518feb27105d7bd0a7627803821db9cd8752cb0a6d602",
+        ),
+    ),
 )
 
 

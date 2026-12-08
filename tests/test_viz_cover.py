@@ -51,6 +51,18 @@ _QM3_SHA256 = "b76a0d86d44a1fdf9d667efa35a42cdab8918c29e6da5813e86a86821cb870d7"
 _NL4_ALBUM = "nurse-log-low-water-ward.html.gz"
 _NL4_ASSET = "nurse-log-low-water-ward.jpg"
 _NL4_SHA256 = "8ab1bd4e0222947d31a699453df7a08ab7e87f55e8e07ef1503baa102f2d19d4"
+# Coupon Seance A-04's agent-proposed cover (chosen Direction A); Aven's merge approves it.
+_CS4_ALBUM = "coupon-seance-antiphons-for-heavy-shoes.html.gz"
+_CS4_ASSET = "coupon-seance-antiphons-for-heavy-shoes.jpg"
+_CS4_SHA256 = "a13662a79d3724c9644e00a43021af49c717bbd16c1ea7716b687cf693e62b9b"
+# Drowning Collective A-04's agent-proposed cover; Aven's merge approves it.
+_DC4_ALBUM = "drowning-collective-lanterns-under-load.html.gz"
+_DC4_ASSET = "drowning-collective-lanterns-under-load.jpg"
+_DC4_SHA256 = "1ed051c8d0fb0ed3a2e033b6a2d984f76d12d95049fd526daa51d6cf9e042c9b"
+# Quiet Machinery A-04's agent-proposed cover; Aven's merge approves it.
+_QM4_ALBUM = "quiet-machinery-soft-ground-overhead.html.gz"
+_QM4_ASSET = "quiet-machinery-soft-ground-overhead.jpg"
+_QM4_SHA256 = "8ffb2fb00036681147f518feb27105d7bd0a7627803821db9cd8752cb0a6d602"
 # The four A-01 covers Aven selected on 2026-11-18 (ADR 0002 amendment):
 # album asset -> (cover asset, receipt SHA-256, receipt bytes).
 _A01_RECEIPTS = {
@@ -127,6 +139,9 @@ def test_catalog_cover_records_match_bundled_artwork() -> None:
         _NL3_ALBUM: (_NL3_ASSET, _NL3_SHA256),
         _QM3_ALBUM: (_QM3_ASSET, _QM3_SHA256),
         _NL4_ALBUM: (_NL4_ASSET, _NL4_SHA256),
+        _CS4_ALBUM: (_CS4_ASSET, _CS4_SHA256),
+        _DC4_ALBUM: (_DC4_ASSET, _DC4_SHA256),
+        _QM4_ALBUM: (_QM4_ASSET, _QM4_SHA256),
         **{album: (asset, sha256) for album, (asset, sha256, _) in _A01_RECEIPTS.items()},
     }
     names = sorted(
@@ -145,6 +160,9 @@ def test_catalog_cover_records_match_bundled_artwork() -> None:
             _NL3_ASSET,
             _QM3_ASSET,
             _NL4_ASSET,
+            _CS4_ASSET,
+            _DC4_ASSET,
+            _QM4_ASSET,
         ]
         + [asset for asset, _, _ in _A01_RECEIPTS.values()]
     )
@@ -172,6 +190,18 @@ def test_catalog_cover_records_match_bundled_artwork() -> None:
     assert len(nl4) == 137_119
     assert hashlib.sha256(nl4).hexdigest() == _NL4_SHA256
     assert load_cover(_NL4_ASSET, _NL4_SHA256).shape == (1024, 1024, 3)
+    cs4 = files("clangor_visualis_machina").joinpath("artwork", _CS4_ASSET).read_bytes()
+    assert len(cs4) == 113_183
+    assert hashlib.sha256(cs4).hexdigest() == _CS4_SHA256
+    assert load_cover(_CS4_ASSET, _CS4_SHA256).shape == (1024, 1024, 3)
+    dc4 = files("clangor_visualis_machina").joinpath("artwork", _DC4_ASSET).read_bytes()
+    assert len(dc4) == 244_690
+    assert hashlib.sha256(dc4).hexdigest() == _DC4_SHA256
+    assert load_cover(_DC4_ASSET, _DC4_SHA256).shape == (1024, 1024, 3)
+    qm4 = files("clangor_visualis_machina").joinpath("artwork", _QM4_ASSET).read_bytes()
+    assert len(qm4) == 137_707
+    assert hashlib.sha256(qm4).hexdigest() == _QM4_SHA256
+    assert load_cover(_QM4_ASSET, _QM4_SHA256).shape == (1024, 1024, 3)
 
 
 @pytest.mark.parametrize(("asset", "sha256", "size"), list(_A01_RECEIPTS.values()))

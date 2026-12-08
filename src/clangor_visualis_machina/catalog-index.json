@@ -702,6 +702,198 @@
         "sha256": "8ab1bd4e0222947d31a699453df7a08ab7e87f55e8e07ef1503baa102f2d19d4",
         "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/nurse-log-low-water-ward.jpg"
       }
+    },
+    {
+      "band_id": "B-01",
+      "visual_group_id": "V-02",
+      "album_id": "A-04",
+      "version": 1,
+      "band": "Coupon Seance",
+      "title": "Antiphons for Heavy Shoes",
+      "duration_s": 1320,
+      "blurb": "Plainchant into calypso, Hijaz drones in 7/8 and 11/8, iron-bell dub bembe and a 5/4 gong batucada: Coupon Seance at full bass weight and sprint speed.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Vespers at the Pan Yard",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Ison for Eleven Ankles",
+          "start_s": 328
+        },
+        {
+          "number": 3,
+          "title": "Twelve Strikes on the Subfloor",
+          "start_s": 660
+        },
+        {
+          "number": 4,
+          "title": "Five-Legged Gong Parade",
+          "start_s": 993
+        }
+      ],
+      "bundle": {
+        "filename": "coupon-seance-antiphons-for-heavy-shoes.html.gz",
+        "size": 30331962,
+        "sha256": "913b6485fb3a1dcab98bed0505d1ee12f8013c80834275dc30859e3725a23a5f",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-antiphons-for-heavy-shoes.html.gz"
+      },
+      "cover": {
+        "filename": "coupon-seance-antiphons-for-heavy-shoes.jpg",
+        "size": 113183,
+        "sha256": "a13662a79d3724c9644e00a43021af49c717bbd16c1ea7716b687cf693e62b9b",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-antiphons-for-heavy-shoes.jpg"
+      }
+    },
+    {
+      "band_id": "B-02",
+      "visual_group_id": "V-03",
+      "album_id": "A-04",
+      "version": 1,
+      "band": "Drowning Collective",
+      "title": "Lanterns Under Load",
+      "duration_s": 2899,
+      "blurb": "Two piano voices, a melodic sub and a restless kit move from reggae offbeats to trap bursts and back to a last low cadence under the festival lanterns.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Hold the Lantern Low",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "The Ramp Has a Backbeat",
+          "start_s": 362
+        },
+        {
+          "number": 3,
+          "title": "The Lift Misses a Step",
+          "start_s": 734
+        },
+        {
+          "number": 4,
+          "title": "The Canopy Lets Go",
+          "start_s": 1084
+        },
+        {
+          "number": 5,
+          "title": "Soundcheck Below the Roots",
+          "start_s": 1450
+        },
+        {
+          "number": 6,
+          "title": "The River Borrows a Bar",
+          "start_s": 1808
+        },
+        {
+          "number": 7,
+          "title": "The Roof Holds",
+          "start_s": 2185
+        },
+        {
+          "number": 8,
+          "title": "The Last Ferry Waits",
+          "start_s": 2539
+        }
+      ],
+      "bundle": {
+        "filename": "drowning-collective-lanterns-under-load.html.gz",
+        "size": 66982384,
+        "sha256": "6b73f409bd703b0c9a18f17fa22b7e10a3348737899081e8ad148b16605d76b4",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-lanterns-under-load.html.gz"
+      },
+      "cover": {
+        "filename": "drowning-collective-lanterns-under-load.jpg",
+        "size": 244690,
+        "sha256": "1ed051c8d0fb0ed3a2e033b6a2d984f76d12d95049fd526daa51d6cf9e042c9b",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/drowning-collective-lanterns-under-load.jpg"
+      }
+    },
+    {
+      "band_id": "B-04",
+      "visual_group_id": "V-01",
+      "album_id": "A-04",
+      "version": 1,
+      "band": "Quiet Machinery",
+      "title": "Soft Ground Overhead",
+      "duration_s": 2748,
+      "blurb": "Quiet Machinery sinks into neo-soul: twelve keys, funk ostinatos, hard odd-meter drumming and a half-step rub in every track, with microbes eating in colour.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Cumulus, Waist-Deep",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Rope Thrown Upward",
+          "start_s": 254
+        },
+        {
+          "number": 3,
+          "title": "Every Step a Bell",
+          "start_s": 502
+        },
+        {
+          "number": 4,
+          "title": "Nimbus Pocket",
+          "start_s": 744
+        },
+        {
+          "number": 5,
+          "title": "Updraft, Downpull",
+          "start_s": 982
+        },
+        {
+          "number": 6,
+          "title": "Hailstone Engine",
+          "start_s": 1173
+        },
+        {
+          "number": 7,
+          "title": "Static in the Overcast",
+          "start_s": 1362
+        },
+        {
+          "number": 8,
+          "title": "Seven Ways to Stop Sinking",
+          "start_s": 1545
+        },
+        {
+          "number": 9,
+          "title": "Lighter Than the Ground",
+          "start_s": 1738
+        },
+        {
+          "number": 10,
+          "title": "Fog Has a Floor",
+          "start_s": 1980
+        },
+        {
+          "number": 11,
+          "title": "Breathing Through Cloud",
+          "start_s": 2220
+        },
+        {
+          "number": 12,
+          "title": "Where the Sky Settles",
+          "start_s": 2473
+        }
+      ],
+      "bundle": {
+        "filename": "quiet-machinery-soft-ground-overhead.html.gz",
+        "size": 63497567,
+        "sha256": "120916a3498a8695d68950dbbccad3cad2ba2e5b758fd9054e7bfc065e0d68fe",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-soft-ground-overhead.html.gz"
+      },
+      "cover": {
+        "filename": "quiet-machinery-soft-ground-overhead.jpg",
+        "size": 137707,
+        "sha256": "8ffb2fb00036681147f518feb27105d7bd0a7627803821db9cd8752cb0a6d602",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-soft-ground-overhead.jpg"
+      }
     }
   ]
 }

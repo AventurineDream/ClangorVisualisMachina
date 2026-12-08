@@ -1,4 +1,4 @@
-"""Paint Coupon Seance's haunted pictures for the mosaic Stage: A-02's six and A-03's six.
+"""Paint V-01's pictures for the mosaic Stage: Coupon A-02/A-03 and Quiet Machinery A-04.
 
 A-02 shares one orbit throughline: rings whose register follows the bass, keys as points by
 pitch class, a bowed violin memory line, the theremin ghost line and price-gun blips. Each
@@ -13,7 +13,10 @@ memory away is drawn as shortening geometry. Velocity and audio levels never set
 brightness. A-02 keeps its smoothed envelope terms, which A-03 does not use. Zero energy
 silences A-02's score-driven terms. A-03's Still picture is the section-entry instant, so
 marks present at entry stay drawn at fixed gain and nothing later moves.
-Held pictures repeat exactly when picture dt is zero. No state is global.
+Held pictures repeat exactly when picture dt is zero. No state is global. Quiet Machinery
+A-04 (B-04 with V-01 house visuals) adds twelve saturated microorganism slides, one large
+event per scene, painted from each track's six-colour palette; geometry moves rapidly and
+brightness never follows velocity or audio level, so nothing flashes.
 """
 
 from __future__ import annotations
@@ -2183,6 +2186,602 @@ class _UnclosedHorizon(_Room):
             self._stroke(surface, x, y, self.warm, float(_MARK))
 
 
+# Quiet Machinery A-04, *Soft Ground Overhead*, chapters: B-04 paired with V-01
+# Coupon Seance House Visuals. June Orbit and Lena Memory paint twelve microscope
+# slides in the saturated six-colour palette each track doc names (background,
+# midground, primary, secondary, accent, highlight): living blobs eating living
+# globs, one large event per scene, rapid geometry motion that never flashes.
+# Picture time (tau) drives the swimming; the score places fixed-gain marks and
+# section names trigger each scene's large event. Still holds the section-entry
+# instant through _Room; Reduced inherits Stage's slowed picture clock.
+_MICROBE_DEFAULT = ("#0d0221", "#3a0ca3", "#ff3c8e", "#2ec4b6", "#ffd23f", "#c6ff4d")
+_BLOB_T = np.linspace(0, _TAU, 49, dtype=np.float32)
+
+
+class _Microbe(_Room):
+    """Share the six-colour palette, field, blob and mark machinery across slides."""
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        palette = (tuple(movement.palette) + _MICROBE_DEFAULT)[:6]
+        self.bg, self.mid = linear(palette[0]), linear(palette[1])
+        self.cols = [linear(c) for c in palette[2:6]]
+        self.primary, self.secondary, self.accent, self.highlight = self.cols
+        rng = np.random.default_rng(movement.seed ^ 0xA04)
+        self._field_pts = rng.uniform(0, 1, (96, 3)).astype(np.float32)
+        self._swarm = rng.uniform(0, 1, (40, 4)).astype(np.float32)
+
+    def _sec(self, frame: Frame) -> tuple[str, float]:
+        """Return the current section name and its local progress in 0..1."""
+        section = frame.section
+        if section is None:
+            return "", float(np.clip(frame.progress, 0, 1))
+        span = max(section.end_s - section.start_s, 1e-6)
+        return section.name, float(np.clip((frame.t - section.start_s) / span, 0, 1))
+
+    def _field(self, surface, frame: Frame) -> None:
+        """Paint the midground water, microscope ring and drifting multicolour specks."""
+        self._glow(surface, self.mid, 0.55, radius=1.15)
+        surface.add(ring(surface, 0.0, 0.0, 0.92, 0.012, soft=0.006), self.secondary, 0.35)
+        half = surface.half_w
+        pts = self._field_pts
+        x = ((pts[:, 0] * 2 - 1) * half + 0.05 * np.sin(frame.tau * 0.7 + pts[:, 2] * _TAU)) % (
+            2 * half
+        ) - half
+        y = ((pts[:, 1] * 2 - 1) + frame.tau * 0.03 * (0.5 + pts[:, 2])) % 2 - 1
+        for i, color in enumerate(self.cols):
+            mask = np.arange(len(pts)) % len(self.cols) == i
+            self._detail.fill(0)
+            points(
+                surface, self._detail, x[mask].astype(np.float32), y[mask].astype(np.float32), 0.35
+            )
+            surface.add(self._detail, color, 0.8)
+
+    def _marks_qm(self, surface, frame: Frame) -> None:
+        """Place fixed-gain specks for recent marimba, vibraphone and wind notes."""
+        if frame.score is None:
+            return
+        half = surface.half_w
+        for part, color in (
+            ("marimba", self.accent),
+            ("vibraphone", self.highlight),
+            ("flute", self.secondary),
+            ("clarinet", self.primary),
+        ):
+            notes = _recent(frame, part, 2.5)
+            if not len(notes):
+                continue
+            age = frame.t - notes["onset"]
+            x = ((notes["midi"] % 12) / 12 * 2 - 1) * half * 0.85
+            y = 0.75 - np.clip((notes["midi"] - 45) / 45, 0, 1) * 1.5 + age * 0.08
+            self._detail.fill(0)
+            points(
+                surface,
+                self._detail,
+                x.astype(np.float32),
+                y.astype(np.float32),
+                (0.55 * np.sin(np.pi * np.clip(age / 2.5, 0, 1))).astype(np.float32),
+            )
+            surface.add(self._detail, color, 0.9)
+
+    def _blob(self, surface, cx, cy, r, color, phase, weight=1.3, squash=0.82, wobble=0.16):
+        """Stroke one wobbling amoeba outline; phase animates the pseudopods."""
+        theta = _BLOB_T
+        radius = r * (
+            1 + wobble * np.sin(3 * theta + phase) + 0.08 * np.sin(5 * theta - phase * 1.7)
+        )
+        x = (cx + radius * np.cos(theta)).astype(np.float32)
+        y = (cy + radius * squash * np.sin(theta)).astype(np.float32)
+        self._layer.fill(0)
+        lines(surface, self._layer, x, y, weight, closed=True)
+        surface.add(self._layer, color, 0.95)
+
+    def _cell(self, surface, cx, cy, r, color, phase, nucleus=None):
+        """Paint one living cell: wobbling outline, nucleus and a vacuole ring."""
+        surface.add(disc(surface, cx, cy, r * 0.92, soft=0.03), color, 0.16)
+        self._blob(surface, cx, cy, r, color, phase)
+        surface.add(
+            disc(surface, cx, cy, r * 0.3, soft=0.02),
+            self.accent if nucleus is None else nucleus,
+            0.55,
+        )
+        surface.add(
+            ring(surface, cx + r * 0.35, cy - r * 0.25, r * 0.22, 0.008, soft=0.005),
+            self.highlight,
+            0.6,
+        )
+
+    def _cilia(self, surface, cx, cy, r, phase, color, count=18, length=0.05):
+        """Stroke a beating cilia fringe around a body."""
+        theta = np.arange(count, dtype=np.float32) / count * _TAU
+        beat = 1 + 0.35 * np.sin(phase + theta * 3)
+        x0, y0 = cx + r * np.cos(theta), cy + r * 0.82 * np.sin(theta)
+        x1 = cx + (r + length * beat) * np.cos(theta)
+        y1 = cy + (r + length * beat) * 0.82 * np.sin(theta)
+        self._layer.fill(0)
+        segments(surface, self._layer, x0, y0, x1, y1, 0.7)
+        surface.add(self._layer, color, 0.8)
+
+    def _line(self, surface, x, y, color, weight=0.8):
+        self._stroke(
+            surface,
+            np.asarray(x, dtype=np.float32),
+            np.asarray(y, dtype=np.float32),
+            color,
+            weight,
+        )
+
+    def _paint(self, surface: Surface, frame: Frame, arc: float) -> None:
+        raise NotImplementedError
+
+
+class _AmoebaNoon(_Microbe):
+    """Three magenta amoebae circle a yellow glob; one engulfs it in A3, grid sinks."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        name, p = self._sec(frame)
+        sink = 0.22 * p if name == "Outro" else 0.0
+        half = surface.half_w
+        for i in range(-4, 5):
+            x = i * half / 4
+            self._line(surface, [x, x + 0.18], [-1 + sink, 1 + sink], self.secondary, 0.28)
+            y = i / 4 + sink
+            self._line(surface, [-half, half], [y, y - 0.1], self.mid, 0.5)
+        engulf = p if name == "A3" else (1.0 if name == "Outro" else 0.0)
+        glob_r = 0.13 * (1 - 0.75 * engulf)
+        surface.add(disc(surface, 0.05, -0.02 + sink, glob_r, soft=0.02), self.accent, 0.75)
+        for i in range(3):
+            angle = frame.tau * 0.55 + i * _TAU / 3
+            orbit = 0.42 - (0.3 * engulf if i == 0 else 0.0)
+            cx = 0.05 + orbit * math.cos(angle) * 1.25
+            cy = -0.02 + sink + orbit * math.sin(angle) * 0.8
+            r = 0.17 + (0.07 * engulf if i == 0 else 0.0)
+            self._line(surface, [cx, 0.05], [cy, -0.02 + sink], self.secondary, 0.5)
+            self._cell(surface, cx, cy, r, self.primary, frame.tau * 2.2 + i * 2.1)
+            self._cilia(surface, cx, cy, r, frame.tau * 6 + i, self.highlight, 14, 0.035)
+        self._marks_qm(surface, frame)
+
+
+class _RotiferRope(_Microbe):
+    """A coral rotifer climbs a filament, crown wheels pulling vortex threads in."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        name, p = self._sec(frame)
+        climb = 0.62 - 1.05 * float(np.clip(arc, 0, 1)) - (0.12 * p if name == "B" else 0.0)
+        ys = np.linspace(-1, 1, 33, dtype=np.float32)
+        xs = (0.06 * np.sin(ys * 4 + frame.tau * 1.3)).astype(np.float32)
+        self._line(surface, xs, ys, self.secondary, 1.0)
+        cx = float(0.06 * math.sin(climb * 4 + frame.tau * 1.3))
+        for side in (-1, 1):
+            wx, wy = cx + side * 0.13, climb - 0.17
+            surface.add(ring(surface, wx, wy, 0.09, 0.01, soft=0.005), self.accent, 0.8)
+            theta = np.arange(8, dtype=np.float32) / 8 * _TAU + frame.tau * 3.2 * side
+            self._layer.fill(0)
+            segments(
+                surface,
+                self._layer,
+                np.full(8, wx, np.float32),
+                np.full(8, wy, np.float32),
+                (wx + 0.09 * np.cos(theta)).astype(np.float32),
+                (wy + 0.09 * np.sin(theta)).astype(np.float32),
+                0.7,
+            )
+            surface.add(self._layer, self.highlight, 0.8)
+            # Vortex thread spiralling into the crown.
+            t = np.linspace(0, 1, 33, dtype=np.float32)
+            spiral = t * 5 + frame.tau * 2.4
+            self._line(
+                surface,
+                wx + side * (0.45 * (1 - t)) + 0.05 * np.sin(spiral),
+                wy - 0.35 * (1 - t) + 0.04 * np.cos(spiral),
+                self.secondary,
+                0.7,
+            )
+        self._cell(surface, cx, climb + 0.08, 0.19, self.primary, frame.tau * 2.6)
+        self._cilia(surface, cx, climb + 0.08, 0.19, frame.tau * 7, self.accent, 16, 0.04)
+        self._marks_qm(surface, frame)
+
+
+class _VolvoxBells(_Microbe):
+    """A green volvox colony orbits, jumps opposite for B, splits open in the Solo."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        name, p = self._sec(frame)
+        flip = 1.0 if name == "B" else 0.0
+        angle = frame.tau * 0.45 + flip * math.pi
+        cx, cy = 0.38 * math.cos(angle), 0.3 * math.sin(angle)
+        # Orbit trace.
+        theta = _BLOB_T
+        self._line(surface, 0.38 * np.cos(theta), 0.3 * np.sin(theta), self.secondary, 0.45)
+        split = p if name == "Solo" else (0.6 if name in ("A3", "Coda") else 0.0)
+        surface.add(ring(surface, cx, cy, 0.34, 0.014, soft=0.006), self.primary, 0.85)
+        dots = np.arange(28, dtype=np.float32) / 28 * _TAU + frame.tau * 0.8
+        self._detail.fill(0)
+        points(
+            surface,
+            self._detail,
+            (cx + 0.34 * np.cos(dots)).astype(np.float32),
+            (cy + 0.34 * np.sin(dots)).astype(np.float32),
+            0.5,
+        )
+        surface.add(self._detail, self.highlight, 0.9)
+        for i in range(4):
+            a = frame.tau * (0.9 + 0.2 * i) + i * _TAU / 4
+            reach = 0.16 + 0.42 * split
+            dx, dy = cx + reach * math.cos(a), cy + reach * 0.8 * math.sin(a)
+            self._cell(surface, dx, dy, 0.1, self.cols[i % len(self.cols)], frame.tau * 2 + i)
+        self._marks_qm(surface, frame)
+
+
+class _ParameciaPocket(_Microbe):
+    """Orange paramecia file across purple water; a pink hunter strikes in the Solo."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        name, p = self._sec(frame)
+        half = surface.half_w
+        for i in range(6):
+            x = ((i / 6 * 2 + frame.tau * 0.14) % 2.4) - 1.2
+            cx = x * half * 0.92
+            cy = -0.35 + 0.14 * i + 0.05 * math.sin(frame.tau * 2.4 + i * 1.7)
+            eaten = name == "Solo" and i == 5
+            r = 0.15 * (1 - 0.8 * p) if eaten else 0.15
+            if r > 0.02:
+                self._cell(surface, cx, cy, r, self.primary, frame.tau * 3 + i, self.accent)
+                self._cilia(surface, cx, cy, r, frame.tau * 8 + i, self.secondary, 16, 0.04)
+            # Cilia ripple trailing behind.
+            t = np.linspace(0, 1, 17, dtype=np.float32)
+            self._line(
+                surface,
+                cx - 0.15 - 0.35 * t,
+                cy + 0.05 * np.sin(t * 9 - frame.tau * 6 + i),
+                self.secondary,
+                0.55,
+            )
+        if name in ("Solo", "A3", "Coda"):
+            hp = p if name == "Solo" else 1.0
+            hx = half * (1.05 - 0.75 * hp)
+            hy = 0.35 - 0.25 * hp
+            self._cell(surface, hx, hy, 0.2, self.highlight, frame.tau * 3.4, self.primary)
+            self._cilia(surface, hx, hy, 0.2, frame.tau * 9, self.accent, 18, 0.05)
+        self._marks_qm(surface, frame)
+
+
+class _EuglenaUpdraft(_Microbe):
+    """Green euglena swarm rises through a falling grid toward a column of light."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        half = surface.half_w
+        # Light column.
+        column = np.exp(-((surface.u / 0.34) ** 2)) * np.clip(1 - (surface.v + 1) / 1.5, 0, 1)
+        surface.add(column.astype(np.float32), self.highlight, 0.4)
+        # Falling crooked grid.
+        fall = (frame.tau * 0.22) % 0.34
+        for i in range(7):
+            y = -1.05 + i * 0.34 + fall
+            self._line(surface, [-half, half], [y, y + 0.07], self.secondary, 0.35)
+        for i in range(-3, 4):
+            self._line(surface, [i * half / 3, i * half / 3 + 0.12], [-1, 1], self.mid, 0.6)
+        swarm = self._swarm
+        for i in range(30):
+            x = (swarm[i, 0] * 2 - 1) * half * 0.8 + 0.08 * math.sin(frame.tau * 2.6 + i)
+            y = 1.05 - ((swarm[i, 1] * 2 + frame.tau * (0.16 + 0.1 * swarm[i, 2])) % 2.1)
+            color = self.cols[i % len(self.cols)]
+            self._blob(surface, x, y, 0.055, color, frame.tau * 4 + i, 1.0, squash=1.7)
+            surface.add(disc(surface, x, y - 0.05, 0.018, soft=0.008), self.accent, 0.8)
+        # Sinking cysts against the rise.
+        for i in range(6):
+            x = (swarm[30 + i, 0] * 2 - 1) * half * 0.7
+            y = -1.05 + ((swarm[30 + i, 1] * 2 + frame.tau * 0.1) % 2.1)
+            self._cell(surface, x, y, 0.07, self.secondary, frame.tau * 2 + i)
+        self._marks_qm(surface, frame)
+
+
+class _PhageEngine(_Microbe):
+    """Turquoise phages ring a pink bacterium, crack it, and burst it open in A3."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        name, p = self._sec(frame)
+        burst = p if name == "A3" else (1.0 if name == "Coda" else 0.0)
+        hull_r = 0.34 * (1 - 0.35 * burst) + 0.02 * math.sin(frame.tau * 3)
+        surface.add(disc(surface, 0, 0, hull_r, soft=0.03), self.secondary, 0.3)
+        self._blob(surface, 0, 0, hull_r, self.secondary, frame.tau * 1.6, 1.6, squash=0.92)
+        surface.add(disc(surface, 0, 0, 0.1, soft=0.02), self.highlight, 0.5)
+        if name in ("Feature", "B2", "A3", "Coda"):
+            crack_p = p if name == "Feature" else 1.0
+            t = np.linspace(0, crack_p, 17, dtype=np.float32)
+            self._line(
+                surface,
+                -hull_r + 2 * hull_r * t,
+                0.12 * np.sin(t * 11) * (1 - t),
+                self.accent,
+                1.1,
+            )
+        ring_r = 0.52 - 0.1 * float(np.clip(arc, 0, 1)) + 0.55 * burst
+        for i in range(14):
+            a = i * _TAU / 14 + frame.tau * 0.35
+            hx, hy = ring_r * math.cos(a), ring_r * 0.88 * math.sin(a)
+            self._layer.fill(0)
+            segments(
+                surface,
+                self._layer,
+                np.array([hx], np.float32),
+                np.array([hy], np.float32),
+                np.array([hx * 0.82], np.float32),
+                np.array([hy * 0.82], np.float32),
+                0.9,
+            )
+            surface.add(self._layer, self.accent, 0.85)
+            surface.add(
+                disc(surface, hx, hy, 0.045, soft=0.012), self.cols[i % len(self.cols)], 0.85
+            )
+        if burst > 0:
+            for k in range(3):
+                surface.add(
+                    ring(surface, 0, 0, 0.15 + 0.55 * burst + 0.12 * k, 0.01, soft=0.006),
+                    self.cols[k % len(self.cols)],
+                    0.55 * (1 - burst * 0.5),
+                )
+        self._marks_qm(surface, frame)
+
+
+class _DiatomStatic(_Microbe):
+    """Golden diatom discs and needles glide diagonally through violet grit."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        half = surface.half_w
+        swarm = self._swarm
+        for i in range(16):
+            glide = (swarm[i, 0] + frame.tau * 0.05 * (0.6 + swarm[i, 2])) % 1.3
+            x = (glide * 2 - 1.15) * half
+            y = (swarm[i, 1] * 2 - 1) * 0.82 - (glide - 0.5) * 0.35
+            color = self.cols[i % len(self.cols)]
+            if i % 2 == 0:
+                surface.add(ring(surface, x, y, 0.11, 0.014, soft=0.006), color, 0.85)
+                surface.add(ring(surface, x, y, 0.055, 0.01, soft=0.005), self.accent, 0.8)
+                theta = np.arange(10, dtype=np.float32) / 10 * _TAU + frame.tau
+                self._layer.fill(0)
+                segments(
+                    surface,
+                    self._layer,
+                    np.full(10, x, np.float32),
+                    np.full(10, y, np.float32),
+                    (x + 0.11 * np.cos(theta)).astype(np.float32),
+                    (y + 0.11 * np.sin(theta)).astype(np.float32),
+                    0.6,
+                )
+                surface.add(self._layer, color, 0.7)
+            else:
+                angle = -0.6 + 0.25 * math.sin(frame.tau * 1.8 + i)
+                dx, dy = 0.2 * math.cos(angle), 0.2 * math.sin(angle)
+                self._line(surface, [x - dx, x + dx], [y - dy, y + dy], color, 1.4)
+                self._line(
+                    surface,
+                    [x - dx * 0.6, x + dx * 0.6],
+                    [y - dy * 0.6, y + dy * 0.6],
+                    self.highlight,
+                    0.7,
+                )
+        # Static grit, re-scattered by picture time.
+        grit = self._field_pts
+        gx = ((grit[:, 0] * 2 - 1) * half + 0.03 * np.sin(frame.tau * 9 + grit[:, 2] * 40)) % (
+            2 * half
+        ) - half
+        gy = (grit[:, 1] * 2 - 1) + 0.02 * np.cos(frame.tau * 11 + grit[:, 2] * 31)
+        self._detail.fill(0)
+        points(surface, self._detail, gx.astype(np.float32), gy.astype(np.float32), 0.3)
+        surface.add(self._detail, self.accent, 0.75)
+        self._marks_qm(surface, frame)
+
+
+class _TardigradeSeven(_Microbe):
+    """An orange tardigrade walks a teal moss leaf; a nematode wrestles it in A3."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        name, p = self._sec(frame)
+        half = surface.half_w
+        # Moss leaf.
+        leaf = np.clip((surface.v - 0.42) / 0.1, 0, 1) * np.clip(1 - (surface.v - 0.42) / 0.8, 0, 1)
+        surface.add(leaf.astype(np.float32), self.secondary, 0.35)
+        self._line(surface, [-half, half], [0.42, 0.36], self.accent, 0.8)
+        walk = ((frame.tau * 0.07) % 1.6) - 0.8
+        cx, cy = walk * half, 0.22 + 0.035 * math.sin(frame.tau * 4.4)
+        # Violet footprints behind.
+        for i in range(9):
+            fx = cx - 0.12 * (i + 1)
+            surface.add(
+                disc(surface, fx, 0.44 + 0.03 * (i % 2), 0.035, soft=0.012),
+                self.cols[i % len(self.cols)],
+                0.55,
+            )
+        # Plump segmented body and eight stepping legs.
+        for seg in range(4):
+            sx = cx - 0.16 + seg * 0.11
+            self._cell(surface, sx, cy, 0.115, self.primary, frame.tau * 3 + seg, self.highlight)
+        for leg in range(8):
+            lx = cx - 0.18 + (leg // 2) * 0.12
+            step = 0.05 * math.sin(frame.tau * 7 + leg * 1.6)
+            self._line(surface, [lx, lx + step], [cy + 0.08, cy + 0.24], self.accent, 1.0)
+            self._line(surface, [lx, lx - step], [cy - 0.08, cy - 0.2], self.secondary, 0.7)
+        # Nematode coil, striking across the leaf in A3.
+        strike = p if name == "A3" else 0.0
+        t = np.linspace(0, 1, 41, dtype=np.float32)
+        nx = cx + 0.55 - 0.45 * strike + 0.28 * np.cos(t * 9 + frame.tau * 2.2) * (1 - t * 0.5)
+        ny = 0.3 + 0.22 * np.sin(t * 9 + frame.tau * 2.2) - 0.1 * strike * t
+        self._line(surface, nx, ny, self.highlight, 1.2)
+        self._marks_qm(surface, frame)
+
+
+class _ConjugationLight(_Microbe):
+    """Two pink ciliates circle, join by a bridge in the Solo, and trade beads."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        name, p = self._sec(frame)
+        join = p if name == "Solo" else 0.0
+        angle = frame.tau * 0.5
+        reach = 0.42 - 0.14 * join
+        centers = []
+        for i in range(2):
+            a = angle + i * math.pi
+            cx, cy = reach * math.cos(a) * 1.2, reach * math.sin(a) * 0.85
+            centers.append((cx, cy))
+            # Braided orbit trace.
+            theta = np.linspace(a - 2.2, a, 33, dtype=np.float32)
+            self._line(
+                surface,
+                reach * 1.2 * np.cos(theta),
+                reach * 0.85 * np.sin(theta),
+                self.cols[(i + 1) % len(self.cols)],
+                0.7,
+            )
+            self._cell(surface, cx, cy, 0.19, self.primary, frame.tau * 2.8 + i * 3)
+            self._cilia(surface, cx, cy, 0.19, frame.tau * 7 + i, self.secondary, 18, 0.045)
+        surface.add(ring(surface, 0, 0, 0.62, 0.01, squash=0.72, soft=0.006), self.accent, 0.4)
+        if join > 0:
+            (x0, y0), (x1, y1) = centers
+            self._line(surface, [x0, x1], [y0, y1], self.highlight, 1.6 * join)
+            for k in range(5):
+                bead_t = (k / 5 + frame.tau * 0.22) % 1
+                bx, by = x0 + (x1 - x0) * bead_t, y0 + (y1 - y0) * bead_t
+                surface.add(
+                    disc(surface, bx, by, 0.032, soft=0.01),
+                    self.cols[k % len(self.cols)],
+                    0.85,
+                )
+        self._marks_qm(surface, frame)
+
+
+class _SlimeMoldFloor(_Microbe):
+    """Yellow plasmodium veins reach across a perspective floor and surge in A3."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        name, p = self._sec(frame)
+        half = surface.half_w
+        horizon = -0.55
+        for i in range(-5, 6):
+            self._line(surface, [i * half / 5, i * half / 14], [1, horizon], self.secondary, 0.4)
+        for i in range(6):
+            y = horizon + (i / 5) ** 1.7 * 1.55
+            self._line(surface, [-half, half], [y, y], self.mid, 0.7)
+        surge = p if name == "A3" else (1.0 if name == "Coda" else 0.0)
+        reach = 0.35 + 0.5 * float(np.clip(arc, 0, 1)) + 0.25 * surge
+        rng_pts = self._swarm
+        for vein in range(9):
+            base_x = (vein / 8 * 2 - 1) * half * 0.85
+            t = np.linspace(0, 1, 25, dtype=np.float32)
+            x = base_x * (1 - 0.72 * t * reach) + 0.06 * np.sin(t * 7 + vein * 2 + frame.tau)
+            y = 0.95 - t * reach * 1.45
+            self._line(surface, x, y, self.primary, 1.1)
+            # Streaming beads along the vein.
+            bead_t = (rng_pts[vein, 0] + frame.tau * 0.14) % 1
+            bx = base_x * (1 - 0.72 * bead_t * reach)
+            by = 0.95 - bead_t * reach * 1.45
+            surface.add(disc(surface, bx, by, 0.028, soft=0.01), self.highlight, 0.85)
+        for i in range(7):
+            cx = (rng_pts[i, 0] * 2 - 1) * half * 0.75
+            cy = -0.25 + rng_pts[i, 1] * 0.9
+            r = 0.075 * (1 - 0.7 * surge)
+            if r > 0.015:
+                self._cell(surface, cx, cy, r, self.accent, frame.tau * 3 + i, self.primary)
+        self._marks_qm(surface, frame)
+
+
+class _StentorBreath(_Microbe):
+    """A blue stentor trumpet breathes; its vortex draws a green ciliate in."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        name, p = self._sec(frame)
+        breath = 0.5 + 0.5 * math.sin(frame.tau * 1.15)
+        mouth_r = 0.3 + 0.13 * breath
+        # Holdfast stalk.
+        t = np.linspace(0, 1, 17, dtype=np.float32)
+        self._line(
+            surface,
+            0.05 * np.sin(t * 4 + frame.tau * 1.4),
+            0.25 + 0.75 * t,
+            self.secondary,
+            1.2,
+        )
+        # Trumpet body: concentric mouth rings over a filled cone.
+        surface.add(disc(surface, 0, -0.08, mouth_r, soft=0.04), self.primary, 0.22)
+        for k in range(4):
+            surface.add(
+                ring(surface, 0, -0.08, mouth_r * (1 - 0.2 * k), 0.013, soft=0.006),
+                self.cols[k % len(self.cols)],
+                0.8,
+            )
+        self._cilia(surface, 0, -0.08, mouth_r, frame.tau * 6.5, self.accent, 26, 0.07)
+        # Feeding vortex spiralling into the mouth; reverses in B.
+        direction = -1 if name == "B" else 1
+        for arm in range(3):
+            t = np.linspace(0, 1, 41, dtype=np.float32)
+            angle = arm * _TAU / 3 + direction * (t * 6 - frame.tau * 2.6)
+            radius = 0.12 + 0.62 * t
+            self._line(
+                surface,
+                radius * np.cos(angle),
+                -0.08 + radius * 0.85 * np.sin(angle),
+                self.secondary,
+                0.8,
+            )
+        if name in ("Solo", "A3", "Coda"):
+            swallow = p if name == "Solo" else 1.0
+            cx = 0.72 * (1 - swallow)
+            cy = -0.55 + 0.47 * swallow
+            r = 0.11 * (1 - 0.55 * swallow)
+            self._cell(surface, cx, cy, r, self.highlight, frame.tau * 3.2, self.accent)
+        self._marks_qm(surface, frame)
+
+
+class _SettlingBloom(_Microbe):
+    """A bloom of every earlier colour sinks to a counting-grid floor and settles."""
+
+    def _paint(self, surface, frame, arc):
+        self._field(surface, frame)
+        name, p = self._sec(frame)
+        half = surface.half_w
+        floor_y = 0.78
+        for i in range(-6, 7):
+            self._line(surface, [i * half / 6, i * half / 6], [floor_y, 1], self.secondary, 0.4)
+        self._line(surface, [-half, half], [floor_y, floor_y], self.accent, 0.9)
+        filled = int(12 * float(np.clip(arc, 0, 1)))
+        for i in range(filled):
+            cx = -half + (i + 0.5) * (2 * half / 12)
+            surface.add(
+                disc(surface, cx, 0.89, 0.045, soft=0.012),
+                self.cols[i % len(self.cols)],
+                0.7,
+            )
+        swarm = self._swarm
+        for i in range(26):
+            x = (swarm[i, 0] * 2 - 1) * half * 0.88 + 0.06 * math.sin(frame.tau * 1.6 + i * 2)
+            y = -1.05 + ((swarm[i, 1] * 1.7 + frame.tau * (0.05 + 0.04 * swarm[i, 2])) % 1.8)
+            color = self.cols[i % len(self.cols)]
+            if i % 3 == 0:
+                self._cell(surface, x, y, 0.07, color, frame.tau * 2.4 + i)
+            elif i % 3 == 1:
+                surface.add(ring(surface, x, y, 0.06, 0.012, soft=0.006), color, 0.85)
+            else:
+                self._blob(surface, x, y, 0.06, color, frame.tau * 3 + i, 1.0, squash=1.5)
+        # The meeting in A2: two cells engulf, then divide.
+        if name in ("A2", "Coda", "Tail"):
+            meet = p if name == "A2" else 1.0
+            gap = 0.34 * (1 - meet) + (0.2 * max(0.0, meet - 0.7) / 0.3 if meet > 0.7 else 0.0)
+            for side, color in ((-1, self.primary), (1, self.secondary)):
+                self._cell(surface, side * gap, -0.05, 0.16, color, frame.tau * 2.6 + side)
+        self._marks_qm(surface, frame)
+
+
 _SCENES = {
     "perihelion": _Perihelion,
     "haunt-free": _HauntFree,
@@ -2196,11 +2795,24 @@ _SCENES = {
     "one-open-sector": _OneOpenSector,
     "folded-return": _FoldedReturn,
     "unclosed-horizon": _UnclosedHorizon,
+    # Quiet Machinery A-04 "Soft Ground Overhead": B-04 paired with V-01 house visuals.
+    "amoeba-noon": _AmoebaNoon,
+    "rotifer-rope": _RotiferRope,
+    "volvox-bells": _VolvoxBells,
+    "paramecia-pocket": _ParameciaPocket,
+    "euglena-updraft": _EuglenaUpdraft,
+    "phage-engine": _PhageEngine,
+    "diatom-static": _DiatomStatic,
+    "tardigrade-seven": _TardigradeSeven,
+    "conjugation-light": _ConjugationLight,
+    "slime-mold-floor": _SlimeMoldFloor,
+    "stentor-breath": _StentorBreath,
+    "settling-bloom": _SettlingBloom,
 }
 
 
 def build_scene(movement: Movement) -> Scene:
-    """Construct the seeded painter for one of Coupon Seance's twelve haunt rooms.
+    """Construct the seeded painter for one of V-01's haunt-family scenes.
 
     Args:
         movement: Haunt metadata, including the scene key, palette, BPM, meter and seed.

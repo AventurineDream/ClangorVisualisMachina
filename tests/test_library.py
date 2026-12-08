@@ -134,6 +134,27 @@ _AUTHORIZED = (
         "nurse-log-low-water-ward.html.gz",
         (0, 469, 876),
     ),
+    (
+        "Coupon Seance",
+        "Antiphons for Heavy Shoes",
+        1320,
+        "coupon-seance-antiphons-for-heavy-shoes.html.gz",
+        (0, 328, 660, 993),
+    ),
+    (
+        "Drowning Collective",
+        "Lanterns Under Load",
+        2899,
+        "drowning-collective-lanterns-under-load.html.gz",
+        (0, 362, 734, 1084, 1450, 1808, 2185, 2539),
+    ),
+    (
+        "Quiet Machinery",
+        "Soft Ground Overhead",
+        2748,
+        "quiet-machinery-soft-ground-overhead.html.gz",
+        (0, 254, 502, 744, 982, 1173, 1362, 1545, 1738, 1980, 2220, 2473),
+    ),
 )
 
 
@@ -159,12 +180,27 @@ _WARD_GZ_BYTES = 29_806_821
 _WARD_GZ_SHA256 = "923e5c10faf46783c54bf66448944bfcb73254c2d2599c8b0abcae7e7df5fc97"
 _WARD_HTML_BYTES = 41_646_798
 _WARD_HTML_SHA256 = "8914cd91459ccaab787e31eb41e1071351a30d815d727e8b655d685adf1cca46"
+_ANTIPHONS_ASSET = "coupon-seance-antiphons-for-heavy-shoes.html.gz"
+_ANTIPHONS_GZ_BYTES = 30_331_962
+_ANTIPHONS_GZ_SHA256 = "913b6485fb3a1dcab98bed0505d1ee12f8013c80834275dc30859e3725a23a5f"
+_ANTIPHONS_HTML_BYTES = 43_724_840
+_ANTIPHONS_HTML_SHA256 = "a941d4283e29c507ca163f7e214df5293024bbfff9d5726a8d4c62bda3190a1e"
+_LANTERNS_ASSET = "drowning-collective-lanterns-under-load.html.gz"
+_LANTERNS_GZ_BYTES = 66_982_384
+_LANTERNS_GZ_SHA256 = "6b73f409bd703b0c9a18f17fa22b7e10a3348737899081e8ad148b16605d76b4"
+_LANTERNS_HTML_BYTES = 95_662_974
+_LANTERNS_HTML_SHA256 = "b934eed4a3800c949bd5856fd4559e323a3a99868172806f48f745e22724e746"
+_SOFT_ASSET = "quiet-machinery-soft-ground-overhead.html.gz"
+_SOFT_GZ_BYTES = 63_497_567
+_SOFT_GZ_SHA256 = "120916a3498a8695d68950dbbccad3cad2ba2e5b758fd9054e7bfc065e0d68fe"
+_SOFT_HTML_BYTES = 91_212_653
+_SOFT_HTML_SHA256 = "25d926713d16e98eeff6ff521e9482db13befe4856100a7b606b5874a7b95e25"
 
 
 def test_public_catalog_is_the_authorized_albums() -> None:
     """Band is the album artist; the four A-01 albums and approved A-02/A-03 albums are listed."""
     validate_catalog()
-    assert len(ALBUMS) == 13
+    assert len(ALBUMS) == 16
     assert all(album.artist == album.band for album in ALBUMS)
     found = {
         (album.artist, album.title, album.duration_s, album.asset): tuple(
@@ -266,6 +302,192 @@ def test_low_water_ward_catalog_metadata_and_archive_match_the_rendered_album() 
         "search-sweep",
         "recovery-beacon",
     ]
+    assert all(t["audio"].startswith("data:audio/mpeg;base64,") for t in payload["tracks"])
+
+
+def test_antiphons_catalog_metadata_and_archive_match_the_rendered_album() -> None:
+    """Coupon Seance A-04 resolves exact audio-page bytes, scenes and track durations."""
+    album = next(a for a in ALBUMS if a.asset == _ANTIPHONS_ASSET)
+    assert (album.artist, album.band, album.title) == (
+        "Coupon Seance",
+        "Coupon Seance",
+        "Antiphons for Heavy Shoes",
+    )
+    assert album.duration_s == 1320
+    assert [track.title for track in album.tracks] == [
+        "Vespers at the Pan Yard",
+        "Ison for Eleven Ankles",
+        "Twelve Strikes on the Subfloor",
+        "Five-Legged Gong Parade",
+    ]
+    starts = [track.start_s for track in album.tracks]
+    ends = [*starts[1:], album.duration_s]
+    assert [end - start for start, end in zip(starts, ends, strict=True)] == [328, 332, 333, 327]
+    data = _archive(_ANTIPHONS_ASSET)
+    assert len(data) == _ANTIPHONS_GZ_BYTES
+    assert hashlib.sha256(data).hexdigest() == _ANTIPHONS_GZ_SHA256
+    html = gzip.decompress(data)
+    assert len(html) == _ANTIPHONS_HTML_BYTES
+    assert hashlib.sha256(html).hexdigest() == _ANTIPHONS_HTML_SHA256
+    source = html.decode("utf-8")
+    marker = "window.CS4_ALBUM="
+    payload, _ = json.JSONDecoder().raw_decode(source.split(marker, 1)[1])
+    assert payload["album"] == "A-04"
+    assert payload["visual_group"] == "V-02"
+    assert payload["album_duration"] == 1320
+    assert payload["made_with"] == {"model": "antigravity/carbon-4", "harness": "Antigravity"}
+    assert [t["duration"] for t in payload["tracks"]] == [326, 330, 331, 327]
+    assert [t["scene"] for t in payload["tracks"]] == [
+        "vellum-pan-yard",
+        "kopanitsa-parchment-wheel",
+        "radial-subfloor-papyrus",
+        "manila-gong-corridor",
+    ]
+    assert [t["scene_axis"] for t in payload["tracks"]] == [
+        "diagonal",
+        "orbital",
+        "radial",
+        "depth",
+    ]
+    assert all(len(t["palette"]) == 6 for t in payload["tracks"])
+
+
+def test_lanterns_under_load_catalog_metadata_and_archive_match_the_rendered_album() -> None:
+    """Drowning Collective A-04 resolves exact audio-page bytes, scenes and durations."""
+    album = next(album for album in ALBUMS if album.asset == _LANTERNS_ASSET)
+    assert (album.artist, album.band, album.title) == (
+        "Drowning Collective",
+        "Drowning Collective",
+        "Lanterns Under Load",
+    )
+    assert album.duration_s == 2899
+    assert [track.title for track in album.tracks] == [
+        "Hold the Lantern Low",
+        "The Ramp Has a Backbeat",
+        "The Lift Misses a Step",
+        "The Canopy Lets Go",
+        "Soundcheck Below the Roots",
+        "The River Borrows a Bar",
+        "The Roof Holds",
+        "The Last Ferry Waits",
+    ]
+    starts = [track.start_s for track in album.tracks]
+    ends = [*starts[1:], album.duration_s]
+    assert [end - start for start, end in zip(starts, ends, strict=True)] == [
+        362,
+        372,
+        350,
+        366,
+        358,
+        377,
+        354,
+        360,
+    ]
+    data = _archive(_LANTERNS_ASSET)
+    assert len(data) == _LANTERNS_GZ_BYTES
+    assert hashlib.sha256(data).hexdigest() == _LANTERNS_GZ_SHA256
+    html = gzip.decompress(data)
+    assert len(html) == _LANTERNS_HTML_BYTES
+    assert hashlib.sha256(html).hexdigest() == _LANTERNS_HTML_SHA256
+    payload, _ = json.JSONDecoder().raw_decode(
+        html.decode("utf-8").split("window.DC4_ALBUM=", 1)[1]
+    )
+    assert payload["album"] == "A-04"
+    assert payload["album_duration"] == 2899
+    assert [t["duration"] for t in payload["tracks"]] == [360, 370, 348, 364, 356, 375, 352, 360]
+    assert [t["scene"] for t in payload["tracks"]] == [
+        "berth-of-low-lanterns",
+        "fifth-step-approach",
+        "step-lift-canopy",
+        "canopy-tether-drift",
+        "rootwell-soundcheck",
+        "seven-step-river",
+        "crown-garland",
+        "two-banks-one-ferry",
+    ]
+    assert all(len(t["color"]) == 6 for t in payload["tracks"])
+    assert all(t["audio"].startswith("data:audio/mpeg;base64,") for t in payload["tracks"])
+
+
+def test_soft_ground_catalog_metadata_and_archive_match_the_rendered_album() -> None:
+    """Quiet Machinery A-04 resolves exact audio-page bytes, scenes and track durations."""
+    soft = next(album for album in ALBUMS if album.asset == _SOFT_ASSET)
+    assert (soft.artist, soft.band, soft.title) == (
+        "Quiet Machinery",
+        "Quiet Machinery",
+        "Soft Ground Overhead",
+    )
+    assert soft.duration_s == 2748
+    assert [track.title for track in soft.tracks] == [
+        "Cumulus, Waist-Deep",
+        "Rope Thrown Upward",
+        "Every Step a Bell",
+        "Nimbus Pocket",
+        "Updraft, Downpull",
+        "Hailstone Engine",
+        "Static in the Overcast",
+        "Seven Ways to Stop Sinking",
+        "Lighter Than the Ground",
+        "Fog Has a Floor",
+        "Breathing Through Cloud",
+        "Where the Sky Settles",
+    ]
+    starts = [track.start_s for track in soft.tracks]
+    ends = [*starts[1:], soft.duration_s]
+    assert [end - start for start, end in zip(starts, ends, strict=True)] == [
+        254,
+        248,
+        242,
+        238,
+        191,
+        189,
+        183,
+        193,
+        242,
+        240,
+        253,
+        275,
+    ]
+    data = _archive(_SOFT_ASSET)
+    assert len(data) == _SOFT_GZ_BYTES
+    assert hashlib.sha256(data).hexdigest() == _SOFT_GZ_SHA256
+    html = gzip.decompress(data)
+    assert len(html) == _SOFT_HTML_BYTES
+    assert hashlib.sha256(html).hexdigest() == _SOFT_HTML_SHA256
+    source = html.decode("utf-8")
+    marker = "window.QM4_ALBUM="
+    payload, _ = json.JSONDecoder().raw_decode(source.split(marker, 1)[1])
+    assert payload["album"] == "A-04"
+    assert payload["album_duration"] == 2748
+    assert [t["duration"] for t in payload["tracks"]] == [
+        252,
+        246,
+        240,
+        236,
+        189,
+        187,
+        181,
+        191,
+        240,
+        238,
+        251,
+        275,
+    ]
+    assert [t["scene"] for t in payload["tracks"]] == [
+        "amoeba-noon",
+        "rotifer-rope",
+        "volvox-bells",
+        "paramecia-pocket",
+        "euglena-updraft",
+        "phage-engine",
+        "diatom-static",
+        "tardigrade-seven",
+        "conjugation-light",
+        "slime-mold-floor",
+        "stentor-breath",
+        "settling-bloom",
+    ]
+    assert all(len(t["color"]) == 6 for t in payload["tracks"])
     assert all(t["audio"].startswith("data:audio/mpeg;base64,") for t in payload["tracks"])
 
 
@@ -534,7 +756,7 @@ def test_sort_orders_artist_band_album_then_track_number_and_title() -> None:
         for entry in public
     ]
     assert keys == sorted(keys)
-    assert len(public) == 78
+    assert len(public) == 102
     titles = [entry.track.title for entry in public]
     assert titles.index("We Kept the Receipt") < titles.index("An Uneven Kindness")
     assert titles.index("The Water Learns Major") < titles.index("Under Six Feet of Moss")

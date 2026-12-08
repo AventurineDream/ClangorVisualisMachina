@@ -13,11 +13,14 @@ def main() -> None:
     fixed = {
         "nurse-log-the-forest-has-a-pocket.html.gz",
         "nurse-log-low-water-ward.html.gz",
+        "drowning-collective-lanterns-under-load.html.gz",
+        "quiet-machinery-soft-ground-overhead.html.gz",
         "drowning-collective-the-shape-that-stays.html.gz",
         "coupon-seance-buy-one-haunt-one-free.html.gz",
         "drowning-collective-buoyant.html.gz",
         "coupon-seance-more-room-to-move.html.gz",
         "quiet-machinery-instruments-for-measuring-dusk.html.gz",
+        "coupon-seance-antiphons-for-heavy-shoes.html.gz",
     }
     for asset in sorted(fixed):
         install(index[asset], root=output)
