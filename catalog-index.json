@@ -663,6 +663,45 @@
         "sha256": "b76a0d86d44a1fdf9d667efa35a42cdab8918c29e6da5813e86a86821cb870d7",
         "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-rooms-that-keep-time.jpg"
       }
+    },
+    {
+      "band_id": "B-03",
+      "visual_group_id": "V-04",
+      "album_id": "A-04",
+      "version": 1,
+      "band": "Nurse Log",
+      "title": "Low Water Ward",
+      "duration_s": 1276,
+      "blurb": "Swamp-hospital EP: a slow admission, an emergency that can't hurry, and a limping recovery: fractal search visuals, cymbals in front.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Intake at Low Water",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Code Blue at Half Speed",
+          "start_s": 469
+        },
+        {
+          "number": 3,
+          "title": "Beacon at First Light",
+          "start_s": 876
+        }
+      ],
+      "bundle": {
+        "filename": "nurse-log-low-water-ward.html.gz",
+        "size": 29806821,
+        "sha256": "923e5c10faf46783c54bf66448944bfcb73254c2d2599c8b0abcae7e7df5fc97",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/nurse-log-low-water-ward.html.gz"
+      },
+      "cover": {
+        "filename": "nurse-log-low-water-ward.jpg",
+        "size": 137119,
+        "sha256": "8ab1bd4e0222947d31a699453df7a08ab7e87f55e8e07ef1503baa102f2d19d4",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/nurse-log-low-water-ward.jpg"
+      }
     }
   ]
 }

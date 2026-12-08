@@ -12,6 +12,7 @@ def main() -> None:
     index = parse_index(Path("catalog-index.json").read_bytes())
     fixed = {
         "nurse-log-the-forest-has-a-pocket.html.gz",
+        "nurse-log-low-water-ward.html.gz",
         "drowning-collective-the-shape-that-stays.html.gz",
         "coupon-seance-buy-one-haunt-one-free.html.gz",
         "drowning-collective-buoyant.html.gz",

@@ -44,6 +44,7 @@ from clangor_visualis_machina.native import (
 from clangor_visualis_machina.nowplaying import Panel, layout, status_parts
 from clangor_visualis_machina.palette import builtin_palettes
 from clangor_visualis_machina.tty import _PlayerTerminatedError
+from clangor_visualis_machina.viz.albums.dusk import _SCENES as _DUSK_SCENES
 from clangor_visualis_machina.viz.albums.haunt import _SCENES
 from clangor_visualis_machina.viz.albums.pocket import _SCENES as _POCKET_SCENES
 from clangor_visualis_machina.viz.albums.undertow import _SCENES as _UNDERTOW_SCENES
@@ -62,6 +63,7 @@ DUSK = "quiet-machinery-instruments-for-measuring-dusk.html.gz"
 MORE_ROOM = "coupon-seance-more-room-to-move.html.gz"
 BUOYANT = "drowning-collective-buoyant.html.gz"
 SUNLIGHT = "nurse-log-sunlight-in-the-rot.html.gz"
+LOW_WATER = "nurse-log-low-water-ward.html.gz"
 
 # Distinct payloads prove each movement gets its own file.
 NAMES = (b"ONE", b"TWO", b"THREE")
@@ -556,6 +558,50 @@ def test_buoyant_and_sunlight_albums_extract_all_scenes(tmp_path: Path) -> None:
     assert nl3.family == "pocket"
     assert [t.scene for t in nl3.tracks] == list(nl3_scenes)
     assert all(t.scene in _POCKET_SCENES for t in nl3.tracks)
+
+
+def test_low_water_ward_extracts_all_scenes(tmp_path: Path) -> None:
+    """Nurse Log A-04 extracts into the dusk family with its three fractal scenes."""
+    scenes = ("fractal-ward", "search-sweep", "recovery-beacon")
+    tracks = [
+        {
+            "number": i + 1,
+            "scene": scene,
+            "bpm": (54, 72, 66)[i],
+            "meter": "5/4" if i == 2 else "4/4",
+            "color": ["#04140f", "#0d3327", "#c77dff"],
+            "duration": 60,
+            "events": [
+                {
+                    "part": "drums",
+                    "kind": "kick",
+                    "time": 1.0,
+                    "duration": 0.2,
+                    "midi": 36,
+                    "velocity": 0.8,
+                    "pan": 0,
+                    "voice": "kick",
+                },
+                {
+                    "part": "harp",
+                    "kind": "note",
+                    "time": 1.5,
+                    "duration": 0.3,
+                    "midi": 67,
+                    "velocity": 0.6,
+                    "pan": 0.1,
+                    "voice": "offbeat-route",
+                },
+            ],
+            "audio": f"data:audio/mpeg;base64,{_b64(f'NL4-{i + 1}'.encode())}",
+        }
+        for i, scene in enumerate(scenes)
+    ]
+    html = f"<script>window.NL4_ALBUM={json.dumps({'tracks': tracks})};</script>"
+    nl4 = extract_album(LOW_WATER, tmp_path, _gz(html))
+    assert nl4.family == "dusk"
+    assert [t.scene for t in nl4.tracks] == list(scenes)
+    assert all(t.scene in _DUSK_SCENES for t in nl4.tracks)
 
 
 def test_drowning_audio_resolves_through_asset_manifest(tmp_path: Path) -> None:

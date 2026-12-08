@@ -709,6 +709,305 @@ class _Mast(_Dusk):
         surface.add(_rings(metric, 0.02 + 0.45 * age, 0.012, gains, soft=0.008), self.warm, 1.0)
 
 
+# Nurse Log A-04, *Low Water Ward*, chapters. The kit grows fractal geometry one
+# ratchet step per kick or snare hit, cymbals light traces on that geometry, the
+# sub-bass raises a waterline, and the fuzz guitar flips gates. Growth is counted
+# from the score at the frame instant, so seeks land on the exact grown extent.
+_KICK_SNARE = (36, 38, 40)
+_CYMBALS = (42, 44, 46, 49, 51, 52)
+_CHINA = 52
+_TRACE_S = 2.5
+
+
+class _LowWater(_Dusk):
+    """Share the waterline, hit counting and cymbal traces across the A-04 chapters.
+
+    The album's palette arrives as background, midground and primary: the midground
+    green is too dark to carry neon traces at unit gain, so the warm role is lifted
+    once here and every chapter traces in that lifted green over violet structure.
+    """
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        self.warm = np.clip(self.warm * 5.0, 0.0, 1.0).astype(np.float32)
+
+    def _hits(self, frame: Frame) -> int:
+        """Return kick and snare onsets from the movement start through `frame.t`."""
+        notes = self._recent(frame, "drums", max(frame.t, 0.0))
+        if not len(notes):
+            return 0
+        return int(np.isin(notes["midi"].astype(int), _KICK_SNARE).sum())
+
+    def _cymbals(self, frame: Frame) -> np.ndarray:
+        """Return recent cymbal notes (hat, crash, ride and china) within the trace window."""
+        notes = self._recent(frame, "drums", _TRACE_S)
+        if not len(notes):
+            return notes
+        return notes[np.isin(notes["midi"].astype(int), _CYMBALS)]
+
+    def _waterline(self, surface: Surface) -> None:
+        """Add the sub-bass waterline: a still band whose surface rises with the bass."""
+        level = 0.80 - 0.12 * float(self._mod[_BASS])
+        band = smoothstep(level - 0.015, level + 0.015, surface.v)
+        surface.add(band * 0.35, self.cool, 0.5)
+        self._layer.fill(0)
+        x = np.array([-surface.half_w, surface.half_w], dtype=np.float32)
+        y = np.array([level, level], dtype=np.float32)
+        lines(surface, self._layer, x, y, 0.8)
+        surface.add(self._layer, self.warm, 0.35 + 0.45 * float(self._mod[_BASS]))
+
+    def _trace_points(self, surface: Surface, frame: Frame, notes, x, y, color) -> None:
+        """Add fading trace points for `notes` at scene positions `x`, `y`."""
+        if not len(notes):
+            return
+        age = ((frame.t - notes["onset"]) / _TRACE_S).astype(np.float32)
+        gain = _fade(age) * notes["vel"] * _rise(frame.t, notes["onset"])
+        self._detail.fill(0)
+        points(surface, self._detail, x, y, gain)
+        surface.add(self._detail, color, 1.0)
+
+
+class _FractalWard(_LowWater):
+    """A branching reed-ward above the waterline, grown one segment per kit hit.
+
+    The tree is generated once from the movement seed in breadth order, so the
+    visible prefix is always a connected ward. Cymbal hits light branch tips,
+    harp plucks run traces along grown branches, and guitar answers flip the
+    shutters at the first junctions. A lit aperture waits at the far end.
+    """
+
+    DEPTH = 8
+    TRUNK = 0.30
+    SHRINK = 0.74
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        rng = np.random.default_rng(movement.seed ^ 0xA04)
+        seg = []
+
+        def grow(x, y, angle, length, depth):
+            x1 = x + length * math.cos(angle)
+            y1 = y + length * math.sin(angle)
+            seg.append((x, y, x1, y1, depth))
+            if depth >= self.DEPTH:
+                return
+            spread = rng.uniform(0.30, 0.52)
+            grow(x1, y1, angle - spread, length * self.SHRINK, depth + 1)
+            grow(x1, y1, angle + spread * rng.uniform(0.7, 1.0), length * self.SHRINK, depth + 1)
+
+        grow(0.0, 0.82, -math.pi / 2, self.TRUNK, 0)
+        seg.sort(key=lambda s: s[4])
+        arr = np.array(seg, dtype=np.float32)
+        self._x0, self._y0, self._x1, self._y1 = arr[:, 0], arr[:, 1], arr[:, 2], arr[:, 3]
+        self._depth = arr[:, 4]
+        tips = self._depth >= self.DEPTH - 1
+        self._tip_x, self._tip_y = self._x1[tips], self._y1[tips]
+        gates = self._depth == 2
+        self._gate_x, self._gate_y = self._x1[gates], self._y1[gates]
+
+    def _paint(self, surface, frame, arc):
+        visible = min(len(self._x0), 6 + self._hits(frame))
+        weight = (1.1 - 0.09 * self._depth[:visible]).astype(np.float32)
+        self._layer.fill(0)
+        segments(
+            surface,
+            self._layer,
+            self._x0[:visible],
+            self._y0[:visible],
+            self._x1[:visible],
+            self._y1[:visible],
+            weight,
+        )
+        surface.add(self._layer, self.cool, 0.55)
+        # The far aperture brightens as the ward grows toward it.
+        surface.add(ring(surface, 0.0, -0.62, 0.09, 0.008, soft=0.006), self.cool, 0.3)
+        surface.add(disc(surface, 0.0, -0.62, 0.05, soft=0.02), self.warm, 0.10 + 0.35 * arc)
+        # Cymbal hits light grown tips; the tip choice is stable per onset.
+        cymbals = self._cymbals(frame)
+        if len(cymbals) and len(self._tip_x):
+            pick = (cymbals["onset"] * 997).astype(int) % len(self._tip_x)
+            self._trace_points(
+                surface, frame, cymbals, self._tip_x[pick], self._tip_y[pick], self.warm
+            )
+        # Harp plucks sweep traces along grown branches.
+        harp = self._recent(frame, "harp", _TRACE_S)
+        if len(harp) and visible:
+            age = ((frame.t - harp["onset"]) / _TRACE_S).astype(np.float32)
+            idx = (harp["midi"].astype(int) * 7) % visible
+            x = self._x0[idx] + (self._x1[idx] - self._x0[idx]) * age
+            y = self._y0[idx] + (self._y1[idx] - self._y0[idx]) * age
+            self._trace_points(surface, frame, harp, x, y, self.cool)
+        # Guitar answers flip the junction shutters between two angles.
+        guitar = self._recent(frame, "guitar", _TRACE_S)
+        flip = self._glide(_GLIDE_CLARINET, guitar, frame, 1.0 if len(guitar) % 2 else -1.0)
+        if len(self._gate_x):
+            ang = flip * 0.7
+            dx, dy = 0.05 * math.cos(ang), 0.05 * math.sin(ang)
+            self._layer.fill(0)
+            segments(
+                surface,
+                self._layer,
+                self._gate_x - dx,
+                self._gate_y - dy,
+                self._gate_x + dx,
+                self._gate_y + dy,
+                0.9,
+            )
+            surface.add(self._layer, self.warm, 0.5)
+        self._waterline(surface)
+
+
+class _SearchSweep(_LowWater):
+    """Search lanes swept by a bar that advances one cell per kit hit and lags.
+
+    The sweep chases the hit count with a slow ease, so in the surge sections it
+    visibly falls behind the lane grid; a hard china hit chokes it still. Harp
+    plucks drop droplets through the lanes and cymbals fire traces along them.
+    """
+
+    LANES = 6
+    CELLS = 24
+    LAG_S = 0.35
+
+    def __init__(self, movement: Movement):
+        super().__init__(movement)
+        self._sweep = 0.0
+
+    def seek(self) -> None:
+        """Reset the sweep chase after a discontinuous clock jump."""
+        super().seek()
+        self._sweep = 0.0
+
+    def _paint(self, surface, frame, arc):
+        half = surface.half_w
+        cell = 2 * half / self.CELLS
+        lane_y = np.linspace(-0.55, 0.55, self.LANES, dtype=np.float32)
+        # Lane grid.
+        self._layer.fill(0)
+        for y in lane_y:
+            lines(
+                surface,
+                self._layer,
+                np.array([-half, half], dtype=np.float32),
+                np.array([y, y], dtype=np.float32),
+                0.35,
+            )
+        surface.add(self._layer, self.cool, 0.30)
+        # The sweep chases the hit count; a china choke holds it in place.
+        cymbals = self._cymbals(frame)
+        choked = bool(
+            len(cymbals)
+            and np.any(
+                (cymbals["midi"].astype(int) == _CHINA)
+                & (cymbals["vel"] > 0.6)
+                & (frame.t - cymbals["onset"] < 0.4)
+            )
+        )
+        if frame.energy and not choked:
+            blend = -math.expm1(-max(frame.dt, 0) / self.LAG_S)
+            self._sweep += (self._hits(frame) - self._sweep) * blend
+        x = -half + (self._sweep % self.CELLS) * cell
+        for back, gain in ((0, 0.85), (1, 0.35), (2, 0.15)):
+            bx = x - back * cell
+            if bx < -half:
+                bx += 2 * half
+            self._layer.fill(0)
+            segments(
+                surface,
+                self._layer,
+                np.array([bx], dtype=np.float32),
+                np.array([-0.62], dtype=np.float32),
+                np.array([bx], dtype=np.float32),
+                np.array([0.62], dtype=np.float32),
+                1.0,
+            )
+            surface.add(self._layer, self.warm, gain)
+        # Cymbal traces fire along the lanes at the sweep.
+        if len(cymbals):
+            lane = lane_y[cymbals["midi"].astype(int) % self.LANES]
+            self._trace_points(surface, frame, cymbals, np.full(len(cymbals), x), lane, self.warm)
+        # Harp droplets fall through the lanes, placed by pitch.
+        harp = self._recent(frame, "harp", _TRACE_S)
+        if len(harp):
+            age = ((frame.t - harp["onset"]) / _TRACE_S).astype(np.float32)
+            hx = ((harp["midi"] - 48) / 36 - 0.5) * 2 * half * 0.8
+            hy = -0.7 + 1.3 * age
+            self._trace_points(surface, frame, harp, hx, hy, self.cool)
+        # Guitar answers flip the lane gates at the cell boundaries.
+        guitar = self._recent(frame, "guitar", _TRACE_S)
+        flip = self._glide(_GLIDE_CLARINET, guitar, frame, 1.0 if len(guitar) % 2 else -1.0)
+        gate_x = -half + np.arange(1, self.CELLS, dtype=np.float32) * cell
+        self._layer.fill(0)
+        segments(
+            surface,
+            self._layer,
+            gate_x,
+            np.full(len(gate_x), -0.62 + 0.05 * flip, dtype=np.float32),
+            gate_x,
+            np.full(len(gate_x), 0.62 + 0.05 * flip, dtype=np.float32),
+            0.25,
+        )
+        surface.add(self._layer, self.cool, 0.35)
+        self._waterline(surface)
+
+
+class _RecoveryBeacon(_LowWater):
+    """A beacon whose fractal rings ratchet outward one generation per kit run.
+
+    Ring radii shrink geometrically toward the beacon, so the grown extent reads
+    as one self-similar instrument. Harp plucks expand ring traces from the
+    beacon, cymbals light the spokes, and guitar answers flip the spoke gates.
+    """
+
+    SPOKES = 12
+    RATIO = 0.66
+    FULL_HITS = 240
+
+    def _paint(self, surface, frame, arc):
+        extent = 0.12 + 0.38 * min(1.0, self._hits(frame) / self.FULL_HITS)
+        metric = np.hypot(surface.u, surface.v)
+        radii = extent * self.RATIO ** np.arange(6, dtype=np.float32)
+        widths = 0.010 * self.RATIO ** np.arange(6, dtype=np.float32)
+        gains = np.full(6, 0.5, dtype=np.float32) * (0.4 + 0.6 * self.RATIO ** np.arange(6))
+        surface.add(_rings(metric, radii, widths, gains, soft=0.006), self.cool, 0.8)
+        # Spokes reach the grown extent; guitar answers flip alternate gates.
+        guitar = self._recent(frame, "guitar", _TRACE_S)
+        flip = self._glide(_GLIDE_CLARINET, guitar, frame, 1.0 if len(guitar) % 2 else -1.0)
+        theta = np.arange(self.SPOKES, dtype=np.float32) / self.SPOKES * 2 * np.pi
+        reach = extent * np.where(np.arange(self.SPOKES) % 2 == 0, 1.0, 0.82 + 0.10 * flip)
+        self._layer.fill(0)
+        segments(
+            surface,
+            self._layer,
+            0.04 * np.cos(theta),
+            0.04 * np.sin(theta),
+            reach * np.cos(theta),
+            reach * np.sin(theta),
+            0.7,
+        )
+        surface.add(self._layer, self.cool, 0.5)
+        # The beacon core breathes with the sub-bass.
+        core_r = 0.045 + 0.02 * float(self._mod[_BASS])
+        surface.add(disc(surface, 0.0, 0.0, core_r, soft=0.015), self.warm, 0.7)
+        surface.add(ring(surface, 0.0, 0.0, core_r + 0.02, 0.006, soft=0.005), self.warm, 0.5)
+        # Harp plucks expand ring traces from the beacon.
+        harp = self._recent(frame, "harp", _TRACE_S)
+        if len(harp):
+            age = ((frame.t - harp["onset"]) / _TRACE_S).astype(np.float32)
+            gains = 0.7 * _fade(age) * harp["vel"] * _rise(frame.t, harp["onset"])
+            surface.add(_rings(metric, 0.05 + 0.45 * age, 0.008, gains, soft=0.006), self.warm, 1.0)
+        # Cymbal hits light the spokes at a radius set by their age.
+        cymbals = self._cymbals(frame)
+        if len(cymbals):
+            age = ((frame.t - cymbals["onset"]) / _TRACE_S).astype(np.float32)
+            spoke = theta[cymbals["midi"].astype(int) % self.SPOKES]
+            r = 0.06 + extent * age
+            self._trace_points(
+                surface, frame, cymbals, r * np.cos(spoke), r * np.sin(spoke), self.warm
+            )
+        self._waterline(surface)
+
+
 _SCENES = {
     "survey": _Survey,
     "sheets": _Sheets,
@@ -723,6 +1022,10 @@ _SCENES = {
     "bell-room": _Bell,
     "salt-fault": _Faults,
     "antenna": _Mast,
+    # Nurse Log A-04 "Low Water Ward" pairs B-03 with V-04 house visuals.
+    "fractal-ward": _FractalWard,
+    "search-sweep": _SearchSweep,
+    "recovery-beacon": _RecoveryBeacon,
 }
 
 

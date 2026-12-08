@@ -127,6 +127,13 @@ _AUTHORIZED = (
         "quiet-machinery-rooms-that-keep-time.html.gz",
         (0, 286, 569, 851, 1130, 1410),
     ),
+    (
+        "Nurse Log",
+        "Low Water Ward",
+        1276,
+        "nurse-log-low-water-ward.html.gz",
+        (0, 469, 876),
+    ),
 )
 
 
@@ -147,12 +154,17 @@ _BUOYANT_GZ_BYTES = 49_514_643
 _BUOYANT_GZ_SHA256 = "7c73997bc1a80f1eb2ebbca541f5bb7598cf8b424d35b076fb5d4eaba849557d"
 _BUOYANT_HTML_BYTES = 68_466_801
 _BUOYANT_HTML_SHA256 = "70057da286f9e6cec1a4377013a0c8c1ed7d5eb073e4cda7bd52d2898fbc106b"
+_WARD_ASSET = "nurse-log-low-water-ward.html.gz"
+_WARD_GZ_BYTES = 29_806_821
+_WARD_GZ_SHA256 = "923e5c10faf46783c54bf66448944bfcb73254c2d2599c8b0abcae7e7df5fc97"
+_WARD_HTML_BYTES = 41_646_798
+_WARD_HTML_SHA256 = "8914cd91459ccaab787e31eb41e1071351a30d815d727e8b655d685adf1cca46"
 
 
 def test_public_catalog_is_the_authorized_albums() -> None:
     """Band is the album artist; the four A-01 albums and approved A-02/A-03 albums are listed."""
     validate_catalog()
-    assert len(ALBUMS) == 12
+    assert len(ALBUMS) == 13
     assert all(album.artist == album.band for album in ALBUMS)
     found = {
         (album.artist, album.title, album.duration_s, album.asset): tuple(
@@ -218,6 +230,43 @@ def test_pocket_catalog_metadata_and_archive_match_the_approved_source() -> None
     html = gzip.decompress(data)
     assert len(html) == 72_058_058
     assert hashlib.sha256(html).hexdigest() == _POCKET_HTML_SHA256
+
+
+def test_low_water_ward_catalog_metadata_and_archive_match_the_rendered_album() -> None:
+    """Nurse Log A-04 resolves exact audio-page bytes, scenes and track durations."""
+    ward = next(album for album in ALBUMS if album.asset == _WARD_ASSET)
+    assert (ward.artist, ward.band, ward.title) == (
+        "Nurse Log",
+        "Nurse Log",
+        "Low Water Ward",
+    )
+    assert ward.duration_s == 1276
+    assert [track.title for track in ward.tracks] == [
+        "Intake at Low Water",
+        "Code Blue at Half Speed",
+        "Beacon at First Light",
+    ]
+    starts = [track.start_s for track in ward.tracks]
+    ends = [*starts[1:], ward.duration_s]
+    assert [end - start for start, end in zip(starts, ends, strict=True)] == [469, 407, 400]
+    data = _archive(_WARD_ASSET)
+    assert len(data) == _WARD_GZ_BYTES
+    assert hashlib.sha256(data).hexdigest() == _WARD_GZ_SHA256
+    html = gzip.decompress(data)
+    assert len(html) == _WARD_HTML_BYTES
+    assert hashlib.sha256(html).hexdigest() == _WARD_HTML_SHA256
+    source = html.decode("utf-8")
+    marker = "window.NL4_ALBUM="
+    payload, _ = json.JSONDecoder().raw_decode(source.split(marker, 1)[1])
+    assert payload["album"] == "A-04"
+    assert payload["album_duration"] == 1276
+    assert [t["duration"] for t in payload["tracks"]] == [467, 405, 400]
+    assert [t["scene"] for t in payload["tracks"]] == [
+        "fractal-ward",
+        "search-sweep",
+        "recovery-beacon",
+    ]
+    assert all(t["audio"].startswith("data:audio/mpeg;base64,") for t in payload["tracks"])
 
 
 def test_drowning_a02_metadata_and_archive_match_the_finished_album() -> None:
@@ -485,7 +534,7 @@ def test_sort_orders_artist_band_album_then_track_number_and_title() -> None:
         for entry in public
     ]
     assert keys == sorted(keys)
-    assert len(public) == 75
+    assert len(public) == 78
     titles = [entry.track.title for entry in public]
     assert titles.index("We Kept the Receipt") < titles.index("An Uneven Kindness")
     assert titles.index("The Water Learns Major") < titles.index("Under Six Feet of Moss")

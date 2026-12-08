@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add Nurse Log A-04 *Low Water Ward* to the bundled library: a three-track swamp-hospital EP with fractal dusk visuals, rendered procedurally from its score docs.
+
 ### Changed
 
 - Edit Commission answers from the summary and see how to paste the completed prompt into your agent.
