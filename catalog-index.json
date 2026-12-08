@@ -702,6 +702,50 @@
         "sha256": "8ab1bd4e0222947d31a699453df7a08ab7e87f55e8e07ef1503baa102f2d19d4",
         "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/nurse-log-low-water-ward.jpg"
       }
+    },
+    {
+      "band_id": "B-01",
+      "visual_group_id": "V-02",
+      "album_id": "A-04",
+      "version": 1,
+      "band": "Coupon Seance",
+      "title": "Antiphons for Heavy Shoes",
+      "duration_s": 1320,
+      "blurb": "Plainchant into calypso, Hijaz drones in 7/8 and 11/8, iron-bell dub bembe and a 5/4 gong batucada: Coupon Seance at full bass weight and sprint speed.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Vespers at the Pan Yard",
+          "start_s": 0
+        },
+        {
+          "number": 2,
+          "title": "Ison for Eleven Ankles",
+          "start_s": 328
+        },
+        {
+          "number": 3,
+          "title": "Twelve Strikes on the Subfloor",
+          "start_s": 660
+        },
+        {
+          "number": 4,
+          "title": "Five-Legged Gong Parade",
+          "start_s": 993
+        }
+      ],
+      "bundle": {
+        "filename": "coupon-seance-antiphons-for-heavy-shoes.html.gz",
+        "size": 30331962,
+        "sha256": "913b6485fb3a1dcab98bed0505d1ee12f8013c80834275dc30859e3725a23a5f",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-antiphons-for-heavy-shoes.html.gz"
+      },
+      "cover": {
+        "filename": "coupon-seance-antiphons-for-heavy-shoes.jpg",
+        "size": 113183,
+        "sha256": "a13662a79d3724c9644e00a43021af49c717bbd16c1ea7716b687cf693e62b9b",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/coupon-seance-antiphons-for-heavy-shoes.jpg"
+      }
     }
   ]
 }

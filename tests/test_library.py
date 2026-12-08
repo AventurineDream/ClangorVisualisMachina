@@ -134,6 +134,13 @@ _AUTHORIZED = (
         "nurse-log-low-water-ward.html.gz",
         (0, 469, 876),
     ),
+    (
+        "Coupon Seance",
+        "Antiphons for Heavy Shoes",
+        1320,
+        "coupon-seance-antiphons-for-heavy-shoes.html.gz",
+        (0, 328, 660, 993),
+    ),
 )
 
 
@@ -159,12 +166,17 @@ _WARD_GZ_BYTES = 29_806_821
 _WARD_GZ_SHA256 = "923e5c10faf46783c54bf66448944bfcb73254c2d2599c8b0abcae7e7df5fc97"
 _WARD_HTML_BYTES = 41_646_798
 _WARD_HTML_SHA256 = "8914cd91459ccaab787e31eb41e1071351a30d815d727e8b655d685adf1cca46"
+_ANTIPHONS_ASSET = "coupon-seance-antiphons-for-heavy-shoes.html.gz"
+_ANTIPHONS_GZ_BYTES = 30_331_962
+_ANTIPHONS_GZ_SHA256 = "913b6485fb3a1dcab98bed0505d1ee12f8013c80834275dc30859e3725a23a5f"
+_ANTIPHONS_HTML_BYTES = 43_724_840
+_ANTIPHONS_HTML_SHA256 = "a941d4283e29c507ca163f7e214df5293024bbfff9d5726a8d4c62bda3190a1e"
 
 
 def test_public_catalog_is_the_authorized_albums() -> None:
     """Band is the album artist; the four A-01 albums and approved A-02/A-03 albums are listed."""
     validate_catalog()
-    assert len(ALBUMS) == 13
+    assert len(ALBUMS) == 14
     assert all(album.artist == album.band for album in ALBUMS)
     found = {
         (album.artist, album.title, album.duration_s, album.asset): tuple(
@@ -266,6 +278,54 @@ def test_low_water_ward_catalog_metadata_and_archive_match_the_rendered_album() 
         "search-sweep",
         "recovery-beacon",
     ]
+    assert all(t["audio"].startswith("data:audio/mpeg;base64,") for t in payload["tracks"])
+
+
+def test_antiphons_catalog_metadata_and_archive_match_the_rendered_album() -> None:
+    """Coupon Seance A-04 resolves exact audio-page bytes, scenes and track durations."""
+    album = next(a for a in ALBUMS if a.asset == _ANTIPHONS_ASSET)
+    assert (album.artist, album.band, album.title) == (
+        "Coupon Seance",
+        "Coupon Seance",
+        "Antiphons for Heavy Shoes",
+    )
+    assert album.duration_s == 1320
+    assert [track.title for track in album.tracks] == [
+        "Vespers at the Pan Yard",
+        "Ison for Eleven Ankles",
+        "Twelve Strikes on the Subfloor",
+        "Five-Legged Gong Parade",
+    ]
+    starts = [track.start_s for track in album.tracks]
+    ends = [*starts[1:], album.duration_s]
+    assert [end - start for start, end in zip(starts, ends, strict=True)] == [328, 332, 333, 327]
+    data = _archive(_ANTIPHONS_ASSET)
+    assert len(data) == _ANTIPHONS_GZ_BYTES
+    assert hashlib.sha256(data).hexdigest() == _ANTIPHONS_GZ_SHA256
+    html = gzip.decompress(data)
+    assert len(html) == _ANTIPHONS_HTML_BYTES
+    assert hashlib.sha256(html).hexdigest() == _ANTIPHONS_HTML_SHA256
+    source = html.decode("utf-8")
+    marker = "window.CS4_ALBUM="
+    payload, _ = json.JSONDecoder().raw_decode(source.split(marker, 1)[1])
+    assert payload["album"] == "A-04"
+    assert payload["visual_group"] == "V-02"
+    assert payload["album_duration"] == 1320
+    assert payload["made_with"] == {"model": "antigravity/carbon-4", "harness": "Antigravity"}
+    assert [t["duration"] for t in payload["tracks"]] == [326, 330, 331, 327]
+    assert [t["scene"] for t in payload["tracks"]] == [
+        "vellum-pan-yard",
+        "kopanitsa-parchment-wheel",
+        "radial-subfloor-papyrus",
+        "manila-gong-corridor",
+    ]
+    assert [t["scene_axis"] for t in payload["tracks"]] == [
+        "diagonal",
+        "orbital",
+        "radial",
+        "depth",
+    ]
+    assert all(len(t["palette"]) == 6 for t in payload["tracks"])
     assert all(t["audio"].startswith("data:audio/mpeg;base64,") for t in payload["tracks"])
 
 
@@ -534,7 +594,7 @@ def test_sort_orders_artist_band_album_then_track_number_and_title() -> None:
         for entry in public
     ]
     assert keys == sorted(keys)
-    assert len(public) == 78
+    assert len(public) == 82
     titles = [entry.track.title for entry in public]
     assert titles.index("We Kept the Receipt") < titles.index("An Uneven Kindness")
     assert titles.index("The Water Learns Major") < titles.index("Under Six Feet of Moss")

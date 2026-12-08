@@ -51,6 +51,10 @@ _QM3_SHA256 = "b76a0d86d44a1fdf9d667efa35a42cdab8918c29e6da5813e86a86821cb870d7"
 _NL4_ALBUM = "nurse-log-low-water-ward.html.gz"
 _NL4_ASSET = "nurse-log-low-water-ward.jpg"
 _NL4_SHA256 = "8ab1bd4e0222947d31a699453df7a08ab7e87f55e8e07ef1503baa102f2d19d4"
+# Coupon Seance A-04's agent-proposed cover (chosen Direction A); Aven's merge approves it.
+_CS4_ALBUM = "coupon-seance-antiphons-for-heavy-shoes.html.gz"
+_CS4_ASSET = "coupon-seance-antiphons-for-heavy-shoes.jpg"
+_CS4_SHA256 = "a13662a79d3724c9644e00a43021af49c717bbd16c1ea7716b687cf693e62b9b"
 # The four A-01 covers Aven selected on 2026-11-18 (ADR 0002 amendment):
 # album asset -> (cover asset, receipt SHA-256, receipt bytes).
 _A01_RECEIPTS = {
@@ -127,6 +131,7 @@ def test_catalog_cover_records_match_bundled_artwork() -> None:
         _NL3_ALBUM: (_NL3_ASSET, _NL3_SHA256),
         _QM3_ALBUM: (_QM3_ASSET, _QM3_SHA256),
         _NL4_ALBUM: (_NL4_ASSET, _NL4_SHA256),
+        _CS4_ALBUM: (_CS4_ASSET, _CS4_SHA256),
         **{album: (asset, sha256) for album, (asset, sha256, _) in _A01_RECEIPTS.items()},
     }
     names = sorted(
@@ -145,6 +150,7 @@ def test_catalog_cover_records_match_bundled_artwork() -> None:
             _NL3_ASSET,
             _QM3_ASSET,
             _NL4_ASSET,
+            _CS4_ASSET,
         ]
         + [asset for asset, _, _ in _A01_RECEIPTS.values()]
     )
@@ -172,6 +178,10 @@ def test_catalog_cover_records_match_bundled_artwork() -> None:
     assert len(nl4) == 137_119
     assert hashlib.sha256(nl4).hexdigest() == _NL4_SHA256
     assert load_cover(_NL4_ASSET, _NL4_SHA256).shape == (1024, 1024, 3)
+    cs4 = files("clangor_visualis_machina").joinpath("artwork", _CS4_ASSET).read_bytes()
+    assert len(cs4) == 113_183
+    assert hashlib.sha256(cs4).hexdigest() == _CS4_SHA256
+    assert load_cover(_CS4_ASSET, _CS4_SHA256).shape == (1024, 1024, 3)
 
 
 @pytest.mark.parametrize(("asset", "sha256", "size"), list(_A01_RECEIPTS.values()))

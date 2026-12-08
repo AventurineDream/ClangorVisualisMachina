@@ -104,6 +104,7 @@ _ALBUM_DATA: dict[str, tuple[str, str]] = {
     "quiet-machinery-instruments-for-measuring-dusk.html.gz": ("dusk", "QM2_ALBUM"),
     "quiet-machinery-rooms-that-keep-time.html.gz": ("dusk", "QM3_ALBUM"),
     "nurse-log-low-water-ward.html.gz": ("dusk", "NL4_ALBUM"),
+    "coupon-seance-antiphons-for-heavy-shoes.html.gz": ("vellum", "CS4_ALBUM"),
 }
 
 

@@ -18,6 +18,7 @@ def main() -> None:
         "drowning-collective-buoyant.html.gz",
         "coupon-seance-more-room-to-move.html.gz",
         "quiet-machinery-instruments-for-measuring-dusk.html.gz",
+        "coupon-seance-antiphons-for-heavy-shoes.html.gz",
     }
     for asset in sorted(fixed):
         install(index[asset], root=output)

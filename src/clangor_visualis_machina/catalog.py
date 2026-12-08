@@ -404,6 +404,26 @@ ALBUMS: tuple[Album, ...] = (
             "8ab1bd4e0222947d31a699453df7a08ab7e87f55e8e07ef1503baa102f2d19d4",
         ),
     ),
+    _album(
+        "Coupon Seance",
+        "Antiphons for Heavy Shoes",
+        1320,
+        "coupon-seance-antiphons-for-heavy-shoes.html.gz",
+        (
+            (0, "Vespers at the Pan Yard"),
+            (328, "Ison for Eleven Ankles"),
+            (660, "Twelve Strikes on the Subfloor"),
+            (993, "Five-Legged Gong Parade"),
+        ),
+        description=(
+            "Plainchant into calypso, Hijaz drones in 7/8 and 11/8, iron-bell dub bembe "
+            "and a 5/4 gong batucada: Coupon Seance at full bass weight and sprint speed."
+        ),
+        cover=CoverArt(
+            "coupon-seance-antiphons-for-heavy-shoes.jpg",
+            "a13662a79d3724c9644e00a43021af49c717bbd16c1ea7716b687cf693e62b9b",
+        ),
+    ),
 )
 
 
