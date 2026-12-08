@@ -69,6 +69,7 @@ silence on screen, and when a phrase changes speaker, what moves changes too.
 |---|---|---|---|---|
 | B-02 | A-02 | The Shape That Stays | 2026 | 6 |
 | B-02 | A-03 | Buoyant | 2026 | 8 |
+| B-01 | A-04 | Antiphons for Heavy Shoes | 2026 | 4 |
 
 ## Provenance
 
@@ -82,3 +83,4 @@ silence on screen, and when a phrase changes speaker, what moves changes too.
   media and influences.
 - Discography row for A-03, Buoyant, added 2026-11-28 by the Drowning Collective swarm in Claude Code
   with anthropic/claude-opus-5-5; nothing else changed.
+- Discography row for B-01 A-04, Antiphons for Heavy Shoes, added 2026-12-05 by the ClangorVisualisMachina swarm in Antigravity with antigravity/carbon-4; nothing else changed.

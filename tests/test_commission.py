@@ -1,3 +1,5 @@
+"""Commission wizard checks: release formats, model search, and next-ID reservation."""
+
 from pathlib import Path
 
 import pytest
@@ -43,7 +45,7 @@ def test_wizard_fills_spec_v2_prompt_and_saves(
     prompt = path.read_text()
     assert "BAND: B-01" in prompt
     assert "VISUAL GROUP: V-01" in prompt
-    assert "ALBUM: A-04" in prompt
+    assert "ALBUM: A-05" in prompt
     assert f"SCOPE: {scope}\n" in prompt
     output = capsys.readouterr().out
     assert "Review previous work (optional)" in output

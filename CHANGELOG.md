@@ -34,6 +34,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Add the album docs for *Antiphons for Heavy Shoes* (Coupon Seance A-04, with Drowning Collective House Visuals V-02): a spec v2 EP of four instrumentals, 21:54, side A 10:56 and side B 10:58, made with the swarm prompt in Antigravity (`antigravity/carbon-4`) for the commission's musical and visual directions and A-03 reviews. The band and visual group discographies list it.
+
 - Add the spec-v2 album docs for Drowning Collective A-04, *Lanterns Under Load*, an eight-track instrumental 2LP (48:05) with eight Nurse Log House Visuals scene specifications. Update both discographies.
 
 - Generate an agent-ready band, visual group, and album brief with the interactive Commission wizard.
