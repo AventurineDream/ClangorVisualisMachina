@@ -16,6 +16,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Rewrite the README for first-time users: screenshots of real playback and every theme, step-by-step setup for people new to the terminal, a guided first five minutes, key tables, an introduction to the four bands, and a troubleshooting list.
+
 - `j` and `l` during album playback now change speed instead of seeking: `l` cycles 1×, 2×, 4× forward and `j` cycles a silent 1×, 2×, 4× rewind. The picture keeps its normal pace at every speed. Ten-second skips move to `,` and `.`; the ffplay fallback can now seek and change speed.
 
 - Edit Commission answers from the summary and see how to paste the completed prompt into your agent.
