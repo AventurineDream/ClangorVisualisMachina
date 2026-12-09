@@ -64,3 +64,47 @@ ID, roster, expression bounds, and production layers. The room seed fixes
 the impulse response independently of the track seed. Change a band's room
 or a member's instrument and core settings in the rig alongside the band
 doc.
+
+## Sung parts
+
+A band that sings (spec §1.10) gives its singer `instrument = "vocals"`. Each sung note carries one
+syllable as `lyric`, written in the voicebank's phonemes: onset consonants, one vowel, coda consonants,
+space-separated. English voicebanks use lowercase ARPAbet (`docs/voice/recording-checklist.md` has the
+key), so "street" is `s t r iy t`.
+
+```toml
+[[notes]]
+member = "Wren"
+instrument = "vocals"
+voicebank = "VB-01"
+formant = 2
+lyric = "l aa"
+time = 1.0
+duration = 0.55
+midi = 64
+vibrato_depth = 0.3
+```
+
+Notes less than 0.08 seconds apart are sung joined: the vowel flows into the next consonant. A longer
+gap ends the note with a release into silence. Pitch, glide, vibrato, velocity, pan and room send behave
+as they do for other sustained instruments. `formant` (−6 to 6 semitones) changes the apparent size of
+the voice without changing its pitch. In a rig, `voicebank` and `formant` belong to the singer's preset
+and are locked:
+
+```toml
+[[members]]
+name = "Wren"
+instrument = "vocals"
+voicebank = "VB-01"
+formant = 2
+controls = ["vibrato_depth", "vibrato_rate", "glide_from", "glide_seconds"]
+velocity = [0.45, 0.9]
+```
+
+`cvm render` finds voicebanks under `$CVM_VOICEBANKS`, or
+`~/.local/share/clangor-visualis-machina/voicebanks`, or the folder given with `--voicebanks`. A render
+with sung parts prints and records each voicebank's SHA-256 in `audio-qa.json`. A missing voicebank,
+or a lyric whose sample has no label, stops the render with the voicebank and alias named.
+
+`cvm voice ds performance/01.toml --member Wren -o wren.ds` exports a singer's part in DiffSinger's
+`.ds` format, for a neural voice trained later (decision 0007).

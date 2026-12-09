@@ -20,7 +20,8 @@ composers = ["Member One"]
 side = "A"  # EP, LP and 2LP only: the record side, A to D; delete it otherwise
 
 # One credit per member per part, each with the model that did the work. Every instrument part is
-# a recording slot; composition, mastering and visuals are reserved part names.
+# a recording slot; composition, mastering and visuals are reserved part names. A sung part is
+# `part = "vocals"` with `voicebank = "VB-NN"`, on a singing band's album only (spec §1.10).
 [[credits]]
 member = "Member One"
 part = "composition"
@@ -108,6 +109,9 @@ c2 A2 F2 A2 | B2 d2 c4 | G2 B2 A2 G2 | F8 |]
 ```
 
 ### Lyrics
+
+<!-- The sung words, original to the composers, one line per sung line. A track with no vocals
+credit keeps the line below unchanged. -->
 
 None — instrumental.
 
@@ -236,4 +240,4 @@ Why the group chose this combination.
 - [ ] The visual group ran both rounds; the scene moves geometry and reads reduced, still and
   without color.
 - [ ] Every member who worked on the track is credited with a model.
-- [ ] Instrumental and original: no lyrics, quoted melodies or samples.
+- [ ] Original: no quoted melodies, lyrics or samples; any sung words are the composers' own.

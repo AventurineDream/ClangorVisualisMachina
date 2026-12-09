@@ -173,6 +173,8 @@ Every band, visual group, album and track is a Markdown doc with a TOML card, wr
 
 To make an album, fill in the Commission block at the top of [prompts/swarm.md](prompts/swarm.md), paste the band and visual group docs into it, and paste the whole file into any AI chat or agent. The reply holds every track doc and the album doc; save each at its `File:` path and run the validator. The [worked test](docs/spec/worked-test/README.md) shows one track per band made this way.
 
+Bands may sing (spec §1.10) through a voicebank Aven has recorded and carded in `voicebanks/`. `cvm voice` makes the recording list and guide tracks, checks the takes, drafts their labels and auditions the result; the [recording checklist](docs/voice/recording-checklist.md) walks through a session.
+
 ## Layout
 
 - `src/clangor_visualis_machina/` — CLI, album catalog, palettes, abstract field programs, renderer, and TTY loop.

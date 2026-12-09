@@ -1,0 +1,70 @@
+001	sustain	aa | ae | ah
+002	sustain	ao | aw | ay
+003	sustain	eh | er | ey
+004	sustain	ih | iy | ow
+005	sustain	oy | uh | uw
+006	legato	b aa | b ae | b ah | b ao | b aw | b ay | b eh b
+007	legato	b er | b ey | b ih | b iy | b ow | b oy | b uh b
+008	legato	b uw | ch uw | d aa | ch aa | d ae | ch ae | d ah ch
+009	legato	ch ao | ch aw | ch ay | ch eh | ch er | ch ey | ch ih ch
+010	legato	ch iy | ch ow | ch oy | ch uh | d uh | ch ah | d ao d
+011	legato	d aw | d ay | d eh | d er | d ey | d ih | d iy d
+012	legato	d ow | d oy | d uw | dh uw | f aa | dh aa | f ae dh
+013	legato	dh ah | dh ao | dh aw | dh ay | dh eh | dh er | dh ey dh
+014	legato	dh ih | dh iy | dh ow | dh oy | dh uh | f uh | dh ae f
+015	legato	f ah | f ao | f aw | f ay | f eh | f er | f ey f
+016	legato	f ih | f iy | f ow | f oy | f uw | g uw | hh aa g
+017	legato	g ae | g ah | g ao | g aw | g ay | g eh | g er g
+018	legato	g ey | g ih | g iy | g ow | g oy | g uh | hh uh g
+019	legato	g aa | hh ae | hh ah | hh ao | hh aw | hh ay | hh eh jh
+020	legato	hh er | hh ey | hh ih | hh iy | hh ow | hh oy | hh uw b
+021	legato	jh aa | jh ae | jh ah | jh ao | jh aw | jh ay | jh eh k
+022	legato	jh er | jh ey | jh ih | jh iy | jh ow | jh oy | jh uh jh
+023	legato	jh uw | k uw | l aa | k aa | l ae | k ae | l ah k
+024	legato	k ao | k aw | k ay | k eh | l eh | m er | k er l
+025	legato	k ey | k ih | k iy | k ow | k oy | k uh | l uh k
+026	legato	k ah | l ao | l aw | l ay | l ey | l ih | l iy l
+027	legato	l ow | l oy | l uw | m uw | n aa | m aa | n ae m
+028	legato	l er | m ah | m ao | m aw | m ay | m eh | n eh ng
+029	legato	m ey | m ih | m iy | m ow | m oy | m uh | n uh m
+030	legato	m ae | n ah | n ao | n aw | n ay | n er | n ey n
+031	legato	n ih | n iy | n ow | n oy | n uw | p uw | r aa ng
+032	legato	p ae | p ah | p ao | p aw | p ay | p eh | p er ng
+033	legato	p ey | p ih | p iy | p ow | p oy | p uh | r uh ng
+034	legato	p aa | r ae | r ah | r ao | r aw | r ay | r eh r
+035	legato	r er | r ey | r ih | r iy | r ow | r oy | r uw jh
+036	legato	s aa | s ae | s ah | s ao | s aw | s ay | s eh s
+037	legato	s er | s ey | s ih | s iy | s ow | s oy | s uh p
+038	legato	s uw | sh uw | t aa | sh aa | t ae | sh ae | t ah ng
+039	legato	sh ao | sh aw | sh ay | sh eh | sh er | sh ey | sh ih ng
+040	legato	sh iy | sh ow | sh oy | sh uh | t uh | sh ah | t ao ng
+041	legato	t aw | t ay | t eh | t er | t ey | t ih | t iy ng
+042	legato	t ow | t oy | t uw | th uw | v aa | th aa | v ae ng
+043	legato	th ah | th ao | th aw | th ay | th eh | th er | th ey ng
+044	legato	th ih | th iy | th ow | th oy | th uh | v uh | th ae th
+045	legato	v ah | v ao | v aw | v ay | v eh | v er | v ey th
+046	legato	v ih | v iy | v ow | v oy | v uw | w uw | y aa p
+047	legato	w ae | w ah | w ao | w aw | w ay | w eh | w er p
+048	legato	w ey | w ih | w iy | w ow | w oy | w uh | y uh s
+049	legato	w aa | y ae | y ah | y ao | y aw | y ay | y eh z
+050	legato	y er | y ey | y ih | y iy | y ow | y oy | y uw ng
+051	legato	z aa | z ae | z ah | z ao | z aw | z ay | z eh zh
+052	legato	z er | z ey | z ih | z iy | z ow | z oy | z uh z
+053	legato	z uw | s uw | z aa | w aa zh
+054	legato	b ae | v ae zh
+055	legato	b ah | sh ah zh
+056	legato	b ao | t ao zh
+057	legato	b aw ng
+058	legato	b ay ng
+059	legato	b eh | hh eh | y er | w er zh
+060	legato	b ey | v ey zh
+061	legato	b ih | sh ih zh
+062	legato	b iy | t iy zh
+063	legato	b ow ng
+064	legato	b oy ng
+065	legato	b uh | w uh zh
+066	legato	b aw zh
+067	legato	b ay zh
+068	legato	b ow zh
+069	legato	b oy zh
+070	legato	b uw zh

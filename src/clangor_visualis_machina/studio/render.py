@@ -8,6 +8,7 @@ import sys
 import tempfile
 from dataclasses import asdict
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -16,6 +17,9 @@ from .instruments import RATE
 from .mix import decoded_audio, master, mix
 from .rig import BandRig
 from .score import PerformanceScore
+
+if TYPE_CHECKING:
+    from ..voice.bank import VoicebankLibrary
 
 
 def score_payload(score: PerformanceScore) -> dict:
@@ -72,8 +76,16 @@ def _intro(score: PerformanceScore) -> tuple:
     )
 
 
-def render_album(album: Path, output: Path, rig: BandRig | None = None) -> list[dict]:
-    """Render sorted performance/*.toml to a new directory after all tracks pass QA."""
+def render_album(
+    album: Path,
+    output: Path,
+    rig: BandRig | None = None,
+    voicebanks: VoicebankLibrary | None = None,
+) -> list[dict]:
+    """Render sorted performance/*.toml to a new directory after all tracks pass QA.
+
+    A track with sung parts also records each voicebank's ID and content hash in its audit row.
+    """
     paths = sorted((album / "performance").glob("*.toml"))
     if not paths:
         raise ValueError(f"{album}: expected at least one performance/*.toml score")
@@ -91,7 +103,7 @@ def render_album(album: Path, output: Path, rig: BandRig | None = None) -> list[
         staging.mkdir()
         for stem, score in scores:
             try:
-                audio, member_rms = mix(score)
+                audio, member_rms = mix(score, voicebanks)
                 mp3, loudness, gain = master(audio)
                 # Use the net loudness gain for stem estimates and actual encoded samples
                 # for the gap check, which also accounts for the limiter and codec.
@@ -105,9 +117,13 @@ def render_album(album: Path, output: Path, rig: BandRig | None = None) -> list[
             (staging / f"{stem}.score.json").write_text(
                 json.dumps(score_payload(score), sort_keys=True) + "\n", encoding="utf-8"
             )
-            report.append(
-                {"track": stem, **asdict(loudness), "member_rms": member_rms, "quiet_gap_s": gap}
-            )
+            row = {"track": stem, **asdict(loudness), "member_rms": member_rms, "quiet_gap_s": gap}
+            if banks := sorted({note.voicebank for note in score.notes if note.voicebank}):
+                from ..voice.bank import VoicebankLibrary
+
+                voicebanks = voicebanks if voicebanks is not None else VoicebankLibrary()
+                row["voicebanks"] = {bank: voicebanks.get(bank).sha256() for bank in banks}
+            report.append(row)
         (staging / "audio-qa.json").write_text(
             json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
@@ -121,13 +137,24 @@ def command(argv: list[str]) -> int:
     parser.add_argument("album", type=Path)
     parser.add_argument("--output", type=Path, help="output directory, default: ALBUM/rendered")
     parser.add_argument("--rig", type=Path, help="apply a locked band rig to all scores")
+    parser.add_argument(
+        "--voicebanks",
+        type=Path,
+        help="folder of voicebank folders for sung parts (default: $CVM_VOICEBANKS or "
+        "~/.local/share/clangor-visualis-machina/voicebanks)",
+    )
     args = parser.parse_args(argv)
     try:
+        from ..voice.bank import VoicebankLibrary
+
         rig = BandRig.load(args.rig) if args.rig else None
-        report = render_album(args.album, args.output or args.album / "rendered", rig)
+        library = VoicebankLibrary(args.voicebanks)
+        report = render_album(args.album, args.output or args.album / "rendered", rig, library)
     except (OSError, ValueError) as error:
         print(f"cvm render: {error}", file=sys.stderr)
         return 2
     for track in report:
         print(f"{track['track']}: {track['lufs']:.2f} LUFS, {track['true_peak']:.2f} dBTP")
+        for bank, digest in track.get("voicebanks", {}).items():
+            print(f"  sung with {bank} sha256:{digest}")
     return 0

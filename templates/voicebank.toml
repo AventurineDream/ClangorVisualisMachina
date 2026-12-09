@@ -1,0 +1,18 @@
+# Voicebank card template (docs/spec/band-album-spec.md §1.10, §11). Only Aven adds voicebanks.
+# Save as voicebanks/VB-NN-<slug>.toml once the recordings are labelled, and check it with
+# `uv run python -m clangor_visualis_machina.registry`. The recordings themselves stay in the
+# voicebank folder outside the repository; this card is the public record of them.
+
+[voicebank]
+id = "VB-NN"                   # matches `id` in the voicebank folder's voicebank.toml
+name = "Voicebank Name"
+slug = "voicebank-name"        # the file is voicebanks/<id>-<slug>.toml
+voice = "Whose voice"          # the real person who sang the recordings
+consent = "What the singer agreed to, in one sentence."
+recorded = 2026-01-01          # the day the takes were finished
+language = "en"                # ISO 639 tag of the lyrics this voicebank sings
+inventory = "arpabet-en-1"     # phoneme inventory, as in voicebank.toml
+pitches = ["A3"]               # the pitch layers recorded
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"  # `cvm voice info`
+cc0_renders = false            # true only if renders may be released under CC0 (public albums)
+samples_public = false         # whether the recordings themselves are published

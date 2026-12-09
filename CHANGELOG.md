@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Let bands sing. Bands and albums may set `instrumental = false`; a singer's part is `vocals`, sung through a voicebank Aven recorded and carded in `voicebanks/`, with original lyrics on sung tracks only. `cvm voice` makes the recording list and guide tracks, checks takes, drafts `oto.ini` labels, auditions a voicebank, and exports a sung part as DiffSinger `.ds`; Studio renders `vocals` notes and records each voicebank's hash. See `docs/voice/recording-checklist.md` and decision 0007.
+
 - Require album agents to render and verify locally, then ask whether the owner wants a local preview or a PR before any push, PR, merge, publish, or upload. Add repository album-submission rules, PR templates, CODEOWNERS, and a diff-scoped CI gate that renders/audits changed or new Studio albums while leaving legacy albums and unrelated code PRs smooth.
 
 - Add Coupon Seance A-04 *Antiphons for Heavy Shoes* to the bundled library: a four-track EP of plainchant-calypso, Hijaz kopanitsa, iron-bell bembe, and 5/4 gong batucada with worn-paper vellum visuals, rendered procedurally from its score docs.

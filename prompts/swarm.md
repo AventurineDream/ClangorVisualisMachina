@@ -103,8 +103,9 @@ as a brief, not as text to quote.
   layers. Never add an instrument nobody in the band plays, and never credit a production layer (such
   as rain or room air) as a member.
 - A NEW band gets a doc written from its seed with the band template: at least two musicians, at least
-  one musician who also composes, specific instruments (never a voice: albums are instrumental), two
-  or three genre tags, and two to five influences per member (genres, scenes or traditions, never real
+  one musician who also composes, specific instruments (never a voice, unless the commission names a
+  voicebank `VB-NN` for the band to sing with: then a singing member's instrument is `vocals` and the
+  band card sets `instrumental = false`), two or three genre tags, and two to five influences per member (genres, scenes or traditions, never real
   artists). No member is based on a real person. Write the personas first, then the description,
   shaped by them.
 - A NEW visual group has two or three members, each with a medium (their tool) and a responsibility
@@ -114,8 +115,9 @@ as a brief, not as text to quote.
 
 - Composers follow the band's `composer_rotation`: track 1 goes to the first composer, track 2 to the
   next, and so on. A track may have several composers when the concept calls for it.
-- Composition is only the form, the harmony, the core rhythms, the head melodies, and lyrics (always
-  "None — instrumental." for now). No arrangements, voicings, fills or solos: that room belongs to the
+- Composition is only the form, the harmony, the core rhythms, the head melodies, and lyrics
+  ("None — instrumental." unless the track has a sung part; sung words are the composers' own, in the
+  voicebank's language). No arrangements, voicings, fills or solos: that room belongs to the
   performers. Every form names at least one section of open space: a solo, a feature, or room to
   improvise.
 - Each composer makes two or three passes and logs each one. Pass 1 says what was written; later
@@ -163,9 +165,11 @@ as a brief, not as text to quote.
   Covers have no text, logos or real people.
 - Every track credits each member who worked on it, with the commission's MODEL (or the model that did
   that member's part, if several were used): each composer (`composition`), each instrument part (the
-  part named exactly as on the band card), the mastering member (`mastering`) and every visual group
-  member (`visuals`).
-- Everything is original: no quoted melodies, samples or real people.
+  part named exactly as on the band card; a sung part is `vocals` with the commission's
+  `voicebank = "VB-NN"`), the mastering member (`mastering`) and every visual group member
+  (`visuals`).
+- Everything is original: no quoted melodies or lyrics, samples or real people. Never imitate a real
+  singer; a voicebank is the only voice a member sings with.
 
 ### 2.7 Scope
 
@@ -345,7 +349,7 @@ A2 F2 D3 | E2 F2 G3 | A2 c2 B2 A | F4 E3 |]
   `/2`, `3/2`; rests `z`; whole-bar rests `Z`; chords `[CEG]`; ties `-`; slurs; triplets `(3`; broken
   rhythm `>` `<`; grace notes `{g}`; quoted chord symbols `"Dm7"`; decorations `!name!`, `.`, `~`; bar
   lines `|` `||` `|]` `|:` `:|`; inline meter changes `[M:5/8]`; `%` comments.
-- Not allowed: `&` overlays, `w:` lyrics, letter decorations such as `T` or `H`, or anything else.
+- Not allowed: `&` overlays, `w:` lyrics (except on a track with a `vocals` credit), letter decorations such as `T` or `H`, or anything else.
 - Every bar adds up to its meter. With `L:1/8` a bar holds: 2/4 → 4 units, 3/4 → 6, 4/4 → 8,
   5/4 → 10, 6/8 → 6, 7/8 → 7, 9/8 → 9, 12/8 → 12. A note with no number is 1 unit, `c2` is 2, `c/2` is
   ½, `(3cde` is three notes in the time of 2 units, and `c>d` is 1½ + ½.
@@ -511,7 +515,7 @@ name = "Band Name"
 slug = "band-name"
 status = "active"
 genres = ["first genre", "second genre"]
-instrumental = true
+instrumental = true  # false only when a musician plays "vocals" (spec §1.10)
 house_visual_group = "V-NN"  # optional: delete if the band has no house visual group
 label = "Label Name"  # optional
 house_engineer = "Engineer Name"  # optional: the label's mastering persona
@@ -673,7 +677,7 @@ slug = "album-title"
 scope = "album"  # album: 25:00-30:00; EP: 20:00-30:00; LP: 30:00-44:00; 2LP: 44:00-1:28:00; test
 status = "final"  # draft | final
 date = "YYYY-MM-DD"
-instrumental = true
+instrumental = true  # false only for a singing band's album with sung tracks (spec §1.10)
 rendered = false  # true once audio exists
 recording = "by-album"  # by-album | by-track
 round1_order = ["Member One", "Member Two"]
@@ -777,7 +781,8 @@ composers = ["Member One"]
 side = "A"  # EP, LP and 2LP only: the record side, A to D; delete it otherwise
 
 # One credit per member per part, each with the model that did the work. Every instrument part is
-# a recording slot; composition, mastering and visuals are reserved part names.
+# a recording slot; composition, mastering and visuals are reserved part names. A sung part is
+# `part = "vocals"` with `voicebank = "VB-NN"`, on a singing band's album only (spec §1.10).
 [[credits]]
 member = "Member One"
 part = "composition"
@@ -865,6 +870,9 @@ c2 A2 F2 A2 | B2 d2 c4 | G2 B2 A2 G2 | F8 |]
 ```
 
 ### Lyrics
+
+<!-- The sung words, original to the composers, one line per sung line. A track with no vocals
+credit keeps the line below unchanged. -->
 
 None — instrumental.
 
@@ -993,7 +1001,7 @@ Why the group chose this combination.
 - [ ] The visual group ran both rounds; the scene moves geometry and reads reduced, still and
   without color.
 - [ ] Every member who worked on the track is credited with a model.
-- [ ] Instrumental and original: no lyrics, quoted melodies or samples.
+- [ ] Original: no quoted melodies, lyrics or samples; any sung words are the composers' own.
 ````
 
 ## 7. Checklist
@@ -1011,8 +1019,9 @@ Every doc
 
 Band and visual group docs
 
-5. Band: two or three genres; `instrumental = true`; at least two musicians; a musician who composes;
-   instruments for every musician and none that is a voice; two to five influences per member;
+5. Band: two or three genres; `instrumental = true` unless a member plays `vocals` with a voicebank
+   the commission names; at least two musicians; a musician who composes; instruments for every
+   musician and no other voice; two to five influences per member;
    `[process]` lists each composer or musician once per order.
 6. Visual group: two or three members, each with a medium, a responsibility and two to five
    influences; `order` lists each member once.
@@ -1045,12 +1054,13 @@ Track
 17. Credits: one `composition` credit per composer and nobody else; each instrument part spelled
     exactly as on the player's band card, played by a musician in the album's orders; at least two
     players; exactly one `mastering` credit, for `mastered_by`; one `visuals` credit per group member;
-    every credit has a `provider/model`.
+    every credit has a `provider/model`; a `vocals` credit also names its `voicebank`.
 18. Passes are `### Pass N — <composer>`, numbered 1, 2, 3… across the section; each composer has two
     or three, each at least 8 words.
 19. Composition is exactly `### Form`, `### Harmony`, `### Core rhythms`, `### Heads`, `### Lyrics`.
     The form names open space, the chart's bars match the form, every rhythm and ABC bar adds up, and
-    the lyrics are `None — instrumental.`
+    the lyrics are `None — instrumental.` unless the track has a `vocals` credit, which writes its
+    words there.
 20. The length is within 5 s under and 20 s over the form's time.
 21. Recording is `### Round 1`, `### Round 2`, `### Band decision`, with one `#### <member> — <part>`
     block per credited part in each round, in that round's order. Each block has Take 1, Take 2 and

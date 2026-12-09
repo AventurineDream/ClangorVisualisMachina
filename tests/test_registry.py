@@ -157,7 +157,7 @@ def test_spec_v2_rejects_invalid_commission_or_scene(tmp_path, kind, before, aft
             "band",
             'instruments = ["instrument"]',
             'instruments = ["lead vocals"]',
-            "no voice parts; albums are instrumental",
+            "no voice parts on an instrumental band",
             id="voice-instrument",
         ),
         pytest.param(
@@ -291,7 +291,7 @@ def test_spec_v2_rejects_invalid_commission_or_scene(tmp_path, kind, before, aft
             "track",
             "None — instrumental.",
             "Softly, the river sings.",
-            "albums are instrumental",
+            "with no vocals credit, '### Lyrics' is 'None — instrumental.'",
             id="lyrics",
         ),
         pytest.param(
@@ -310,8 +310,8 @@ def test_spec_v2_rejects_invalid_commission_or_scene(tmp_path, kind, before, aft
         ),
         pytest.param(
             "track",
-            "- [x] Instrumental",
-            "- [ ] Instrumental",
+            "- [x] Original",
+            "- [ ] Original",
             "unchecked self-review item",
             id="unchecked-self-review",
         ),
@@ -362,3 +362,129 @@ def test_cli_prints_located_problems_and_fails(
 )
 def test_slugs(name: str, slug: str) -> None:
     assert slugify(name) == slug
+
+
+VOICEBANK_CARD = "voicebanks/VB-99-fixture-voice.toml"
+LYRICS = "Lanterns low over the water,\nwe carry the light home."
+
+
+def write_vocal_fixture(root: Path) -> dict[str, Path]:
+    """The filled-in fixture as a singing band: Member Two sings with voicebank VB-99."""
+    files = write_fixture(root)
+    band = files["band"].read_text(encoding="utf-8")
+    band = re.sub(r"instrumental = true[^\n]*", "instrumental = false", band, count=1)
+    first = band.index('instruments = ["instrument"]') + 1
+    second = band.index('instruments = ["instrument"]', first)
+    band = band[:second] + 'instruments = ["vocals"]' + band[second + 28 :]
+    files["band"].write_text(band, encoding="utf-8")
+    album = files["album"].read_text(encoding="utf-8")
+    album = re.sub(r"instrumental = true[^\n]*", "instrumental = false", album, count=1)
+    files["album"].write_text(album, encoding="utf-8")
+    track = files["track"].read_text(encoding="utf-8")
+    track = track.replace("Member Two — instrument", "Member Two — vocals")
+    track = track.replace(
+        'member = "Member Two"\npart = "instrument"',
+        'member = "Member Two"\npart = "vocals"\nvoicebank = "VB-99"',
+    )
+    track = track.replace("None — instrumental.", LYRICS)
+    files["track"].write_text(track, encoding="utf-8")
+    card = (TEMPLATES / "voicebank.toml").read_text(encoding="utf-8")
+    for old, new in (
+        ("VB-NN", "VB-99"),
+        ("Voicebank Name", "Fixture Voice"),
+        ("voicebank-name", "fixture-voice"),
+        ("0" * 64, "a" * 64),
+    ):
+        card = card.replace(old, new)
+    files["voicebank"] = root / VOICEBANK_CARD
+    files["voicebank"].parent.mkdir(parents=True, exist_ok=True)
+    files["voicebank"].write_text(card, encoding="utf-8")
+    return files
+
+
+def test_a_singing_band_passes_in_full(tmp_path: Path) -> None:
+    write_vocal_fixture(tmp_path)
+    assert [str(problem) for problem in validate_roots([tmp_path])] == []
+
+
+@pytest.mark.parametrize(
+    ("kind", "old", "new", "expected"),
+    [
+        pytest.param(
+            "track",
+            'voicebank = "VB-99"\n',
+            "",
+            "Member Two — vocals: name the `voicebank` sung with",
+            id="vocals-without-voicebank",
+        ),
+        pytest.param(
+            "track",
+            'part = "vocals"\nvoicebank = "VB-99"',
+            'part = "vocals"\nvoicebank = "VB-98"',
+            "voicebank VB-98 has no card in voicebanks/",
+            id="voicebank-without-card",
+        ),
+        pytest.param(
+            "track",
+            LYRICS,
+            "None — instrumental.",
+            "a sung track writes its words in '### Lyrics'",
+            id="sung-without-lyrics",
+        ),
+        pytest.param(
+            "album",
+            "instrumental = false",
+            "instrumental = true",
+            "a sung track needs an album with `instrumental = false`",
+            id="sung-track-on-instrumental-album",
+        ),
+        pytest.param(
+            "album",
+            'scope = "test"',
+            'scope = "EP"',
+            "voicebank VB-99 does not allow CC0 renders; only test albums may use it",
+            id="voicebank-without-cc0-on-a-release",
+        ),
+        pytest.param(
+            "band",
+            'instruments = ["vocals"]',
+            'instruments = ["lead vocals"]',
+            "Member Two: a sung part is spelled `vocals`",
+            id="vocals-misspelled",
+        ),
+        pytest.param(
+            "band",
+            'instruments = ["vocals"]',
+            'instruments = ["instrument"]',
+            "`instrumental = false` needs a member who plays `vocals`",
+            id="singing-band-without-a-singer",
+        ),
+        pytest.param(
+            "voicebank",
+            'sha256 = "' + "a" * 64 + '"',
+            'sha256 = "abc"',
+            "card [voicebank] `sha256` = 'abc' is not well formed",
+            id="voicebank-hash",
+        ),
+        pytest.param(
+            "voicebank",
+            'slug = "fixture-voice"',
+            'slug = "other-voice"',
+            "slug should be 'fixture-voice' for 'Fixture Voice'",
+            id="voicebank-slug",
+        ),
+    ],
+)
+def test_each_broken_vocal_rule_is_reported(
+    tmp_path: Path, kind: str, old: str, new: str, expected: str
+) -> None:
+    files = write_vocal_fixture(tmp_path)
+    problems = problems_after(tmp_path, files[kind], old, new)
+    assert any(expected in problem for problem in problems), problems
+
+
+def test_voicebank_template_fills_in_to_a_valid_card(tmp_path: Path) -> None:
+    files = write_vocal_fixture(tmp_path)
+    text = files["voicebank"].read_text(encoding="utf-8")
+    assert "cc0_renders = false" in text and "samples_public = false" in text
+    assert validate_roots([tmp_path]) == []
