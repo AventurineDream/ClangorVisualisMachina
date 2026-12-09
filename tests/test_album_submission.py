@@ -90,6 +90,9 @@ def test_studio_scores_carry_the_track_key_for_play_along(tmp_path, monkeypatch)
     past_the_key = "performance scores must match"  # the faked render writes no scores
     with pytest.raises(ValueError, match=past_the_key):
         checker._check_album(tmp_path, album, is_new=True, previously_studio=False)
+    (album / "performance/01.toml").write_text('title = "One"\n')
+    with pytest.raises(ValueError, match=past_the_key):  # a published album keeps its scores
+        checker._check_album(tmp_path, album, is_new=False, previously_studio=True)
     track.write_text('```toml\n[track]\ntitle = "One"\nkey = "modal, drifting"\n```\n')
     (album / "performance/01.toml").write_text('title = "One"\n')
     with pytest.raises(ValueError, match=past_the_key):  # an unreadable key is not required

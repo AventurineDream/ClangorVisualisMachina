@@ -4,7 +4,6 @@ tempo = 92
 beats_per_bar = 4
 seed = 5005
 scene = "pollen-handhold"
-key = "G major"
 
 [[notes]]
 member = "Suri Halo"

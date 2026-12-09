@@ -92,10 +92,13 @@ _ROOTED_TRUST = 0.7
 # part of the band's vocabulary here (a jazz band's ♭7 in a major tune), not a
 # passing note, so key lock keeps it playable.
 _COLOR_SHARE = 0.07
-# Reviewed keys for archives whose movements have no pitched score. Saturn Has a
-# Dollar Store's were read from the audio's chroma (harmonic-weighted pitch-class
-# energy, checked against declared keys on other albums); its fourth and sixth
-# movements are too chromatic for any scale, so key lock stays off there.
+# Reviewed keys, by archive and movement, for archives that declare none.
+# Saturn Has a Dollar Store has no pitched score: its keys were read from the
+# audio's chroma (harmonic-weighted pitch-class energy, checked against declared
+# keys on other albums), and its fourth and sixth movements are too chromatic for
+# any scale, so key lock stays off there. Every Path Leans Closer was published
+# before Studio scores carried a key; its keys are copied from its track docs
+# rather than re-releasing the album to add them.
 CURATED: dict[str, tuple[str | None, ...]] = {
     "coupon-seance-saturn.html.gz": (
         "D major",
@@ -105,6 +108,14 @@ CURATED: dict[str, tuple[str | None, ...]] = {
         "D dorian",
         None,
         "D mixolydian",
+    ),
+    "velvet-acacia-every-path-leans-closer.html.gz": (
+        "Db major",
+        "F minor",
+        "Eb major",
+        "A dorian",
+        "G major",
+        "Bb major",
     ),
 }
 # Score parts that carry no pitch, by name.

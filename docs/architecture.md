@@ -103,9 +103,9 @@ process. Its parts are pure where they can be:
 - `keyboard.py` maps keys to notes and controls. `performer.py` is the state machine: held notes,
   octave, dynamics, tone, vibrato, space, sustain, bend and key lock, with settings remembered per
   band in `playalong.json` beside the library's preferences. Every method takes one lock.
-- `keys.py` names each movement's key: declared in the score payload (Studio scores copy the track
-  doc's `key`), a curated name for movements without a pitched score, or an estimate from the score's
-  note time. Key lock is free, in key (out-of-key notes silent) or snap (to the nearest in-key note).
+- `keys.py` names each movement's key: declared in the score payload (new Studio scores copy the
+  track doc's `key`), a reviewed name in `CURATED` (for archives that declare none), or an estimate
+  from the score's note time. Key lock is free, in key (out-of-key notes silent) or snap (to the nearest in-key note).
 - `patches.py` loads each band's three to five instruments from `instruments/B-NN.toml`, bounded and
   validated; a band without a file gets `generic.toml`. The registry checks each band doc's
   `## Play-along` table against its file (spec §5.1).

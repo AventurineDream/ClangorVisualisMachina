@@ -60,9 +60,12 @@ space, key lock) are remembered per band in `playalong.json` beside the library'
 
 **Key lock.** `0` cycles *off*, *in key* (notes outside the movement's key are silent and their keys
 dim on the strip) and *snap* (they move to the nearest note in the key). A movement's key is, in
-order: declared in its score payload (Studio performance scores copy the track doc's `key`; the
-extraction revision rose to 4 to carry it), a curated name for movements without a pitched score, or
-an estimate from the score's note time. In a movement with none, every note plays whatever the
+order: declared in its score payload (new Studio performance scores copy the track doc's `key`;
+the extraction revision rose to 4 to carry it), a reviewed name in `keys.CURATED`, or an estimate
+from the score's note time. The reviewed names cover *Saturn Has a Dollar Store*, which has no
+pitched score, and *Every Path Leans Closer*, published before scores carried keys: changing its
+scores would make the publish workflow re-render and re-release it, so its track docs' keys are
+copied into the table instead. In a movement with none, every note plays whatever the
 key lock says, and the strip says so.
 
 **Visuals.** The listener's notes are a layer composited after the stage's tone map, never stored in
@@ -82,8 +85,8 @@ bottom rows. The status row shows `tab play along`.
 
 **Docs and process.** The band/album spec (§5.1, §6), templates, validator and swarm prompt now
 require a band doc's `## Play-along` table to match its instruments file, and a visual group to name
-its look. Bands' and groups' public docs list theirs. The album submission gate requires a Studio
-score to carry its track's key when the player can read it.
+its look. Bands' and groups' public docs list theirs. The album submission gate requires a new
+Studio album's scores to carry each track's key when the player can read it.
 
 ## Alternatives
 

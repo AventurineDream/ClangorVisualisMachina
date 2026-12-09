@@ -155,6 +155,23 @@ def test_saturn_movements_have_reviewed_keys_or_none() -> None:
         assert name is None or parse_key(name) is not None
 
 
+def test_a_published_studio_album_plays_along_in_its_track_doc_keys() -> None:
+    """Every Path Leans Closer's archive predates score keys; its reviewed keys follow the docs."""
+    import tomllib
+    from pathlib import Path
+
+    album = Path(__file__).resolve().parents[1] / "albums/B-05-velvet-acacia"
+    album = album / "A-01-every-path-leans-closer"
+    keys = [
+        tomllib.loads(path.read_text(encoding="utf-8").split("```toml\n")[1].split("```")[0])[
+            "track"
+        ]["key"]
+        for path in sorted((album / "tracks").glob("*.md"))
+    ]
+    assert list(CURATED["velvet-acacia-every-path-leans-closer.html.gz"]) == keys
+    assert all(parse_key(key) is not None for key in keys)
+
+
 def test_score_payload_carries_only_a_declared_key() -> None:
     plain = normalize_track("studio", {"events": [], "duration": 1.0})
     assert "key" not in plain

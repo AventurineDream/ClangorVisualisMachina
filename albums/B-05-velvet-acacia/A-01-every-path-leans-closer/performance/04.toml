@@ -4,7 +4,6 @@ tempo = 104
 beats_per_bar = 4
 seed = 5004
 scene = "gum-stone-switchback"
-key = "A dorian"
 
 [[notes]]
 member = "Neri Coil"
