@@ -1,6 +1,6 @@
 # ClangorVisualisMachina — Agent Guide
 
-<!-- Owner: Aven. Maintained by: Malachite. Last verified: 2026-11-22. -->
+<!-- Owner: Aven. Maintained by: Malachite. Last verified: 2026-12-08. -->
 
 ## Purpose and sources of truth
 
@@ -22,6 +22,7 @@ uv sync --group dev
 | Test (fast) | `uv run pytest` |
 | Test (full / slow) | `uv run pytest` |
 | Check band/album docs | `uv run python -m clangor_visualis_machina.registry` |
+| Check a changed album submission | `uv run python tools/check_album_submission.py origin/main` |
 | Full gate (run before handoff) | `uv run ruff format --check && uv run ruff check && uv run pytest` |
 
 ## Definition of done
@@ -31,10 +32,11 @@ uv sync --group dev
 3. Comments meet Aven Code Standard §5.4 for every touched source file.
 4. `CHANGELOG.md` Unreleased is updated for user-visible changes.
 5. Keep diffs focused on a feature branch; do not push or merge without direction.
+6. Album work follows the preview-or-PR gate below; merge and publication remain Aven's call.
 
 ## Conventions
 
-- The established public scope is eight albums: the four completed A-01 albums, Nurse Log A-02 under Aven's single-album approval, and Drowning Collective A-02, Coupon Seance A-02, and Quiet Machinery A-02 under the 2026-11-18 make/bundle/PR instruction (ADR 0002). Coupon Seance A-03 (dated 2026-11-28) and Drowning Collective A-03, *Buoyant* (dated 2026-11-29), are separate, user-authorized local player additions; do not publish either without Aven's merge approval. Their covers are agent-proposed until that approval. Round 4 A-04 albums for all four bands (B-01, B-02, B-03, B-04) are authorized (Aven, 2026-12-06). Do not add other albums or in-progress work. Existing A-01 selected covers and A-02 proposed covers are hash-pinned. Bundled media is CC0; code is MIT.
+- The established public catalog is 16 albums / 102 tracks: A-01 through A-04 for each of the four bands. Do not add another album, band, or visual group without Aven's commission or explicit approval. Existing bundled archives/covers are hash-pinned and read-only. Bundled media is CC0; code is MIT.
 - Album artist and band are the same credit. The A-01 and A-02 sources have no distinct per-track musician credits; do not invent any. Albums made under the band/album spec record per-track member credits, with models, in their track docs.
 - Bands and visual groups are docs with a TOML card in `bands/` and `visual-groups/`; albums are `albums/<B-NN-band>/<A-NN-album>/album.md` plus a `tracks/` folder. `docs/spec/band-album-spec.md` is the contract, `templates/` are the starting points, and `clangor_visualis_machina.registry` (with `clangor_visualis_machina.notation`) is the validator. Change the spec, templates, validator and `prompts/swarm.md` together: `tests/test_registry.py` fails when the prompt's templates drift from `templates/`.
 - Test-scope docs (`scope = "test"`) live under `docs/spec/worked-test/`, never in `albums/`.
@@ -48,6 +50,36 @@ uv sync --group dev
 - Native images are linear RGB numpy surfaces, fitted to width-one mosaic cells and encoded as bytes. Keep one synchronized output write per frame; never clear the canvas per frame. Tier detection and sub-pixel budgeting belong in `viz/caps.py`.
 - Audio moves geometry, not beat-synchronized light. `FlashMeter` is a conservative regional regression heuristic with viewing assumptions, not WCAG certification. Preserve reduced/still controls and test visible behavior rather than pinning art glyphs.
 - For parallel work, format/lint/test only owned files; the integration owner runs the full gate after all slices land. Scene changes require deterministic, silent, motion, timing, and rendered-image review.
+
+## Album submissions: render first, then preview or PR
+
+- One album per branch/PR. No direct album pushes to `main`. A docs-only album PR is not mergeable
+  unless Aven explicitly approves that exception in the PR.
+- A repo-capable agent must render before asking for a PR: album/track docs, one Studio performance
+  score per track (or a committed deterministic bespoke render script when Studio cannot express
+  the album), `cover.jpg`, scene painters/visual styles as needed, updated discographies, changelog,
+  and any catalog/native registration, both `catalog-index.json` copies, fixture staging, counts,
+  and tests that the chosen route requires.
+- Verify locally: registry clean; deterministic double render with identical hashes; audio QA for
+  every movement; preview sheets for every movement; visual audit for every movement with no
+  violations; at least one representative sheet eyeballed. `cvm tracks` enumeration alone is not
+  proof of visibility: refresh the stale catalog cache, install into the player data root, reopen
+  the library, and confirm the title is visible/installed.
+- After successful render/verification, stop and ask Aven whether she wants a local preview or a PR.
+  Do not push, open a PR, merge, publish, or upload release assets before that choice. Local preview
+  keeps work local and gives the exact launch command/path. A PR choice opens one focused album PR
+  with the album-submission template; it is not merge, publish, or upload approval.
+- `rendered = true` only when a verified archive exists and is registered. A Studio source PR that
+  will be published by the post-merge workflow keeps `rendered = false` until that publish step
+  verifies the archive, cover, sizes, SHA-256 pins, and release digests.
+- Public release upload/publish happens only after Aven's merge approval, through the publish
+  workflow or a separately approved exact-hash upload. Never overwrite a bundled archive/cover or
+  reuse a published catalog identity for different payloads.
+- CI enforces changed/new Studio album submissions with `tools/check_album_submission.py`. Legacy
+  A-01..A-04 albums without performance scores are exempt from retroactive Studio requirements;
+  unrelated code PRs must not be blocked by album checks.
+- Chat-only/no-repo agents cannot render, preview, or open a PR. They must say the album is not
+  rendered and return complete files plus the exact commands still needed.
 
 ## Boundaries
 
@@ -63,7 +95,9 @@ Do not add private band content or choose a code/media license on Aven's behalf.
 - `bands/`, `visual-groups/` — band and visual group docs.
 - `albums/` — album and track docs, one folder per band and album.
 - `templates/` — band, visual group, album and track templates.
-- `prompts/swarm.md` — the one-shot swarm prompt that turns a commission into album docs.
+- `prompts/swarm.md` — the commission prompt: repo agents render/verify then ask local preview or PR; chat-only agents return files and commands still needed.
+- `tools/check_album_submission.py` — CI gate for changed/new Studio album submissions.
+- `.github/PULL_REQUEST_TEMPLATE/album-submission.md` — album PR checklist and preview/PR provenance.
 - `docs/spec/` — the band/album spec and its worked test.
 - `tests/` — isolated palette, layout, CLI, transport, library, input, and band/album doc tests.
 - `docs/` — architecture and decision records.
