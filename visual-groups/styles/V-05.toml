@@ -1,0 +1,14 @@
+group = "V-05"
+material = "resin"
+rotation = 0.3
+period = 48
+density = 8
+symmetry = 5
+
+[palette]
+background = "#151b23"
+midground = "#34434a"
+primary = "#8d9f92"
+secondary = "#9b8098"
+accent = "#b0a17c"
+highlight = "#c8c7b3"

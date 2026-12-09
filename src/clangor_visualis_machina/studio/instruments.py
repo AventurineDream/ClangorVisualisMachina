@@ -23,13 +23,25 @@ MODES = {
     "tenor-sax": ((1, 2, 3, 4, 5, 6), (1, 0.86, 0.43, 0.37, 0.26, 0.21)),
     "baritone-sax": ((1, 2, 3, 4, 5, 6), (1, 0.38, 0.73, 0.13, 0.44, 0.16)),
     "clarinet": ((1, 2, 3, 4, 5, 7), (1, 0.045, 0.72, 0.065, 0.31, 0.19)),
+    "bass-clarinet": ((1, 2, 3, 4, 5, 7, 9), (1, 0.065, 0.51, 0.035, 0.36, 0.20, 0.11)),
     "flute": ((1, 2, 3, 4, 5), (1, 0.32, 0.085, 0.026, 0.012)),
     "electric-bass": ((1, 2, 3, 4, 5), (1, 0.58, 0.36, 0.19, 0.07)),
+    "upright-bass": ((1, 2.002, 3.008, 4.019, 5.036), (1, 0.44, 0.24, 0.16, 0.07)),
     "sub-bass": ((1, 2, 3, 4, 5), (1, 0.15, 0.18, 0.08, 0.07)),
     "fuzz-guitar": ((1, 2, 3, 4, 5, 6, 7), (1, 0.59, 0.33, 0.22, 0.12, 0.08, 0.07)),
+    "clean-guitar": ((1, 2.001, 3.004, 4.009, 5.016, 6.026), (1, 0.48, 0.19, 0.13, 0.06, 0.025)),
 }
 SUSTAINED = frozenset(
-    {"violin", "theremin", "tenor-sax", "baritone-sax", "clarinet", "flute", "sub-bass"}
+    {
+        "violin",
+        "theremin",
+        "tenor-sax",
+        "baritone-sax",
+        "clarinet",
+        "bass-clarinet",
+        "flute",
+        "sub-bass",
+    }
 )
 
 
@@ -50,6 +62,17 @@ def _percussion(note: Note, t: np.ndarray, noise: np.ndarray) -> np.ndarray:
         return _filtered_noise(noise, (4300, 14000)) * np.exp(
             -(7 if midi in {46, 49, 51} else 42) * t
         )
+    if midi in {62, 63, 64, 65, 66}:
+        # Conga membranes and timbale shells remain available without prescribing a clave.
+        timbale = midi in {65, 66}
+        fundamental = {62: 240, 63: 190, 64: 155, 65: 290, 66: 220}[midi]
+        ratios = (1, 1.59, 2.14) if timbale else (1, 1.50, 2.03)
+        decay = 19 if timbale or midi == 62 else 11
+        membrane = sum(
+            level * np.sin(TAU * fundamental * ratio * t) * np.exp(-decay * ratio * t)
+            for ratio, level in zip(ratios, (0.8, 0.31, 0.18), strict=True)
+        )
+        return membrane + (0.18 if timbale else 0.08) * noise * np.exp(-110 * t)
     frequency = 130 + (midi % 12) * 23
     return (0.8 * np.sin(TAU * frequency * t) + 0.35 * noise) * np.exp(-27 * t)
 
@@ -91,7 +114,14 @@ def _pitched(
     brightness = np.clip(note.brightness + drift + 0.25 * note.velocity, 0, 1)
     ratios, levels = MODES[instrument]
     result = np.zeros_like(t)
-    damping = {"vibraphone": 0.6, "harp": 2.6, "marimba": 2.3, "piano-memory": 0.85}
+    damping = {
+        "vibraphone": 0.6,
+        "harp": 2.6,
+        "marimba": 2.3,
+        "piano-memory": 0.85,
+        "clean-guitar": 2.8,
+        "upright-bass": 3.4,
+    }
     for ratio, level in zip(ratios, levels, strict=True):
         cutoff = np.clip((RATE * 0.47 - frequency * ratio) / 1200, 0, 1)
         partial = np.sin(ratio * phase)
@@ -106,6 +136,23 @@ def _pitched(
     if instrument in SUSTAINED:
         breath = _filtered_noise(noise, (760, 6200))
         result = result * (0.62 + pressure) + 0.13 * pressure * breath
+    if instrument == "bass-clarinet":
+        # The long bore favors a darker chalumeau register and a soft reed onset.
+        result = signal.sosfilt(
+            signal.butter(2, 2300 + 1900 * note.brightness, fs=RATE, output="sos"), result
+        )
+        result *= 1 - 0.17 * np.exp(-18 * t)
+    if instrument in {"clean-guitar", "upright-bass"}:
+        pick = _filtered_noise(noise, (900, 5200)) * np.exp(-150 * t)
+        result += (0.055 if instrument == "clean-guitar" else 0.11) * pick
+        if instrument == "upright-bass":
+            # Short fixed body resonances add wood without sustaining another pitched part.
+            result += 0.11 * np.sin(TAU * 96 * t) * np.exp(-24 * t)
+            result += 0.06 * np.sin(TAU * 183 * t) * np.exp(-34 * t)
+        else:
+            result = signal.sosfilt(
+                signal.butter(2, 2200 + 2200 * note.brightness, fs=RATE, output="sos"), result
+            )
     if instrument in {"piano", "tine-keys", "marimba", "harp"}:
         result += 0.16 * noise * np.exp(-190 * t)
     if instrument == "fuzz-guitar":

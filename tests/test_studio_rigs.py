@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_canonical_band_rigs_have_distinct_bass_and_fixed_controls():
-    rigs = [BandRig.load(path) for path in sorted((ROOT / "bands" / "rigs").glob("*.toml"))]
+    rigs = [
+        BandRig.load(path) for path in sorted((ROOT / "bands" / "rigs").glob("B-0[1-4]-*.toml"))
+    ]
     assert [rig.band for rig in rigs] == ["B-01", "B-02", "B-03", "B-04"]
     spectra = []
     for rig, member in zip(rigs[1:], ["Mica Low", "Briar Root", "Noor Low"], strict=True):

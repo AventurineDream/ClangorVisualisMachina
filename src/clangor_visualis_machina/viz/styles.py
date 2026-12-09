@@ -34,10 +34,12 @@ class Style:
             data = tomllib.load(stream)
         try:
             ident, material = data["group"], data["material"]
-            if ident not in {"V-01", "V-02", "V-03", "V-04"}:
-                raise ValueError("expected a visual group ID from V-01 to V-04")
-            if material not in {"etch", "current", "grain", "mineral"}:
+            if ident not in {"V-01", "V-02", "V-03", "V-04", "V-05"}:
+                raise ValueError("expected a visual group ID from V-01 to V-05")
+            if material not in {"etch", "current", "grain", "mineral", "resin"}:
                 raise ValueError("unknown material")
+            if (ident == "V-05") != (material == "resin"):
+                raise ValueError("V-05 uses its resin trail painter")
             colors = tuple(linear(data["palette"][role]) for role in ROLES)
             period, rotation = data["period"], data["rotation"]
             density, symmetry = data["density"], data["symmetry"]
@@ -58,6 +60,16 @@ class StyleScene(Scene):
     def __init__(self, movement, style: Style):
         super().__init__(movement)
         self.style = style
+        self._trail = None
+        if style.ident == "V-05":
+            from .albums.velvet_acacia import VelvetAcaciaScene
+
+            self._trail = VelvetAcaciaScene(movement, colors=style.colors)
+
+    def resize(self, surface) -> None:
+        """Resize V-05's native painter when a style preview changes canvas size."""
+        if self._trail is not None:
+            self._trail.resize(surface)
 
     def _material(self, x, y, t):
         material = self.style.material
@@ -73,6 +85,9 @@ class StyleScene(Scene):
 
     def render(self, surface, frame) -> None:
         """Paint a fractal field, contrasting orbits, and per-voice foreground bodies."""
+        if self._trail is not None:
+            self._trail.render(surface, frame)
+            return
         style = self.style
         t = frame.tau / style.period
         base, mid, primary, secondary, accent, highlight = style.colors
