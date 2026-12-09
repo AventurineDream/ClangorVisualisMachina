@@ -4,6 +4,7 @@ tempo = 96
 beats_per_bar = 4
 seed = 5006
 scene = "walk-me-to-the-edge"
+key = "Bb major"
 
 [[notes]]
 member = "Bram Moss"

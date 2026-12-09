@@ -1042,6 +1042,9 @@ def _help_lines() -> tuple[str, ...]:
         "home / end    first or last item",
         "s / q         toggle band / album order or leave the library",
         "? / esc       this guide / close guide or return to main library",
+        "",
+        "While a movement plays, tab opens play-along: a s d f j k l ; play",
+        "naturals, w e i o p sharps, 1-5 pick an instrument, ? lists every key.",
     )
 
 

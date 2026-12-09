@@ -78,6 +78,24 @@ def test_new_album_requires_score_per_track_and_cover(tmp_path, monkeypatch):
         checker._check_album(tmp_path, album, is_new=True, previously_studio=False)
 
 
+def test_studio_scores_carry_the_track_key_for_play_along(tmp_path, monkeypatch):
+    checker = _checker(monkeypatch)
+    album = _write_album(tmp_path)
+    track = album / "tracks/01-one.md"
+    track.write_text('```toml\n[track]\ntitle = "One"\nkey = "F dorian"\n```\n')
+    with pytest.raises(ValueError, match="key must copy the track doc's key 'F dorian'"):
+        checker._check_album(tmp_path, album, is_new=True, previously_studio=False)
+    (album / "performance/01.toml").write_text('title = "One"\nkey = "F dorian"\n')
+    monkeypatch.setattr(checker.subprocess, "run", lambda command, check: None)
+    past_the_key = "performance scores must match"  # the faked render writes no scores
+    with pytest.raises(ValueError, match=past_the_key):
+        checker._check_album(tmp_path, album, is_new=True, previously_studio=False)
+    track.write_text('```toml\n[track]\ntitle = "One"\nkey = "modal, drifting"\n```\n')
+    (album / "performance/01.toml").write_text('title = "One"\n')
+    with pytest.raises(ValueError, match=past_the_key):  # an unreadable key is not required
+        checker._check_album(tmp_path, album, is_new=True, previously_studio=False)
+
+
 def test_new_studio_album_renders_twice_and_audits(tmp_path, monkeypatch):
     checker = _checker(monkeypatch)
     album = _write_album(tmp_path)

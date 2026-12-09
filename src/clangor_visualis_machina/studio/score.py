@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from ..playalong.keys import parse_key
+
 if TYPE_CHECKING:
     from .rig import BandRig
 
@@ -134,6 +136,7 @@ class PerformanceScore:
     seed: int = 0
     room_seed: int | None = None
     scene: str = ""
+    key: str = ""
 
     def __post_init__(self) -> None:
         """Validate track metadata and note bounds."""
@@ -141,6 +144,8 @@ class PerformanceScore:
             raise ValueError("score title must be a nonempty string")
         if not isinstance(self.scene, str):
             raise ValueError("scene must be a string")
+        if not isinstance(self.key, str) or (self.key and parse_key(self.key) is None):
+            raise ValueError(f"key must name a tonic and mode, such as 'D dorian': {self.key!r}")
         for name, low, high in (
             ("duration", 0.25, 3600),
             ("tempo", 20, 400),

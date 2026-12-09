@@ -1421,9 +1421,9 @@ def test_paused_tier_redraw_reuses_the_captured_visual_clock(
         def __getattr__(self, name):
             return getattr(self.stage, name)
 
-        def frame(self, t, tau, *, motion):
+        def frame(self, t, tau, *, motion, **overlay):
             clocks.append((t, tau))
-            return self.stage.frame(t, tau, motion=motion)
+            return self.stage.frame(t, tau, motion=motion, **overlay)
 
     monkeypatch.setattr(native, "Stage", RecordingStage)
     _play(

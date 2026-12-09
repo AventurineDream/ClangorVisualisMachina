@@ -54,7 +54,7 @@ _ALBUM_REVIEW_ITEMS = 7
 _MIN_PROSE_WORDS = 15
 
 _SECTIONS = {
-    "band": ("Members", "Description", "Sound", "Discography", "Provenance"),
+    "band": ("Members", "Description", "Sound", "Play-along", "Discography", "Provenance"),
     "visual-group": ("Members", "Description", "Visual language", "Discography", "Provenance"),
     "album": (
         "Concept",
@@ -81,6 +81,13 @@ _FORM_HEADER = ("Section", "Bars", "Meter", "Texture and intensity", "Open space
 _TRACKLIST_HEADER = ("#", "Title", "Length", "Key", "Meter", "Tempo", "Composers")
 _BAND_DISCOGRAPHY = ("ID", "Title", "Year", "Length", "Tracks", "Made with")
 _GROUP_DISCOGRAPHY = ("Band", "ID", "Title", "Year", "Scenes")
+# Play-along (spec §5.1, §6): a band offers three to five instruments on keys 1..N; a visual
+# group names the look its scenes use to answer the listener's notes.
+_PLAYALONG_HEADER = ("Key", "Instrument", "Sound", "Why it fits")
+_PLAYALONG_COUNT = (3, 5)
+_PLAYALONG_REASON_WORDS = 4
+_INSTRUMENTS_DIR = "src/clangor_visualis_machina/playalong/instruments"
+_VISUALS_MODULE = "src/clangor_visualis_machina/playalong/visuals.py"
 _SCENE_TABLE = ("Source", "Visual behavior")
 _RESERVED_PARTS = ("composition", "mastering", "visuals")
 _NO_OPEN_SPACE = frozenset({"", "-", "\u2013", "\u2014", "none", "n/a"})
@@ -409,6 +416,7 @@ _GROUP_FIELDS = {
     "slug": _Field("str", pattern=_SLUG),
     "status": _Field("str", choices=("active", "retired")),
     "house_band": _Field("str", required=False, pattern=_BAND_ID),
+    "playalong": _Field("str"),
 }
 _GROUP_MEMBER_FIELDS = {
     "name": _Field("str"),
@@ -578,7 +586,7 @@ def _check_sections(ctx: _Context, doc: _Doc, kind: str) -> None:
     required = _SECTIONS[kind]
     expected = required
     if kind == "band":
-        index = required.index("Discography")
+        index = required.index("Sound") + 1
         expected = (*required[:index], "Musical DNA", *required[index:])
     titles = [section.title for section in doc.sections]
     for section in doc.sections:
@@ -783,6 +791,9 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
     _check_personas(ctx, doc, names)
     _one_paragraph(ctx, doc, doc.section("Description"), "the description", _DESCRIPTION_WORDS)
     _labeled(ctx, doc, doc.section("Sound"), ("Core sound", "Keep", "Avoid"))
+    offered = _check_playalong(ctx, doc)
+    if not ctx.template and card is not None and offered:
+        _check_instruments(ctx, doc, _str(band, "id"), _str(band, "name"), offered)
     for line, cells in _discography(ctx, doc, _BAND_DISCOGRAPHY):
         album_id, _, year, length, tracks, made_with = cells
         if not _ALBUM_ID.match(album_id) or not year.isdigit() or not tracks.isdigit():
@@ -795,6 +806,69 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
             if model != "not recorded" and not _MODEL.match(model):
                 ctx.add(doc, line, f"made with {model!r}: use provider/model or 'not recorded'")
     _check_provenance(ctx, doc)
+
+
+def _check_playalong(ctx: _Context, doc: _Doc) -> list[str]:
+    """Check the play-along table (spec §5.1) and return its instrument names in key order."""
+    section = doc.section("Play-along")
+    if section is None:
+        return []
+    table = _table(section)
+    if table is None or table[0] != _PLAYALONG_HEADER:
+        wanted = " | ".join(_PLAYALONG_HEADER)
+        ctx.add(doc, section.line, f"'## Play-along' needs a table: {wanted}")
+        return []
+    low, high = _PLAYALONG_COUNT
+    if not low <= len(table[1]) <= high:
+        ctx.add(doc, section.line, f"'## Play-along' needs {low} to {high} instruments")
+    names: list[str] = []
+    for number, (line, cells) in enumerate(table[1], 1):
+        if len(cells) != len(_PLAYALONG_HEADER):
+            ctx.add(doc, line, f"play-along rows need {len(_PLAYALONG_HEADER)} cells")
+            continue
+        key, name, sound, reason = (_plain(cell) for cell in cells)
+        if key != str(number):
+            ctx.add(
+                doc, line, f"play-along row {number} needs key {number}: keys run 1 up, in order"
+            )
+        if not name or not sound or not reason:
+            ctx.add(doc, line, "play-along rows need an instrument, its sound and why it fits")
+        elif not ctx.template and _words(reason) < _PLAYALONG_REASON_WORDS:
+            ctx.add(doc, line, f"say why {name} fits the band in a few words")
+        if name.casefold() in (known.casefold() for known in names):
+            ctx.add(doc, line, f"two play-along instruments are named {name!r}")
+        names.append(name)
+    return names
+
+
+def _check_instruments(
+    ctx: _Context, doc: _Doc, band_id: str, band_name: str, names: list[str]
+) -> None:
+    """The band's instruments file exists and matches its play-along table (spec §5.1).
+
+    The file is looked for beside the docs first (``<root>/src/.../instruments/B-NN.toml`` for a
+    doc at ``<root>/bands/``), so a new band can be checked before the player is reinstalled; the
+    instruments installed with the player are the fallback.
+    """
+    from .playalong.patches import PatchError, bundled_sets, load_file
+
+    path = f"{_INSTRUMENTS_DIR}/{band_id}.toml"
+    local = Path(doc.path).resolve().parent.parent / path
+    try:
+        instruments = load_file(local) if local.is_file() else bundled_sets().get(band_id)
+    except PatchError as error:
+        ctx.add(doc, doc.card_line, f"play-along instruments: {error}")
+        return
+    if instruments is None:
+        ctx.add(doc, doc.card_line, f"no play-along instruments: add {path} (spec §5.1)")
+        return
+    if instruments.band != band_id or instruments.name != band_name:
+        ctx.add(doc, doc.card_line, f"{path} must name band {band_id!r} and {band_name!r}")
+    if list(instruments.names) != names:
+        listed = ", ".join(instruments.names)
+        section = doc.section("Play-along")
+        line = section.line if section is not None else 0
+        ctx.add(doc, line, f"'## Play-along' must list {path}'s instruments in order: {listed}")
 
 
 def _check_band_rig(
@@ -842,6 +916,7 @@ def _check_group(doc: _Doc, ctx: _Context) -> None:
             process = _check_fields(ctx, doc, process, "[process]", _GROUP_PROCESS_FIELDS)
             if "order" in process:
                 _check_order(ctx, doc, _strs(process, "order"), names, "[process] `order`")
+        _check_look(ctx, doc, group)
         if not ctx.template:
             _check_identity(ctx, doc, group, "visual-groups")
             band_id = _str(group, "house_band")
@@ -849,7 +924,12 @@ def _check_group(doc: _Doc, ctx: _Context) -> None:
                 ctx.add(doc, doc.card_line, f"house band {band_id} has no doc")
     _check_personas(ctx, doc, names)
     _one_paragraph(ctx, doc, doc.section("Description"), "the description", _DESCRIPTION_WORDS)
-    _labeled(ctx, doc, doc.section("Visual language"), ("Motifs", "Palette", "Motion", "Avoid"))
+    _labeled(
+        ctx,
+        doc,
+        doc.section("Visual language"),
+        ("Motifs", "Palette", "Motion", "Play-along", "Avoid"),
+    )
     for line, cells in _discography(ctx, doc, _GROUP_DISCOGRAPHY):
         band_id, album_id, _, year, scenes = cells
         if not (_BAND_ID.match(band_id) and _ALBUM_ID.match(album_id)):
@@ -857,6 +937,27 @@ def _check_group(doc: _Doc, ctx: _Context) -> None:
         if not year.isdigit() or not scenes.isdigit():
             ctx.add(doc, line, "discography row needs a year and a scene count")
     _check_provenance(ctx, doc)
+
+
+def _check_look(ctx: _Context, doc: _Doc, group: dict[str, Any]) -> None:
+    """`playalong` names a look the player has, and outside templates the one it uses (§6)."""
+    from .playalong.visuals import LOOKS, look_for
+
+    look = _str(group, "playalong")
+    if not look:
+        return
+    looks = (*dict.fromkeys(LOOKS.values()), "halo")
+    if look not in looks:
+        ctx.add(
+            doc, doc.card_line, f"[visual_group] `playalong` must be one of: {', '.join(looks)}"
+        )
+    elif not ctx.template and look != (used := look_for(_str(group, "id"))):
+        ctx.add(
+            doc,
+            doc.card_line,
+            f"the player answers {_str(group, 'id')}'s scenes with {used!r}: set playalong = "
+            f"{used!r}, or add the group to LOOKS in {_VISUALS_MODULE}",
+        )
 
 
 def _check_identity(ctx: _Context, doc: _Doc, table: dict[str, Any], folder: str) -> None:

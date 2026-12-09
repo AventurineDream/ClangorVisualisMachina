@@ -101,9 +101,11 @@ def _make_parser() -> argparse.ArgumentParser:
             "a/r install/uninstall, b band page, v album page, i available, "
             "p/c playlists, / search, 1-5/* rate, x shuffle, s sort, ? help, "
             "q quit. Album: j/l seek, k/space pause, arrows movement, f full, "
-            "m motion, g glyphs, q back. Visual: space play/pause, arrows seek, "
-            "t themes, m motion, ? help, q quit. Icons: `cvm icons` lists the piano-camera "
-            "variants; `pick` saves and installs one, `install` applies the saved choice, "
+            "m motion, g glyphs, tab play along, q back. Play-along: a s d f j k l ; "
+            "naturals, w e i o p sharps, 1-5 instrument, ? every key, tab leave. "
+            "Visual: space play/pause, arrows seek, t themes, m motion, ? help, q quit. "
+            "Icons: `cvm icons` lists the piano-camera variants; `pick` saves and installs "
+            "one, `install` applies the saved choice, "
             "`follow` follows the live Omarchy theme, `show` reports it."
         ),
     )

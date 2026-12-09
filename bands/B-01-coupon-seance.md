@@ -87,6 +87,18 @@ band's world so far runs from a discount-store orbit to a haunted second-hand sh
   album.
 - **Production layers:** None.
 
+## Play-along
+
+Tab opens play-along while any Coupon Seance album plays; keys 1 to 5 choose these instruments. Their patches are in `src/clangor_visualis_machina/playalong/instruments/B-01.toml`.
+
+| Key | Instrument | Sound | Why it fits |
+|---|---|---|---|
+| 1 | Crooked Tines | A tine piano with a lazy suitcase tremolo | It leans like Sid Spindle's crooked keys without copying them. |
+| 2 | Musical Saw | A bowed saw that slides between notes with a wide vibrato | A ghost beside Vera Rosin's bowing, in the band's haunted register. |
+| 3 | Glass Harmonica | Rubbed glass, slow to speak and slow to leave | It sits with Sid Spindle's haunted electronics and leaves Dale Rebate's bass clear. |
+| 4 | Price-Gun Blips | Checkout-scanner chirps that fall into pitch | The dollar-store seance played in tune, short enough to stay out of the way. |
+| 5 | Rosin Pizzicato | Plucked violin strings with rosin bite | Vera Rosin's pizzicato side, for answering lines between the keys. |
+
 ## Discography
 
 | ID | Title | Year | Length | Tracks | Made with |
@@ -110,3 +122,4 @@ band's world so far runs from a discount-store orbit to a haunted second-hand sh
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
 - Added A-03 More Room to Move to the discography on 2026-11-28 by Malachite in OhMyPi; all pre-existing content is unchanged.
 - Added A-04 Antiphons for Heavy Shoes to the discography on 2026-12-05 by the ClangorVisualisMachina swarm in Antigravity with antigravity/carbon-4; nothing else changed.
+- Added the Play-along section on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

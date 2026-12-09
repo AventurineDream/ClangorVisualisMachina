@@ -4,6 +4,7 @@ tempo = 88
 beats_per_bar = 4
 seed = 5003
 scene = "rooted-orbit"
+key = "Eb major"
 
 [[notes]]
 member = "Tavi Root"

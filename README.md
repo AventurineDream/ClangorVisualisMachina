@@ -101,6 +101,45 @@ can also print or save the prompt.
 - `f`: toggle full-screen visuals; the stage fills the terminal and hides the transport.
 - `q` / `Esc`: back to the library.
 - `g`: cycle octant, sextant, quadrant, half-block, braille, and ASCII mosaics.
+- `Tab`: open or close play-along (below).
+
+### Play along
+
+Press `Tab` while a movement plays to improvise with the band. A strip at the foot of the screen
+shows the keys, the instrument, the movement's key and your settings; `Tab` or `Esc` leaves, and the
+album keeps playing throughout.
+
+```text
+  w e       i o p        C♯ D♯     F♯ G♯ A♯
+ a s d f   j k l ;      C  D  E  F  G  A  B  C
+```
+
+- Notes: `a s d f j k l ;` play the naturals C to C, `w e i o p` the sharps above them. `g` and `h`
+  are left silent so each hand rests on its own group, like a piano's black keys. Shift plays an accent.
+- `1`–`5`: choose one of the band's instruments. Each band has its own five, chosen to sit beside its
+  members (Coupon Seance's musical saw, Nurse Log's alto saxophone, Quiet Machinery's bronze gender,
+  and so on); its band doc lists them under `## Play-along`.
+- `,` / `.`: octave down / up. `-` / `=`: softer / louder. `[` / `]`: darker / brighter tone.
+- `/`: vibrato (off, natural, deep). `\`: space (dry, room, hall, echo). `'`: sustain, so notes ring
+  after you let go. `↑` / `↓`: bend the pitch while held. `Backspace`: silence everything.
+- `0`: key lock. *Off* plays every note; *in key* keeps notes outside the movement's key silent;
+  *snap* moves them to the nearest note in the key. The key comes from the track's score or docs, or
+  is estimated from the score's notes.
+- `?`: a card with every key. `Space` still pauses and `←` / `→` still change movement; the other
+  playback keys are inert while play-along is open, so a stray `q` never ends the album.
+
+Your notes draw over the scene in the visual group's own idiom: orbital rings, pressure bodies,
+spores and stems, measuring traces, or map trails, colored by instrument. Geometry follows your hands
+at once while the light the layer adds is capped, so fast playing cannot flash the screen; reduced
+motion calms the layer and still motion turns it off.
+
+The player asks the terminal for the kitty keyboard protocol. Where it is offered (kitty, for one),
+key releases are reported, so notes last exactly as long as you hold them and chords work. Elsewhere a
+held key is heard through auto-repeat, which repeats only the newest key, so use `'` to hold chords;
+the `?` card says which case you are in. Sound goes to PipeWire (`pw-cat`), PulseAudio (`pacat`),
+ALSA (`aplay`) or `ffplay`, whichever is found first; set `CVM_PLAYALONG_SINK` to choose one, and the
+strip says when none is found. Choices are remembered per band in
+`$XDG_DATA_HOME/clangor-visualis-machina/playalong.json` (default `~/.local/share`).
 
 `cvm tracks` prints the same catalog without a TTY, sorted by album artist, band, album title, then track number and title. Band is the album-artist credit. There are no separate per-track musician credits.
 
@@ -179,11 +218,12 @@ To make an album, fill in the Commission block at the top of [prompts/swarm.md](
 - `src/clangor_visualis_machina/albums/` — authorized public album HTML archives.
 - `src/clangor_visualis_machina/artwork/` — the bundled A-01 and A-02 cover JPEGs, hash-checked on load.
 - `src/clangor_visualis_machina/registry.py`, `notation.py` — the band/album doc validator and its notation checks.
+- `src/clangor_visualis_machina/playalong/` — play-along: key map, performer, synthesizer process, key lock, HUD, live visuals, and each band's instruments (`instruments/B-NN.toml`).
 - `bands/`, `visual-groups/`, `albums/` — band, visual group, album and track docs.
 - `templates/`, `prompts/` — doc templates and the swarm prompt.
 - `assets/icons/` — the piano-camera app icon set and the Omarchy themeable icon kit.
 - `tests/` — isolated color, Omarchy, layout, clock, CLI, library, input, and band/album doc tests.
-- `tools/` — the glyph-shape generator and the git pre-commit hook installer.
+- `tools/` — the glyph-shape generator, the git pre-commit hook installer, the album submission gate, and `audition_playalong.py`, which checks a band's play-along instruments for balance, peaks and CPU.
 - `docs/` — architecture, decisions, the scene guide, and spikes.
 - `docs/plans/` — project roadmap.
 

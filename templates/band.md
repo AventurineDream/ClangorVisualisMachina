@@ -1,4 +1,4 @@
-<!-- Band template, spec v2 (docs/spec/band-album-spec.md §1.1, §1.3, §5). Save as
+<!-- Band template, spec v2 (docs/spec/band-album-spec.md §1.1, §1.3, §5, §5.1). Save as
 bands/B-NN-<slug>.md, replace every placeholder, and check it with
 `uv run python -m clangor_visualis_machina.registry`. Comments like this one are guidance; the validator ignores
 them, so you may keep or delete them. -->
@@ -69,6 +69,19 @@ Description paragraph.
 <!-- Optional. Keep this consistent with the Studio rig. -->
 
 Describe the band's signature meters, voicings, phrasing and playing pocket.
+
+## Play-along
+
+<!-- Three to five instruments a listener can improvise with over this band's albums, on keys 1 to N
+in this order. Each one fits the band's register and harmony without doubling a member. Define them
+in src/clangor_visualis_machina/playalong/instruments/B-NN.toml with the same names, in the same
+order, and audition them with `uv run python tools/audition_playalong.py B-NN` (spec §5.1). -->
+
+| Key | Instrument | Sound | Why it fits |
+|---|---|---|---|
+| 1 | First Instrument | What it sounds like | Why it fits beside the band. |
+| 2 | Second Instrument | What it sounds like | Why it fits beside the band. |
+| 3 | Third Instrument | What it sounds like | Why it fits beside the band. |
 
 ## Discography
 

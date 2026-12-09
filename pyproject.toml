@@ -30,6 +30,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 clangor_visualis_machina = [
     "demo/*.toml",
+    "playalong/instruments/*.toml",
     "catalog-index.json",
     "artwork/*.jpg",
     "menubar/*.png",

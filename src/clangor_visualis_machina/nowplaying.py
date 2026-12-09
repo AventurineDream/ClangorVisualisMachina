@@ -60,10 +60,17 @@ _RAIL_STEPS = 8
 # Below this terminal height the rail is dropped and status takes the only spare row.
 RAIL_MIN_ROWS = 10
 _KEY_HINTS = (
-    "←/→ track  j/l seek  k/space pause  m motion  g glyphs  f full  q back",
+    "←/→ track  j/l seek  k/space pause  m motion  g glyphs  f full  tab play along  q back",
+    "←/→ track  j/l seek  k/space pause  f full  tab play along  q back",
+    "tab play along  f full  q back",
     "f full  q back",
 )
+# A longer hint is shown only while it leaves the title and scene this many columns.
+_MIDDLE_ROOM = 24
 _WAY_OUT = "q back"
+# While play-along is open the letters play notes; only these keys move the music.
+_PLAYALONG_HINTS = ("space pause  ←/→ track  tab leave play-along", "tab leave")
+_PLAYALONG_WAY_OUT = "tab leave"
 
 
 @dataclass(frozen=True, slots=True)
@@ -151,13 +158,41 @@ def layout(width: int, canvas_rows: int, aspect: float, ratio: float | None) -> 
     )
 
 
+def transport_rows(height: int) -> int:
+    """Rows the transport takes at the bottom: rail and status, or status alone."""
+    return 2 if height >= RAIL_MIN_ROWS else 1
+
+
+def strip_top(height: int, reserve: int, *, fullscreen: bool) -> int:
+    """One-based row where a `reserve`-row strip begins, just above the transport.
+
+    Full screen has no transport rows, so the strip sits on the bottom rows.
+    """
+    return height - reserve + 1 - (0 if fullscreen else transport_rows(height))
+
+
 def playback_layout(
-    width: int, height: int, aspect: float, ratio: float | None, *, fullscreen: bool
+    width: int,
+    height: int,
+    aspect: float,
+    ratio: float | None,
+    *,
+    fullscreen: bool,
+    reserve: int = 0,
 ) -> tuple[Layout, int]:
-    """Reserve insets for panel borders and a blank row above the transport."""
+    """Reserve insets for panel borders and a blank row above the transport.
+
+    Args:
+        width: Terminal columns.
+        height: Terminal rows.
+        aspect: Cell height divided by cell width.
+        ratio: Cover width over height, or None without a cover.
+        fullscreen: Give the stage every row but `reserve`.
+        reserve: Rows kept free above the transport for the play-along strip.
+    """
     if fullscreen:
-        return Layout(0, width, None), height
-    outer = max(1, height - (2 if height >= RAIL_MIN_ROWS else 1))
+        return Layout(0, width, None), max(1, height - reserve)
+    outer = max(1, height - transport_rows(height) - reserve)
     if width < 12 or outer < 7:
         return layout(width, outer, aspect, ratio), outer
     inner = outer - 3
@@ -544,6 +579,7 @@ def status_parts(
     scene: str,
     motion: str,
     note: str,
+    playalong: bool = False,
 ) -> list[tuple[str, str]]:
     """Fit the status row as styled runs that keep the state, clock, and way out.
 
@@ -561,6 +597,7 @@ def status_parts(
         scene: Section or scene label, plus any tier detail.
         motion: ``full``, ``reduced``, or ``still``; anything but full is shown.
         note: Transport note, or empty.
+        playalong: Play-along is open: hints name its keys and Tab is the way out.
 
     Returns:
         ``(text, role)`` runs whose texts join to at most `width` columns. Roles
@@ -574,15 +611,19 @@ def status_parts(
     middle += [(_single_column(title), "title"), (f" · {_single_column(scene)}", "dim")]
     if motion != "full":
         middle.append((f" · motion {motion}", "dim"))
+    way_out = _PLAYALONG_WAY_OUT if playalong else _WAY_OUT
+    hints = _PLAYALONG_HINTS if playalong else _KEY_HINTS
     rights = (
-        [[(_single_column(note), "note"), (f"  {_WAY_OUT}", "hint")], [(_WAY_OUT, "hint")]]
+        [[(_single_column(note), "note"), (f"  {way_out}", "hint")], [(way_out, "hint")]]
         if note
-        else [[(hint, "hint")] for hint in _KEY_HINTS]
+        else [[(hint, "hint")] for hint in hints]
     )
     used = sum(len(text) for text, _ in left)
+    # A note always outranks the middle; key hints yield to it.
+    middle_room = 0 if note else min(_MIDDLE_ROOM, sum(len(text) for text, _ in middle))
     right = rights[-1]
-    for candidate in rights:
-        if used + sum(len(text) for text, _ in candidate) + 4 <= width:
+    for candidate in rights[:-1]:
+        if used + sum(len(text) for text, _ in candidate) + 4 + middle_room <= width:
             right = candidate
             break
     right_len = sum(len(text) for text, _ in right)
@@ -592,12 +633,12 @@ def status_parts(
         # long as they fit; at the narrowest the way out wins over the clock.
         for parts in (
             [*left, ("  ", "dim"), *right],
-            [*left, (" ", "dim"), (_WAY_OUT, "hint")],
-            [(" ", "dim"), (_WAY_OUT, "hint")],
+            [*left, (" ", "dim"), (way_out, "hint")],
+            [(" ", "dim"), (way_out, "hint")],
         ):
             if sum(len(text) for text, _ in parts) <= width:
                 return parts
-        return [(_WAY_OUT[:width], "hint")]
+        return [(way_out[:width], "hint")]
     fitted: list[tuple[str, str]] = []
     left_room = room
     if sum(len(text) for text, _ in middle) > room:

@@ -11,6 +11,7 @@ tempo = 104
 beats_per_bar = 4
 seed = 231
 room_seconds = 0.45
+key = "F dorian"
 
 [[notes]]
 member = "Iris"
@@ -42,6 +43,10 @@ velocity, brightness, pressure and bite from 0 to 1. Use General MIDI pitches fo
 drum hits. For sustained instruments, vibrato rate is in hertz, depth in
 semitones, and delay in seconds. Microtiming is a signed offset of up to 0.25 s.
 Articulations include staccato, tenuto, ghost, muted, harmonic, and slide.
+
+`key` copies the track doc's key, such as `"D dorian"` or `"Bb major"`, into the
+native score. Play-along's key lock reads it to decide which notes a listener's
+keys may play; a movement without one has its key estimated from the score.
 
 The command writes an MP3 and a native visualizer score JSON per movement, plus
 `audio-qa.json`. It publishes the output directory after every movement passes

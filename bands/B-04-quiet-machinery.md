@@ -137,6 +137,18 @@ at once.
 - **Avoid:** Filling the room; winds doubling the mallet head; losing the centered fundamental.
 - **Production layers:** Room air.
 
+## Play-along
+
+Tab opens play-along while any Quiet Machinery album plays; keys 1 to 5 choose these instruments. Their patches are in `src/clangor_visualis_machina/playalong/instruments/B-04.toml`.
+
+| Key | Instrument | Sound | Why it fits |
+|---|---|---|---|
+| 1 | Bowed Bar | A vibraphone bar drawn with a bow | Vela Ring's vibraphone, sustained against the clipped mallet attacks. |
+| 2 | Clockwork Box | Music-box tines plucked by a turning comb | A small mechanism keeping time, in the band's machinery idiom. |
+| 3 | Bronze Gender | Paired gamelan bars that beat against each other | A recurring cell on bronze beside Calder Mallet's marimba. |
+| 4 | Breath Flute | A low, airy flute, more breath than tone | It answers Sela Air's flute without doubling the mallets. |
+| 5 | Copper Celesta | Small bright bars, high and short | Measured light above the marimba, well clear of Noor Low's sub-bass. |
+
 ## Discography
 
 | ID | Title | Year | Length | Tracks | Made with |
@@ -160,3 +172,4 @@ at once.
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
 - Added A-04 Soft Ground Overhead to the discography on 2026-12-05 by Claude Code with
   anthropic/claude-opus-5-5; all pre-existing content is unchanged.
+- Added the Play-along section on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

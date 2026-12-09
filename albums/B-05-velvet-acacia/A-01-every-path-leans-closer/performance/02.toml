@@ -4,6 +4,7 @@ tempo = 100
 beats_per_bar = 4
 seed = 5002
 scene = "soft-shoulder"
+key = "F minor"
 
 [[notes]]
 member = "Olin Reed"
