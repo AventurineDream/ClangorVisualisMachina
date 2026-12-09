@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Install FFmpeg with its MP3 encoder in the Studio publication runner before rendering, matching the album submission gate.
+
 - Add the commissioned B-05 Velvet Acacia and V-05 Softtrail Cartography debut LP source, *Every Path Leans Closer*: six neo-soul movements (30:28), deterministic Studio performances, clean guitar/bass clarinet/upright bass voices, and first-person cosmic Joshua Tree trail scenes. Public media publication remains gated on owner approval.
 
 - Require album agents to render and verify locally, then ask whether the owner wants a local preview or a PR before any push, PR, merge, publish, or upload. Add repository album-submission rules, PR templates, CODEOWNERS, and a diff-scoped CI gate that renders/audits changed or new Studio albums while leaving legacy albums and unrelated code PRs smooth.
