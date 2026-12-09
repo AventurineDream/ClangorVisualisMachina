@@ -74,15 +74,18 @@ def test_new_commission_can_search_and_print_with_published_ids_reserved(monkeyp
 
     root = Path(__file__).resolve().parents[1]
     data = json.loads((root / "catalog-index.json").read_text())
-    data["albums"][0].update(band_id="B-05", visual_group_id="V-05")
+    # Publish one album under IDs past every real one, so only the catalog reserves them.
+    band = max(int(row["band_id"][2:]) for row in data["albums"]) + 1
+    group = max(int(row["visual_group_id"][2:]) for row in data["albums"]) + 1
+    data["albums"][0].update(band_id=f"B-{band:02d}", visual_group_id=f"V-{group:02d}")
     index = parse_index(json.dumps(data).encode())
     monkeypatch.setattr("clangor_visualis_machina.commission.load_catalog", lambda: index)
     answers = iter(["new band", "1", "New music", "", "New visuals", "", "2", "", "", "", "p"])
     monkeypatch.setattr("builtins.input", lambda *_: next(answers))
     assert main(["commission", "--root", str(root)]) == 0
     prompt = capsys.readouterr().out
-    assert "BAND: NEW B-06" in prompt
-    assert "VISUAL GROUP: NEW V-06" in prompt
+    assert f"BAND: NEW B-{band + 1:02d}" in prompt
+    assert f"VISUAL GROUP: NEW V-{group + 1:02d}" in prompt
     assert "MODEL: Identify your actual provider/model" in prompt
     assert "BAND SEED: New music" in prompt
 
