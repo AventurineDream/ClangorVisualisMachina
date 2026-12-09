@@ -69,13 +69,20 @@ def test_band_picker_matches_misspellings_and_hotkey_keeps_end():
     assert state.selected == 9
 
 
-def test_new_commission_can_search_and_print_with_published_ids_reserved(monkeypatch, capsys):
+def test_new_commission_can_search_and_print_with_published_ids_reserved(
+    tmp_path, monkeypatch, capsys
+):
     import json
 
-    root = Path(__file__).resolve().parents[1]
-    data = json.loads((root / "catalog-index.json").read_text())
+    repository = Path(__file__).resolve().parents[1]
+    root = tmp_path
+    data = json.loads((repository / "catalog-index.json").read_text())
+    # Keep the published-only reservation independent of catalog and checkout growth.
+    data["albums"] = data["albums"][:1]
     data["albums"][0].update(band_id="B-05", visual_group_id="V-05")
     index = parse_index(json.dumps(data).encode())
+    (root / "prompts").mkdir()
+    (root / "prompts/swarm.md").write_text((repository / "prompts/swarm.md").read_text())
     monkeypatch.setattr("clangor_visualis_machina.commission.load_catalog", lambda: index)
     answers = iter(["new band", "1", "New music", "", "New visuals", "", "2", "", "", "", "p"])
     monkeypatch.setattr("builtins.input", lambda *_: next(answers))
