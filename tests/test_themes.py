@@ -228,6 +228,53 @@ def test_page_down_moves_five_rows() -> None:
     assert paged.selected == 0
 
 
+def test_the_guide_scrolls_to_every_control_on_an_80_by_24_screen() -> None:
+    """A guide taller than the screen scrolls, so no control is out of reach."""
+    entries = catalog_entries()
+    palette = builtin_palettes()[0]
+    state = LibraryState()
+    apply_library_key(state, "?", count=len(entries), entries=entries)
+    first = render_plain(compose_library(entries, 0, 80, 24, palette, state=state))
+    assert "GETTING AROUND" in first
+    assert "write a commission" not in first
+    assert "↑↓ scroll" in first
+    seen = first
+    for _ in range(60):
+        apply_library_key(state, "down", count=len(entries), entries=entries)
+        seen += render_plain(compose_library(entries, 0, 80, 24, palette, state=state))
+    for heading in ("WHILE A MOVEMENT PLAYS", "PAGES AND YOUR LIBRARY", "write a commission"):
+        assert heading in seen
+    bottom = state.help_scroll
+    apply_library_key(state, "down", count=len(entries), entries=entries)
+    compose_library(entries, 0, 80, 24, palette, state=state)
+    assert state.help_scroll == bottom
+    apply_library_key(state, "home", count=len(entries), entries=entries)
+    assert "GETTING AROUND" in render_plain(
+        compose_library(entries, 0, 80, 24, palette, state=state)
+    )
+    apply_library_key(state, "esc", count=len(entries), entries=entries)
+    assert not state.show_help
+    assert state.selected == 0
+
+
+def test_help_opens_and_closes_on_the_playlists_page() -> None:
+    """The playlists page's Help button and ? key open the guide; Esc closes it there."""
+    entries = catalog_entries()
+    state = LibraryState(page="playlists")
+    assert ("?", "Help") in [(b.key, b.label) for _, _, b in action_bar(state, 120, "truecolor")]
+    apply_library_key(state, "?", count=len(entries), entries=entries)
+    assert state.show_help
+    apply_library_key(state, "esc", count=len(entries), entries=entries)
+    assert not state.show_help
+    assert state.page == "playlists"
+    apply_library_key(state, "f1", count=len(entries), entries=entries)
+    assert state.show_help
+    naming = LibraryState(page="playlists", playlist_input_active=True)
+    apply_library_key(naming, "?", count=len(entries), entries=entries)
+    assert not naming.show_help
+    assert naming.playlist_draft == "?"
+
+
 def test_page_keys_f1_and_delete_decode() -> None:
     decoder = KeyDecoder()
     keys = decoder.feed(b"\x1b[5~\x1b[6~\x1bOP\x1b[3~\x1b[1~\x1b[4~\x1bOA")

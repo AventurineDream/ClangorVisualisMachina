@@ -211,6 +211,7 @@ class LibraryState:
     Attributes:
         selected: Index into the currently sorted catalog.
         show_help: Whether the help plate covers the screen.
+        help_scroll: First guide line shown when the guide is taller than the screen.
         note: Status line shown above the key hints.
         sort_mode: Current ordering, either ``band`` or ``album``.
         show_details: Whether the Tab album-details view is active.
@@ -231,6 +232,7 @@ class LibraryState:
 
     selected: int = 0
     show_help: bool = False
+    help_scroll: int = 0
     note: str = ""
     sort_mode: str = "band"
     show_details: bool = False
@@ -855,6 +857,10 @@ def apply_library_key(
             return "stay"
         return "stay"
 
+    # The guide works on every page, playlists included, but not while a name is typed.
+    if not state.playlist_input_active and (state.show_help or _KEY_ACTIONS.get(key) == "help"):
+        return _help_key(state, _KEY_ACTIONS.get(key))
+
     if state.playlist_input_active or state.page == "playlists":
         return _playlist_key(state, key)
 
@@ -865,17 +871,10 @@ def apply_library_key(
         return "quit"
     if action == "theme":
         return "theme"
-    if action in {"page_down", "page_up"} and not state.show_help:
+    if action in {"page_down", "page_up"}:
         step = "down" if action == "page_down" else "up"
         for _ in range(_PAGE_STEP):
             apply_library_key(state, step, count=count, entries=entries)
-        return "stay"
-    if state.show_help:
-        if action in {"esc", "help"}:
-            state.show_help = False
-        return "stay"
-    if action == "help":
-        state.show_help = True
         return "stay"
     if action == "esc":
         if state.show_details or state.page != "library":
@@ -1145,12 +1144,19 @@ def _ornamented(heading: str, palette: Palette, color_mode: str) -> str:
     return f"{ornament} {heading} {ornament}"
 
 
-def _help_frame(width: int, height: int, palette: Palette, color_mode: str) -> list[list[Cell]]:
+def _help_frame(
+    width: int, height: int, palette: Palette, color_mode: str, scroll: int = 0
+) -> tuple[list[list[Cell]], int]:
     """Paint the guide in one column, or two when the terminal is wide enough.
 
     The intro spans the width; sections then flow down the left column and continue
     in the right one. Section titles use the accent, key names the foreground, and
     descriptions the muted role. The last row always says how to close the guide.
+    A guide taller than the screen shows a window from `scroll`, and its last row
+    also says how to scroll and which lines are showing.
+
+    Returns:
+        The rows and the scroll position actually used, clamped to the guide.
     """
     bg = palette.background
     lines = _help_lines()
@@ -1201,12 +1207,17 @@ def _help_frame(width: int, height: int, palette: Palette, color_mode: str) -> l
                     row, text_at, text[: max(0, left + col_width - text_at - 1)], palette.muted, bg
                 )
         rows.append(row)
-    body = rows[: max(0, height - 1)]
-    while len(body) < height - 1:
+    window = max(0, height - 1)
+    scroll = max(0, min(scroll, len(rows) - window))
+    body = rows[scroll : scroll + window]
+    while len(body) < window:
         body.append(_blank(width, palette))
+    if len(rows) > window:
+        last = min(len(rows), scroll + window)
+        closing = f"↑↓ scroll · lines {scroll + 1}-{last} of {len(rows)} · {closing}"
     if height >= 1:
         body.append(_text_row(f" {closing}", width, palette.warning, bg))
-    return body[:height]
+    return body[:height], scroll
 
 
 @dataclass(frozen=True, slots=True)
@@ -1224,11 +1235,36 @@ class _Button:
     rank: int = 5
 
 
+_HELP_SCROLL = {"next": 1, "prev": -1, "page_down": _PAGE_STEP, "page_up": -_PAGE_STEP}
+
+
+def _help_key(state: LibraryState, action: str | None) -> str:
+    """Open, scroll, or close the guide; other keys wait until it closes.
+
+    `help_scroll` may run past the end here; `compose_library` clamps it to the
+    guide's height for the current screen.
+    """
+    if action in {"quit", "theme"}:
+        return action
+    if not state.show_help:
+        state.show_help, state.help_scroll = True, 0
+    elif action in {"esc", "help"}:
+        state.show_help, state.help_scroll = False, 0
+    elif action in _HELP_SCROLL:
+        state.help_scroll = max(0, state.help_scroll + _HELP_SCROLL[action])
+    elif action == "first":
+        state.help_scroll = 0
+    elif action == "last":
+        state.help_scroll = 1 << 16
+    return "stay"
+
+
 def _buttons(state: LibraryState) -> tuple[_Button, ...]:
     """Choose the action bar's buttons for the current page and input mode."""
     if state.show_help:
         return (
             _Button("esc", "Esc", "Close guide", True),
+            _Button("down", "↑↓", "Scroll"),
             _Button("t", "t", "Theme"),
             _Button("q", "q", "Quit", True),
         )
@@ -2009,16 +2045,19 @@ def compose_library(
     )
     if show_help or active_state.show_help:
         if height < 2:
-            return _help_frame(width, height, palette, color_mode)
+            guide, active_state.help_scroll = _help_frame(
+                width, height, palette, color_mode, active_state.help_scroll
+            )
+            return guide
         if hits is not None:
             hits.extend(
                 (height, start, end, ("key", button.key))
                 for start, end, button in action_bar(active_state, width, color_mode)
             )
-        return [
-            *_help_frame(width, height - 1, palette, color_mode),
-            _action_row(active_state, width, palette, color_mode),
-        ]
+        guide, active_state.help_scroll = _help_frame(
+            width, height - 1, palette, color_mode, active_state.help_scroll
+        )
+        return [*guide, _action_row(active_state, width, palette, color_mode)]
     list_width = max(1, min(width, panel_start if panel_start is not None else width))
 
     visible_entries = (

@@ -1502,7 +1502,8 @@ def play_native(
                         speed = new_speed
                         rewind_from, rewind_wall = elapsed, now
                         anchor_clock, anchor_scene, anchor_wall = elapsed, scene_s, now
-                        captured_clock = None
+                        # Not a seek: a held (paused or still) picture keeps its
+                        # captured instant so it does not jump.
                         dirty = True
                         toast, toast_until = _speed_message(speed), now + _TOAST_S
                     if full_screen:

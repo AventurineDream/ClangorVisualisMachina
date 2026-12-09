@@ -12,7 +12,7 @@ All notable changes to this project are documented here.
 
 - Add six library themes, switched with `T` in the library or during playback: steampunk, psychedelic, botanical, plain terminal, gaudy, and dollhouse (Barbie pink). Each restyles every page's colors, frames, and headings and the playback timeline, keeps text contrast at 4.5:1 or better, and is remembered between sessions. `--theme` and `AAV_THEME` accept the new names.
 - Click your way through the library: every page shows a row of clickable action buttons, clicking a band, album, or track selects it and a second click plays or opens it, and the mouse wheel scrolls. During playback, click the timeline, the play state, or any key hint.
-- Show every control with `?` or F1 during playback as well as in the library, in a redesigned two-column guide; greet first-time users with the essentials. PageUp and PageDown move five rows.
+- Show every control with `?` or F1 during playback as well as in the library, in a redesigned guide that uses two columns on wide screens and scrolls on small ones; greet first-time users with the essentials. PageUp and PageDown move five rows.
 
 ### Changed
 

@@ -1571,6 +1571,22 @@ def test_seeking_updates_a_held_picture(tmp_path: Path) -> None:
     assert pictures[1] == pictures[2]
 
 
+def test_changing_speed_while_paused_keeps_the_held_picture(tmp_path: Path) -> None:
+    """A speed change is not a seek: a paused picture stays exactly as it was."""
+    _, frames = _play(
+        tmp_path,
+        _forest_html(),
+        1,
+        FOREST_ALBUM,
+        b"",
+        keys_after_frames={2: b" ", 4: b"l", 6: b"j", 8: b"q"},
+        tick_s=0.25,
+    )
+    pictures = _pictures(frames)
+    assert pictures[0] != pictures[2]
+    assert len(set(pictures[3:])) == 1
+
+
 def test_large_terminal_applies_tier_budget(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
