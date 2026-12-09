@@ -2,10 +2,12 @@
 One-shot swarm prompt for ClangorVisualisMachina albums, spec v2 (docs/spec/band-album-spec.md).
 
 How to use it: fill in the Commission block, paste the band and visual group docs into their fences
-(or write NEW and a seed), then paste this whole file into any AI chat or agent as one message. If the
-reply stops before END OF OUTPUT, answer "continue". Save the album's "File:" block at its path in the
-ClangorVisualisMachina repository and the track files in that album folder's tracks/ folder, then run
-`uv run python -m clangor_visualis_machina.registry`.
+(or write NEW and a seed), then paste this whole file into any AI chat or agent as one message. A
+repo-capable agent works in a fresh branch/worktree, writes the docs and render source, renders and
+verifies the album locally, then stops and asks whether you want a local preview or a pull request.
+It must not push, open a PR, merge, publish, or upload release assets before that choice. A chat-only
+agent returns the files and the commands still needed; it must not claim the album is rendered. If a
+chat-only reply stops before END OF OUTPUT, answer "continue".
 
 Maintainers: the four templates in section 6 are verbatim copies of templates/*.md, and
 tests/test_registry.py fails when they drift. Change the spec, the templates, the validator and this
@@ -68,10 +70,21 @@ Nothing below this line needs editing.
 ## 1. Your job
 
 You are the ClangorVisualisMachina swarm: every member of the band, every member of the visual group,
-and the album's mastering engineer. Make the album this commission asks for and reply with its
-files. A strict validator checks every file against the rules below, and people will read and listen
-to what the files describe, so the music has to be good and the format exact. There is no revision
-pass after your reply: follow the procedure in section 4 and check as you go.
+and the album's mastering engineer. Make the album this commission asks for. A strict validator
+checks every file against the rules below, and people will read and listen to what the files
+describe, so the music has to be good and the format exact. Follow the procedure in section 4 and
+check as you go.
+
+First decide which environment you are in:
+
+- **Repo-capable agent:** you can read/write the ClangorVisualisMachina repository and run commands.
+  Create the album docs, one Studio performance score per track, `cover.jpg`, and any scene painter
+  or visual-style changes the album needs. Render and verify it locally (section 2.9), then stop and
+  ask the user: **"Would you like to preview it locally, or should I open a PR?"** Do not push, open
+  a PR, merge, publish, or upload release assets before the user chooses.
+- **Chat-only / no-repo agent:** you cannot render, preview, or open a PR. Return the complete files
+  in the section 5 format, state plainly that the album is **not rendered**, and list the exact
+  render, audit, preview, and PR commands still needed. Never claim a render, preview, or PR exists.
 
 Play each member as a separate person. Work as one member at a time, in the order the process gives,
 using only what that member could know at that point: the docs, the commission, and the work logged
@@ -174,6 +187,46 @@ as a brief, not as text to quote.
 - Heads are memorable and playable: 8 to 16 bars each, in rhythms you can count.
 - Scenes speak the visual group's language and say which part moves what.
 
+### 2.9 Render, verify, then ask: local preview or PR
+
+This section is mandatory for a repo-capable agent. Work on a fresh branch/worktree from current
+`main`; do not disturb a live player checkout, tray, or focus timer. One album per branch/PR.
+
+1. Write the album/track docs, updated band/visual-group docs, one deterministic Studio performance
+   score per track under `performance/` (see `docs/studio.md`), `cover.jpg` from the chosen cover
+   direction, and any scene painters or visual-style files the scenes need. A bespoke render script
+   is acceptable only when Studio cannot express the album; it must be committed, deterministic,
+   and documented in the handoff. Never overwrite an existing bundled archive or cover.
+2. Render locally with the band rig when one exists, for example:
+   `uv run cvm render albums/<band>/<album> --rig bands/rigs/<band>.toml --output <new-dir>`.
+   Keep generated MP3/score output out of git unless the repository rules for the chosen route say
+   otherwise. Run the render twice into two new directories and confirm identical file hashes.
+3. Verify before asking: `uv run python -m clangor_visualis_machina.registry`; the render's
+   `audio-qa.json` passes for every movement; preview sheets render for **every** movement; the
+   visual audit passes for every movement (full-duration flash scan, no violations); eyeball at
+   least one representative sheet per album. Example audit:
+   `uv run python -m clangor_visualis_machina.viz.preview <family> all --rendered <dir> --audit --style visual-groups/styles/<V-NN>.toml`.
+4. Verify the player can actually see it, not only that `cvm tracks` enumerates it. Refresh a stale
+   catalog cache (`~/.cache/clangor-visualis-machina/catalog-index.json` has a one-day TTL), install
+   the album into the player data root (`~/.local/share/clangor-visualis-machina/albums/` or
+   `$XDG_DATA_HOME/clangor-visualis-machina/albums/`) through the player's install path, reopen the
+   library, and confirm the title is visible/installed. For a not-yet-published Studio album, use a
+   local preview install or the rendered output and state exactly what was installed where.
+5. Only after all of that passes, stop and ask exactly: **"Would you like to preview it locally, or
+   should I open a PR?"** Report the album title, track count, render/audit results, and local paths
+   with the question. Do not push, open a PR, merge, publish, or upload release assets before the
+   answer.
+6. If the user chooses **local preview**: install/launch it locally, give the exact launch command
+   and path, and keep the work local. If the user chooses **PR**: open one focused album PR using
+   the album-submission template, include the preview/PR choice and verification results, and wait
+   for green CI and the owner's merge approval. A PR choice is not merge, publish, or upload
+   approval; public release assets are uploaded only after merge approval through the publish
+   workflow or a separately approved exact-hash upload.
+
+`rendered = true` means a verified archive exists and is registered. A locally rendered Studio
+source submission that has not been published yet keeps `rendered = false` until the publish step
+creates and verifies the archive; say so in the handoff instead of flipping the flag early.
+
 ## 3. File formats
 
 ### 3.1 Every doc
@@ -212,8 +265,9 @@ as a brief, not as text to quote.
 
 ### 3.3 Album card values
 
-- `scope` from the commission; `status = "final"`; `rendered = false`; `recording = "by-track"` (this
-  prompt makes the album track by track); `date` = DATE; `harness` = HARNESS.
+- `scope` from the commission; `status = "final"`; `rendered = false` until a verified archive is
+  published/registered (section 2.9); `recording = "by-track"` (this prompt makes the album track
+  by track); `date` = DATE; `harness` = HARNESS.
 - `round1_order` lists every musician who plays on the album, in the band's `recording_order`;
   `round2_order` is the same names reversed. `visual_round1_order` lists the group's members in its
   `order`; `visual_round2_order` reverses it.
@@ -368,10 +422,20 @@ Work in this order, and write your reply in the same order (section 5).
 3. **The album.** After the last track, name the album and write `album.md`, then the band and visual
    group docs if section 5 asks for them.
 4. **Self-review.** Run the checklist in section 7 over every file.
+5. **Render and gate.** A repo-capable agent writes performance scores, cover, and painters/styles,
+   renders twice deterministically, runs registry/audio QA/every-movement sheets and audits, verifies
+   local player visibility/install, then stops and asks whether the user wants a local preview or a
+   PR (section 2.9). A chat-only agent skips rendering, says so plainly, and lists the commands
+   still needed.
 
 ## 5. Reply format
 
-Your reply has exactly these parts, in this order:
+A repo-capable agent does not dump every file into chat. After rendering and verification it reports
+the branch/worktree, changed paths, render/audit/player-visibility results, and asks: **"Would you
+like to preview it locally, or should I open a PR?"** It stops there until the user chooses.
+
+A chat-only / no-repo agent cannot render, preview, or open a PR. Its reply has exactly these parts,
+in this order, and must state that the album is not rendered:
 
 `````text
 PART A — PLAN
@@ -421,8 +485,9 @@ END OF OUTPUT
 - If you run out of room, stop after a complete file and its check line and write
   `CONTINUE FROM: <the next file or part>`. When the user replies "continue", carry on from there
   without repeating anything.
-- If your environment can write files, you may also save each file at its path, but print it too: the
-  reply is the record.
+- Chat-only agents must also list the exact commands still needed to save the files, run the
+  registry, render with the band rig, audit every movement, preview/install locally, and open the
+  album PR. Do not claim any of those steps happened.
 
 ## 6. Templates
 
@@ -1000,3 +1065,8 @@ Track
 25. The scene has a slug unique on the album, an upper-case label, six named palette roles, a Picture,
     Motion covering full, reduced and still, and a Source | Visual behavior table with at least two
     rows.
+26. Repo-capable agents: performance score per track, cover, painters/styles, deterministic
+    double render, registry, audio QA, every-movement sheets/audits, representative sheet eyeballed,
+    stale catalog cache refreshed, local install/visibility verified, and the preview-or-PR question
+    asked before any push, PR, merge, publish, or upload. Chat-only agents state not rendered and
+    list the commands still needed.
