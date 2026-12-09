@@ -34,6 +34,10 @@ _ESC = "\x1b"
 # wait through the 250 ms idle poll. ncurses' 1 s ESCDELAY would feel stuck.
 ESCAPE_HOLD_S = 0.05
 _CSI = {"A": "up", "B": "down", "C": "right", "D": "left", "H": "home", "F": "end"}
+# `ESC [ n ~` editing keys, and `ESC O x` (SS3) keys that terminals send for F1 and,
+# in application cursor mode, for arrows and Home/End.
+_TILDE = {"1": "home", "7": "home", "4": "end", "8": "end", "3": "delete", "5": "pgup", "6": "pgdn"}
+_SS3 = {"P": "f1", **_CSI}
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,13 +74,19 @@ def _take_one(text: str, *, mouse: bool = False) -> tuple[str | MouseEvent | Non
     """
     char = text[0]
     if char == _ESC:
-        if len(text) == 1 or (text[1] == "[" and not _csi_final(text)):
+        if len(text) == 1 or (text[1] in "[O" and len(text) == 2):
             return None, 0, True
+        if text[1] == "[" and not _csi_final(text):
+            return None, 0, True
+        if text[1] == "O":
+            return _SS3.get(text[2], "unknown"), 3, False
         if text[1] != "[":
             return "esc", 1, False
         end = _csi_end(text)
         if mouse and text.startswith("\x1b[<") and text[end] in "Mm":
             return _mouse(text[: end + 1]), end + 1, False
+        if text[end] == "~":
+            return _TILDE.get(text[2:end].split(";")[0], "unknown"), end + 1, False
         return _CSI.get(text[end], "unknown"), end + 1, False
     if char == "\x03":
         return "quit", 1, False

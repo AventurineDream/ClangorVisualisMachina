@@ -16,7 +16,15 @@ All notable changes to this project are documented here.
 - Add Quiet Machinery A-04 *Soft Ground Overhead* to the bundled library: a twelve-track neo-soul 2LP with brightly coloured V-01 microorganism visuals, rendered procedurally from its score docs.
 - Add Nurse Log A-04 *Low Water Ward* to the bundled library: a three-track swamp-hospital EP with fractal dusk visuals, rendered procedurally from its score docs.
 
+- Add six library themes, switched with `T` in the library or during playback: steampunk, psychedelic, botanical, plain terminal, gaudy, and dollhouse (Barbie pink). Each restyles every page's colors, frames, and headings and the playback timeline, keeps text contrast at 4.5:1 or better, and is remembered between sessions. `--theme` and `AAV_THEME` accept the new names.
+- Click your way through the library: every page shows a row of clickable action buttons, clicking a band, album, or track selects it and a second click plays or opens it, and the mouse wheel scrolls. During playback, click the timeline, the play state, or any key hint.
+- Show every control with `?` or F1 during playback as well as in the library, in a redesigned guide that uses two columns on wide screens and scrolls on small ones; greet first-time users with the essentials. PageUp and PageDown move five rows.
+
 ### Changed
+
+- Rewrite the README for first-time users: screenshots of real playback and every theme, step-by-step setup for people new to the terminal, a guided first five minutes, key tables, an introduction to the four bands, and a troubleshooting list.
+
+- `j` and `l` during album playback now change speed instead of seeking: `l` cycles 1×, 2×, 4× forward and `j` cycles a silent 1×, 2×, 4× rewind. The picture keeps its normal pace at every speed. Ten-second skips move to `,` and `.`; the ffplay fallback can now seek and change speed.
 
 - Edit Commission answers from the summary and see how to paste the completed prompt into your agent.
 
