@@ -8,6 +8,19 @@ Ten albums are bundled in this local working tree: the established eight A-01/A-
 
 `catalog.py` is the typed public catalog. Album artist and band are the same credit because the sources have no distinct per-track musician credits. `aav tracks` keeps the stable album-artist/band/title/track order; the library starts by band and `s` toggles to album-title order. Catalog records include hash-pinned cover art and a short album description. Only the four completed A-01 albums and the A-02 albums recorded in ADR 0002 belong in the catalog; `validate_catalog` checks asset and credit form.
 
+`themes.py` pairs each library theme's `Palette` with a `Chrome`: frame glyphs, a
+heading ornament, and the playback rail's glyphs and coloring. Chrome is looked up
+by palette name, so every page and the player are themed through the palette they
+already receive; other palettes keep the original look. `T` steps through the
+themes and back to the launch palette, and `library.json` remembers the choice
+unless `--theme` or `AAV_THEME` names one. Theme colors keep text at 4.5:1 (body
+7:1) and chrome at 3:1; `tests/test_themes.py` holds those floors.
+
+Every library page ends with an action bar of clickable, context-sensitive
+buttons. `compose_library` reports click targets from the layout it paints, and
+`run_library` turns SGR mouse presses (no motion tracking) into selections or
+keys; the wheel scrolls. PageUp, PageDown, and F1 (SS3) are decoded in `tty.py`.
+
 `library.py` paints a fixed-grid selector with the active palette. `NO_COLOR`, `TERM=dumb`, and `--no-color` use the no-color renderer; selection stays visible as a `>` mark. j/k and arrows move the selection. From 72 columns by 16 rows, the highlighted album's verified cover and description appear beside the list; resizing redraws the panel. Enter hands the terminal to `native.play_native` and stays in raw mode, because the audio child gets no stdin.
 
 ## Native album playback
@@ -20,8 +33,18 @@ and media offsets; the other albums use one file per movement. Bundled archives
 are read-only.
 
 mpv JSON IPC supplies authoritative `time-pos`. ffplay is an audio-only fallback:
-wall time approximates position, seeking is unavailable, and SIGSTOP/SIGCONT
-implement pause. Children receive no stdin and close on every playback exit,
+wall time (times the speed) approximates position, SIGSTOP/SIGCONT implement
+pause, and seek or a speed change relaunches ffplay at the current position, with
+one `atempo=2.0` stage per doubling.
+
+`j` and `l` drive a speed shuttle (`native.shuttle`): `l` cycles 1×, 2×, 4×
+forward, and `j` cycles a 1×, 2×, 4× rewind. Forward speeds set mpv's `speed`
+property. Rewind pauses the audio and runs the movement clock backwards from wall
+time; leaving it seeks the audio to the rewound position, and reaching the
+movement start resumes 1× play. Shuttle speeds move audio time `t` only: away
+from 1× the picture clock `tau` advances with wall time, so motion and flash
+behavior never exceed normal playback and a rewind is not a seek on every frame.
+Comma and period skip ten seconds. Speed resets to 1× when the movement changes. Children receive no stdin and close on every playback exit,
 including SIGTERM during startup. The library owns terminal restoration.
 
 Before starting current audio, `movement_signals` loads cached audio analysis and

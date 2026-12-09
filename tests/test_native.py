@@ -40,9 +40,11 @@ from clangor_visualis_machina.native import (
     extract_album,
     movement_signals,
     play_native,
+    shuttle,
 )
 from clangor_visualis_machina.nowplaying import Panel, layout, status_parts
 from clangor_visualis_machina.palette import builtin_palettes
+from clangor_visualis_machina.themes import theme_palette
 from clangor_visualis_machina.tty import _PlayerTerminatedError
 from clangor_visualis_machina.viz.albums.dusk import _SCENES as _DUSK_SCENES
 from clangor_visualis_machina.viz.albums.haunt import _SCENES
@@ -908,6 +910,8 @@ class FakePlayer:
         self.time_pos = offset + late_s
         self.tick_s = tick_s
         self.seeks: list[float] = []
+        self.speeds: list[float] = []
+        self.pauses: list[bool] = []
         self.closed = False
         self.proc = None if exit_code is None else SimpleNamespace(poll=lambda: exit_code)
 
@@ -925,7 +929,12 @@ class FakePlayer:
         self.time_pos = seconds
 
     def set_pause(self, paused: bool) -> None:
-        """Pausing is not simulated."""
+        """Record the request; the clock does not stop."""
+        self.pauses.append(paused)
+
+    def set_speed(self, rate: float) -> None:
+        """Record a shuttle speed; the clock does not change rate."""
+        self.speeds.append(rate)
 
     def close(self) -> None:
         """Mark the player stopped."""
@@ -994,6 +1003,8 @@ def _play(
     player_exit_code: int | None = None,
     loading_seen: threading.Event | None = None,
     queue: list[CatalogEntry] | None = None,
+    on_theme: Any = None,
+    palette: Any = None,
 ) -> tuple[list[FakePlayer], list[str]]:
     """Run `play_native` on a pipe preloaded with `keys`.
 
@@ -1032,7 +1043,7 @@ def _play(
         result = play_native(
             entries[number - 1],
             entries,
-            builtin_palettes()[0],
+            palette or builtin_palettes()[0],
             color_mode,
             motion=motion,
             input_stream=_Pipe(read_fd),
@@ -1042,6 +1053,7 @@ def _play(
             source=_gz(html),
             player_factory=factory,
             queue=queue,
+            on_theme=on_theme,
         )
     finally:
         watchdog.cancel()
@@ -1058,15 +1070,15 @@ def test_playback_starts_the_selected_movement_and_q_stops_it(tmp_path: Path) ->
     assert players[0].closed
 
 
-def test_j_and_l_seek_relative_to_the_movement_in_a_shared_mix(tmp_path: Path) -> None:
-    """J and L each move the media position by ten seconds from movement 2."""
+def test_comma_and_period_skip_relative_to_the_movement_in_a_shared_mix(tmp_path: Path) -> None:
+    """Comma and period each move the media position by ten seconds from movement 2."""
     players, _ = _play(
         tmp_path,
         _coupon_html(),
         2,
         COUPON_ALBUM,
         b"",
-        keys_after_frames={1: b"jl", 3: b"q"},
+        keys_after_frames={1: b",.", 3: b"q"},
         late_s=20,
     )
     assert players[0].seeks[:2] == [87.5, 97.5]
@@ -1443,8 +1455,13 @@ def test_paused_tier_redraw_reuses_the_captured_visual_clock(
 def test_g_cycles_tier_and_explicit_tier_overrides_environment(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The actual consumer sees the tier selection and its runtime replacement."""
+    """The actual consumer sees the tier selection and its runtime replacement.
+
+    At 80 columns the status row gives the tier's room to the `? keys` hint, so
+    this runs at 100 columns, where the scene label shows in full.
+    """
     monkeypatch.setenv("AAV_GLYPHS", "invalid-but-ignored-by-explicit")
+    monkeypatch.setattr("clangor_visualis_machina.native._size", lambda _fd: (100, 24))
     _, frames = _play(
         tmp_path,
         _forest_html(),
@@ -1462,6 +1479,7 @@ def test_g_cycles_tier_and_explicit_tier_overrides_environment(
 def test_auto_tier_honors_environment(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Native auto selects AAV_GLYPHS before consulting the terminal hint."""
     monkeypatch.setenv("AAV_GLYPHS", "ascii")
+    monkeypatch.setattr("clangor_visualis_machina.native._size", lambda _fd: (100, 24))
     _, frames = _play(tmp_path, _forest_html(), 1, FOREST_ALBUM, b"q", glyphs="auto")
     assert "ascii" in frames[0]
 
@@ -1545,7 +1563,7 @@ def test_seeking_updates_a_held_picture(tmp_path: Path) -> None:
         1,
         FOREST_ALBUM,
         b"",
-        keys_after_frames={1: b"l", 3: b"q"},
+        keys_after_frames={1: b".", 3: b"q"},
         motion="still",
     )
     pictures = _pictures(frames)
@@ -1939,3 +1957,197 @@ def test_an_expired_title_card_restores_the_picture_beneath_it(
         for col in range(36, 80):
             got, want = expired.buffer[row][col], never.buffer[row][col]
             assert (got.data, got.fg, got.bg) == (want.data, want.fg, want.bg), (row, col)
+
+
+# --- speed shuttle, themes, and the controls guide --------------------------------
+
+
+def test_shuttle_cycles_forward_and_reverse_speeds() -> None:
+    """l: 1x, 2x, 4x, 1x; j: rewind 1x, 2x, 4x, 1x; each key leaves the other's mode."""
+    forward = [1.0]
+    for _ in range(3):
+        forward.append(shuttle(forward[-1], "l"))
+    assert forward == [1.0, 2.0, 4.0, 1.0]
+    reverse = [shuttle(1.0, "j")]
+    for _ in range(3):
+        reverse.append(shuttle(reverse[-1], "j"))
+    assert reverse == [-1.0, -2.0, -4.0, -1.0]
+    assert shuttle(4.0, "j") == -1.0
+    assert shuttle(-4.0, "l") == 1.0
+
+
+def test_l_steps_the_audio_player_through_2x_4x_and_back(tmp_path: Path) -> None:
+    """Each l changes the player's speed and names it in the transport."""
+    players, frames = _play(
+        tmp_path,
+        _forest_html(),
+        1,
+        FOREST_ALBUM,
+        b"",
+        keys_after_frames={1: b"l", 3: b"l", 5: b"l", 7: b"q"},
+        late_s=20,
+    )
+    assert players[0].speeds == [2.0, 4.0, 1.0]
+    text = "".join(frames)
+    assert "2x FAST" in text and "4x FAST" in text
+    assert "▸ PLAYING" in frames[-1]
+
+
+def test_j_rewinds_silently_and_l_resumes_where_the_rewind_stopped(tmp_path: Path) -> None:
+    """Rewind pauses the audio and runs the clock back; l seeks there and plays at 1x."""
+    players, frames = _play(
+        tmp_path,
+        _forest_html(),
+        1,
+        FOREST_ALBUM,
+        b"",
+        keys_after_frames={1: b"j", 6: b"l", 8: b"q"},
+        late_s=30,
+    )
+    player = players[0]
+    assert player.pauses[:2] == [True, False]
+    assert "1x REWIND" in "".join(frames)
+    assert player.speeds[-1] == 1.0
+    # The movement starts at 0 s in its own file, so the seek is the rewound position.
+    assert len(player.seeks) == 1
+    assert 29.0 < player.seeks[0] < 30.0
+
+
+def test_rewinding_to_the_start_resumes_normal_play(tmp_path: Path) -> None:
+    """Reaching the movement start while rewinding seeks to 0 and plays at 1x."""
+    players, frames = _play(
+        tmp_path,
+        _forest_html(),
+        1,
+        FOREST_ALBUM,
+        b"",
+        keys_after_frames={1: b"jjj", 12: b"q"},
+        late_s=0.05,
+    )
+    assert players[0].seeks == [0.0]
+    assert players[0].pauses[-1] is False
+    assert "Back at the start" in "".join(frames)
+
+
+def test_a_player_without_speed_control_explains_itself(tmp_path: Path) -> None:
+    """A player that cannot change speed keeps playing at 1x and says why."""
+
+    class Fixed(FakePlayer):
+        set_speed = None
+
+    read_fd, write_fd = os.pipe()
+    album = FOREST_ALBUM
+    entries = [CatalogEntry(album, track) for track in album.tracks]
+    sink = _Sink(write_fd, {1: b"l", 3: b"q"})
+    try:
+        play_native(
+            entries[0],
+            entries,
+            builtin_palettes()[0],
+            "none",
+            input_stream=_Pipe(read_fd),
+            output_stream=sink,
+            glyphs="half",
+            cache_home=tmp_path,
+            source=_gz(_forest_html()),
+            player_factory=lambda media, offset: Fixed(media, offset, late_s=0, tick_s=0),
+        )
+    finally:
+        os.close(read_fd)
+        os.close(write_fd)
+    assert "cannot change speed" in "".join(sink.frames)
+    assert "FAST" not in "".join(sink.frames)
+
+
+def test_t_asks_for_the_next_theme_and_restyles_the_timeline(tmp_path: Path) -> None:
+    """T calls the library's theme callback; the rail switches to the theme's glyphs."""
+    calls: list[str] = []
+
+    def next_theme():
+        calls.append("t")
+        return theme_palette("plain")
+
+    _, frames = _play(
+        tmp_path,
+        _forest_html(),
+        1,
+        FOREST_ALBUM,
+        b"",
+        keys_after_frames={1: b"t", 3: b"q"},
+        on_theme=next_theme,
+        late_s=20,
+    )
+    assert calls == ["t"]
+    assert "[=" not in frames[0]
+    assert "[=" in frames[-1] and "Theme: plain terminal" in frames[-1]
+
+
+def test_question_mark_shows_the_controls_and_any_key_closes_them(tmp_path: Path) -> None:
+    """? draws the playback controls; the next key closes them without acting."""
+    players, frames = _play(
+        tmp_path,
+        _forest_html(),
+        1,
+        FOREST_ALBUM,
+        b"",
+        keys_after_frames={1: b"?", 3: b"l", 5: b"q"},
+        late_s=20,
+    )
+    assert "PLAYBACK CONTROLS" in frames[2]
+    assert "PLAYBACK CONTROLS" not in frames[-1]
+    assert players[0].speeds == []
+
+
+def test_status_clicks_map_to_their_keys() -> None:
+    """The state label pauses and every hint segment sends its own key."""
+    parts = nowplaying.status_parts(
+        120,
+        playing=True,
+        clock="0:00 / 1:00",
+        position="",
+        title="T",
+        scene="s",
+        motion="full",
+        note="",
+    )
+    text = "".join(value for value, _ in parts)
+    assert nowplaying.status_click(parts, text.index("PLAYING")) == " "
+    for label, key in (("j/l speed", "l"), ("t theme", "t"), ("? keys", "?"), ("q back", "q")):
+        assert nowplaying.status_click(parts, text.index(label) + 1) == key
+    assert nowplaying.status_click(parts, text.index("0:00")) is None
+
+
+def _launches(monkeypatch: pytest.MonkeyPatch) -> list[list[str]]:
+    """Record ffplay argument lists while launching harmless sleepers."""
+    real = subprocess.Popen
+    launched: list[list[str]] = []
+    spawned: list[subprocess.Popen[bytes]] = []
+
+    def fake(args: list[str], **kwargs: Any) -> subprocess.Popen[bytes]:
+        launched.append(args)
+        spawned.append(real(["sleep", "30"], **kwargs))
+        return spawned[-1]
+
+    monkeypatch.setattr("clangor_visualis_machina.native.subprocess.Popen", fake)
+    return launched
+
+
+def test_ffplay_seeks_and_changes_speed_by_relaunching(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Ffplay has no runtime controls, so seek and speed relaunch it in place."""
+    launched = _launches(monkeypatch)
+    player = Ffplay(tmp_path / "a.mp3", 5.0)
+    try:
+        player.seek(42.0)
+        assert launched[-1][launched[-1].index("-ss") + 1] == "42.000"
+        assert player.position() == pytest.approx(37.0, abs=0.2)
+        player.set_speed(4.0)
+        assert "atempo=2.0,atempo=2.0" in launched[-1]
+        player.set_speed(2.0)
+        assert "atempo=2.0" in launched[-1]
+        player.set_speed(1.0)
+        assert "-af" not in launched[-1]
+        assert len(launched) == 5
+    finally:
+        player.close()

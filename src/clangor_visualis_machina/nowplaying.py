@@ -8,10 +8,15 @@ and returns cursor-addressed bytes without touching the terminal. All text passe
 through paint's one-column normalizer, so a title can never wrap a row or inject
 escapes.
 
-Color roles: the UI theme (`Palette`) owns text and chrome backgrounds. One album
-accent, taken from the cover or the movement palette, colors the progress rail, the
-state label, the caption title, and the title card kicker. The accent is lifted until it reaches
-`_MIN_ACCENT_CONTRAST` against the theme background. No-color mode emits no SGR.
+Color roles: the UI theme (`Palette`) owns text and chrome backgrounds, and its
+`themes.Chrome` owns border glyphs and the rail's look. One accent colors the progress
+rail, the state label, the caption title, and the title card kicker: the album cover's
+or movement's color under the original look, or the theme's progress color when the
+theme's chrome asks for it. The accent is lifted until it reaches
+`_MIN_ACCENT_CONTRAST` against the theme background. Under a theme whose chrome
+`fill`s, erased rows and chrome text take the theme background, so a light theme is
+not ringed by the terminal's own color; other palettes leave the terminal's
+background. No-color mode emits no SGR.
 
 Sizes are character cells. Rows are one-based terminal rows and columns are
 zero-based offsets, matching `Stage` and `render_cover`.
@@ -24,9 +29,16 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from clangor_visualis_machina.colorutil import contrast_ratio, mix, normalize_hex, to_hex
+from clangor_visualis_machina.colorutil import (
+    contrast_ratio,
+    mix,
+    normalize_hex,
+    relative_luminance,
+    to_hex,
+)
 from clangor_visualis_machina.paint import Cell, _ansi_color, _single_column, _text_row, render_ansi
 from clangor_visualis_machina.palette import Palette
+from clangor_visualis_machina.themes import chrome_for, frame_glyphs, rail_colors
 from clangor_visualis_machina.tty import _terminal_frame
 from clangor_visualis_machina.viz.cover import render_cover
 from clangor_visualis_machina.viz.glyphs import Cells
@@ -59,11 +71,17 @@ _SCRIM = 0.7
 _RAIL_STEPS = 8
 # Below this terminal height the rail is dropped and status takes the only spare row.
 RAIL_MIN_ROWS = 10
+# Widest first; the first that fits is shown. Full screen keeps its way out.
 _KEY_HINTS = (
-    "←/→ track  j/l seek  k/space pause  m motion  g glyphs  f full  q back",
-    "f full  q back",
+    "←/→ track  j/l speed  space pause  f full  t theme  ? keys  q back",
+    "f full  ? keys  q back",
 )
+_FULL_SCREEN_HINTS = (*_KEY_HINTS, "f full  q back")
 _WAY_OUT = "q back"
+# Columns the movement title keeps before a wider key hint is offered.
+_TITLE_ROOM = 28
+# The fewest note columns worth showing; below this only the way out is kept.
+_MIN_NOTE = 12
 
 
 @dataclass(frozen=True, slots=True)
@@ -183,11 +201,11 @@ def playback_layout(
 
 
 def _frame_panel(left: int, cols: int, rows: int, palette: Palette, color_mode: str) -> bytes:
-    """Paint the border at the supplied outer coordinates."""
-    tl, tr, bl, br, horiz, vert = "++++-|" if color_mode == "none" else "╭╮╰╯─│"
+    """Paint the theme's border at the supplied outer coordinates."""
+    tl, tr, bl, br, horiz, vert = frame_glyphs(palette, color_mode)
 
     def row(top, column, text):
-        return _text_at(top, column, text, palette.border, color_mode)
+        return _text_at(top, column, text, palette.border, color_mode, _backdrop(palette))
 
     return b"".join(
         [
@@ -244,10 +262,13 @@ def album_accent(
         palette: Active UI theme.
 
     Returns:
-        A legible ``#rrggbb``: the cover's color if there is one, else the
-        movement's highlight, else the theme accent.
+        A legible ``#rrggbb``: the theme's progress color when its chrome asks
+        for it, else the cover's color if there is one, else the movement's
+        highlight, else the theme accent.
     """
-    if cover_rgb is not None:
+    if chrome_for(palette).theme_accent:
+        raw = palette.progress
+    elif cover_rgb is not None:
         raw = to_hex(cover_rgb)
     else:
         raw = (normalize_hex(movement_palette[-1]) if movement_palette else None) or palette.accent
@@ -262,23 +283,40 @@ def _clip(text: str, width: int) -> str:
     return clean if len(clean) <= width else clean[: width - 1] + "…"
 
 
-def _text_at(row: int, col: int, text: str, fg: str, color_mode: str) -> bytes:
+def _text_at(row: int, col: int, text: str, fg: str, color_mode: str, bg: str = "") -> bytes:
     """Place already-clipped text at a one-based row and zero-based column.
 
-    No background is set, so the text sits on whatever the terminal shows there.
+    Without `bg` the text sits on whatever the terminal shows there.
     """
     if not text:
         return b""
     place = f"\x1b[{row};{col + 1}H"
     if color_mode == "none":
         return (place + text).encode()
-    return (place + _ansi_color(fg, color_mode, foreground=True) + text + "\x1b[0m").encode()
+    back = _ansi_color(bg, color_mode, foreground=False) if bg else ""
+    return (place + _ansi_color(fg, color_mode, foreground=True) + back + text + "\x1b[0m").encode()
 
 
-def _centered(row: int, left: int, cols: int, text: str, fg: str, color_mode: str) -> bytes:
+def _centered(
+    row: int, left: int, cols: int, text: str, fg: str, color_mode: str, bg: str = ""
+) -> bytes:
     """Clip text to `cols` and center it within the span that starts at `left`."""
     clipped = _clip(text, cols)
-    return _text_at(row, left + (cols - len(clipped)) // 2, clipped, fg, color_mode)
+    return _text_at(row, left + (cols - len(clipped)) // 2, clipped, fg, color_mode, bg)
+
+
+def _backdrop(palette: Palette) -> str:
+    """Return the background chrome text sits on: the theme's when it fills, else none."""
+    return palette.background if chrome_for(palette).fill else ""
+
+
+def _erase_sgr(palette: Palette, color_mode: str) -> bytes:
+    """Reset SGR, then select a filling theme's background so erased cells take it."""
+    if color_mode == "none":
+        return b""
+    backdrop = _backdrop(palette)
+    fill = _ansi_color(backdrop, color_mode, foreground=False) if backdrop else ""
+    return ("\x1b[0m" + fill).encode()
 
 
 def _spaced(text: str, room: int) -> str:
@@ -325,8 +363,7 @@ def canvas_prefix(
     panel = plan.cover
     if panel is None and not plan.frame_rows:
         return b""
-    reset = b"" if color_mode == "none" else b"\x1b[0m"
-    erase = reset + b"".join(
+    erase = _erase_sgr(palette, color_mode) + b"".join(
         b"\x1b[%d;1H\x1b[2K" % row for row in range(1, (plan.margin_row or canvas_rows) + 1)
     )
     if plan.frame_rows:
@@ -348,9 +385,10 @@ def canvas_prefix(
     )
     caption = plan.caption
     if caption is not None:
-        art += _centered(caption.top, caption.left, caption.cols, title, accent, color_mode)
+        bg = _backdrop(palette)
+        art += _centered(caption.top, caption.left, caption.cols, title, accent, color_mode, bg)
         art += _centered(
-            caption.top + 1, caption.left, caption.cols, artist, palette.muted, color_mode
+            caption.top + 1, caption.left, caption.cols, artist, palette.muted, color_mode, bg
         )
     return erase + art
 
@@ -411,8 +449,7 @@ def splash(
     Returns:
         A full-screen frame, starting with a home and clear-to-end.
     """
-    reset = b"" if color_mode == "none" else b"\x1b[0m"
-    out = [reset + b"\x1b[H\x1b[J"]
+    out = [_erase_sgr(palette, color_mode) + b"\x1b[H\x1b[J"]
     canvas = height - 1
     cover_rows = cover_cols = 0
     if cover is not None and ratio:
@@ -437,7 +474,7 @@ def splash(
         row += cover_rows + 1
     lines = ((_spaced(title, width - 4), accent), (artist, palette.muted))
     for text, color in lines[:text_rows]:
-        out.append(_centered(row, 0, width, text, color, color_mode))
+        out.append(_centered(row, 0, width, text, color, color_mode, _backdrop(palette)))
         row += 1
     out.append(status_row(height, width, status, palette, color_mode))
     return b"".join(out)
@@ -475,7 +512,7 @@ def title_card(
         title: Movement title.
         age_s: Wall seconds since the movement opened.
         fade: Ease the card in and out (truecolor, full motion).
-        palette: Active UI theme; the title uses its foreground.
+        palette: Active UI theme; the title uses its lighter text or paper color.
         accent: Legible album accent for the kicker.
         color_mode: ``truecolor``, ``256``, or ``none``.
 
@@ -513,7 +550,7 @@ def title_card(
         span = slice(2, 2 + len(padded))
         under = (cells.fg[cell_row, span].astype(np.float32) + cells.bg[cell_row, span]) / 2
         scrim = under * (1 - _SCRIM * alpha)
-        target = np.array(_rgb(color or palette.foreground), dtype=np.float32)
+        target = np.array(_rgb(color or _card_ink(palette)), dtype=np.float32)
         ink = scrim + (target - scrim) * alpha
         pairs = np.concatenate([ink, scrim], axis=1).round().astype(np.uint8).tolist()
         last = None
@@ -529,9 +566,41 @@ def title_card(
     return "".join(out).encode()
 
 
+def _card_ink(palette: Palette) -> str:
+    """Return the lighter of the theme's text and paper colors for the card title.
+
+    The card's scrim darkens the picture, so a light theme's dark ink would vanish
+    on it; its paper color reads instead.
+    """
+    if relative_luminance(palette.background) > relative_luminance(palette.foreground):
+        return palette.background
+    return palette.foreground
+
+
 def _rgb(value: str) -> tuple[int, int, int]:
     """Parse a normalized ``#rrggbb`` palette role."""
     return int(value[1:3], 16), int(value[3:5], 16), int(value[5:7], 16)
+
+
+def speed_label(playing: bool, speed: float) -> str:
+    """Name the transport state, including a shuttle speed other than 1x.
+
+    Args:
+        playing: Playing or paused.
+        speed: Shuttle rate: 1, 2, or 4, negative for reverse.
+
+    Returns:
+        For example ``▸ PLAYING``, ``❚❚ PAUSED``, ``▸▸ 2x FAST``, or
+        ``◂◂◂ 4x REWIND``. A paused shuttle reads ``❚❚ PAUSED 2x``.
+    """
+    if not playing:
+        return "❚❚ PAUSED" if speed == 1 else f"❚❚ PAUSED {abs(speed):g}x"
+    if speed == 1:
+        return "▸ PLAYING"
+    arrows = {1: 1, 2: 2, 4: 3}.get(int(abs(speed)), 1)
+    if speed > 0:
+        return f"{'▸' * arrows} {speed:g}x FAST"
+    return f"{'◂' * arrows} {-speed:g}x REWIND"
 
 
 def status_parts(
@@ -544,29 +613,34 @@ def status_parts(
     scene: str,
     motion: str,
     note: str,
+    speed: float = 1.0,
+    full_screen: bool = False,
 ) -> list[tuple[str, str]]:
     """Fit the status row as styled runs that keep the state, clock, and way out.
 
     Bundled titles make the full row over 110 columns, so at 80 the middle
     (position, title, and scene) is cut first and ends with …. A note replaces the
-    key hint. It then gives way to the plain way out before it can push the clock
-    off-screen, and at the narrowest the way out wins over the clock.
+    key hint and is shortened with … when long. It gives way to the plain way out
+    before it can push the clock off-screen, and at the narrowest the way out wins
+    over the clock.
 
     Args:
         width: Terminal width in character cells, positive.
-        playing: Playing or paused; both state labels take nine columns.
+        playing: Playing or paused; both 1x state labels take nine columns.
         clock: Elapsed and total time, already formatted.
         position: Movement position such as ``2/6``, or empty.
         title: Movement title.
         scene: Section or scene label, plus any tier detail.
         motion: ``full``, ``reduced``, or ``still``; anything but full is shown.
         note: Transport note, or empty.
+        speed: Shuttle rate; anything but 1 is named in the state label.
+        full_screen: Keep ``f full`` in the narrow hints, the way back out.
 
     Returns:
         ``(text, role)`` runs whose texts join to at most `width` columns. Roles
         are ``state``, ``clock``, ``title``, ``dim``, ``hint``, and ``note``.
     """
-    state = "▸ PLAYING" if playing else "❚❚ PAUSED"
+    state = speed_label(playing, speed)
     left = [(" ", "dim"), (state, "state"), ("  ", "dim"), (clock, "clock")]
     middle = [("  ", "dim")]
     if position:
@@ -574,15 +648,23 @@ def status_parts(
     middle += [(_single_column(title), "title"), (f" · {_single_column(scene)}", "dim")]
     if motion != "full":
         middle.append((f" · motion {motion}", "dim"))
-    rights = (
-        [[(_single_column(note), "note"), (f"  {_WAY_OUT}", "hint")], [(_WAY_OUT, "hint")]]
-        if note
-        else [[(hint, "hint")] for hint in _KEY_HINTS]
-    )
     used = sum(len(text) for text, _ in left)
+    if note:
+        # A long note is shortened with … rather than dropped, while a readable
+        # part of it fits beside the state, the clock, and the way out.
+        room_for_note = width - used - len(f"  {_WAY_OUT}") - 4
+        clipped = _clip(note, room_for_note) if room_for_note >= _MIN_NOTE else ""
+        rights = [[(_WAY_OUT, "hint")]]
+        if clipped:
+            rights.insert(0, [(clipped, "note"), (f"  {_WAY_OUT}", "hint")])
+    else:
+        rights = [[(hint, "hint")] for hint in (_FULL_SCREEN_HINTS if full_screen else _KEY_HINTS)]
     right = rights[-1]
+    # A wider key hint only wins while the title keeps `_TITLE_ROOM` columns (or all
+    # it needs); a note keeps its old priority, and the last choice is taken regardless.
+    reserve = 0 if note else min(sum(len(text) for text, _ in middle), _TITLE_ROOM)
     for candidate in rights:
-        if used + sum(len(text) for text, _ in candidate) + 4 <= width:
+        if used + sum(len(text) for text, _ in candidate) + 4 + reserve <= width:
             right = candidate
             break
     right_len = sum(len(text) for text, _ in right)
@@ -616,30 +698,66 @@ def status_parts(
 def _rail(
     width: int, progress: float, ticks: set[int], accent: str, palette: Palette
 ) -> list[Cell]:
-    """Build the progress rail: a brightening heavy line, a half-cell head, and ticks.
+    """Build the progress rail in the theme's glyphs and colors.
 
-    Section ticks rise from the line (┴, ┻) instead of spanning the whole cell, so
-    they read as ruler marks rather than full-height bars.
+    The original look is a brightening heavy line with a half-cell head; section
+    ticks rise from the line (┴, ┻) instead of spanning the whole cell, so they read
+    as ruler marks rather than full-height bars. Themes may add end caps, a glyph
+    playhead that is always drawn, and rainbow, striped, or solid fills.
+
+    `ticks` are columns of the full width; end caps shrink the rail, so ticks are
+    rescaled onto the inner columns.
     """
-    exact = min(1.0, max(0.0, progress)) * width
+    rail = chrome_for(palette).rail
+    caps = rail.caps if len(rail.caps) == 2 and width >= 4 else ""
+    inner = width - (2 if caps else 0)
+    if caps:
+        ticks = {min(inner - 1, tick * inner // max(1, width)) for tick in ticks}
+    exact = min(1.0, max(0.0, progress)) * inner
     filled = int(exact)
-    head = filled < width and exact - filled >= 0.5
-    dim = mix(palette.background, accent, 0.35)
-    steps = [mix(dim, accent, step / _RAIL_STEPS) for step in range(1, _RAIL_STEPS + 1)]
+    if rail.head:
+        head_col = min(filled, inner - 1)
+        filled = head_col
+    else:
+        head_col = filled if filled < inner and exact - filled >= 0.5 else -1
+    colors = rail_colors(rail, filled, accent, palette, _RAIL_STEPS)
     track = mix(palette.background, palette.muted, 0.6)
     cells = []
-    for col in range(width):
-        if col < filled:
-            color = steps[(col * _RAIL_STEPS) // max(1, filled)]
-            char = "┻" if col in ticks else "━"
-        elif col == filled and head:
-            color, char = accent, "╸"
+    for col in range(inner):
+        if col == head_col:
+            color, char = accent, rail.head or "╸"
+        elif col < filled:
+            color = colors[col]
+            char = rail.tick_filled if col in ticks else rail.filled
         elif col in ticks:
-            color, char = palette.muted, "┴"
+            color, char = palette.muted, rail.tick_empty
         else:
-            color, char = track, "─"
+            color, char = track, rail.empty
         cells.append(Cell(char, color, palette.background))
+    if caps:
+        cells = [
+            Cell(caps[0], palette.border, palette.background),
+            *cells,
+            Cell(caps[1], palette.border, palette.background),
+        ]
     return cells
+
+
+def rail_fraction(col: int, width: int, palette: Palette) -> float:
+    """Map a zero-based rail column to a movement fraction from 0 to 1.
+
+    Args:
+        col: Zero-based terminal column of a click on the rail row.
+        width: Terminal width in character cells.
+        palette: Active theme, whose rail may have end caps.
+
+    Returns:
+        The position the column stands for; caps clamp to the ends.
+    """
+    caps = len(chrome_for(palette).rail.caps) == 2 and width >= 4
+    if caps:
+        col, width = col - 1, width - 2
+    return min(1.0, max(0.0, col / max(1, width - 1)))
 
 
 def transport(
@@ -685,3 +803,102 @@ def transport(
         rows.insert(0, _rail(width, progress, ticks, accent, palette))
     top = height - len(rows) + 1
     return f"\x1b[{top};1H".encode() + _terminal_frame(render_ansi(rows, color_mode)).encode()
+
+
+# Playback controls shown by `?`. Kept here, beside the status-row hints, so the
+# two cannot disagree about a key.
+PLAYBACK_KEYS: tuple[tuple[str, str], ...] = (
+    ("Space or k", "pause or resume"),
+    ("l", "faster: 1x, 2x, 4x (from rewind: back to 1x)"),
+    ("j", "rewind: 1x, 2x, 4x backwards"),
+    (", or .", "skip back or ahead 10 seconds"),
+    ("← or →", "previous or next movement"),
+    ("f", "full screen on or off"),
+    ("m / g", "motion on or off / picture detail"),
+    ("t", "next theme"),
+    ("mouse", "click the timeline to jump, or a key below"),
+    ("q or Esc", "back to the library"),
+)
+# First word of a hint segment -> the key a click on that segment sends.
+_HINT_KEYS = {"←/→": "right", "j/l": "l", "space": " ", "f": "f", "t": "t", "?": "?", "q": "q"}
+
+
+def keys_overlay(width: int, height: int, palette: Palette, color_mode: str) -> bytes:
+    """Draw the playback controls in a framed, centered box over the stage.
+
+    The box takes the theme's frame and solid background so it reads over any
+    picture; the caller repaints the stage when it closes.
+
+    Args:
+        width: Terminal width in character cells.
+        height: Terminal height in rows.
+        palette: Active theme.
+        color_mode: ``truecolor``, ``256``, or ``none``.
+
+    Returns:
+        Cursor-addressed bytes, or empty bytes when the terminal is too small.
+    """
+    title = "PLAYBACK CONTROLS"
+    footer = "press any key to close"
+    lines = [(f"{keys:<11} {text}", keys) for keys, text in PLAYBACK_KEYS]
+    inner = max(len(title), len(footer), *(len(text) for text, _ in lines)) + 4
+    box_w = min(width - 2, inner + 2)
+    box_h = len(lines) + 6
+    if box_w < 24 or height < box_h + 1:
+        return b""
+    left = (width - box_w) // 2
+    top = max(1, (height - 1 - box_h) // 2 + 1)
+    tl, tr, bl, br, horiz, vert = frame_glyphs(palette, color_mode)
+    bg = palette.background
+    rows: list[list[Cell]] = [_text_row(tl + horiz * (box_w - 2) + tr, box_w, palette.border, bg)]
+
+    def framed(text: str, fg: str) -> list[Cell]:
+        body = _text_row(f"  {_clip(text, box_w - 6)}", box_w - 2, fg, bg)
+        return [Cell(vert, palette.border, bg), *body, Cell(vert, palette.border, bg)]
+
+    rows.append(framed(title, palette.accent))
+    rows.append(framed("", palette.foreground))
+    for text, keys in lines:
+        row = framed(text, palette.muted)
+        for offset in range(len(keys)):
+            if 3 + offset < box_w - 1:
+                row[3 + offset] = Cell(row[3 + offset].char, palette.foreground, bg)
+        rows.append(row)
+    rows.append(framed("", palette.foreground))
+    rows.append(framed(footer, palette.warning))
+    rows.append(_text_row(bl + horiz * (box_w - 2) + br, box_w, palette.border, bg))
+    return b"".join(
+        f"\x1b[{top + index};{left + 1}H".encode() + render_ansi([row], color_mode).encode()
+        for index, row in enumerate(rows)
+    )
+
+
+def status_click(parts: list[tuple[str, str]], col: int) -> str | None:
+    """Return the key a click on the status row stands for, if any.
+
+    The state label toggles pause, and each hint segment (``t theme``, ``q back``)
+    sends its key, so every control on the row can be clicked.
+
+    Args:
+        parts: Runs from `status_parts`, as drawn.
+        col: Zero-based column of the click.
+
+    Returns:
+        A key name for the playback loop, or None for a click on plain text.
+    """
+    at = 0
+    for text, role in parts:
+        if at <= col < at + len(text):
+            if role == "state":
+                return " "
+            if role != "hint":
+                return None
+            offset = col - at
+            start = 0
+            for segment in text.split("  "):
+                if start <= offset < start + len(segment) and segment.strip():
+                    return _HINT_KEYS.get(segment.split()[0])
+                start += len(segment) + 2
+            return None
+        at += len(text)
+    return None

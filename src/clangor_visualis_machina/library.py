@@ -19,6 +19,14 @@ Layout and pages:
   `1`-`5` and `*` leave a 1-5 star rating, and `X` shuffles all installed
   movements.
 - `Enter` hands the selected movement to `native.play_native`.
+- `T` steps through the themes in `themes.py` and back to the launch theme; the
+  choice is saved with ratings and playlists and also restyles playback.
+
+Accessibility: every page ends with a context-sensitive action bar whose buttons
+can be clicked; the mouse selects rows (a second click plays or opens) and the
+wheel scrolls. `compose_library` records click targets in `hits` from the same
+layout it paints, so painting and hit-testing cannot drift apart. PageUp,
+PageDown, and F1 work as people who rarely use a terminal expect.
 """
 
 from __future__ import annotations
@@ -58,8 +66,17 @@ from clangor_visualis_machina.menubar import (
 )
 from clangor_visualis_machina.paint import Cell, _put, _single_column, _text_row, render_ansi
 from clangor_visualis_machina.palette import Palette
+from clangor_visualis_machina.themes import (
+    chrome_for,
+    describe,
+    find_theme,
+    frame_glyphs,
+    next_theme,
+    theme_cycle,
+)
 from clangor_visualis_machina.tty import (
     KeyDecoder,
+    MouseEvent,
     _on_sigterm,
     _PlayerTerminatedError,
     _size,
@@ -209,6 +226,7 @@ class LibraryState:
         playlist_input_active: Whether keyboard input is naming a new playlist.
         playlist_draft: Buffer for a new playlist name being typed.
         shuffled_queue: Shuffled sequence of ``(album_asset, track_number)`` pairs.
+        theme: Saved theme name, or empty for the launch theme.
     """
 
     selected: int = 0
@@ -235,6 +253,7 @@ class LibraryState:
     release_catalog: dict[str, releases.ReleaseAlbum] | None = None
     progress: Callable | None = None
     download_cache: Path | None = None
+    theme: str = ""
 
 
 def _unique_albums(entries: Sequence[CatalogEntry]) -> tuple[Album, ...]:
@@ -631,6 +650,11 @@ _KEY_ACTIONS = {
     "5": "rate_5",
     "x": "shuffle",
     "X": "shuffle",
+    "pgdn": "page_down",
+    "pgup": "page_up",
+    "f1": "help",
+    "t": "theme",
+    "T": "theme",
     "home": "first",
     "g": "first",
     "end": "last",
@@ -645,6 +669,10 @@ _KEY_ACTIONS = {
     "Q": "quit",
     "quit": "quit",
 }
+
+
+# PageUp and PageDown repeat the vertical key this many times.
+_PAGE_STEP = 5
 
 
 def _step_band(state: LibraryState, entries: Sequence[CatalogEntry], delta: int) -> None:
@@ -734,6 +762,8 @@ def _playlist_key(state: LibraryState, key: str) -> str:
         return "stay"
     if key in ("q", "Q"):
         return "quit"
+    if key in ("t", "T"):
+        return "theme"
     if key in ("esc", "P"):
         if state.playlist_view:
             state.playlist_focus = list(state.playlists).index(state.playlist_view)
@@ -786,8 +816,9 @@ def apply_library_key(
     `Tab` toggles album details, `A` and `R` add/remove the highlighted album
     from the library, `B` and `V` open the Band and Album pages, `I` views
     albums available for installation, `C`/`P` create and view playlists, `/`
-    searches, `1`-`5` and `*` rate the album, `X` shuffles all, and `Enter`
-    plays natively.
+    searches, `1`-`5` and `*` rate the album, `X` shuffles all, PageUp/PageDown
+    move five rows, `T` asks the caller for the next theme, and `Enter` plays
+    natively.
 
     Args:
         state: Selection, page, and library management state, mutated in place.
@@ -796,7 +827,7 @@ def apply_library_key(
         entries: Optional catalog entries for band/album structured navigation.
 
     Returns:
-        ``quit``, ``open``, ``sort``, or ``stay``.
+        ``quit``, ``open``, ``sort``, ``theme``, ``commission``, or ``stay``.
     """
     if key == "quit":
         return "quit"
@@ -832,6 +863,13 @@ def apply_library_key(
         return "stay"
     if action == "quit":
         return "quit"
+    if action == "theme":
+        return "theme"
+    if action in {"page_down", "page_up"} and not state.show_help:
+        step = "down" if action == "page_down" else "up"
+        for _ in range(_PAGE_STEP):
+            apply_library_key(state, step, count=count, entries=entries)
+        return "stay"
     if state.show_help:
         if action in {"esc", "help"}:
             state.show_help = False
@@ -1023,47 +1061,294 @@ def _window_start(focus: int, size: int, total: int) -> int:
     return start
 
 
+_HELP_SECTIONS: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = (
+    (
+        "GETTING AROUND",
+        (
+            ("j / down, k / up", "next / previous band or track"),
+            ("h / l, ← / →", "previous / next album"),
+            ("[ / ]", "previous / next track"),
+            ("Tab", "show the album's tracks"),
+            ("PgUp / PgDn", "move five rows"),
+            ("Home / End", "first or last item"),
+            ("Esc", "go back or clear a search"),
+        ),
+    ),
+    (
+        "PLAYING",
+        (
+            ("Enter", "play the selected movement"),
+            ("x", "shuffle everything installed"),
+            ("mouse click", "select; click again to play"),
+            ("mouse wheel", "scroll up and down"),
+        ),
+    ),
+    (
+        "WHILE A MOVEMENT PLAYS",
+        (
+            ("Space or k", "pause or resume"),
+            ("l", "faster: 1x, 2x, 4x"),
+            ("j", "rewind: 1x, 2x, 4x"),
+            (", / .", "skip back / ahead 10 seconds"),
+            ("← / →", "previous / next movement"),
+            ("f / m / g", "full screen / motion / detail"),
+            ("click timeline", "jump to that point"),
+            ("q or Esc", "back to the library"),
+        ),
+    ),
+    (
+        "PAGES AND YOUR LIBRARY",
+        (
+            ("b / v / i", "band / album / install pages"),
+            ("a / r", "install / remove the album"),
+            ("p / P / C", "add to / browse / new playlist"),
+            ("/", "search bands, albums, tracks"),
+            ("1-5 or *", "rate the album"),
+            ("s", "sort by band or album"),
+            ("N", "write a commission prompt"),
+        ),
+    ),
+    (
+        "LOOK AND FEEL",
+        (
+            ("T", "next theme (also while playing)"),
+            ("? or F1", "this guide"),
+            ("q", "leave the library"),
+        ),
+    ),
+)
+# Key-name column width in the guide; every key name above fits.
+_HELP_KEYS = 16
+
+
 def _help_lines() -> tuple[str, ...]:
-    """Return the native playback and library controls for the help plate."""
-    return (
-        "WATCH MUSIC · AAV LIBRARY",
+    """Return the guide as plain lines: intro, then each section's keys."""
+    lines = [
+        "WATCH MUSIC · HOW TO USE THE LIBRARY",
         "",
         "Enter plays the selected movement in the terminal.",
-        "",
-        "j / down      next band (or track in album details)",
-        "k / up        previous band (or track in album details)",
-        "h / l / ← →   scroll highlighted band's albums horizontally",
-        "tab           toggle album details & tracklist",
-        "a / r         add (install) or remove (uninstall) album from library",
-        "b / v / i     open Band Page / Album Page / Available albums",
-        "C / p / P     new playlist / choose add destination / browse playlists",
-        "N             create a commission prompt",
-        "/ · 1-5/* · x search · leave a 1-5 star rating · shuffle all",
-        "home / end    first or last item",
-        "s / q         toggle band / album order or leave the library",
-        "? / esc       this guide / close guide or return to main library",
+        "Use the arrow keys or the mouse to move around; nothing here needs typing.",
+    ]
+    for title, items in _HELP_SECTIONS:
+        lines.append(title)
+        lines.extend(f"  {keys:<{_HELP_KEYS}}  {text}" for keys, text in items)
+        lines.append("")
+    lines.append("Press Esc or ? to close this guide.")
+    return tuple(lines)
+
+
+def _ornamented(heading: str, palette: Palette, color_mode: str) -> str:
+    """Flank a heading with the theme's ornament; color-off output stays plain."""
+    ornament = chrome_for(palette).ornament
+    if not ornament or color_mode == "none":
+        return heading
+    return f"{ornament} {heading} {ornament}"
+
+
+def _help_frame(width: int, height: int, palette: Palette, color_mode: str) -> list[list[Cell]]:
+    """Paint the guide in one column, or two when the terminal is wide enough.
+
+    The intro spans the width; sections then flow down the left column and continue
+    in the right one. Section titles use the accent, key names the foreground, and
+    descriptions the muted role. The last row always says how to close the guide.
+    """
+    bg = palette.background
+    lines = _help_lines()
+    intro, closing = lines[:4], lines[-1]
+    rows: list[list[Cell]] = []
+    for index, text in enumerate(intro):
+        if index == 0:
+            text = _ornamented(text, palette, color_mode)
+        color = palette.accent if index == 0 else palette.foreground
+        for line in textwrap.wrap(text, width=max(8, width - 2)) or [""]:
+            rows.append(_text_row(f" {line}", width, color, bg))
+    rows.append(_blank(width, palette))
+    blocks: list[list[tuple[str, str, str]]] = []
+    for title, items in _HELP_SECTIONS:
+        block = [(title, "", "title")]
+        block += [(keys, text, "item") for keys, text in items]
+        block.append(("", "", "gap"))
+        blocks.append(block)
+    widest = max(len(text) for _, items in _HELP_SECTIONS for _, text in items)
+    columns = 2 if width // 2 >= 3 + _HELP_KEYS + 2 + widest else 1
+    col_width = width // columns
+    flat = [line for block in blocks for line in block]
+    if columns == 2:
+        half = (len(flat) + 1) // 2
+        # Break between sections, not inside one.
+        split = 0
+        for block in blocks:
+            if split and split + len(block) > half + 2:
+                break
+            split += len(block)
+        sides = [flat[:split], flat[split:]]
+    else:
+        sides = [flat]
+    body_rows = max(len(side) for side in sides)
+    for line_index in range(body_rows):
+        row = _text_row("", width, palette.foreground, bg)
+        for side_index, side in enumerate(sides):
+            if line_index >= len(side):
+                continue
+            keys, text, kind = side[line_index]
+            left = side_index * col_width + 1
+            if kind == "title":
+                _put(row, left, keys[: col_width - 2], palette.accent, bg)
+            elif kind == "item":
+                _put(row, left + 2, keys[: col_width - 4], palette.foreground, bg)
+                text_at = left + 2 + _HELP_KEYS + 2
+                _put(
+                    row, text_at, text[: max(0, left + col_width - text_at - 1)], palette.muted, bg
+                )
+        rows.append(row)
+    body = rows[: max(0, height - 1)]
+    while len(body) < height - 1:
+        body.append(_blank(width, palette))
+    if height >= 1:
+        body.append(_text_row(f" {closing}", width, palette.warning, bg))
+    return body[:height]
+
+
+@dataclass(frozen=True, slots=True)
+class _Button:
+    """One action-bar button: the key it sends, its key cap, label, and priority.
+
+    Essential buttons are always shown. `rank` orders the rest when space runs
+    short (lower first); buttons are still drawn in their listed order.
+    """
+
+    key: str
+    cap: str
+    label: str
+    essential: bool = False
+    rank: int = 5
+
+
+def _buttons(state: LibraryState) -> tuple[_Button, ...]:
+    """Choose the action bar's buttons for the current page and input mode."""
+    if state.show_help:
+        return (
+            _Button("esc", "Esc", "Close guide", True),
+            _Button("t", "t", "Theme"),
+            _Button("q", "q", "Quit", True),
+        )
+    if state.search_active:
+        return (
+            _Button("enter", "Enter", "Apply search", True),
+            _Button("esc", "Esc", "Clear", True),
+            _Button("backspace", "⌫", "Delete"),
+        )
+    if state.playlist_input_active:
+        return (_Button("enter", "Enter", "Save name", True), _Button("esc", "Esc", "Cancel", True))
+    if state.page == "playlists":
+        if state.playlist_pending is not None:
+            return (
+                _Button("enter", "Enter", "Add here", True),
+                _Button("down", "↑↓", "Choose"),
+                _Button("c", "c", "New playlist"),
+                _Button("esc", "Esc", "Cancel", True),
+            )
+        return (
+            _Button("enter", "Enter", "Open", True),
+            _Button("down", "↑↓", "Choose"),
+            _Button("c", "c", "New"),
+            _Button("r", "r", "Rename"),
+            _Button("esc", "Esc", "Back", True),
+            _Button("?", "?", "Help", True),
+        )
+    tail = (
+        _Button("t", "t", "Theme", rank=0),
+        _Button("?", "?", "Help", True),
+        _Button("q", "q", "Quit", True),
+    )
+    if state.page == "available":
+        return (
+            _Button("a", "a", "Install", True),
+            _Button("r", "r", "Remove"),
+            _Button("down", "↑↓", "Choose"),
+            _Button("esc", "Esc", "Back", True),
+            *tail,
+        )
+    if state.page == "band":
+        return (
+            _Button("enter", "Enter", "Play", True),
+            _Button("right", "←→", "Album"),
+            _Button("v", "v", "Album page"),
+            _Button("esc", "Esc", "Back", True),
+            *tail,
+        )
+    if state.page == "album" or state.show_details:
+        return (
+            _Button("enter", "Enter", "Play", True),
+            _Button("down", "↑↓", "Track"),
+            _Button("right", "←→", "Album"),
+            _Button("p", "p", "Add to playlist"),
+            _Button("esc", "Esc", "Back", True),
+            *tail,
+        )
+    return (
+        _Button("enter", "Enter", "Play", True),
+        _Button("down", "↑↓", "Band"),
+        _Button("right", "←→", "Album"),
+        _Button("tab", "Tab", "Tracks"),
+        _Button("/", "/", "Search"),
+        _Button("x", "x", "Shuffle"),
+        *tail,
     )
 
 
-def _help_frame(width: int, height: int, palette: Palette) -> list[list[Cell]]:
-    """Paint a top-aligned help plate of exactly `height` rows."""
-    lines = _help_lines()
-    rows: list[list[Cell]] = []
-    for index in range(height):
-        if index >= len(lines):
-            rows.append(_blank(width, palette))
-            continue
-        text = lines[index]
-        if text.startswith("WATCH MUSIC"):
-            color = palette.accent
-        elif "click Play" in text:
-            color = palette.warning
-        elif not text.strip():
-            color = palette.background
+def action_bar(state: LibraryState, width: int, color_mode: str) -> list[tuple[int, int, _Button]]:
+    """Lay out the action bar: ``(first column, end column, button)`` per button.
+
+    Essential buttons (the main action, a way back, help, and quit) are always
+    kept; the rest are added in order while they fit. The layout is shared by the
+    painter and by mouse hit-testing.
+
+    Args:
+        state: Library state that decides the page's buttons.
+        width: Row width in character cells.
+        color_mode: ``none`` brackets key caps; color modes draw them as chips.
+
+    Returns:
+        Zero-based, end-exclusive column spans in display order.
+    """
+    buttons = _buttons(state)
+
+    def size(button: _Button) -> int:
+        cap = f"[{button.cap}]" if color_mode == "none" else f" {button.cap} "
+        return len(cap) + 1 + len(button.label) + 2
+
+    chosen = {button for button in buttons if button.essential}
+    used = 1 + sum(size(button) for button in chosen)
+    for button in sorted(buttons, key=lambda item: item.rank):
+        if button not in chosen and used + size(button) <= width:
+            chosen.add(button)
+            used += size(button)
+    spans = []
+    col = 1
+    for button in buttons:
+        if button in chosen:
+            end = col + size(button) - 2
+            if end > width:
+                break
+            spans.append((col, end, button))
+            col += size(button)
+    return spans
+
+
+def _action_row(state: LibraryState, width: int, palette: Palette, color_mode: str) -> list[Cell]:
+    """Paint the action bar: key-cap chips followed by plain-language labels."""
+    bg = palette.background
+    row = _text_row("", width, palette.muted, bg)
+    for col, _end, button in action_bar(state, width, color_mode):
+        if color_mode == "none":
+            cap = f"[{button.cap}]"
+            _put(row, col, cap, palette.foreground, bg)
         else:
-            color = palette.foreground
-        rows.append(_text_row(text, width, color, palette.background))
-    return rows
+            cap = f" {button.cap} "
+            _put(row, col, cap, palette.background, palette.accent)
+        _put(row, col + len(cap) + 1, button.label, palette.foreground, bg)
+    return row
 
 
 def _stamp_mushroom_badge(
@@ -1123,6 +1408,7 @@ def _header_rows(
     heading = page_titles.get(state.page, "WATCH MUSIC · AAV LIBRARY")
     if state.show_details and state.page == "library":
         heading = "WATCH MUSIC · ALBUM DETAILS"
+    heading = _ornamented(heading, palette, color_mode)
     _put(rows[0], offset, heading[: max(0, width - offset)], palette.accent, palette.background)
 
     theme = theme_label.split(" · ", 1)[0].upper()
@@ -1166,8 +1452,7 @@ def _header_rows(
         _put(rows[1], offset, sub_line[: max(0, width - offset)], palette.muted, palette.background)
 
         nav_line = (
-            "[LIB] 3-Col Browser   [Tab/V] Album Details/Page   [B] Band Page   "
-            "[I] Available   [P/C] Playlists"
+            "[Tab] Tracks  [B] Band  [V] Album  [I] Install  [P] Playlists  [T] Theme  [?] Help"
         )
         _put(
             rows[2],
@@ -1177,22 +1462,6 @@ def _header_rows(
             palette.background,
         )
     return rows
-
-
-def _hint_text(width: int) -> str:
-    """Choose a key legend that fits without clipping the quit key."""
-    wide = (
-        "↑↓ bands  ←→ albums  tab details  enter play  a/r add/remove  "
-        "b/v pages  i avail  p add  P playlists  / search  * rate  x shuffle  "
-        "N commission  s sort  ? help  q quit"
-    )
-    mid = "j/k bands  h/l albums  enter play  p add  P lists  N commission  ? help  q"
-    short = "j/k h/l tab a/r enter ? q"
-    if width >= len(wide):
-        return wide
-    if width >= len(mid):
-        return mid
-    return short[:width]
 
 
 def _paint_album_card(
@@ -1250,6 +1519,18 @@ def _paint_album_card(
     return rows
 
 
+# A click target: content row, first column, end column (exclusive), and target.
+# Targets are ("key", key), ("pick", catalog index), ("album", asset),
+# ("band", band name), or ("playlist", focus index).
+_Hit = tuple[int, int, int, tuple[str, object]]
+
+
+def _record(hits: list[_Hit] | None, row: int, start: int, end: int, target) -> None:
+    """Append a click target when the caller asked for them."""
+    if hits is not None and end > start:
+        hits.append((row, start, end, target))
+
+
 def _compose_three_column_body(
     entries: Sequence[CatalogEntry],
     selected_index: int,
@@ -1259,6 +1540,7 @@ def _compose_three_column_body(
     *,
     state: LibraryState,
     color_mode: str,
+    hits: list[_Hit] | None = None,
 ) -> list[list[Cell]]:
     """Compose vertical bands on the left 1/3 and horizontal albums on the middle/right 2/3."""
     if body_height <= 0:
@@ -1281,6 +1563,7 @@ def _compose_three_column_body(
         else:
             text = ">"
         rows.append(_text_row(text, width, palette.foreground, palette.selection))
+        _record(hits, 0, 0, width, ("key", "enter"))
         while len(rows) < body_height:
             rows.append(_blank(width, palette))
         return rows[:body_height]
@@ -1369,6 +1652,7 @@ def _compose_three_column_body(
             b_fg = palette.foreground if is_sel_band else palette.muted
             label = f"{mark} {b_name}"
             badge = f"{inst_n}/{len(b_albums)}"
+            _record(hits, 1 + r_off, 0, left_w, ("band", b_name))
             for c in range(left_w):
                 row[c] = Cell(" ", b_fg, b_bg)
             _put(row, 0, label[: max(0, left_w - len(badge) - 1)], b_fg, b_bg)
@@ -1396,9 +1680,16 @@ def _compose_three_column_body(
                 if col < width:
                     row[col] = cell
 
+        if r_off != selected_band_row_offset:
+            _record(hits, 1 + r_off, left_w + 1, left_w + 1 + mid_w, ("key", "tab"))
+            if secondary_card and secondary_album is not None:
+                _record(
+                    hits, 1 + r_off, left_w + 2 + mid_w, width, ("album", secondary_album.asset)
+                )
         # On the active `>` row, span the selected movement title across the right area
         # so the highlighted band on the left and highlighted movement on the right align.
         if r_off == selected_band_row_offset:
+            _record(hits, 1 + r_off, left_w + 1, width, ("key", "enter"))
             track = focused_entry.track
             dur = format_clock(max(0.0, movement_duration_s(focused_album, track)))
             t_text = f" ▶ {track.number:02d}  {track.title}  ({dur})"
@@ -1424,6 +1715,7 @@ def _compose_album_details_body(
     *,
     state: LibraryState,
     color_mode: str,
+    hits: list[_Hit] | None = None,
 ) -> list[list[Cell]]:
     """Compose the Tab Album Details / Album Page view."""
     if body_height <= 0:
@@ -1455,6 +1747,7 @@ def _compose_album_details_body(
     start = _window_start(focus_in_album, avail_rows, len(album_entries))
     for cat_idx, entry in album_entries[start : start + avail_rows]:
         is_sel = cat_idx == selected_index
+        _record(hits, len(rows), 0, width, ("pick", cat_idx))
         rows.append(_track_row(width, palette, entry, selected=is_sel))
 
     while len(rows) < body_height:
@@ -1471,6 +1764,7 @@ def _compose_band_page_body(
     *,
     state: LibraryState,
     color_mode: str,
+    hits: list[_Hit] | None = None,
 ) -> list[list[Cell]]:
     """Compose the dedicated Band Page view."""
     if body_height <= 0:
@@ -1509,6 +1803,7 @@ def _compose_band_page_body(
         status = "INSTALLED" if album.asset in state.installed_assets else "AVAILABLE"
         stars = format_stars(state.ratings.get(album.asset, 0), color_mode=color_mode)
         track_part = f" · {focused.track.title}" if is_sel else ""
+        _record(hits, len(rows), 0, width, ("album", album.asset))
         line = (
             f"{mark} {album.title}  [{status}]  {stars}  "
             f"{format_clock(album.duration_s)} ({len(album.tracks)} tracks){track_part}"
@@ -1529,6 +1824,7 @@ def _compose_available_page_body(
     *,
     state: LibraryState,
     color_mode: str,
+    hits: list[_Hit] | None = None,
 ) -> list[list[Cell]]:
     """Compose the Available for Installation view."""
     if body_height <= 0:
@@ -1553,6 +1849,7 @@ def _compose_available_page_body(
         stars = format_stars(state.ratings.get(album.asset, 0), color_mode=color_mode)
         track_part = f" · {focused.track.title}" if is_sel else ""
         clock = format_clock(album.duration_s)
+        _record(hits, len(rows), 0, width, ("album", album.asset))
         line = f"{mark} [{status}]  {album.band} - {album.title}  {stars}  ({clock}){track_part}"
         rows.append(_text_row(line, width, palette.foreground, bg))
     while len(rows) < body_height:
@@ -1567,6 +1864,7 @@ def _compose_playlists_page_body(
     palette: Palette,
     *,
     state: LibraryState,
+    hits: list[_Hit] | None = None,
 ) -> list[list[Cell]]:
     """Show playlist names, their ordered tracks, or an explicit add destination."""
     if not height:
@@ -1594,6 +1892,7 @@ def _compose_playlists_page_body(
     start = _window_start(state.playlist_focus, height - 1, len(options))
     for index in range(start, min(len(options), start + height - 1)):
         selected = index == state.playlist_focus
+        _record(hits, len(rows), 0, width, ("playlist", index))
         rows.append(
             _text_row(
                 ("> " if selected else "  ") + options[index],
@@ -1640,7 +1939,7 @@ def _framed_rows(
     rows: list[list[Cell]], width: int, height: int, palette: Palette, color_mode: str
 ) -> list[list[Cell]]:
     """Wrap a panel without changing its requested outside dimensions."""
-    tl, tr, bl, br, horiz, vert = "++++-|" if color_mode == "none" else "╭╮╰╯─│"
+    tl, tr, bl, br, horiz, vert = frame_glyphs(palette, color_mode)
     fg, bg = palette.border, palette.background
     edge = Cell(vert, fg, bg)
     body = [
@@ -1668,6 +1967,7 @@ def compose_library(
     panel_start: int | None = None,
     state: LibraryState | None = None,
     color_mode: str = "truecolor",
+    hits: list[tuple[int, int, int, tuple[str, object]]] | None = None,
 ) -> list[list[Cell]]:
     """Return an exact `height` by `width` library frame.
 
@@ -1689,6 +1989,9 @@ def compose_library(
         panel_start: First zero-based column of the optional right-hand panel.
         state: Optional full ``LibraryState`` for pages, ratings, and install status.
         color_mode: ``truecolor``, ``256``, or ``none``.
+        hits: Optional list that receives mouse targets as ``(terminal row from 1,
+            first column, end column, target)``; columns are zero-based and the
+            end is exclusive. The action bar's targets are ``("key", key)``.
 
     Returns:
         A frame whose dimensions match the raised width and height.
@@ -1705,7 +2008,17 @@ def compose_library(
         )
     )
     if show_help or active_state.show_help:
-        return _help_frame(width, height, palette)
+        if height < 2:
+            return _help_frame(width, height, palette, color_mode)
+        if hits is not None:
+            hits.extend(
+                (height, start, end, ("key", button.key))
+                for start, end, button in action_bar(active_state, width, color_mode)
+            )
+        return [
+            *_help_frame(width, height - 1, palette, color_mode),
+            _action_row(active_state, width, palette, color_mode),
+        ]
     list_width = max(1, min(width, panel_start if panel_start is not None else width))
 
     visible_entries = (
@@ -1747,9 +2060,12 @@ def compose_library(
     content_w = list_width - (3 if shelf else 2) if framed else list_width
     content_h = body - 2 if framed else body
     body_rows: list[list[Cell]] = []
+    body_hits: list[_Hit] = []
     if page == "playlists":
         body_rows.extend(
-            _compose_playlists_page_body(entries, content_w, content_h, palette, state=active_state)
+            _compose_playlists_page_body(
+                entries, content_w, content_h, palette, state=active_state, hits=body_hits
+            )
         )
     elif not count:
         empty_msg = (
@@ -1769,6 +2085,7 @@ def compose_library(
                 palette,
                 state=active_state,
                 color_mode=color_mode,
+                hits=body_hits,
             )
         )
     elif active_state.page == "album" or active_state.show_details:
@@ -1781,6 +2098,7 @@ def compose_library(
                 palette,
                 state=active_state,
                 color_mode=color_mode,
+                hits=body_hits,
             )
         )
     elif active_state.page == "available":
@@ -1793,6 +2111,7 @@ def compose_library(
                 palette,
                 state=active_state,
                 color_mode=color_mode,
+                hits=body_hits,
             )
         )
     else:
@@ -1805,10 +2124,24 @@ def compose_library(
                 palette,
                 state=active_state,
                 color_mode=color_mode,
+                hits=body_hits,
             )
         )
+    body_top = len(rows) + (1 if framed else 0)
+    left = max(18, min(26, content_w // 3))
+    if hits is not None:
+        for row, start, end, target in body_hits:
+            if row >= content_h:
+                continue
+            if framed and shelf:
+                start += 1 if start < left else 2
+                end += 1 if end <= left else 2
+            elif framed:
+                start, end = start + 1, end + 1
+            end = min(end, list_width - (1 if framed else 0))
+            if end > start:
+                hits.append((body_top + row + 1, start, end, target))
     if framed and shelf:
-        left = max(18, min(26, content_w // 3))
         bands = _framed_rows([row[:left] for row in body_rows], left + 2, body, palette, color_mode)
         albums = _framed_rows(
             [row[left + 1 :] for row in body_rows], list_width - left - 2, body, palette, color_mode
@@ -1825,9 +2158,12 @@ def compose_library(
             _text_row(f" {effective_note}", list_width, palette.warning, palette.background)
         )
     if hint:
-        rows.append(
-            _text_row(_hint_text(list_width), list_width, palette.muted, palette.background)
-        )
+        rows.append(_action_row(active_state, list_width, palette, color_mode))
+        if hits is not None:
+            hits.extend(
+                (height, start, end, ("key", button.key))
+                for start, end, button in action_bar(active_state, list_width, color_mode)
+            )
     pad = _blank(list_width, palette)
     rows = rows[:height]
     rows.extend(pad for _ in range(height - len(rows)))
@@ -1919,15 +2255,23 @@ def _library_panel_bytes(
     return b"".join(out)
 
 
-class _TTY:
-    """Raw-mode alternate screen for the interactive album library."""
+# Button presses and releases plus the wheel, reported in SGR form. No motion
+# tracking: the library only reacts to clicks, so idle mouse movement costs nothing.
+MOUSE_ON = "\x1b[?1000h\x1b[?1006h"
+MOUSE_OFF = "\x1b[?1000l\x1b[?1006l"
+_WHEEL_UP, _WHEEL_DOWN = 64, 65
 
-    def __init__(self, source: object, target: object) -> None:
+
+class _TTY:
+    """Raw-mode alternate screen, with optional mouse reporting, for the library."""
+
+    def __init__(self, source: object, target: object, *, mouse: bool = False) -> None:
         self._fd = source.fileno()
         self._target = target
         self._original = None
         self._raw = False
         self._alt = False
+        self.mouse = mouse
 
     def enter(self) -> None:
         """Enable raw mode and the alternate screen."""
@@ -1937,9 +2281,15 @@ class _TTY:
             tty.setraw(self._fd)
             self._raw = True
         if not self._alt:
-            self._target.write("\x1b[?1049h\x1b[?25l")
+            self._target.write("\x1b[?1049h\x1b[?25l" + (MOUSE_ON if self.mouse else ""))
             self._target.flush()
             self._alt = True
+
+    def restore_mouse(self) -> None:
+        """Re-enable library mouse reporting after playback changed the modes."""
+        if self.mouse and self._alt:
+            self._target.write(MOUSE_ON)
+            self._target.flush()
 
     def leave(self) -> None:
         """Restore canonical mode and the primary screen."""
@@ -1947,16 +2297,21 @@ class _TTY:
             termios.tcsetattr(self._fd, termios.TCSADRAIN, self._original)
             self._raw = False
         if self._alt:
-            self._target.write("\x1b[0m\x1b[?25h\x1b[?1049l")
+            self._target.write((MOUSE_OFF if self.mouse else "") + "\x1b[0m\x1b[?25h\x1b[?1049l")
             self._target.flush()
             self._alt = False
 
 
 def _library_preferences(state: LibraryState) -> bytes:
-    return json.dumps({"ratings": state.ratings, "playlists": state.playlists}).encode()
+    """Serialize ratings, playlists, and the chosen theme for `library.json`."""
+    data: dict[str, object] = {"ratings": state.ratings, "playlists": state.playlists}
+    if state.theme:
+        data["theme"] = state.theme
+    return json.dumps(data).encode()
 
 
 def _load_library_preferences(state: LibraryState, path: Path) -> None:
+    """Load saved preferences into `state`, ignoring a missing or damaged file."""
     try:
         data = json.loads(path.read_bytes())
         ratings = {
@@ -1976,6 +2331,69 @@ def _load_library_preferences(state: LibraryState, path: Path) -> None:
     except (OSError, AttributeError, KeyError, TypeError, ValueError):
         return
     state.ratings, state.playlists = ratings, playlists
+    theme = data.get("theme")
+    if isinstance(theme, str) and find_theme(theme) is not None:
+        state.theme = theme
+
+
+def _mouse_key(
+    event: str | MouseEvent,
+    hits: Sequence[tuple[int, int, int, tuple[str, object]]],
+    state: LibraryState,
+    entries: Sequence[CatalogEntry],
+) -> str | None:
+    """Turn a mouse event into a library key, or apply a selection directly.
+
+    The wheel scrolls like the vertical arrows. A click on an action-bar button
+    sends its key. A click on a row selects it; a second click on the selected
+    track plays it, and a second click on a selected album row opens its page.
+
+    Args:
+        event: A key name, passed through unchanged, or a mouse event.
+        hits: Click targets from the latest `compose_library` call.
+        state: Library state; selections are applied in place.
+        entries: Rows currently shown, after any search filter.
+
+    Returns:
+        A key for `apply_library_key`, or None when the event was consumed.
+    """
+    if not isinstance(event, MouseEvent):
+        return event
+    if event.pressed and event.button in (_WHEEL_UP, _WHEEL_DOWN):
+        return "up" if event.button == _WHEEL_UP else "down"
+    if not event.primary_click:
+        return None
+    col = event.col - 1
+    target = next(
+        (target for row, start, end, target in hits if row == event.row and start <= col < end),
+        None,
+    )
+    if target is None:
+        return None
+    kind, value = target
+    if kind == "key":
+        return str(value)
+    if kind == "playlist":
+        if state.playlist_focus == value:
+            return "enter"
+        state.playlist_focus = int(value)
+        return None
+    if not entries:
+        return None
+    current = entries[state.selected % len(entries)]
+    if kind == "pick":
+        if state.selected % len(entries) == value:
+            return "enter"
+        state.selected = int(value)
+    elif kind == "album":
+        if current.album.asset == value:
+            return "v" if state.page == "band" else None
+        state.selected = _first_entry_index_for_album(entries, str(value))
+    elif kind == "band":
+        albums = _band_albums(entries, str(value))
+        if albums and current.album.band.casefold() != str(value).casefold():
+            state.selected = _first_entry_index_for_album(entries, albums[0].asset)
+    return None
 
 
 def run_library(
@@ -1989,6 +2407,7 @@ def run_library(
     output_stream: object | None = None,
     cache_home: Path | None = None,
     entries: Sequence[CatalogEntry] | None = None,
+    prefer_saved_theme: bool = True,
 ) -> int:
     """Run the album library until q or Ctrl-C.
 
@@ -2002,6 +2421,8 @@ def run_library(
         output_stream: Optional TTY for tests.
         cache_home: XDG cache home override.
         entries: Catalog override. Defaults to the bundled public catalog.
+        prefer_saved_theme: Start in the theme saved by `T` instead of `palette`.
+            The CLI passes False when `--theme` or `AAV_THEME` named one.
 
     Returns:
         Zero after the terminal is restored, including after SIGTERM.
@@ -2040,7 +2461,26 @@ def run_library(
         download_cache=cache_home,
     )
     preferences_path = releases.data_root().parent / "library.json"
+    first_run = not preferences_path.exists()
     _load_library_preferences(state, preferences_path)
+    themes = theme_cycle(palette)
+    saved = find_theme(state.theme) if state.theme else None
+    if prefer_saved_theme and saved is not None:
+        palette = saved.palette
+    if first_run:
+        state.note = (
+            "Welcome! Arrow keys or the mouse move, Enter plays, "
+            "T changes the theme, ? shows every control."
+        )
+
+    def change_theme() -> Palette:
+        """Step to the next theme, remember it, and return its palette."""
+        nonlocal palette
+        palette = next_theme(palette, themes)
+        state.theme = palette.name if find_theme(palette.name) is not None else ""
+        state.note = describe(palette)
+        panel_cache.clear()
+        return palette
 
     def show_progress(filename, read, total):
         width, height = _size(source.fileno())
@@ -2053,11 +2493,13 @@ def run_library(
 
     state.progress = show_progress
     cover_cache: dict[str, object | None] = {}
-    panel_cache: dict[tuple[str, int, int, int, str, bool], bytes] = {}
+    panel_cache: dict[tuple[str, str, int, int, int, str, bool], bytes] = {}
     saved_preferences = _library_preferences(state)
-    term = _TTY(source, target)
+    mouse = os.environ.get("TERM") != "dumb"
+    term = _TTY(source, target, mouse=mouse)
     previous = signal.getsignal(signal.SIGTERM)
-    decoder = KeyDecoder()
+    decoder = KeyDecoder(mouse=mouse)
+    hits: list[tuple[int, int, int, tuple[str, object]]] = []
     try:
         signal.signal(signal.SIGTERM, _on_sigterm)
         term.enter()
@@ -2092,6 +2534,7 @@ def run_library(
                             except ArtworkError:
                                 cover_cache[key] = None
                     pixels = cover_cache[key]
+                hits.clear()
                 frame = render_ansi(
                     compose_library(
                         catalog,
@@ -2101,11 +2544,12 @@ def run_library(
                         palette,
                         show_help=state.show_help,
                         note=state.note,
-                        theme_label=theme_label or palette.name,
+                        theme_label=palette.name if state.theme else theme_label or palette.name,
                         sort_mode=state.sort_mode,
                         panel_start=panel_start if not state.show_help else None,
                         state=state,
                         color_mode=color_mode,
+                        hits=hits,
                     ),
                     color_mode,
                 )
@@ -2116,6 +2560,7 @@ def run_library(
                     )
                     panel_key = (
                         selected_entry.album.asset,
+                        palette.name,
                         panel_start,
                         width,
                         height,
@@ -2149,7 +2594,11 @@ def run_library(
             timeout = 0.25 if remaining is None else min(0.25, remaining)
             readable, _, _ = select.select([source.fileno()], [], [], timeout)
             keys = decoder.feed(os.read(source.fileno(), 64)) if readable else decoder.flush()
-            for key in keys:
+            for event in keys:
+                key = _mouse_key(event, hits, state, active_catalog)
+                if key is None:
+                    dirty = True
+                    continue
                 installed_before = (
                     state.installed_assets.copy() if key in ("a", "A", "r", "R") else None
                 )
@@ -2202,6 +2651,8 @@ def run_library(
                         state.note = f"Could not save library preferences: {error}"
                     else:
                         saved_preferences = updated
+                if action == "theme":
+                    change_theme()
                 if action == "commission":
                     from clangor_visualis_machina.commission import main as commission
 
@@ -2260,11 +2711,13 @@ def run_library(
                             output_stream=target,
                             cache_home=cache_home,
                             queue=queue if entry in queue else None,
+                            on_theme=change_theme,
                         )
                     except (AlbumError, NativeError, OSError) as error:
                         state.note = str(error)
                     else:
                         state.note = ""
+                    term.restore_mouse()
                     last_size = (-1, -1)
     except _PlayerTerminatedError:
         pass

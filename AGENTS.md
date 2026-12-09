@@ -44,7 +44,8 @@ uv sync --group dev
 - Time values are seconds, terminal dimensions are character cells, and palettes are immutable role sets.
 - Motion modes are `full`, `reduced`, and `still`; always preserve the no-color renderer.
 - Enter in the library plays natively: `native.py` extracts cached audio and normalized scores, loads audio features, and drives `viz/stage.py`. New numpy scenes in `viz/albums/` replace the legacy faithful glyph port (ADR 0004). mpv's `time-pos` is the clock; ffplay is the fallback. Preserve input, seek, exact held pictures, cleanup, no-color output, and quiet-analysis failure notes.
-- Native album playback keys: `j` / `l` seek 10 seconds, `k` or `Space` pauses/resumes, `←` / `→` change movement, and `f` toggles full screen. In the library, `s` sorts by band or album.
+- Native album playback keys: `l` cycles forward speed 1×/2×/4× and `j` cycles a silent 1×/2×/4× rewind (`native.shuttle`); shuttle speeds move audio time only, never picture pace. `,` / `.` skip 10 seconds, `k` or `Space` pauses/resumes, `←` / `→` change movement, `f` toggles full screen, `t` changes theme, and `?` shows the controls. In the library, `s` sorts by band or album and `T` changes theme.
+- Library themes live in `themes.py`: a `Palette` plus a `Chrome` (frames, ornament, rail) looked up by palette name. New themes must keep the contrast floors in `tests/test_themes.py`. Every library page keeps its clickable action bar; `compose_library` reports mouse targets from the layout it paints.
 - Native images are linear RGB numpy surfaces, fitted to width-one mosaic cells and encoded as bytes. Keep one synchronized output write per frame; never clear the canvas per frame. Tier detection and sub-pixel budgeting belong in `viz/caps.py`.
 - Audio moves geometry, not beat-synchronized light. `FlashMeter` is a conservative regional regression heuristic with viewing assumptions, not WCAG certification. Preserve reduced/still controls and test visible behavior rather than pinning art glyphs.
 - For parallel work, format/lint/test only owned files; the integration owner runs the full gate after all slices land. Scene changes require deterministic, silent, motion, timing, and rendered-image review.
@@ -59,6 +60,7 @@ Do not add private band content or choose a code/media license on Aven's behalf.
 - `src/clangor_visualis_machina/albums/` — authorized public album HTML archives. Do not overwrite them.
 - `src/clangor_visualis_machina/artwork/` — the bundled album cover JPEGs (A-01 and A-02), hash-checked on load. Do not overwrite them.
 - `src/clangor_visualis_machina/viz/albums/undertow.py` — six Drowning Collective A-02 scenes and eight A-03 (*Buoyant*) scenes; object score rows preserve Iris's separate `right`/`left` voices.
+- `src/clangor_visualis_machina/themes.py` — library themes: palettes, frame/rail chrome, and the `T` cycle.
 - `src/clangor_visualis_machina/registry.py`, `src/clangor_visualis_machina/notation.py` — the band/album doc validator (`python -m clangor_visualis_machina.registry`) and its notation checks.
 - `bands/`, `visual-groups/` — band and visual group docs.
 - `albums/` — album and track docs, one folder per band and album.

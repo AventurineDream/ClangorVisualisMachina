@@ -67,6 +67,12 @@ startup file to enable it in new shells.
 
 ### Library controls
 
+Every page ends with a row of buttons for what you can do there (Play, Back,
+Theme, Help, Quit, …). Click them, or press the key shown on each one. The mouse
+works everywhere: click a band, album, or track to select it, click it again to
+play or open it, and scroll with the wheel. `?` (or F1) shows every control, and
+the first launch says hello with the essentials.
+
 - `j` / `k` or `↑` / `↓`: scroll bands vertically on the left (or scroll tracks on the Album Page).
 - `h` / `l` or `←` / `→`: scroll the highlighted band's albums horizontally in the middle and right third.
 - `Tab`: toggle Album Details and full movement list.
@@ -82,7 +88,30 @@ startup file to enable it in new shells.
 - `1`–`5` or `*`: leave or cycle a 1–5 star rating (`★☆☆☆☆`–`★★★★★`) on the highlighted album.
 - `x`: shuffle all installed movements in the library.
 - `s`: toggle sorting by band or album; the highlighted movement stays selected.
-- `?`: help. `Esc`: close help or return to the main 3-column library view. `q`: leave the library.
+- `PgUp` / `PgDn`: move five rows at a time. `Home` / `End`: first or last item.
+- `t` / `T`: next theme (see [Themes](#themes)).
+- `?` or F1: help. `Esc`: close help or return to the main 3-column library view. `q`: leave the library.
+
+### Themes
+
+Press `T` in the library or while an album plays to step through the themes. Each
+one changes the colors, frames, and headings of every page and the look of the
+playback timeline. The choice is remembered with your ratings and playlists.
+
+| Theme | Look | Timeline |
+|---|---|---|
+| steampunk | brass and copper on dark leather, double-line frames | `╞═══⚙───╡` with a gear playhead |
+| psychedelic | blacklight violet, hot pink and cyan | rainbow `━━━◉╌╌╌` |
+| botanical | forest greens with petal pink | `━━━❀┄┄┄` with a blossom playhead |
+| plain | black and white, ASCII lines; suits any terminal or screen reader | `[===>---]` |
+| gaudy | gold leaf on royal velvet, heavy frames | gold and pink striped `▰▰▰★▱▱▱` |
+| dollhouse | Barbie pink (`#E0218A`) on tulle, a light theme | `━━━♥┄┄┄` |
+
+After the last theme, `T` returns to the theme you launched with (Omarchy's live
+colors by default). `cvm --theme dollhouse` starts in a theme, and so does
+`AAV_THEME`; either one overrides the remembered choice. `cvm themes` lists them all.
+Every theme keeps body text at 7:1 contrast or better and other text at 4.5:1.
+`--no-color` keeps each theme's timeline glyphs and uses ASCII frames.
 
 ### Commission
 
@@ -95,8 +124,18 @@ can also print or save the prompt.
 
 ### Album playback controls
 
-- `Space` or `k`: pause or resume. `j` / `l`: seek backward or forward by 10 seconds.
+- `Space` or `k`: pause or resume.
+- `l`: play faster. Each tap cycles 1×, 2×, 4×, then back to 1×. mpv keeps the
+  pitch; ffplay is restarted with a tempo filter.
+- `j`: rewind. Each tap cycles 1×, 2×, 4× backwards. Rewind is silent: the
+  timeline runs back and the audio resumes from there when you press `l` (or when
+  the rewind reaches the start of the movement). The picture keeps its normal pace
+  at every speed, so fast playback never makes it flash or move faster.
+- `,` / `.`: skip back or ahead 10 seconds. Clicking the timeline jumps there.
 - `←` / `→`: previous or next movement. `n` / `p` and `↑` / `↓` remain alternatives.
+  Speed returns to 1× when the movement changes.
+- `t`: next theme. `?`: show these controls over the picture; any key closes them.
+- Click the state label to pause, or any key hint on the bottom row to use it.
 - `m`: hold the picture (still) or let it move again. `cvm play --motion reduced` slows the picture to 0.22×, and `--motion still` starts held. Audio is unaffected.
 - `f`: toggle full-screen visuals; the stage fills the terminal and hides the transport.
 - `q` / `Esc`: back to the library.
