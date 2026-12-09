@@ -894,6 +894,61 @@
         "sha256": "8ffb2fb00036681147f518feb27105d7bd0a7627803821db9cd8752cb0a6d602",
         "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/album-catalog-v1/quiet-machinery-soft-ground-overhead.jpg"
       }
+    },
+    {
+      "band_id": "B-05",
+      "album_id": "A-01",
+      "visual_group_id": "V-05",
+      "version": 1,
+      "band": "Velvet Acacia",
+      "title": "Every Path Leans Closer",
+      "duration_s": 1828.0,
+      "blurb": "Warm neo-soul on a sticky cosmic desert trail: clean guitar, bass clarinet, upright bass, theremin, and a deep backbeat.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Resin Gate",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Soft Shoulder",
+          "start_s": 284.0
+        },
+        {
+          "number": 3,
+          "title": "Rooted Orbit",
+          "start_s": 576.0
+        },
+        {
+          "number": 4,
+          "title": "Gum Stone Switchback",
+          "start_s": 886.0
+        },
+        {
+          "number": 5,
+          "title": "Pollen Handhold",
+          "start_s": 1186.0
+        },
+        {
+          "number": 6,
+          "title": "Walk Me to the Edge",
+          "start_s": 1504.0
+        }
+      ],
+      "bundle": {
+        "filename": "velvet-acacia-every-path-leans-closer.html.gz",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/cvm-b-05-a-01-v1/velvet-acacia-every-path-leans-closer.html.gz",
+        "sha256": "56dc1b3dcc960b296cf49955de48155a7611710358c3970d7f6841417ae61a1d",
+        "size": 43420077
+      },
+      "cover": {
+        "filename": "velvet-acacia-every-path-leans-closer.jpg",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/cvm-b-05-a-01-v1/velvet-acacia-every-path-leans-closer.jpg",
+        "sha256": "09230acd10434a7a0bafd3a21e15a08395f3929cfae867af59b56ea614294a2f",
+        "size": 836405
+      },
+      "source_sha256": "2c71d86175f128e28a2b88470c12e703d655dc0ea6086135568ad14ff9cf1bee"
     }
   ]
 }
