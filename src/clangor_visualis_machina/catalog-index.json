@@ -949,6 +949,91 @@
         "size": 836405
       },
       "source_sha256": "2c71d86175f128e28a2b88470c12e703d655dc0ea6086135568ad14ff9cf1bee"
+    },
+    {
+      "band_id": "B-06",
+      "album_id": "A-01",
+      "visual_group_id": "V-06",
+      "version": 1,
+      "band": "Tin Pail Hepcats",
+      "title": "Trotline Purridise",
+      "duration_s": 2929.0,
+      "blurb": "Cozy fishing-game folk-bebop: banjo, piano, washboard, guitar, cajon and double bass on a cat-run lake, through weather and odd encounters.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Cast Off at First Light",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Clear Sky, Slack Line",
+          "start_s": 212.0
+        },
+        {
+          "number": 3,
+          "title": "The Bait Shop Waltz",
+          "start_s": 456.0
+        },
+        {
+          "number": 4,
+          "title": "Drizzle on the Tackle Box",
+          "start_s": 680.0
+        },
+        {
+          "number": 5,
+          "title": "Thunder Under the Rain Fly",
+          "start_s": 925.0
+        },
+        {
+          "number": 6,
+          "title": "Don't Lick the Toad",
+          "start_s": 1169.0
+        },
+        {
+          "number": 7,
+          "title": "Fog on the Far Shore",
+          "start_s": 1421.0
+        },
+        {
+          "number": 8,
+          "title": "The Heron Wants Your Spot",
+          "start_s": 1673.0
+        },
+        {
+          "number": 9,
+          "title": "Old Whiskerjaw",
+          "start_s": 1906.0
+        },
+        {
+          "number": 10,
+          "title": "Gusts Across the Cove",
+          "start_s": 2184.0
+        },
+        {
+          "number": 11,
+          "title": "Sardines by the Campfire",
+          "start_s": 2415.0
+        },
+        {
+          "number": 12,
+          "title": "Lantern Low, Line Out",
+          "start_s": 2689.0
+        }
+      ],
+      "bundle": {
+        "filename": "tin-pail-hepcats-trotline-purridise.html.gz",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/cvm-b-06-a-01-v1/tin-pail-hepcats-trotline-purridise.html.gz",
+        "sha256": "0bcc7389c7455c49c72d0c0b2f0f39669ff929fed679a45e786eec4421f3e92a",
+        "size": 69877620
+      },
+      "cover": {
+        "filename": "tin-pail-hepcats-trotline-purridise.jpg",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/cvm-b-06-a-01-v1/tin-pail-hepcats-trotline-purridise.jpg",
+        "sha256": "784e7105132fbd82d8509fb1c7bda1cb2b4e6046cbd511e6a308ad5e5fe5a200",
+        "size": 171363
+      },
+      "source_sha256": "4760d03ef39ed33e052f54417232f6f3c3d46af8fc1f1b5b65ebceaf1f52358b"
     }
   ]
 }
