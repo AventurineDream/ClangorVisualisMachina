@@ -1323,6 +1323,7 @@ def _buttons(state: LibraryState) -> tuple[_Button, ...]:
             _Button("enter", "Enter", "Play", True),
             _Button("right", "←→", "Album"),
             _Button("v", "v", "Album page"),
+            _Button("N", "N", "Commission", rank=6),
             _Button("esc", "Esc", "Back", True),
             *tail,
         )
@@ -1342,6 +1343,7 @@ def _buttons(state: LibraryState) -> tuple[_Button, ...]:
         _Button("tab", "Tab", "Tracks"),
         _Button("/", "/", "Search"),
         _Button("x", "x", "Shuffle"),
+        _Button("N", "N", "Commission", rank=6),
         *tail,
     )
 
@@ -1500,8 +1502,11 @@ def _header_rows(
         sub_line = "  ·  ".join(sub_bits)
         _put(rows[1], offset, sub_line[: max(0, width - offset)], palette.muted, palette.background)
 
+        base_nav = "[Tab] Tracks  [B] Band  [V] Album  [I] Install  [P] Playlists"
         nav_line = (
-            "[Tab] Tracks  [B] Band  [V] Album  [I] Install  [P] Playlists  [T] Theme  [?] Help"
+            f"{base_nav}  [N] Commission  [T] Theme  [?] Help"
+            if width - offset >= 98
+            else f"{base_nav}  [T] Theme  [?] Help"
         )
         _put(
             rows[2],
@@ -2706,13 +2711,31 @@ def run_library(
                 if action == "theme":
                     change_theme()
                 if action == "commission":
-                    from clangor_visualis_machina.commission import main as commission
+                    from clangor_visualis_machina.commission import _root, run_commission
 
-                    term.leave()
                     try:
-                        commission([], pause_on_finish=True)
-                    finally:
-                        term.enter()
+                        run_commission(
+                            _root(),
+                            palette,
+                            color_mode,
+                            input_stream=source,
+                            output_stream=target,
+                            on_theme=change_theme,
+                            pause_on_finish=True,
+                            manage_tty=False,
+                        )
+                    except (OSError, KeyError, ValueError) as error:
+                        state.note = f"Commission unavailable: {error}"
+                    else:
+                        updated = _library_preferences(state)
+                        if updated != saved_preferences:
+                            try:
+                                _atomic_write(preferences_path, updated)
+                            except OSError as error:
+                                state.note = f"Could not save library preferences: {error}"
+                            else:
+                                saved_preferences = updated
+                    term.restore_mouse()
                     dirty = True
                     last_size = (-1, -1)
                 if state.search_query != previous_query:
