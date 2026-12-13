@@ -6,6 +6,13 @@ mode, echo, the cursor, and the primary screen, then puts the previous SIGTERM
 handler back. This module is the sole terminal I/O boundary; paint remains pure.
 Incomplete CSI sequences are held across reads; a lone Escape waits out a
 short silence so a split arrow is not Escape plus a letter.
+
+The decoder also reads the kitty keyboard protocol (``CSI … u``), which play-along
+turns on to learn when keys are released, and focus reports (``CSI I``/``CSI O``).
+Its keys are `Key` strings that also carry the event type and Shift, so callers
+that compare plain strings keep working. Release events are dropped unless a
+caller asks for them. `KeyPump` reads the terminal on a thread so a note key is
+acted on at once rather than after the frame being drawn.
 """
 
 from __future__ import annotations
@@ -18,8 +25,10 @@ import signal
 import struct
 import sys
 import termios
+import threading
 import time
 import tty
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -33,11 +42,45 @@ _ESC = "\x1b"
 # 50 ms joins a CSI split across read(fd, 64) without making a lone Escape
 # wait through the 250 ms idle poll. ncurses' 1 s ESCDELAY would feel stuck.
 ESCAPE_HOLD_S = 0.05
-_CSI = {"A": "up", "B": "down", "C": "right", "D": "left", "H": "home", "F": "end"}
+_ARROWS = {"A": "up", "B": "down", "C": "right", "D": "left", "H": "home", "F": "end"}
+# Focus reports (`ESC [ I` / `ESC [ O`) arrive only while play-along asks for them.
+_CSI = {**_ARROWS, "I": "focus_in", "O": "focus_out"}
 # `ESC [ n ~` editing keys, and `ESC O x` (SS3) keys that terminals send for F1 and,
 # in application cursor mode, for arrows and Home/End.
-_TILDE = {"1": "home", "7": "home", "4": "end", "8": "end", "3": "delete", "5": "pgup", "6": "pgdn"}
-_SS3 = {"P": "f1", **_CSI}
+_TILDE = {
+    "1": "home",
+    "7": "home",
+    "4": "end",
+    "8": "end",
+    "2": "insert",
+    "3": "delete",
+    "5": "pgup",
+    "6": "pgdn",
+}
+_SS3 = {"P": "f1", **_ARROWS}
+# Kitty keyboard protocol flags play-along pushes: disambiguate escape codes (1),
+# report press/repeat/release (2), report the shifted key (4), and report every
+# key as an escape code (8) so plain letters have releases too.
+KITTY_FLAGS = 0b1111
+KITTY_PUSH = f"\x1b[>{KITTY_FLAGS}u".encode()
+KITTY_POP = b"\x1b[<u"
+KITTY_QUERY = b"\x1b[?u"
+FOCUS_ON = b"\x1b[?1004h"
+FOCUS_OFF = b"\x1b[?1004l"
+_EVENTS = {1: "press", 2: "repeat", 3: "release"}
+# Kitty key codes with names of their own. Keypad keys act like the main keys.
+_KITTY_NAMED = {9: "tab", 13: "enter", 27: "esc", 127: "backspace", 8: "backspace", 32: " "}
+_KITTY_KEYPAD = {57399 + digit: str(digit) for digit in range(10)} | {
+    57409: ".",
+    57410: "/",
+    57411: "*",
+    57412: "-",
+    57413: "+",
+    57414: "enter",
+    57415: "=",
+}
+# Modifier bits after the protocol's +1 (Caps Lock and Num Lock bits are ignored).
+_SHIFT, _ALT, _CTRL, _SUPER, _HYPER, _META = 1, 2, 4, 8, 16, 32
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,7 +108,104 @@ def _mouse(text: str) -> MouseEvent | None:
     return None
 
 
-def _take_one(text: str, *, mouse: bool = False) -> tuple[str | MouseEvent | None, int, bool]:
+class Key(str):
+    """A decoded key name that also says how it was pressed.
+
+    It compares, hashes and prints as the plain key name (``"a"``, ``"tab"``,
+    ``"up"``), so code that only knows strings is unaffected.
+
+    Attributes:
+        event: ``press``, ``repeat`` or ``release``. Legacy input is always a press.
+        shift: Shift was held, as the kitty protocol reports it.
+    """
+
+    event: str
+    shift: bool
+
+    def __new__(cls, name: str, event: str = "press", *, shift: bool = False) -> Key:
+        """Make a key from the kitty keyboard protocol.
+
+        Args:
+            name: Key name, as legacy decoding would produce it.
+            event: ``press``, ``repeat`` or ``release``.
+            shift: Shift was held.
+        """
+        key = super().__new__(cls, name)
+        key.event = event
+        key.shift = shift
+        return key
+
+
+@dataclass(frozen=True, slots=True)
+class KeyboardReport:
+    """The terminal's answer to `KITTY_QUERY`: the keyboard flags now in effect.
+
+    Attributes:
+        flags: Kitty keyboard protocol flags; bit 2 means releases are reported.
+    """
+
+    flags: int
+
+
+def _kitty_numbers(field: str) -> list[int]:
+    """Read one ``:``-separated CSI field; an empty part reads as 0."""
+    return [int(part) if part else 0 for part in field.split(":")]
+
+
+def _kitty_key(text: str) -> str | KeyboardReport | None:
+    """Decode a kitty protocol ``CSI … u``/``~``/letter sequence, or None to skip it.
+
+    Ctrl+C still quits. Other Ctrl, Alt and Super chords of text keys, lock
+    and modifier keys alone, and keys with no name here decode to None. Arrows
+    and other named keys keep their name under any modifier, as before.
+
+    Args:
+        text: One complete CSI sequence, starting with Escape.
+    """
+    body, final = text[2:-1], text[-1]
+    if body.startswith("?"):
+        if final == "u":
+            with contextlib.suppress(ValueError):
+                return KeyboardReport(int(body[1:] or 0))
+        return "unknown"
+    fields = body.split(";")
+    try:
+        codes = _kitty_numbers(fields[0]) if fields[0] else [1]
+        modifiers = _kitty_numbers(fields[1]) if len(fields) > 1 and fields[1] else [1]
+    except ValueError:
+        return "unknown"
+    bits = max(0, modifiers[0] - 1)
+    event = _EVENTS.get(modifiers[1] if len(modifiers) > 1 else 1, "press")
+    shift = bool(bits & _SHIFT)
+    code = codes[0]
+    if final != "u":
+        name = _TILDE.get(str(code)) if final == "~" else _SS3.get(final)
+        return None if name is None else Key(name, event, shift=shift)
+    if bits & _CTRL:
+        return Key("quit", event) if code == ord("c") and not bits & (_ALT | _SUPER) else None
+    if bits & (_ALT | _SUPER | _HYPER | _META):
+        return None
+    if code in _KITTY_NAMED:
+        return Key(_KITTY_NAMED[code], event, shift=shift)
+    if code in _KITTY_KEYPAD:
+        return Key(_KITTY_KEYPAD[code], event, shift=shift)
+    if 0xE000 <= code <= 0xF8FF or not 0x20 < code < 0x110000:
+        return None  # Modifier and lock keys alone, media keys, F13 and beyond.
+    char = chr(code)
+    if not char.isprintable():
+        return None
+    # Only Shift changes the key: Caps Lock is a typing aid, and play-along (the
+    # only reader of this protocol) would otherwise accent every note.
+    if shift and len(codes) > 1 and codes[1]:
+        char = chr(codes[1])
+    elif shift and char.isalpha():
+        char = char.upper()
+    return Key(char, event, shift=shift)
+
+
+def _take_one(
+    text: str, *, mouse: bool = False
+) -> tuple[str | MouseEvent | KeyboardReport | None, int, bool]:
     """Take one action from the front of `text`.
 
     Returns:
@@ -85,8 +225,13 @@ def _take_one(text: str, *, mouse: bool = False) -> tuple[str | MouseEvent | Non
         end = _csi_end(text)
         if mouse and text.startswith("\x1b[<") and text[end] in "Mm":
             return _mouse(text[: end + 1]), end + 1, False
-        if text[end] == "~":
-            return _TILDE.get(text[2:end].split(";")[0], "unknown"), end + 1, False
+        sequence = text[: end + 1]
+        if text[end] in "u~" or text.startswith("\x1b[?") or ";" in sequence:
+            # Kitty keys, the query reply, editing keys such as ``CSI 5~`` and
+            # modified arrows such as ``CSI 1;2A`` (with ``:3`` for a release
+            # under the protocol). A key with no meaning here (a lone Shift,
+            # Ctrl+D) is dropped.
+            return _kitty_key(sequence), end + 1, False
         return _CSI.get(text[end], "unknown"), end + 1, False
     if char == "\x03":
         return "quit", 1, False
@@ -128,6 +273,7 @@ class KeyDecoder:
         clock: Callable[[], float] | None = None,
         hold_s: float = ESCAPE_HOLD_S,
         mouse: bool = False,
+        releases: bool = False,
     ) -> None:
         """Hold incomplete escapes until more bytes arrive or silence elapses.
 
@@ -135,14 +281,19 @@ class KeyDecoder:
             clock: Monotonic time source in seconds. Tests inject this.
             hold_s: Silence, in seconds, before a lone Escape is emitted.
             mouse: Decode SGR mouse reports for a caller using mouse tracking.
+            releases: Keep kitty protocol key releases. Without this a release
+                is dropped, so a late one cannot repeat a press's action.
         """
         self._mouse_reports = mouse
+        self._releases = releases
         self._clock = clock or time.monotonic
         self._hold_s = hold_s
         self._pending = ""
         self._held_since: float | None = None
 
-    def feed(self, data: bytes, *, now: float | None = None) -> list[str | MouseEvent]:
+    def feed(
+        self, data: bytes, *, now: float | None = None
+    ) -> list[str | MouseEvent | KeyboardReport]:
         """Append one read and return actions that are now complete.
 
         Args:
@@ -194,17 +345,137 @@ class KeyDecoder:
     def _moment(self, now: float | None) -> float:
         return self._clock() if now is None else now
 
-    def _take_complete(self) -> list[str | MouseEvent]:
-        keys: list[str | MouseEvent] = []
+    def _take_complete(self) -> list[str | MouseEvent | KeyboardReport]:
+        keys: list[str | MouseEvent | KeyboardReport] = []
         while self._pending:
             key, consumed, incomplete = _take_one(self._pending, mouse=self._mouse_reports)
             if incomplete:
                 break
-            if key is not None:
+            if key is not None and (self._releases or getattr(key, "event", "") != "release"):
                 keys.append(key)
             self._pending = self._pending[consumed:]
         if not self._pending:
             self._held_since = None
+        return keys
+
+
+class KeyPump:
+    """Read the terminal on a thread and act on keys the moment they arrive.
+
+    The render loop draws a frame between reads, so a key read there can wait a
+    whole frame. A pump reads in its own thread instead: `route` acts on a key
+    at once (play-along notes) or declines it, and declined keys queue for the
+    render loop, which collects them with `wait`. While a pump runs it owns the
+    descriptor and the decoder; after `stop` the caller reads them again.
+
+    Args:
+        fd: Terminal input descriptor.
+        decoder: Decoder whose held partial sequence carries over.
+        route: Called on the pump thread for each key; True when it used the key.
+        idle: Called on the pump thread after each wake; returns seconds until
+            it wants another call (inferred key releases), or None.
+    """
+
+    def __init__(
+        self,
+        fd: int,
+        decoder: KeyDecoder,
+        route: Callable[[object], bool],
+        idle: Callable[[], float | None] | None = None,
+    ) -> None:
+        self._fd = fd
+        self._decoder = decoder
+        self._route = route
+        self._idle = idle
+        self._queue: deque[object] = deque()
+        self._lock = threading.Lock()
+        self._wake_r, self._wake_w = os.pipe()
+        self._stop_r, self._stop_w = os.pipe()
+        for descriptor in (self._wake_r, self._wake_w, self._stop_r):
+            os.set_blocking(descriptor, False)
+        self._thread = threading.Thread(target=self._run, name="cvm-keys", daemon=True)
+        self._thread.start()
+
+    def _run(self) -> None:
+        reading = True
+        while True:
+            timeout = self._decoder.hold_remaining()
+            if self._idle is not None:
+                wanted = self._idle()
+                if wanted is not None:
+                    timeout = wanted if timeout is None else min(timeout, wanted)
+            sources = [self._stop_r, self._fd] if reading else [self._stop_r]
+            try:
+                readable, _, _ = select.select(sources, [], [], timeout)
+            except (OSError, ValueError):
+                return
+            if self._stop_r in readable:
+                return
+            if self._fd in readable:
+                try:
+                    data = os.read(self._fd, 256)
+                except OSError:
+                    data = b""
+                if not data:
+                    reading = False  # End of input: stop polling a closed descriptor.
+                keys = self._decoder.feed(data)
+            else:
+                keys = self._decoder.flush()
+            declined = [key for key in keys if not self._routed(key)]
+            if declined:
+                with self._lock:
+                    self._queue.extend(declined)
+                with contextlib.suppress(BlockingIOError):
+                    os.write(self._wake_w, b"k")
+
+    def _routed(self, key: object) -> bool:
+        """Offer a key to `route`; a failure declines it rather than stopping the reader.
+
+        A reader thread that died would leave the render loop without Tab, Escape
+        or Ctrl-C, so a broken route hands its key to the render loop instead.
+        """
+        try:
+            return bool(self._route(key))
+        except Exception:
+            return False
+
+    def wait(self, timeout: float) -> list[object]:
+        """Wait up to `timeout` seconds for declined keys and return them all.
+
+        Args:
+            timeout: Longest wait in seconds; zero only collects.
+
+        Returns:
+            Keys in arrival order, possibly empty.
+        """
+        with self._lock:
+            ready = bool(self._queue)
+        if not ready:
+            select.select([self._wake_r], [], [], max(0.0, timeout))
+        with contextlib.suppress(BlockingIOError):
+            os.read(self._wake_r, 4096)
+        with self._lock:
+            keys = list(self._queue)
+            self._queue.clear()
+        return keys
+
+    def stop(self) -> list[object]:
+        """Stop reading and return keys still queued; safe to call twice.
+
+        Returns:
+            Declined keys the render loop has not collected yet.
+        """
+        if self._stop_w >= 0:
+            with contextlib.suppress(OSError):
+                os.write(self._stop_w, b"s")
+            self._thread.join(timeout=1.0)
+            for descriptor in (self._wake_r, self._wake_w, self._stop_r, self._stop_w):
+                with contextlib.suppress(OSError):
+                    os.close(descriptor)
+            self._stop_w = -1
+        with self._lock:
+            keys = list(self._queue)
+            self._queue.clear()
         return keys
 
 

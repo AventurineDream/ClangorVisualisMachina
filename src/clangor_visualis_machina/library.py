@@ -1092,7 +1092,20 @@ _HELP_SECTIONS: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = (
             ("← / →", "previous / next movement"),
             ("f / m / g", "full screen / motion / detail"),
             ("click timeline", "jump to that point"),
+            ("Tab", "play along with the band"),
             ("q or Esc", "back to the library"),
+        ),
+    ),
+    (
+        "PLAYING ALONG (TAB)",
+        (
+            ("a s d f j k l ;", "naturals: C D E F G A B C"),
+            ("w e  i o p", "the sharps above them"),
+            ("1-5", "choose an instrument"),
+            (", . - = [ ]", "octave, volume, tone"),
+            ("/ \\ ' 0", "vibrato, space, sustain, key lock"),
+            ("?", "every play-along key"),
+            ("Tab or Esc", "stop playing along"),
         ),
     ),
     (

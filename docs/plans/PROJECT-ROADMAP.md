@@ -21,11 +21,11 @@ The CLI can become the creator-facing path where fans make new bands and albums 
 
 Code contributions are closed by default: communicate before opening a PR, and proceed only if the project owner is interested. Forks and independent experimentation are welcome; the project owner directs the main branch. See `CONTRIBUTING.md`.
 
-## Future feature option: play along
+## Play along
 
-The CLI is the priority for interactive play-along. Explore per-band instrument presets and MIDI keyboard input as the baseline, so fans can improvise over a band’s music. Computer-keyboard note input would be a welcome optional experiment if it can be made responsive and comfortable; MIDI support is sufficient on its own, so keyboard input is not a blocker.
+Done: `Tab` during native playback opens play-along, where a listener improvises on the computer keyboard over any album ([ADR 0007](../decisions/0007-play-along.md)). Every band has five play-along instruments chosen to sit beside its members, listed in its band doc and defined in `src/clangor_visualis_machina/playalong/instruments/`; a key lock follows each movement's key; and each visual group's scenes answer the listener's notes in the group's own look. The band/album spec, templates, validator and swarm prompt require both for new bands and visual groups.
 
-This is technically feasible. The [RtMidi spike](../spikes/2026-11-21-rtmidi-omarchy.md) found that `python-rtmidi` builds on Omarchy and loops notes over ALSA and JACK virtual ports without root. No hardware controller has been tested, and the audio engine, instrument presets, target operating systems and input latency still need validation. The player has no MIDI input interface yet; the spike is a record, not an implementation.
+Next, MIDI keyboard input. The performer already turns key events into notes, so a MIDI port can feed it note-ons, note-offs, velocity and pitch bend directly. The [RtMidi spike](../spikes/2026-11-21-rtmidi-omarchy.md) found that `python-rtmidi` builds on Omarchy and loops notes over ALSA and JACK virtual ports without root. No hardware controller has been tested, and input latency through a controller is unmeasured; it would add the project's first compiled optional dependency.
 
 ## Technical references
 

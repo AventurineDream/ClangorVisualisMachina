@@ -7,6 +7,7 @@ name = "Softtrail Cartography"
 slug = "softtrail-cartography"
 status = "active"
 house_band = "B-05"
+playalong = "trail"
 
 [[members]]
 name = "Rill Vector"
@@ -43,6 +44,7 @@ Softtrail Cartography turns a terminal into a route through a soft version of th
 - **Motifs:** First-person footpaths, forked Joshua trees, rounded boulders, resin seams, and distant horizon arcs.
 - **Palette:** Charcoal blue background, slate midground, sage primary, mauve secondary, ochre accent, and pale stone highlight.
 - **Motion:** Score time drives deterministic travel; bass bends the trail, guitar flexes branches, clarinet leans trunks, theremin shapes arcs, and drums displace low ribbons. Audio never changes illumination.
+- **Play-along:** Each note the listener plays extends a map trail from the last note, with a traveller on each arc; trails keep a constant light under the player's flash caps.
 - **Avoid:** Beat flashes, screen-wide brightness modulation, vehicle dashboards, text overlays, hard grid tunnels, and color-only distinctions.
 
 ## Discography
@@ -54,3 +56,4 @@ Softtrail Cartography turns a terminal into a route through a soft version of th
 ## Provenance
 
 - Written 2026-12-08 by Codex with openai-codex/gpt-6.1-sol for Aven's NEW V-05 commission; both members are original fictional personas.
+- Added `playalong = "trail"` and the Play-along bullet on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

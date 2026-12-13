@@ -10,6 +10,11 @@ Analysis failures keep audio playable with an explicit quiet-visuals note.
 Prefetch workers are daemon threads and never delay terminal cleanup.
 The packaged archive is never modified.
 
+Tab opens play-along (`playalong.session`): while it is open a reader thread
+(`tty.KeyPump`) plays note keys the moment they arrive, the kitty keyboard
+protocol reports key releases where the terminal supports it, a strip above the
+transport shows the keyboard, and the scene answers the listener's notes.
+
 The stage shares its rows with a catalog cover when one is available. The
 framed, captioned panel sits at the left and is repainted after a layout or
 scene change. It is omitted silently when too narrow or short; a cover that
@@ -61,9 +66,18 @@ from clangor_visualis_machina.library import (
     read_bundled_album,
 )
 from clangor_visualis_machina.palette import Palette
+from clangor_visualis_machina.playalong.hud import rows_for
+from clangor_visualis_machina.playalong.session import PlayAlong, movement_key, preferences_path
 from clangor_visualis_machina.session import _REDUCED_FIELD_SCALE
 from clangor_visualis_machina.tty import (
+    FOCUS_OFF,
+    FOCUS_ON,
+    KITTY_POP,
+    KITTY_PUSH,
+    KITTY_QUERY,
+    KeyboardReport,
     KeyDecoder,
+    KeyPump,
     MouseEvent,
     _on_sigterm,
     _size,
@@ -78,7 +92,8 @@ from clangor_visualis_machina.viz.score import Score, normalize_track
 from clangor_visualis_machina.viz.stage import Stage
 
 # Bump when sidecar fields change; warm plays never reparse the archive.
-EXTRACT_REVISION = "3"
+# 4: scores carry the movement's declared key for play-along key lock.
+EXTRACT_REVISION = "4"
 
 _VISUAL_LEAD_S = 0.025
 _SEEK_STEP_S = 10.0
@@ -936,6 +951,7 @@ def _transport_bytes(
     accent: str,
     speed: float = 1.0,
     full_screen: bool = False,
+    playalong: bool = False,
 ) -> tuple[bytes, list[tuple[str, str]]]:
     """Paint absolute-addressed transport rows, including section progress ticks.
 
@@ -956,6 +972,7 @@ def _transport_bytes(
         note=note,
         speed=speed,
         full_screen=full_screen,
+        playalong=playalong,
     )
     ticks = {
         min(width - 1, int(item.start_s / duration * width))
@@ -995,6 +1012,7 @@ def play_native(
     player_factory: Callable[[Path, float], Any] | None = None,
     queue: Sequence[CatalogEntry] | None = None,
     on_theme: Callable[[], Palette] | None = None,
+    playalong: PlayAlong | None = None,
 ) -> str:
     """Play `entry`'s album natively in the terminal until q or Escape.
 
@@ -1006,6 +1024,9 @@ def play_native(
     stage, t asks `on_theme` for the next theme, and ? shows the controls.
     Full-screen state persists across movements and terminal resizes; speed
     returns to 1x when the movement changes.
+
+    Tab opens and closes play-along; while it is open the letters play notes,
+    Escape closes it, and only Space, left/right and Ctrl-C reach the transport.
 
     Shuttle speeds move audio time only. Picture time keeps wall-clock pace at
     any speed, so motion and flash behavior never exceed normal playback, and a
@@ -1036,6 +1057,8 @@ def play_native(
         player_factory: Optional ``(path, offset_s)`` audio-player factory.
         queue: Optional ordered movements, which can span several installed albums.
         on_theme: Optional callback for t; returns the next theme's palette.
+        playalong: Optional play-along state; tests pass one with a stand-in
+            sound process. By default settings persist in `preferences_path`.
 
     Returns:
         ``quit`` when the listener returns to the library.
@@ -1096,6 +1119,8 @@ def play_native(
         raise NativeError("no catalog movements match the extracted album")
     index = next((i for i, item in enumerate(entries) if item == entry), 0)
     full_screen = False
+    along = playalong if playalong is not None else PlayAlong(path=preferences_path())
+    reserve = 0
     layout, canvas_rows = nowplaying.playback_layout(width, height, aspect, ratio, fullscreen=False)
     tier = budget_tier(requested_tier, layout.stage_cols, canvas_rows)
     stage = Stage(
@@ -1114,9 +1139,74 @@ def play_native(
     player: Any = None
     mouse = os.isatty(fd) and hasattr(target, "isatty") and target.isatty()
     mouse = mouse and os.environ.get("TERM") != "dumb"
-    decoder = KeyDecoder(mouse=mouse)
+    decoder = KeyDecoder(mouse=mouse, releases=True)
+    pump: KeyPump | None = None
+    backlog: list[Any] = []
+
+    def read_keys(timeout: float) -> tuple[list[Any], bool]:
+        """Collect keys for up to `timeout` seconds: from the pump while it runs."""
+        if backlog:
+            keys = backlog[:]
+            backlog.clear()
+            return keys, True
+        if pump is not None:
+            keys = pump.wait(timeout)
+            return keys, bool(keys)
+        remaining = decoder.hold_remaining()
+        if remaining is not None:
+            timeout = min(timeout, remaining)
+        readable, _, _ = select.select([fd], [], [], timeout)
+        return (decoder.feed(os.read(fd, 64)) if readable else decoder.flush()), bool(readable)
+
+    def toggle_playalong() -> None:
+        """Open or close play-along: keyboard protocol, reader thread and strip rows.
+
+        The controls guide closes too: its keys mean something else while playing along.
+        """
+        nonlocal pump, reserve, layout, canvas_rows, dirty, repaint, keys_shown
+        keys_shown = False
+        if along.toggle():
+            # Releases and focus reports, then ask which keyboard flags took effect.
+            _write_output(target, KITTY_PUSH + FOCUS_ON + KITTY_QUERY)
+            pump = KeyPump(fd, decoder, along.route, along.idle)
+        else:
+            if pump is not None:
+                backlog.extend(pump.stop())
+                pump = None
+            _write_output(target, KITTY_POP + FOCUS_OFF)
+        reserve = rows_for(width, height) if along.active else 0
+        layout, canvas_rows = nowplaying.playback_layout(
+            width, height, aspect, ratio, fullscreen=full_screen, reserve=reserve
+        )
+        stage.resize(layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top)
+        dirty = repaint = True
+
+    def playalong_key(key: Any) -> bool:
+        """Spend play-along's own keys; False hands the key to the transport.
+
+        Releases are never transport actions. Tab opens and closes play-along,
+        and Escape closes it. While it is open, notes and sound controls play,
+        and only Space, left/right, the mouse and Ctrl-C reach the transport.
+        """
+        if isinstance(key, KeyboardReport):
+            along.set_enhanced(bool(key.flags & 2))
+            return True
+        if getattr(key, "event", "press") == "release" or key in ("focus_in", "focus_out"):
+            if along.active:
+                along.route(key)
+            return True
+        if key == "tab" or (key == "esc" and along.active):
+            toggle_playalong()
+            return True
+        if not along.active:
+            return False
+        if along.route(key):
+            return True
+        return not (isinstance(key, MouseEvent) or key in (" ", "left", "right", "quit"))
+
     hover_until = 0.0
     overlay_drawn = False
+    overlay_shown = False
     playing = True
     note = ""
     speed = 1.0
@@ -1146,7 +1236,7 @@ def play_native(
                 analysis_request = None
                 if not full_screen:
                     layout, canvas_rows = nowplaying.playback_layout(
-                        width, height, aspect, ratio, fullscreen=False
+                        width, height, aspect, ratio, fullscreen=False, reserve=reserve
                     )
                     stage.resize(
                         layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top
@@ -1188,14 +1278,11 @@ def play_native(
                             )
                             card_drawn = False
                         _write_output(target, SYNC_BEGIN + loading + SYNC_END)
-                        timeout = 0.05
-                        remaining = decoder.hold_remaining()
-                        if remaining is not None:
-                            timeout = min(timeout, remaining)
-                        readable, _, _ = select.select([fd], [], [], timeout)
-                        keys = decoder.feed(os.read(fd, 64)) if readable else decoder.flush()
+                        keys, _ = read_keys(0.05)
                         step = 0
                         for key in keys:
+                            if playalong_key(key):
+                                continue
                             if key in ("q", "Q", "esc", "quit"):
                                 return "quit"
                             if key in ("n", "right", "down"):
@@ -1210,7 +1297,12 @@ def play_native(
                             elif key in ("f", "F"):
                                 full_screen = not full_screen
                                 layout, canvas_rows = nowplaying.playback_layout(
-                                    width, height, aspect, ratio, fullscreen=full_screen
+                                    width,
+                                    height,
+                                    aspect,
+                                    ratio,
+                                    fullscreen=full_screen,
+                                    reserve=reserve,
                                 )
                                 stage.resize(
                                     layout.stage_cols,
@@ -1242,6 +1334,14 @@ def play_native(
                 )
                 stage.open(movement, features, score)
                 stage.repaint()
+                along.follow(
+                    band=playing_entry.album.band,
+                    family=album.family,
+                    palette=movement.palette,
+                    seed=movement.seed,
+                    key=movement_key(playing_entry.album.asset, native_index, data.score, score),
+                    bpm=movement.bpm,
+                )
                 accent = nowplaying.album_accent(cover_rgb, movement.palette, palette)
                 note = _joined_notes(
                     "" if features is not None else "audio analysis unavailable · quiet visuals",
@@ -1282,8 +1382,9 @@ def play_native(
             size = _size(fd)
             if size != (width, height):
                 width, height = size
+                reserve = rows_for(width, height) if along.active else 0
                 layout, canvas_rows = nowplaying.playback_layout(
-                    width, height, aspect, ratio, fullscreen=full_screen
+                    width, height, aspect, ratio, fullscreen=full_screen, reserve=reserve
                 )
                 stage.resize(
                     layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top
@@ -1327,15 +1428,28 @@ def play_native(
                 # Away from 1x the picture keeps wall-clock pace (see the docstring).
                 scene_s = max(0.0, anchor_scene + (started - anchor_wall) * _MOTION_RATES[motion])
             held = not playing or motion == "still"
-            if dirty or not held:
+            along.frame()
+            # The listener's notes keep drawing over a paused picture, never in still motion.
+            lively = along.visuals.active and motion != "still"
+            if overlay_shown and not lively:
+                # One more frame wipes the last of the faded notes off a held picture.
+                dirty = True
+            if dirty or not held or lively:
                 if held and captured_clock is not None:
                     frame_t, frame_tau = captured_clock
                 else:
                     lead = _VISUAL_LEAD_S if not held and speed == 1 else 0.0
                     frame_t = min(duration, elapsed + lead)
                     frame_tau = scene_s + lead * _MOTION_RATES[motion]
-                canvas = stage.frame(frame_t, frame_tau, motion=motion)
+                canvas = stage.frame(
+                    frame_t,
+                    frame_tau,
+                    motion=motion,
+                    overlay=along.visuals if along.visuals.active else None,
+                    now=started,
+                )
                 captured_clock = frame_t, frame_tau
+                overlay_shown = lively
                 dirty = False
             card = b""
             if height == 1 and not full_screen:
@@ -1372,6 +1486,8 @@ def play_native(
                     accent=accent,
                 )
                 repaint = False
+            # Full screen keeps the strip on the bottom rows and floats the transport above it.
+            bottom = height - reserve if full_screen else height
             if toast and started >= toast_until:
                 toast = ""
             transport = b""
@@ -1382,7 +1498,7 @@ def play_native(
                     score,
                     elapsed,
                     width,
-                    height,
+                    bottom,
                     palette,
                     color_mode,
                     playing=playing,
@@ -1392,18 +1508,41 @@ def play_native(
                     accent=accent,
                     speed=speed,
                     full_screen=full_screen,
+                    playalong=along.active,
+                )
+            extra = b""
+            if along.active:
+                help_card, help_closed = along.help(
+                    left=layout.stage_left,
+                    top=layout.stage_top,
+                    cols=layout.stage_cols,
+                    rows=canvas_rows,
+                    palette=palette,
+                    accent=accent,
+                    color_mode=color_mode,
+                    ascii_only=tier == "ascii",
+                )
+                if help_closed:
+                    stage.repaint()
+                    dirty = True
+                extra = help_card + along.strip(
+                    width=width,
+                    top=nowplaying.strip_top(height, reserve, fullscreen=full_screen),
+                    rows=reserve,
+                    palette=palette,
+                    accent=accent,
+                    color_mode=color_mode,
+                    ascii_only=tier == "ascii",
                 )
             _write_output(
-                target, SYNC_BEGIN + prefix + canvas + card + guide + transport + SYNC_END
+                target,
+                SYNC_BEGIN + prefix + canvas + card + guide + extra + transport + SYNC_END,
             )
-            period = 0.2 if held else 1.0 / 30.0
+            # Play-along keeps the strip and the listener's notes at full frame rate.
+            period = 0.2 if held and not (along.active or lively) else 1.0 / 30.0
             # Each deadline begins with this frame; slow draws drop frames, never catch up.
             timeout = max(0.0, period - (time.monotonic() - started))
-            remaining = decoder.hold_remaining()
-            if remaining is not None:
-                timeout = min(timeout, remaining)
-            readable, _, _ = select.select([fd], [], [], timeout)
-            keys = decoder.feed(os.read(fd, 64)) if readable else decoder.flush()
+            keys, readable = read_keys(timeout)
             # All-motion reporting can send several events before a frame is due.
             # Coalesce passive events while retaining immediate key and click actions.
             while (
@@ -1412,23 +1551,21 @@ def play_native(
                 and all(isinstance(event, MouseEvent) and not event.primary_click for event in keys)
             ):
                 now = time.monotonic()
-                if full_screen and any(event.row >= max(1, height - 2) for event in keys):
+                if full_screen and any(event.row >= max(1, bottom - 2) for event in keys):
                     hover_until = now + 3
                 remaining_frame = started + period - now
                 if remaining_frame <= 0:
                     keys = []
                     break
-                remaining_escape = decoder.hold_remaining(now=now)
-                if remaining_escape is not None:
-                    remaining_frame = min(remaining_frame, remaining_escape)
-                readable, _, _ = select.select([fd], [], [], remaining_frame)
-                keys = decoder.feed(os.read(fd, 64)) if readable else decoder.flush()
+                keys, readable = read_keys(remaining_frame)
             step = 0
             for key in keys:
+                if playalong_key(key):
+                    continue
                 seek_to = None
                 now = time.monotonic()
                 if isinstance(key, MouseEvent):
-                    if full_screen and key.row >= max(1, height - 2):
+                    if full_screen and key.row >= max(1, bottom - 2):
                         hover_until = now + 3
                     if not key.primary_click:
                         continue
@@ -1438,11 +1575,12 @@ def play_native(
                         dirty = repaint = True
                         continue
                     shown = not full_screen or overlay_visible
-                    if height >= nowplaying.RAIL_MIN_ROWS and key.row == height - 1:
+                    # The transport sits on `bottom`: above the play-along strip in full screen.
+                    if bottom >= nowplaying.RAIL_MIN_ROWS and key.row == bottom - 1:
                         seek_to = duration * nowplaying.rail_fraction(key.col - 1, width, palette)
-                    elif key.row == height and shown:
+                    elif key.row == bottom and shown:
                         clicked = nowplaying.status_click(last_parts, key.col - 1)
-                        if clicked is None:
+                        if clicked is None or playalong_key(clicked):
                             continue
                         key = clicked
                     else:
@@ -1478,7 +1616,7 @@ def play_native(
                     full_screen = not full_screen
                     hover_until = 0.0
                     layout, canvas_rows = nowplaying.playback_layout(
-                        width, height, aspect, ratio, fullscreen=full_screen
+                        width, height, aspect, ratio, fullscreen=full_screen, reserve=reserve
                     )
                     stage.resize(
                         layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top
@@ -1546,6 +1684,7 @@ def play_native(
                 index = (index + step) % len(entries)
                 player.close()
                 player = None
+                along.let_go()
                 pending_open = True
                 anchor_scene = anchor_clock = 0.0
                 scene_s = 0.0
@@ -1554,6 +1693,9 @@ def play_native(
     finally:
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
         try:
+            if pump is not None:
+                pump.stop()
+                _write_output(target, KITTY_POP + FOCUS_OFF)
             if mouse:
                 _write_output(target, b"\x1b[?1003l\x1b[?1006l")
         finally:
@@ -1561,4 +1703,7 @@ def play_native(
                 if player is not None:
                     player.close()
             finally:
-                signal.signal(signal.SIGTERM, previous_sigterm)
+                try:
+                    along.close()
+                finally:
+                    signal.signal(signal.SIGTERM, previous_sigterm)
