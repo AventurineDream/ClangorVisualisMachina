@@ -1,0 +1,64 @@
+version = 1
+band = "B-05"
+room_seconds = 0.38
+room_seed = 5005
+
+[[members]]
+name = "Neri Coil"
+instrument = "clean-guitar"
+pan = -0.24
+room_send = 0.19
+microtiming = 0.009
+brightness = 0.39
+pressure = 0.45
+bite = 0.04
+velocity = [0.17, 0.85]
+controls = ["articulation", "brightness", "glide_from", "glide_seconds"]
+
+[[members]]
+name = "Olin Reed"
+instrument = "bass-clarinet"
+pan = 0.19
+room_send = 0.24
+microtiming = 0.014
+brightness = 0.30
+pressure = 0.57
+bite = 0.05
+velocity = [0.13, 0.75]
+controls = ["articulation", "pressure", "vibrato_depth", "vibrato_rate", "vibrato_delay"]
+
+[[members]]
+name = "Tavi Root"
+instrument = "upright-bass"
+pan = 0
+room_send = 0.11
+microtiming = -0.006
+brightness = 0.34
+pressure = 0.56
+bite = 0.09
+velocity = [0.21, 0.91]
+controls = ["articulation", "glide_from", "glide_seconds"]
+
+[[members]]
+name = "Suri Halo"
+instrument = "theremin"
+pan = 0.30
+room_send = 0.29
+microtiming = 0.019
+brightness = 0.16
+pressure = 0.12
+bite = 0
+velocity = [0.06, 0.53]
+controls = ["articulation", "vibrato_depth", "vibrato_rate", "vibrato_delay", "glide_from", "glide_seconds"]
+
+[[members]]
+name = "Bram Moss"
+instrument = "drums"
+pan = -0.04
+room_send = 0.12
+microtiming = 0
+brightness = 0.45
+pressure = 0.66
+bite = 0.05
+velocity = [0.11, 0.86]
+controls = ["articulation"]

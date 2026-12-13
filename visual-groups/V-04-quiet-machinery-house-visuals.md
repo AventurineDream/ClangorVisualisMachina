@@ -7,6 +7,7 @@ name = "Quiet Machinery House Visuals"
 slug = "quiet-machinery-house-visuals"
 status = "active"
 house_band = "B-04"
+playalong = "trace"
 
 [[members]]
 name = "Surveyor Null"
@@ -60,6 +61,7 @@ open slowly as the band develops its recurring cell.
 - **Palette:** Mineral navy background, graphite midground, saturated lilac primary, plum secondary, oxidized teal accent, and copper highlight.
 - **Motion:** Score events leave note traces, pressure and decay set the glow, and transitions are
   patient; audio moves geometry, never flashes light.
+- **Play-along:** Each note the listener plays draws a measuring trace with ticks at its pitch's column; a held note opens an aperture on a scope line. Added light stays under the player's flash caps.
 - **Avoid:** Bright full-frame light, fast cuts, and decoration that no scored event made.
 
 ## Discography
@@ -67,6 +69,7 @@ open slowly as the band develops its recurring cell.
 | Band | ID | Title | Year | Scenes |
 |---|---|---|---|---|
 | B-04 | A-02 | Instruments for Measuring Dusk | 2026 | 6 |
+| B-03 | A-04 | Low Water Ward | 2026 | 3 |
 
 ## Provenance
 
@@ -78,3 +81,5 @@ open slowly as the band develops its recurring cell.
   grammar, not its credits.
 - Written in migration: the group name (a placeholder for Aven to rename), personas, description,
   media and influences.
+- Added B-03 A-04 Low Water Ward to the discography on 2026-12-05 by Rhodochrosite with meta/muse; all pre-existing content is unchanged.
+- Added `playalong = "trace"` and the Play-along bullet on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

@@ -1,0 +1,109 @@
+# Nurse Log play-along instruments. Doom jazz on an acoustic floor: sub-bass,
+# slow fuzz, harp, tenor and baritone saxophones and drums, with rain. These add
+# a second harp, a fuzz lead, the alto the horns lack, wood and a dark organ.
+version = 1
+band = "B-03"
+name = "Nurse Log"
+
+[[instruments]]
+name = "Fern Harp"
+engine = "pluck"
+summary = "A second harp that rings through the fuzz, as Mira's harp stays audible in dense sections."
+range = [36, 96]
+octave = 4
+level = 0.38
+room = 0.45
+release = 1.2
+brightness = 0.5
+vibrato = "amplitude"
+vibrato_depth = 0.03
+vibrato_rate = 4.5
+voices = 8
+[instruments.params]
+decay = 3.2
+damping = 0.4
+position = 0.3
+stiffness = 0.05
+noise = 0.15
+
+[[instruments]]
+name = "Moss Fuzz"
+engine = "fuzz"
+summary = "A slow, thick fuzz lead; leave gaps for the breath the band keeps."
+range = [40, 84]
+octave = 3
+level = 0.61
+room = 0.3
+attack = 0.006
+release = 0.18
+brightness = 0.45
+vibrato_depth = 0.15
+vibrato_rate = 5.5
+voices = 3
+[instruments.params]
+drive = 10
+partials = 24
+cab = 2800
+decay = 4.0
+sustain = 0.5
+
+[[instruments]]
+name = "Peat Alto"
+engine = "reed"
+summary = "An alto saxophone voice above Tavi's tenor and Quinn's baritone, scooping into notes."
+range = [49, 81]
+octave = 4
+level = 0.62
+room = 0.35
+attack = 0.05
+release = 0.15
+brightness = 0.45
+vibrato_depth = 0.12
+vibrato_rate = 5.4
+voices = 1
+glide = 0.06
+[instruments.params]
+tilt = 1.25
+partials = 20
+odd = 0.2
+bloom = 0.6
+scoop = 0.4
+noise = 0.18
+
+[[instruments]]
+name = "Hollow Log"
+engine = "mallet"
+summary = "A tuned slit drum: wood struck softly, a pulse that is pitched, not a drum kit."
+range = [36, 79]
+octave = 3
+level = 0.54
+room = 0.35
+release = 0.3
+brightness = 0.35
+vibrato = "amplitude"
+vibrato_depth = 0.04
+vibrato_rate = 4.0
+[instruments.params]
+ratios = [1.0, 2.7, 5.1]
+decay = 0.7
+damping = 1.1
+hardness = 0.3
+
+[[instruments]]
+name = "Rain Organ"
+engine = "organ"
+summary = "A dark, wheezing pump organ that holds a chord under the rain."
+range = [36, 84]
+octave = 4
+level = 0.52
+room = 0.5
+attack = 0.08
+release = 0.5
+brightness = 0.3
+vibrato = "amplitude"
+vibrato_depth = 0.08
+vibrato_rate = 5.6
+[instruments.params]
+drawbars = [0.6, 1.0, 0.4, 0.5, 0.15, 0.1, 0.0, 0.0, 0.0]
+rotary = 0.15
+air = 0.12

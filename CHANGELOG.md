@@ -4,7 +4,43 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Label album pull requests `custom-steered` when the album card records custom steering, so the reviewer reads its public steering summary. The label follows the card, and the workflow reads submitted cards through the API as data, never checking out a pull request's code.
+
+- Preview and audit a new visual group's style: `viz.preview --style` now loads any visual group ID the registry accepts (such as V-07), not only V-01 to V-06, while `resin` and `bloom` stay reserved for V-05 and V-06. `docs/studio.md` shows how to preview rendered movements and audit them against the group's style, and `prompts/round-3-review-snippets.md` publishes the eight A-03 audio and visual reviews for use in new commissions.
+
+- Redesign the Commission wizard (`cvm commission` and `N` / **Commission** in the library) with the app's themed fixed-grid UI: the Trumpet Mushroom header, a clickable 7-step progress bar, two-column explanation cards showing each band's musicians and visual team's artists, wrapped text boxes with a live character counter, mouse selection and action-bar buttons, `T` theme switching, a plain-English glossary (`?`), and beginner-friendly explanations and examples for seeds, musical and visual direction, record lengths, and AI model credits.
+
+- Add the commissioned B-06 Tin Pail Hepcats and V-06 Hourglass Bloom debut 2LP source, *Trotline Purridise*: twelve cozy fishing-game cues (48:49) of folk and bebop for piano, banjo, acoustic guitar, washboard, cajon, brushed snare and double bass, with new Studio voices for banjo, acoustic guitar, washboard, cajon and brush snare, deterministic Studio performances, and beveled-desktop lake scenes that follow Clasp, a wire cat bent from one paperclip. In play-along the band offers Porch Fiddle, Creek Clarinet, Pocket Harmonica, Dockside Vibes and Tin Whistle, and Hourglass Bloom answers played notes with a new `bloom` look: wordless windows whose mirrored petals unfold while a note is held and fold into a tipping hourglass when it is let go. Public media publication remains gated on owner approval.
+
+- Play along with the band. Press `Tab` while an album plays natively to improvise on the computer keyboard: `a s d f j k l ;` play C to C, `w e i o p` the sharps, `1`–`5` choose one of the band's five instruments, and the punctuation on the right shapes the sound (`,` `.` octave, `-` `=` dynamics, `[` `]` tone, `/` vibrato, `\` space, `'` sustain, `0` key lock, `↑` `↓` bend, `Backspace` silence, `?` every key). `Tab` or `Esc` leaves; the album keeps playing, and `Space` and `←` / `→` still pause and change movement. Key lock keeps out-of-key notes silent or snaps them into the movement's key. Every band has five instruments that sit beside its members, such as Coupon Seance's Musical Saw, Drowning Collective's Pressure Bass, Nurse Log's Peat Alto, Quiet Machinery's Bronze Gender and Velvet Acacia's Dusk Flugelhorn, remembered per band. Your notes draw over each scene in its visual group's idiom (orbits, pressure bodies, spores, measuring traces or map trails) with capped light; reduced motion calms them and still motion turns them off. Terminals with the kitty keyboard protocol hold chords; others use the sustain latch. Sound plays through `pw-cat`, `pacat`, `aplay` or `ffplay`. The `?` controls guide, the library help and the status row list `Tab`, and its hint is clickable like the others; opening play-along puts the guide away, since its keys play notes. See [ADR 0007](docs/decisions/0007-play-along.md).
+
+- Require play-along in the band/album spec: a band doc's `## Play-along` table lists three to five instruments that match its `playalong/instruments/B-NN.toml`, and a visual group's card names its `playalong` look and its Visual language gains a `**Play-along:**` bullet. The templates, validator, swarm prompt, and all five bands and visual groups are updated; `tools/audition_playalong.py` checks a set's balance, peaks and CPU cost. New Studio albums' performance scores carry each track's `key`, which the album submission gate checks; *Every Path Leans Closer*, already published, plays along in its track docs' keys without a re-release.
+
+- Install FFmpeg with its MP3 encoder in the Studio publication runner before rendering, matching the album submission gate.
+
+- Add the commissioned B-05 Velvet Acacia and V-05 Softtrail Cartography debut LP source, *Every Path Leans Closer*: six neo-soul movements (30:28), deterministic Studio performances, clean guitar/bass clarinet/upright bass voices, and first-person cosmic Joshua Tree trail scenes. Public media publication remains gated on owner approval.
+
+- Require album agents to render and verify locally, then ask whether the owner wants a local preview or a PR before any push, PR, merge, publish, or upload. Add repository album-submission rules, PR templates, CODEOWNERS, and a diff-scoped CI gate that renders/audits changed or new Studio albums while leaving legacy albums and unrelated code PRs smooth.
+
+- Add Coupon Seance A-04 *Antiphons for Heavy Shoes* to the bundled library: a four-track EP of plainchant-calypso, Hijaz kopanitsa, iron-bell bembe, and 5/4 gong batucada with worn-paper vellum visuals, rendered procedurally from its score docs.
+
+- Add Drowning Collective A-04 *Lanterns Under Load* to the bundled library: an eight-track reggae/trap festival record with V-03 pocket visuals, rendered procedurally from its score docs.
+- Add Quiet Machinery A-04 *Soft Ground Overhead* to the bundled library: a twelve-track neo-soul 2LP with brightly coloured V-01 microorganism visuals, rendered procedurally from its score docs.
+- Add Nurse Log A-04 *Low Water Ward* to the bundled library: a three-track swamp-hospital EP with fractal dusk visuals, rendered procedurally from its score docs.
+
+- Add six library themes, switched with `T` in the library or during playback: steampunk, psychedelic, botanical, plain terminal, gaudy, and dollhouse (Barbie pink). Each restyles every page's colors, frames, and headings and the playback timeline, keeps text contrast at 4.5:1 or better, and is remembered between sessions. `--theme` and `AAV_THEME` accept the new names.
+- Click your way through the library: every page shows a row of clickable action buttons, clicking a band, album, or track selects it and a second click plays or opens it, and the mouse wheel scrolls. During playback, click the timeline, the play state, or any key hint.
+- Show every control with `?` or F1 during playback as well as in the library, in a redesigned guide that uses two columns on wide screens and scrolls on small ones; greet first-time users with the essentials. PageUp and PageDown move five rows.
+
 ### Changed
+
+- Rewrite the README for first-time users: screenshots of real playback and every theme, step-by-step setup for people new to the terminal, a guided first five minutes, key tables, an introduction to the four bands, and a troubleshooting list.
+
+- `j` and `l` during album playback now change speed instead of seeking: `l` cycles 1×, 2×, 4× forward and `j` cycles a silent 1×, 2×, 4× rewind. The picture keeps its normal pace at every speed. Ten-second skips move to `,` and `.`; the ffplay fallback can now seek and change speed.
+
+- Edit Commission answers from the summary and see how to paste the completed prompt into your agent.
+
+- Choose EP, LP, or 2LP in Commission, with LP as the default release format, and search model IDs by name.
 
 - Align the Album panel with the library frames and keep its title and description visible in short terminals.
 
@@ -28,9 +64,9 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- Document community media submissions and check their Studio renders, visual styles, and provenance in CI.
+- Add the album docs for *Antiphons for Heavy Shoes* (Coupon Seance A-04, with Drowning Collective House Visuals V-02): a spec v2 EP of four instrumentals, 21:54, side A 10:56 and side B 10:58, made with the swarm prompt in Antigravity (`antigravity/carbon-4`) for the commission's musical and visual directions and A-03 reviews. The band and visual group discographies list it.
 
-- Preview Studio renders in the terminal and audit their scenes before packaging. The stock commission prompt now guides the author through rendering, review, and transparent revision choices.
+- Add the spec-v2 album docs for Drowning Collective A-04, *Lanterns Under Load*, an eight-track instrumental 2LP (48:05) with eight Nurse Log House Visuals scene specifications. Update both discographies.
 
 - Generate an agent-ready band, visual group, and album brief with the interactive Commission wizard.
 
@@ -49,6 +85,7 @@ All notable changes to this project are documented here.
 
 - Bundle Drowning Collective A-03, *Buoyant*: eight procedurally rendered instrumental tracks on two LP sides (34:27 with each side's lead-in and gaps), eight new score-driven `undertow` scenes, and an agent-proposed hash-pinned cover drawn from cover direction A. `tools/render_drowning_collective_a03.py` realizes each track's Band decision from its doc and masters it with the house limiter and MP3 code. Aven's 2026-11-29 instruction authorizes this local player addition; merge remains publication and cover approval, and the audio has had no human listening review.
 - Add record scopes to the band and album spec: `EP` (2–5 tracks, 20:00–30:00), `LP` (2–10 tracks, 30:00–44:00) and `2LP` (4–20 tracks, 44:00–1:28:00). Their track cards carry a `side` (A to D), and the validator reports a track count, total or side order outside the scope and any side longer than 22:00, the record flip. `album` and `test` are unchanged. The templates, the swarm prompt and spec §7.1 say how.
+- Add the album docs for *Soft Ground Overhead* (Quiet Machinery A-04): a 2LP of twelve instrumentals, 45:26, sides A 12:18, B 10:12, C 10:12 and D 12:44, made with the swarm prompt in Claude Code for the commission's direction (neo-soul, a little funky, the band's dissonance kept, clouds as quicksand), its review (more tonal variation, harder drumming, shorter tracks with faster ones in the middle) and the visual brief (colourful microorganisms), drawn by Coupon Seance House Visuals (V-01). Docs only: no audio, scenes or cover are rendered or bundled. The band and visual group discographies list it.
 - Add the album docs for *Buoyant* (Drowning Collective A-03): an LP of eight instrumentals, 34:11, side A 17:26 and side B 16:45, made with the swarm prompt in Claude Code for the commission's direction (danceable, pop-leaning, still weird) and reviews (more harmonic variety and breathing room). The band and visual group discographies list it.
 - Rework Nurse Log A-03 (*Sunlight in the Rot*) visuals with the `_RotMachine` botanical-clockwork engine: shaded 2D wooden gears and meshing brass idler pinions, recessed dark chamber cutouts, fBm wood-grain and sunlight-shaft chiaroscuro, monochrome-clean dither floors, and independent six-instrument (`bass`, `guitar`, `drums`, `harp`, `tenor`, `baritone`) and section-clearing choreography across `canopy-gears`, `mycelium-switchboard`, `rain-corridor-shuttle`, `taproot-turbines`, `ring-lattice-carousel`, and `river-clockwork-canopy`.
 - Add the album docs and bundled player for *Sunlight in the Rot* (Nurse Log A-03): six dance-forward instrumentals, 30:00 (30:10 with inter-track gaps), six score-driven `pocket` scenes, and a hash-pinned cover.

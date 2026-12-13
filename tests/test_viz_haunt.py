@@ -948,3 +948,189 @@ def test_rooms_on_a_monochrome_palette_stay_neutral(index):
     np.testing.assert_allclose(rgb[..., 0], rgb[..., 1], atol=1e-6)
     np.testing.assert_allclose(rgb[..., 1], rgb[..., 2], atol=1e-6)
     assert rgb.max() - rgb.min() > 0.015
+
+
+# Quiet Machinery A-04 microbe slides: scene, label, card duration, quarter-note BPM,
+# six-colour palette (background, midground, primary, secondary, accent, highlight), meter.
+_MICROBES = (
+    (
+        "amoeba-noon",
+        "AMOEBA / NOON",
+        252,
+        84,
+        ("#0d0221", "#3a0ca3", "#ff3c8e", "#2ec4b6", "#ffd23f", "#c6ff4d"),
+        (4, 4),
+    ),
+    (
+        "rotifer-rope",
+        "ROTIFER / ROPE",
+        246,
+        88,
+        ("#04151f", "#183a37", "#ef6f6c", "#7dd3fc", "#f9c80e", "#ff99c8"),
+        (5, 4),
+    ),
+    (
+        "volvox-bells",
+        "VOLVOX / BELLS",
+        240,
+        87,
+        ("#011627", "#1b4965", "#56e39f", "#c86bfa", "#ff9f1c", "#f7f052"),
+        (12, 8),
+    ),
+    (
+        "paramecia-pocket",
+        "PARAMECIA / POCKET",
+        236,
+        102,
+        ("#14001f", "#2d0a4e", "#ff6b35", "#00c2d1", "#f6f930", "#ff4fa3"),
+        (4, 4),
+    ),
+    (
+        "euglena-updraft",
+        "EUGLENA / UPDRAFT",
+        189,
+        132,
+        ("#001a23", "#31263e", "#9bf00b", "#ff5e5b", "#00e5ff", "#fff275"),
+        (9, 8),
+    ),
+    (
+        "phage-engine",
+        "PHAGE / ENGINE",
+        187,
+        126,
+        ("#0b0033", "#370031", "#00f5d4", "#f15bb5", "#fee440", "#9b5de5"),
+        (7, 8),
+    ),
+    (
+        "diatom-static",
+        "DIATOM / STATIC",
+        181,
+        138,
+        ("#000814", "#3c096c", "#ffbe0b", "#3a86ff", "#ff006e", "#8ac926"),
+        (4, 4),
+    ),
+    (
+        "tardigrade-seven",
+        "TARDIGRADE / SEVEN",
+        191,
+        132,
+        ("#1a0b2e", "#0f4c5c", "#ff7f51", "#c77dff", "#72efdd", "#ffd60a"),
+        (7, 4),
+    ),
+    (
+        "conjugation-light",
+        "CONJUGATION / LIGHT",
+        240,
+        76,
+        ("#10002b", "#5a189a", "#ff85a1", "#48cae4", "#ffb703", "#e0aaff"),
+        (4, 4),
+    ),
+    (
+        "slime-mold-floor",
+        "SLIME MOLD / FLOOR",
+        238,
+        96,
+        ("#03071e", "#370617", "#ffba08", "#00b4d8", "#f72585", "#b5e48c"),
+        (5, 4),
+    ),
+    (
+        "stentor-breath",
+        "STENTOR / BREATH",
+        251,
+        69,
+        ("#000f1f", "#023e8a", "#4cc9f0", "#f72585", "#fca311", "#80ffdb"),
+        (3, 4),
+    ),
+    (
+        "settling-bloom",
+        "BLOOM / SETTLING",
+        275,
+        64,
+        ("#050014", "#240046", "#ff9e00", "#00f5d4", "#ff0a54", "#e9ff70"),
+        (4, 4),
+    ),
+)
+
+
+def _microbe_movement(index):
+    scene, label, duration, bpm, palette, meter = _MICROBES[index]
+    return Movement(
+        "haunt", index, 12, label, scene, label, duration, palette, bpm, meter, 707000 + index
+    )
+
+
+def _microbe_score():
+    """Build a Quiet Machinery score: bass, mallets, winds and drums with sections."""
+    rows = []
+    for index, onset in enumerate(np.arange(0, 24, 0.5)):
+        for part, midi in (
+            ("bass", 38),
+            ("marimba", 64),
+            ("vibraphone", 72),
+            ("flute", 79),
+            ("clarinet", 58),
+            ("drums", 36),
+        ):
+            rows.append(
+                {
+                    "part": part,
+                    "kind": "note",
+                    "time": float(onset),
+                    "duration": 0.3,
+                    "midi": midi + index % 7,
+                    "velocity": 0.7,
+                    "pan": 0,
+                    "voice": "head",
+                }
+            )
+    payload = normalize_track(
+        "haunt",
+        {
+            "events": rows,
+            "bpm": 96,
+            "meter": "4/4",
+            "color": list(_MICROBES[0][4]),
+            "sections": [
+                {"name": "Intro", "start": 0, "end": 4, "intensity": 0.3},
+                {"name": "A1", "start": 4, "end": 12, "intensity": 0.6},
+                {"name": "Solo", "start": 12, "end": 18, "intensity": 0.8},
+                {"name": "A3", "start": 18, "end": 24, "intensity": 0.9},
+            ],
+        },
+    )
+    return Score.from_payload(payload)
+
+
+@pytest.mark.parametrize("index", range(12))
+def test_microbes_are_deterministic_finite_and_animated(index):
+    movement = _microbe_movement(index)
+    score = _microbe_score()
+    a, b = build_scene(movement), build_scene(movement)
+    sa, sb = Surface(80, 24, 2, 4), Surface(80, 24, 2, 4)
+    images = []
+    for tau in (2, 10, 15, 21):
+        frame = _frame(tau, score=score, section=score.section(tau))
+        a.render(sa, frame)
+        b.render(sb, frame)
+        np.testing.assert_array_equal(sa.rgb, sb.rgb)
+        assert sa.rgb.dtype == np.float32
+        assert np.isfinite(sa.rgb).all()
+        assert np.count_nonzero(sa.rgb) > sa.rgb.size * 0.3
+        images.append(sa.rgb.copy())
+    assert not np.array_equal(images[0], images[1])
+    assert np.mean(np.abs(images[0] - images[-1])) > 0.001
+
+
+def test_microbes_each_paint_a_distinct_colourful_picture():
+    score = _microbe_score()
+    images = []
+    for index in range(12):
+        surface = Surface(80, 24, 2, 4)
+        build_scene(_microbe_movement(index)).render(
+            surface, _frame(15, score=score, section=score.section(15))
+        )
+        images.append(surface.rgb.copy())
+        # Saturated palette: channels genuinely separate somewhere in the frame.
+        assert np.max(np.abs(surface.rgb[..., 0] - surface.rgb[..., 2])) > 0.05
+    for a, b in itertools.combinations(images, 2):
+        assert np.mean(np.abs(a - b)) > 0.004

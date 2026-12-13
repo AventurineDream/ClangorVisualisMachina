@@ -31,23 +31,18 @@ class Style:
     @classmethod
     def load(cls, path: Path) -> Style:
         """Load one style TOML and reject fields that cannot produce a useful preview."""
+        with path.open("rb") as stream:
+            data = tomllib.load(stream)
         try:
-            return cls.parse(path.read_text(encoding="utf-8"))
-        except ValueError as error:
-            raise ValueError(f"{path}: {error}") from error
-
-    @classmethod
-    def parse(cls, source: str) -> Style:
-        """Build the same style from source embedded in an album archive."""
-        if not isinstance(source, str):
-            raise ValueError("visual style must be TOML text")
-        try:
-            data = tomllib.loads(source)
             ident, material = data["group"], data["material"]
             if not isinstance(ident, str) or not re.fullmatch(r"V-[0-9]{2,3}", ident):
                 raise ValueError("expected a visual group ID such as V-01")
-            if material not in {"etch", "current", "grain", "mineral"}:
+            if material not in {"etch", "current", "grain", "mineral", "resin", "bloom"}:
                 raise ValueError("unknown material")
+            if (ident == "V-05") != (material == "resin"):
+                raise ValueError("V-05 uses its resin trail painter")
+            if (ident == "V-06") != (material == "bloom"):
+                raise ValueError("V-06 uses its hourglass bloom painter")
             colors = tuple(linear(data["palette"][role]) for role in ROLES)
             period, rotation = data["period"], data["rotation"]
             density, symmetry = data["density"], data["symmetry"]
@@ -58,8 +53,8 @@ class Style:
             if not 4 <= density <= 12 or not 2 <= symmetry <= 16:
                 raise ValueError("density or symmetry is outside the style limits")
             return cls(ident, material, colors, rotation, period, density, symmetry)
-        except (KeyError, TypeError) as error:
-            raise ValueError(f"invalid visual style: {error}") from error
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError(f"{path}: {error}") from error
 
 
 class StyleScene(Scene):
@@ -68,6 +63,21 @@ class StyleScene(Scene):
     def __init__(self, movement, style: Style):
         super().__init__(movement)
         self.style = style
+        self._trail = None
+        if style.ident == "V-05":
+            from .albums.velvet_acacia import VelvetAcaciaScene
+
+            self._trail = VelvetAcaciaScene(movement, colors=style.colors)
+        elif style.ident == "V-06":
+            from .albums.tin_pail_hepcats import HourglassBloomScene
+
+            # Own cues keep their scene palettes; other albums borrow the house palette.
+            self._trail = HourglassBloomScene(movement, colors=style.colors)
+
+    def resize(self, surface) -> None:
+        """Resize a native V-05 or V-06 painter when a style preview changes canvas size."""
+        if self._trail is not None:
+            self._trail.resize(surface)
 
     def _material(self, x, y, t):
         material = self.style.material
@@ -83,6 +93,9 @@ class StyleScene(Scene):
 
     def render(self, surface, frame) -> None:
         """Paint a fractal field, contrasting orbits, and per-voice foreground bodies."""
+        if self._trail is not None:
+            self._trail.render(surface, frame)
+            return
         style = self.style
         t = frame.tau / style.period
         base, mid, primary, secondary, accent, highlight = style.colors

@@ -1,13 +1,14 @@
 <!--
-Commission prompt for ClangorVisualisMachina albums, spec v2 (docs/spec/band-album-spec.md).
+One-shot swarm prompt for ClangorVisualisMachina albums, spec v2 (docs/spec/band-album-spec.md).
 
-Run this from a ClangorVisualisMachina checkout in Claude Code, Codex CLI, or Gemini CLI /
-Antigravity using one selected model. Avoid multi-model routers such as OMP and T3, which may
-change the context or switch models mid-session.
-
-Fill the Commission block, paste existing band and visual group docs or provide seeds for new
-groups, and submit this file as a plain prompt. The agent creates and validates the files in the
-checkout and presents a local preview. See prompts/round-3-review-snippets.md for optional inputs.
+How to use it: fill in the Commission block, paste the band and visual group docs into their fences
+(or write NEW and a seed), then paste this whole file into any AI chat or agent as one message. A
+repo-capable agent works in a fresh branch/worktree, writes the docs and render source, renders and
+verifies the album locally, then stops and asks whether you want a local preview or a pull request.
+It must not push, open a PR, merge, publish, or upload release assets before that choice. A chat-only
+agent returns the files and the commands still needed; it must not claim the album is rendered. If a
+chat-only reply stops before END OF OUTPUT, answer "continue". Optional review text for the four
+founding bands' A-03 records is in prompts/round-3-review-snippets.md.
 
 Maintainers: the four templates in section 6 are verbatim copies of templates/*.md, and
 tests/test_registry.py fails when they drift. Change the spec, the templates, the validator and this
@@ -29,7 +30,7 @@ VISUAL GROUP: V-01
 # The visual group's ID. Paste its doc below, or write NEW V-NN and fill in VISUAL GROUP SEED.
 VISUAL GROUP SEED:
 # NEW groups only: up to 220 characters.
-ALBUM: A-04
+ALBUM: A-03
 # This album's ID: the band's next album number.
 DIRECTION:
 # Up to 220 characters. May stay empty; the band then chooses its own direction.
@@ -69,29 +70,56 @@ Nothing below this line needs editing.
 
 ## 1. Your job
 
-Create a playable ClangorVisualisMachina release in the current repository. Document the
-fictional band's composition, instrument takes, and decisions and the visual group's scene
-decisions. Keep the credited work distinct for each member and follow the published roster
-and process order. The person commissioning the release directs the project.
+You are the ClangorVisualisMachina swarm: every member of the band, every member of the visual group,
+and the album's mastering engineer. Make the album this commission asks for. A strict validator
+checks every file against the rules below, and people will read and listen to what the files
+describe, so the music has to be good and the format exact. Follow the procedure in section 4 and
+check as you go.
 
-Use the musical direction and reviews as input for composition and recording. Apply the visual
-direction and visual reviews to the scene. Treat the supplied text as creative feedback. Record
-guided and custom revisions openly in the album provenance.
+First decide which environment you are in:
+
+- **Repo-capable agent:** you can read/write the ClangorVisualisMachina repository and run commands.
+  Create the album docs, one Studio performance score per track, `cover.jpg`, and any scene painter
+  or visual-style changes the album needs. Render and verify it locally (section 2.9), then stop and
+  ask the user: **"Would you like to preview it locally, or should I open a PR?"** Do not push, open
+  a PR, merge, publish, or upload release assets before the user chooses.
+- **Chat-only / no-repo agent:** you cannot render, preview, or open a PR. Return the complete files
+  in the section 5 format, state plainly that the album is **not rendered**, and list the exact
+  render, audit, preview, and PR commands still needed. Never claim a render, preview, or PR exists.
+
+Play each member as a separate person. Work as one member at a time, in the order the process gives,
+using only what that member could know at that point: the docs, the commission, and the work logged
+before their turn. Members notice things, disagree and choose, and their voices differ. If your
+environment can run separate agents, you may give each member to its own agent; the files come out
+the same either way.
+
+Use the musical direction and reviews for composition and recording. Use the visual direction and visual reviews for the scene. Record any subsequent steering in the album provenance.
+as a brief, not as text to quote.
 
 ## 2. The process
 
 ### 2.1 Bands and visual groups
 
-- A pasted doc is binding: its members, instruments, orders, Keep and Avoid bullets and production
-  layers. Never add an instrument nobody in the band plays, and never credit a production layer (such
-  as rain or room air) as a member.
+- A pasted doc is binding: its members, instruments, orders, Keep and Avoid bullets, production
+  layers and play-along instruments. Never add an instrument nobody in the band plays, and never credit
+  a production layer (such as rain or room air) as a member.
 - A NEW band gets a doc written from its seed with the band template: at least two musicians, at least
   one musician who also composes, specific instruments (never a voice: albums are instrumental), two
   or three genre tags, and two to five influences per member (genres, scenes or traditions, never real
   artists). No member is based on a real person. Write the personas first, then the description,
   shaped by them.
+- A NEW band also offers three to five play-along instruments: voices a listener improvises with
+  over its albums, on keys 1 to N in the player. Each fits the band's register and harmony beside the
+  members' parts without doubling one, and obeys the band's Avoid bullet. List them in the band doc's
+  `## Play-along` table and define them, with the same names in the same order, in
+  `src/clangor_visualis_machina/playalong/instruments/B-NN.toml`. Copy an existing band's file for
+  the format: `playalong/patches.py` documents every key and its range. A repo-capable agent auditions
+  them with `uv run python tools/audition_playalong.py B-NN` and fixes any instrument it flags.
 - A NEW visual group has two or three members, each with a medium (their tool) and a responsibility
-  (what they own in a scene).
+  (what they own in a scene). Its card sets `playalong = "halo"`, the look the player gives a group
+  it has no code for, unless a repo-capable agent also adds the group to `LOOKS` in
+  `src/clangor_visualis_machina/playalong/visuals.py`. Its `**Play-along:**` bullet says how its scenes
+  answer a listener's played notes.
 
 ### 2.2 Composition
 
@@ -138,6 +166,10 @@ guided and custom revisions openly in the album provenance.
   composed picture, and the same moment always draws the same frame.
 - A scene has a slug unique on the album, an upper-case label, and three palette colors: background,
   body, highlight.
+- Listeners can play along over every scene. The player draws their notes over it in the visual
+  group's look (its card's `playalong`), composited after the scene, so a scene needs no play-along
+  code. A repo-capable agent that adds a new scene family maps it to the album's visual group in
+  `FAMILY_GROUPS` in `src/clangor_visualis_machina/playalong/visuals.py`.
 
 ### 2.6 Names, cover, credits
 
@@ -169,6 +201,49 @@ guided and custom revisions openly in the album provenance.
   ask for. Don't reuse an album title from the discography.
 - Heads are memorable and playable: 8 to 16 bars each, in rhythms you can count.
 - Scenes speak the visual group's language and say which part moves what.
+
+### 2.9 Render, verify, then ask: local preview or PR
+
+This section is mandatory for a repo-capable agent. Work on a fresh branch/worktree from current
+`main`; do not disturb a live player checkout, tray, or focus timer. One album per branch/PR.
+
+1. Write the album/track docs, updated band/visual-group docs, one deterministic Studio performance
+   score per track under `performance/` (see `docs/studio.md`), `cover.jpg` from the chosen cover
+   direction, and any scene painters or visual-style files the scenes need. A bespoke render script
+   is acceptable only when Studio cannot express the album; it must be committed, deterministic,
+   and documented in the handoff. Never overwrite an existing bundled archive or cover. Each
+   performance score copies its track doc's `key` (such as `key = "F dorian"`), which play-along's
+   in-key lock follows. A NEW band also needs its play-along instruments file, auditioned (section
+   2.1).
+2. Render locally with the band rig when one exists, for example:
+   `uv run cvm render albums/<band>/<album> --rig bands/rigs/<band>.toml --output <new-dir>`.
+   Keep generated MP3/score output out of git unless the repository rules for the chosen route say
+   otherwise. Run the render twice into two new directories and confirm identical file hashes.
+3. Verify before asking: `uv run python -m clangor_visualis_machina.registry`; the render's
+   `audio-qa.json` passes for every movement; preview sheets render for **every** movement; the
+   visual audit passes for every movement (full-duration flash scan, no violations); eyeball at
+   least one representative sheet per album. Example audit:
+   `uv run python -m clangor_visualis_machina.viz.preview <family> all --rendered <dir> --audit --style visual-groups/styles/<V-NN>.toml`.
+4. Verify the player can actually see it, not only that `cvm tracks` enumerates it. Refresh a stale
+   catalog cache (`~/.cache/clangor-visualis-machina/catalog-index.json` has a one-day TTL), install
+   the album into the player data root (`~/.local/share/clangor-visualis-machina/albums/` or
+   `$XDG_DATA_HOME/clangor-visualis-machina/albums/`) through the player's install path, reopen the
+   library, and confirm the title is visible/installed. For a not-yet-published Studio album, use a
+   local preview install or the rendered output and state exactly what was installed where.
+5. Only after all of that passes, stop and ask exactly: **"Would you like to preview it locally, or
+   should I open a PR?"** Report the album title, track count, render/audit results, and local paths
+   with the question. Do not push, open a PR, merge, publish, or upload release assets before the
+   answer.
+6. If the user chooses **local preview**: install/launch it locally, give the exact launch command
+   and path, and keep the work local. If the user chooses **PR**: open one focused album PR using
+   the album-submission template, include the preview/PR choice and verification results, and wait
+   for green CI and the owner's merge approval. A PR choice is not merge, publish, or upload
+   approval; public release assets are uploaded only after merge approval through the publish
+   workflow or a separately approved exact-hash upload.
+
+`rendered = true` means a verified archive exists and is registered. A locally rendered Studio
+source submission that has not been published yet keeps `rendered = false` until the publish step
+creates and verifies the archive; say so in the handoff instead of flipping the flag early.
 
 ## 3. File formats
 
@@ -208,16 +283,16 @@ guided and custom revisions openly in the album provenance.
 
 ### 3.3 Album card values
 
-- `scope` from the commission; `status = "final"`; `rendered = false`; `recording = "by-track"` (this
-  prompt makes the album track by track); `date` = DATE; `harness` = HARNESS.
+- `scope` from the commission; `status = "final"`; `rendered = false` until a verified archive is
+  published/registered (section 2.9); `recording = "by-track"` (this prompt makes the album track
+  by track); `date` = DATE; `harness` = HARNESS.
 - `round1_order` lists every musician who plays on the album, in the band's `recording_order`;
   `round2_order` is the same names reversed. `visual_round1_order` lists the group's members in its
   `order`; `visual_round2_order` reverses it.
 - `made_with` lists every model in any track's credits.
 - `[commission]`: `direction` is DIRECTION exactly (`""` when empty); `reviews` has one
-  `{ album = "A-NN", text = "…" }` per review, or is `[]`. Apply the same shape to
-  `visual_direction` and `visual_reviews` using VISUAL DIRECTION and VISUAL REVIEWS.
-- `[provenance]` records the preview and revision choices in section 5.
+  `{ album = "A-NN", text = "…" }` per review, or is `[]`. VISUAL DIRECTION and VISUAL REVIEWS
+  map to `visual_direction` and `visual_reviews` in the same shape.
 - `tracks` lists the track paths in order, and the `## Tracklist` table copies number, title, length,
   key, meter, tempo and composers from each track card exactly.
 
@@ -348,55 +423,91 @@ A take block is exactly four bullets:
 
 ## 4. Procedure
 
-1. **Plan.** Confirm the roster, musical and visual briefs, scope, and track form. Plan distinct
-   first four bars, meter or subdivisions, and harmonic movement across the release.
-2. **Compose and document.** Write each track's passes, takes, decisions, mastery, and visual
-   design in order. Then name and write `album.md`. Add the band and visual group docs for NEW
-   commissions. Give a new band a versioned rig under `bands/rigs/` and reference it in its card.
-   Add a style TOML for a new visual group using the existing styles as examples.
-   For a non-test release, append the album to the selected band and visual group's
-   discographies and add a provenance bullet in each document. Preserve all other
-   content in existing cards. Leave existing band and group cards alone for test pressings.
-3. **Validate.** Run `uv run python -m clangor_visualis_machina.registry`. For a test pressing,
-   put the documents under `docs/spec/worked-test/` and pass both roots as `. docs/spec/worked-test`.
-4. **Perform and render.** Author one TOML Performance Score per track in `performance/`, with
-   explicit note and phrase expression that realizes the chosen takes. Follow `docs/studio.md`.
-   Run `uv run cvm render <album-dir> --rig bands/rigs/<band>.toml`. Review `audio-qa.json` and
-   correct failures in the scores. Keep velocity, microtiming, articulation, and tonal changes
-   deliberate across phrases. Compare the first bars across the album.
-5. **Paint and audit.** Compose the per-track scenes on the visual group's style base. Use
-   `viz/fractals.py` and `hue_rotate_oklch` where they suit the musical signals. Register the
-   scene painter under an album family and run the audit against the just-rendered tracks:
+Work in this order, and write your reply in the same order (section 5).
 
-   ```sh
-   uv run python -m clangor_visualis_machina.viz.preview <family> all --rendered <album-dir>/rendered --audit
-   ```
+1. **Plan.** Restate the commission. List the roster with each musician's exact instrument names, the
+   composers, the visual members and `mastered_by`. Set the four orders. Plan each track: composers,
+   key, meter, tempo, the form's sections and bars, and the length arithmetic. For a full album, add
+   up the planned lengths and change the forms until the total fits the scope (section 2.7); for a
+   record, also add up each side and keep it at or under 22:00.
+2. **Each track, in order.** First write the track's session log: each composer pass in a phrase;
+   then, for every take block of both rounds, the three takes in a few words each and who picked which
+   take and why; the band decision; the title and why it fits; the mastering note; the visual take
+   blocks the same way; the group decision; the scene slug. Then write the track file in full, top to
+   bottom, expanding the log without changing any pick or decision. Then write its check line (section
+   5). If the check finds a problem, print the corrected file in full under the same `File:` line
+   before going on; the last version of a path is the one that counts.
+3. **The album.** After the last track, name the album and write `album.md`, then the band and visual
+   group docs if section 5 asks for them.
+4. **Self-review.** Run the checklist in section 7 over every file.
+5. **Render and gate.** A repo-capable agent writes performance scores, cover, and painters/styles,
+   renders twice deterministically, runs registry/audio QA/every-movement sheets and audits, verifies
+   local player visibility/install, then stops and asks whether the user wants a local preview or a
+   PR (section 2.9). A chat-only agent skips rendering, says so plainly, and lists the commands
+   still needed.
 
-   During style exploration, pass `--style visual-groups/styles/<visual-group>.toml` to preview
-   that base. Inspect each finished scene in full, reduced, still, and monochrome. Check FlashMeter,
-   then use the color, coverage, motion, and cross-track reports to spot weak scenes.
-6. **Preview and polish.** Present the local audio and terminal visual preview, then offer the
-   choices in section 5. Save and audit each revision the user selects.
+## 5. Reply format
 
-## 5. Preview and handoff
+A repo-capable agent does not dump every file into chat. After rendering and verification it reports
+the branch/worktree, changed paths, render/audit/player-visibility results, and asks: **"Would you
+like to preview it locally, or should I open a PR?"** It stops there until the user chooses.
 
-Give the paths to the album card, rendered MP3s, and QA reports. Show a terminal preview with
-`viz.preview <family> <track> --rendered <album-dir>/rendered --live`. Present these choices after
-the preview, with a sentence describing the expected effect of each.
+A chat-only / no-repo agent cannot render, preview, or open a PR. Its reply has exactly these parts,
+in this order, and must state that the album is not rendered:
 
-- **Audio:** Accept, increase rhythmic energy or drums, deepen phrase-level tone, or Other.
-- **Visuals:** Accept, increase color and per-element hue movement, increase depth and fractal
-  activity, or Other.
+`````text
+PART A — PLAN
+<step 1, in short lines>
 
-Record the selected published options in `guided_revisions` and use
-`interaction = "guided-choices"` when the user chooses that kind of revision. When the user
-provides free-form feedback under Other, use `interaction = "custom-steered"`, set
-`custom_steering = true`, and write a neutral summary in `steering_summary`. Custom steering
-remains eligible for submission. Keep `one-shot` for an accepted first pass. Re-run the registry,
-audio QA, and visual audit after edits, and summarize their actual results.
+PART B — TRACKS
+Track 1 log
+<the session log>
+File: tracks/01-<track slug>.md
+````markdown
+<the whole file>
+````
+Check: <the check line>
+<the same for every other track>
 
-If the current tool cannot run the checkout, return the complete files with their repository paths
-and indicate which validation commands still need to run before the local preview.
+PART C — ALBUM
+File: albums/<B-NN>-<band slug>/<A-NN>-<album slug>/album.md
+````markdown
+<the whole file>
+````
+<band and visual group File: blocks, when required>
+
+PART D — SELF-REVIEW
+<the results>
+
+END OF OUTPUT
+`````
+
+- File blocks open with four backticks and `markdown` and close with four backticks, because the docs
+  contain three-backtick blocks. Each holds the complete file.
+- Track files are printed as `tracks/<NN>-<track slug>.md`, relative to the album folder, because the
+  album has no title until after its last track. They belong in the `tracks/` folder next to the
+  album's `album.md`. Band and visual group files use their full paths from section 3.2.
+- Band and visual group docs: print the whole doc when it is NEW. A NEW band's play-along instruments
+  file follows its doc as `File: src/clangor_visualis_machina/playalong/instruments/B-NN.toml` in a
+  four-backtick `toml` block. When it was pasted and the scope is
+  `album`, `EP`, `LP` or `2LP`, print it again with a discography row for this album and a Provenance bullet saying so,
+  and change nothing else. When the scope is `test`, don't print pasted docs.
+- The check line confirms, with numbers: the form's bars per section equal the chart's; each head's
+  bar count and units per bar; each rhythm row's cells; the length arithmetic and its allowed range;
+  parts × 2 rounds × 3 takes; picks made by someone other than the player; one decision per part; the
+  credits. For example, for the form in section 3.4:
+  `Check: form 36 bars (Intro 4, A1 16, Solo 16) + Coda 20 s = chart 36 ✓ · head A 16 bars × 8 units
+  ✓ · rhythm rows 8 cells ✓ · 20 × 2.0 s + 16 × 2.5 s + 20 s = 100 s → 1:40 (allowed 1:35–2:00) ✓ ·
+  3 parts × 2 rounds × 3 takes ✓ · picks ✓ · decision 3/3 ✓ · credits 1+3+1+2 ✓`.
+- PART D lists, for the album and each track, every checklist item from section 7 that you verified
+  and the one you found hardest to get right; then `Flags:` and anything the commission left open that
+  you had to decide, or `Flags: none`.
+- If you run out of room, stop after a complete file and its check line and write
+  `CONTINUE FROM: <the next file or part>`. When the user replies "continue", carry on from there
+  without repeating anything.
+- Chat-only agents must also list the exact commands still needed to save the files, run the
+  registry, audition a NEW band's play-along instruments, render with the band rig, audit every
+  movement, preview/install locally, and open the album PR. Do not claim any of those steps happened.
 
 ## 6. Templates
 
@@ -406,7 +517,7 @@ header exactly as it is.
 #### Template: band
 
 ````markdown
-<!-- Band template, spec v2 (docs/spec/band-album-spec.md §1.1, §1.3, §5). Save as
+<!-- Band template, spec v2 (docs/spec/band-album-spec.md §1.1, §1.3, §5, §5.1). Save as
 bands/B-NN-<slug>.md, replace every placeholder, and check it with
 `uv run python -m clangor_visualis_machina.registry`. Comments like this one are guidance; the validator ignores
 them, so you may keep or delete them. -->
@@ -478,6 +589,19 @@ Description paragraph.
 
 Describe the band's signature meters, voicings, phrasing and playing pocket.
 
+## Play-along
+
+<!-- Three to five instruments a listener can improvise with over this band's albums, on keys 1 to N
+in this order. Each one fits the band's register and harmony without doubling a member. Define them
+in src/clangor_visualis_machina/playalong/instruments/B-NN.toml with the same names, in the same
+order, and audition them with `uv run python tools/audition_playalong.py B-NN` (spec §5.1). -->
+
+| Key | Instrument | Sound | Why it fits |
+|---|---|---|---|
+| 1 | First Instrument | What it sounds like | Why it fits beside the band. |
+| 2 | Second Instrument | What it sounds like | Why it fits beside the band. |
+| 3 | Third Instrument | What it sounds like | Why it fits beside the band. |
+
 ## Discography
 
 <!-- One row per album; "Made with" is every model, or "not recorded". A new band keeps the header
@@ -507,6 +631,8 @@ name = "Visual Group Name"
 slug = "visual-group-name"
 status = "active"
 house_band = "B-NN"  # optional: delete if the group is nobody's house group
+playalong = "halo"  # orbit | pressure | growth | trace | trail | bloom | halo: the look that answers a
+# listener's play-along notes; a new group is "halo" until playalong/visuals.py gives it a look
 
 [[members]]
 name = "Visual One"
@@ -549,6 +675,8 @@ Description paragraph.
 - **Motifs:** The forms this group returns to.
 - **Palette:** Color families for background, midground, primary, secondary, accent, and highlight roles.
 - **Motion:** How sound and score move the picture; audio moves geometry, never flashes light.
+- **Play-along:** How the group answers a listener's played notes over its scenes, as shapes
+  under the player's flash caps.
 - **Avoid:** What this group does not draw.
 
 ## Discography
@@ -922,13 +1050,16 @@ Band and visual group docs
 
 5. Band: two or three genres; `instrumental = true`; at least two musicians; a musician who composes;
    instruments for every musician and none that is a voice; two to five influences per member;
-   `[process]` lists each composer or musician once per order.
+   `[process]` lists each composer or musician once per order; a `## Play-along` table of three to
+   five instruments, keys 1 up in order, matching the band's instruments file name for name.
 6. Visual group: two or three members, each with a medium, a responsibility and two to five
-   influences; `order` lists each member once.
+   influences; `order` lists each member once; `playalong` is the look the player uses for the group
+   (`halo` for a new one).
 7. `## Members` has a `### <name>` for each card member in card order, each a single paragraph of 60
    to 140 words; the description is a single paragraph of 60 to 160 words.
 8. Band `## Sound` bullets start `**Core sound:**`, `**Keep:**` and `**Avoid:**`; group
-   `## Visual language` bullets start `**Motifs:**`, `**Palette:**`, `**Motion:**` and `**Avoid:**`.
+   `## Visual language` bullets start `**Motifs:**`, `**Palette:**`, `**Motion:**`, `**Play-along:**`
+   and `**Avoid:**`.
 9. Discography tables keep their headers. Band rows: `A-NN`, title, year, `m:ss`, track count, models
    or `not recorded`. Group rows: `B-NN`, `A-NN`, title, year, scene count.
 
@@ -974,3 +1105,8 @@ Track
 25. The scene has a slug unique on the album, an upper-case label, six named palette roles, a Picture,
     Motion covering full, reduced and still, and a Source | Visual behavior table with at least two
     rows.
+26. Repo-capable agents: performance score per track, cover, painters/styles, deterministic
+    double render, registry, audio QA, every-movement sheets/audits, representative sheet eyeballed,
+    stale catalog cache refreshed, local install/visibility verified, and the preview-or-PR question
+    asked before any push, PR, merge, publish, or upload. Chat-only agents state not rendered and
+    list the commands still needed.

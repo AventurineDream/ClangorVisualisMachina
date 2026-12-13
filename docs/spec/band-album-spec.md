@@ -66,12 +66,16 @@ system, and every doc records enough of the process that a reader can see whethe
 - Albums are instrumental for now (Aven, 2026-11-18): no lyrics, vocals or voicebanks. A band MUST NOT list
   a voice as an instrument until that changes.
 - Sounds that are not people, such as rain or room air, are production layers, not members.
+- A band MUST offer three to five play-along instruments: voices a listener can improvise with over its
+  albums, chosen to fit the band's register and harmony without doubling a member (§5.1).
 
 ### 1.2 Visual groups
 
 - A visual group has two or three members. It makes the album's visuals once the music is finished.
 - A band MAY have a house visual group. Any defined visual group MAY take any band's album.
 - "Visual group" is the same thing the planning notes call a visual team.
+- A visual group's scenes answer a listener's play-along notes in the group's own look (§6). The answer
+  is shapes, not light: the player caps the light it adds.
 
 ### 1.3 Member definitions
 
@@ -247,8 +251,35 @@ Sections, in order:
 | `## Members` | One `### <name>` per member, in card order, each holding the persona paragraph (§1.3). |
 | `## Description` | One paragraph, written after the personas. |
 | `## Sound` | Bullets that start `**Core sound:**`, `**Keep:**` and `**Avoid:**`; MAY add `**Production layers:**`. |
+| `## Musical DNA` | Optional prose: pocket, voicings, phrase habits and characteristic meters. |
+| `## Play-along` | Table `Key \| Instrument \| Sound \| Why it fits`, three to five rows (§5.1). MAY open with a sentence of prose. |
 | `## Discography` | Table `ID \| Title \| Year \| Length \| Tracks \| Made with`. A new band keeps the header with no rows. |
 | `## Provenance` | Bullets: who wrote the doc and when, sources, and anything carried over or derived. |
+
+### 5.1 Play-along instruments
+
+While a band's album plays natively, Tab opens play-along: the listener improvises on the computer
+keyboard with one of the band's play-along instruments. Keys 1 to N choose them, in the table's order.
+
+- Each instrument MUST fit the band: its register, harmony and attack sit beside the members' parts
+  without doubling one, and it obeys the band's `**Avoid:**` bullet (no fuzz in a band that avoids
+  fuzz, no keyboard in a band that adds none).
+- The table MUST have three to five rows, keys `1` up in order, distinct names, a short `Sound` and a
+  `Why it fits` of at least four words that names what the instrument sits beside.
+- The sounds live in `src/clangor_visualis_machina/playalong/instruments/B-NN.toml`, named for the band
+  ID, with the band's `band` ID and `name` and the table's instruments in the same order. Each
+  `[[instruments]]` entry has `name`, `engine` (`fm`, `pluck`, `bowed`, `organ`, `pulse`, `mallet`,
+  `reed`, `fuzz`, `wind` or `pad`), a one-line `summary` the player shows, and the bounded shaping keys
+  the existing files use; `playalong/patches.py` documents every key and its range.
+- Audition a new set before submitting it:
+
+  ```bash
+  uv run python tools/audition_playalong.py B-NN   # add --out DIR to keep WAVs to listen to
+  ```
+
+  It plays a seeded improvisation and a chord through each instrument and fails when one is more than
+  2 LU from the set's median loudness, peaks above −0.5 dBFS, or costs more than 40% of real time.
+- A band without a file plays along with the generic set, and the validator reports the band doc.
 
 ## 6. Visual group doc
 
@@ -261,6 +292,7 @@ name = "…"                      # required
 slug = "…"                      # required
 status = "active"               # required: active | retired
 house_band = "B-05"             # optional: the band this group is the house group of
+playalong = "trail"             # required: orbit | pressure | growth | trace | trail | bloom | halo
 
 [[members]]                     # two or three
 name = "…"                      # required, unique in the group
@@ -274,9 +306,20 @@ order = ["…", "…"]
 ```
 
 Sections, in order: `## Members` (as for bands), `## Description` (one paragraph, written after the
-personas), `## Visual language` (bullets starting `**Motifs:**`, `**Palette:**`, `**Motion:**` and
-`**Avoid:**`), `## Discography` (table `Band | ID | Title | Year | Scenes`, may be empty) and
-`## Provenance`.
+personas), `## Visual language` (bullets starting `**Motifs:**`, `**Palette:**`, `**Motion:**`,
+`**Play-along:**` and `**Avoid:**`), `## Discography` (table `Band | ID | Title | Year | Scenes`, may be
+empty) and `## Provenance`.
+
+`playalong` names the look the player draws over the group's scenes when a listener plays along. Each
+look is code in `src/clangor_visualis_machina/playalong/visuals.py`: `orbit` (V-01, orbital rings and
+bowed ribbons), `pressure` (V-02, rising pressure bodies and ripples), `growth` (V-03, spores and stems),
+`trace` (V-04, measuring traces and apertures), `trail` (V-05, map trails between notes), `bloom`
+(V-06, wordless windows that unfold mirrored petals) and `halo` (rings and soft halos, for any group
+the player has no look for). The value MUST be the look the player
+actually uses for the group, so a new group is `halo` until `LOOKS` in that module names it and a new
+scene family is mapped to the group in `FAMILY_GROUPS`. The `**Play-along:**` bullet says in words how
+the group answers a played note. Every look follows the visual rules: geometry moves at once, and the
+light it adds is capped per pixel and over the whole frame.
 
 ## 7. Album doc
 
@@ -507,7 +550,8 @@ instruments; persona, description and concept lengths; the 220- and 160-characte
 referenced band, visual group, member and track doc exists; that each instrument part is on the player's
 band card; composer passes; three takes and a valid pick per slot per round; decisions covering every slot;
 credits and model IDs for every member; form, chord, rhythm and ABC bar arithmetic; track and album
-length; record track counts and sides (§7.1); scene fields; and a fully checked self-review.
+length; record track counts and sides (§7.1); scene fields; a fully checked self-review; each band's
+play-along table against its instruments file (§5.1); and each visual group's `playalong` look (§6).
 
 It cannot check that members were played by separate agents, that the work happened in the order logged,
 or that the music is good. Those are the honor system.
