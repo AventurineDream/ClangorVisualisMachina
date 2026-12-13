@@ -4,6 +4,7 @@ tempo = 126
 beats_per_bar = 5
 seed = 6006
 scene = "dont-lick-the-toad"
+key = "Bb mixolydian"
 
 [[notes]]
 member = "Dorrie Mudd"

@@ -4,6 +4,7 @@ tempo = 108
 beats_per_bar = 4
 seed = 6002
 scene = "clear-sky-slack-line"
+key = "F major"
 
 [[notes]]
 member = "Juniper Pell"

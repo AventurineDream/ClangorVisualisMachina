@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from clangor_visualis_machina.playalong.performer import Activity
+from clangor_visualis_machina.playalong.visuals import LiveVisuals
 from clangor_visualis_machina.viz.albums import build_scene
 from clangor_visualis_machina.viz.albums.tin_pail_hepcats import (
     CHAPTERS,
@@ -138,3 +140,26 @@ def test_monochrome_cues_hold_and_resize_in_all_motion_modes(motion):
 def test_unknown_scene_fails_instead_of_silently_using_other_art():
     with pytest.raises(ValueError, match="unknown Tin Pail Hepcats scene"):
         build_scene(replace(_movement(), scene="unknown"))
+
+
+def _bloom_after(seconds, *, release_at=None):
+    """Hold middle G from t=0 (optionally let go) and return the light the layer adds."""
+    card = (ROOT / "visual-groups/V-06-hourglass-bloom.md").read_text(encoding="utf-8")
+    visuals = LiveVisuals("tin_pail_hepcats", ("#0f3b3f", "#c9bfa5", "#8a63c9"), 3)
+    assert f'playalong = "{visuals.look}"' in card and visuals.group == "V-06"
+    visuals.feed([Activity("on", 1, 67, 0.9, 0, 0.0)])
+    surface = Surface(60, 20, 2, 3, 2.0)
+    for frame in range(1, int(seconds * 30) + 1):
+        t = frame / 30
+        if release_at is not None and abs(t - release_at) < 1e-9:
+            visuals.feed([Activity("off", 1, 67, 0.0, 0, t)])
+        surface.rgb[:] = 0.02
+        visuals.paint(surface, t, "full")
+    return surface.rgb - 0.02
+
+
+def test_play_along_notes_open_windows_whose_petals_unfold_while_held():
+    opening, open_ = _bloom_after(0.1), _bloom_after(1.0)
+    assert (np.abs(open_).sum(axis=-1) > 0.004).sum() > (np.abs(opening).sum(axis=-1) > 0.004).sum()
+    folding = _bloom_after(1.6, release_at=1.0)
+    assert float(np.abs(folding).max()) > 0.004  # the hourglass tips while the window fades

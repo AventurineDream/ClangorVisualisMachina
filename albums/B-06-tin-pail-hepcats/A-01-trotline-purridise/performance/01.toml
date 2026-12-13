@@ -4,6 +4,7 @@ tempo = 120
 beats_per_bar = 4
 seed = 6001
 scene = "cast-off-at-first-light"
+key = "G major"
 
 [[notes]]
 member = "Rook Halliday"

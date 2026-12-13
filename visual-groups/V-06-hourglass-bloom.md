@@ -7,6 +7,7 @@ name = "Hourglass Bloom"
 slug = "hourglass-bloom"
 status = "active"
 house_band = "B-06"
+playalong = "bloom"
 
 [[members]]
 name = "Bevel Marsh"
@@ -53,6 +54,7 @@ Hourglass Bloom paints a late-nineties beige desktop that has started to dream. 
 - **Motifs:** Beveled windows without words, desktop icons, the hourglass cursor, mirrored tilings, lake ripples, bobbers on a trotline, and Clasp the wire cat.
 - **Palette:** Deep teal background, slate-teal midground, beige chrome primary, navy title-bar secondary, violet accent, and chartreuse highlight.
 - **Motion:** Score time drives drift, cascades and tiling rotation; strings move whiskers and lines, the bass rocks the water, and percussion nudges small icons. Hue may travel while lightness holds.
+- **Play-along:** Each note the listener plays opens a small wordless window where six mirrored petals unfold while the key is held; letting go folds them back and tips an hourglass as the window fades, under the player's flash caps.
 - **Avoid:** Text, logos, real interface branding, flashing or inverting windows, screen-wide brightness changes, strobing tilings, and color-only distinctions.
 
 ## Discography
@@ -64,3 +66,4 @@ Hourglass Bloom paints a late-nineties beige desktop that has started to dream. 
 ## Provenance
 
 - Written 2026-12-12 by Claude Code with anthropic/claude-opus-5-5 for Aven's NEW V-06 commission (seed: a late-nineties desktop on a psychedelic trip); all members are original fictional personas, and Clasp is an original character.
+- Added `playalong` and the Play-along bullet on 2026-12-13, before the album PR, when the band/album spec began requiring them; nothing else changed.

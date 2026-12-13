@@ -4,6 +4,7 @@ tempo = 176
 beats_per_bar = 4
 seed = 6008
 scene = "the-heron-wants-your-spot"
+key = "Eb major"
 
 [[notes]]
 member = "Dorrie Mudd"

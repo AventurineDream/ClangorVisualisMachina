@@ -4,7 +4,8 @@ Each visual group answers a played note in its own grammar (`LOOKS`): Coupon
 Seance's house visuals (V-01) throw orbital rings and bowed ribbons, Drowning
 Collective's (V-02) raise pressure bodies with ripples, Nurse Log's (V-03) release
 spores and grow stems, Quiet Machinery's (V-04) open apertures on measuring traces,
-and Softtrail Cartography (V-05) draws map trails at constant light. A note's
+Softtrail Cartography (V-05) draws map trails at constant light, and Hourglass
+Bloom (V-06) opens wordless windows whose mirrored petals unfold. A note's
 pitch class sets its column, so the screen reads like the keyboard, and its
 register sets its height. Colors come from the movement's palette, one per
 instrument.
@@ -52,6 +53,7 @@ FAMILY_GROUPS: dict[str, str] = {
     "rooms": "V-04",
     "dusk": "V-04",
     "velvet_acacia": "V-05",
+    "tin_pail_hepcats": "V-06",
 }
 LOOKS: dict[str, str] = {
     "V-01": "orbit",
@@ -59,6 +61,7 @@ LOOKS: dict[str, str] = {
     "V-03": "growth",
     "V-04": "trace",
     "V-05": "trail",
+    "V-06": "bloom",
 }
 _LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 _FAST_CAP = 0.06
@@ -315,7 +318,14 @@ class LiveVisuals:
 
     def _advance(self, dt: float, raw_dt: float) -> None:
         """Age notes, ease envelopes, and drop notes that have faded out."""
-        fade = {"orbit": 1.4, "pressure": 1.6, "growth": 1.5, "trace": 1.2, "trail": 2.4}
+        fade = {
+            "orbit": 1.4,
+            "pressure": 1.6,
+            "growth": 1.5,
+            "trace": 1.2,
+            "trail": 2.4,
+            "bloom": 1.5,
+        }
         fall = fade.get(self.look, 1.3)
         for key in list(self._notes):
             note = self._notes[key]
@@ -601,6 +611,44 @@ class LiveVisuals:
             cx, cy = self._place(grid, note)
             self._ring(grid, note.slot, cx, cy, 0.04, 0.02, note.env)
             self._soft(grid, glow, cx, cy, 0.12, 0.12, self._tint(note.slot), note.env * 0.25)
+
+    def _draw_bloom(self, grid: Surface, glow: np.ndarray) -> None:
+        """V-06: a wordless window opens; six mirrored petals unfold inside while held.
+
+        Letting go folds the petals back and an hourglass tips over as the window fades.
+        """
+        turn = np.linspace(0, 2 * math.pi, 25, dtype=np.float32)
+        frame_x = np.array([-1, 1, 1, -1, -1], np.float32)
+        frame_y = np.array([-1, -1, 1, 1, -1], np.float32)
+        glass_x = np.array([-1, 1, -1, 1, -1], np.float32)
+        glass_y = np.array([-1, -1, 1, 1, -1], np.float32)
+        for note in self._notes.values():
+            cx, cy = self._place(grid, note)
+            slot = note.slot
+            opening = min(1.0, note.age / 0.5)
+            folded = 0.0
+            if note.released_age is not None:
+                folded = min(1.0, (note.age - note.released_age) / 0.9)
+            half = 0.05 + (0.05 + 0.07 * note.velocity) * opening
+            self._line(slot, frame_x * half * 1.3 + cx, frame_y * half + cy, note.env * 0.8)
+            bar = cy - half * 0.62
+            self._line(slot, [cx - half * 1.3, cx + half * 1.3], [bar, bar], note.env * 0.6)
+            # Petals: a six-fold rose whose radius unfolds with the note and folds on release.
+            petal = half * 0.8 * opening * (1 - 0.8 * folded)
+            if petal > 0.01:
+                spin = note.seed * 6.283 + note.age * (0.3 + 0.5 * note.y)
+                radius = petal * np.abs(np.cos(3 * (turn - spin)))
+                xs = cx + radius * np.cos(turn) * 1.3
+                ys = cy + 0.1 * half + radius * np.sin(turn) * 0.8
+                self._line(slot, xs, ys, note.env)
+            if folded > 0:
+                tip = folded * math.pi / 2
+                c, s = math.cos(tip), math.sin(tip)
+                gx = (glass_x * c - glass_y * s) * half * 0.5 + cx
+                gy = (glass_x * s + glass_y * c) * half * 0.5 + cy
+                self._line(slot, gx, gy, note.env * folded)
+            tint = self._tint(slot)
+            self._soft(grid, glow, cx, cy, half * 1.6, half * 1.2, tint, note.env * 0.4)
 
     def _draw_halo(self, grid: Surface, glow: np.ndarray) -> None:
         """Any other scene: a widening ring and a soft halo per note."""

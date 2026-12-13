@@ -177,7 +177,8 @@ playback keys do nothing, so a stray `q` never stops the album.
 
 Things worth knowing:
 - **The picture answers you.** Your notes draw over the scene in the visual group's own
-  style: orbital rings, pressure bodies, spores and stems, measuring traces, or map trails,
+  style: orbital rings, pressure bodies, spores and stems, measuring traces, map trails, or
+  windows that unfold petals,
   coloured by instrument. The light they add is capped, so fast playing can't make the
   screen flash. Reduced motion calms them and still motion turns them off.
 - **Holding notes and chords.** In terminals that support the kitty keyboard protocol

@@ -4,6 +4,7 @@ tempo = 168
 beats_per_bar = 4
 seed = 6005
 scene = "thunder-under-the-rain-fly"
+key = "C minor"
 
 [[notes]]
 member = "Ossie Crane"

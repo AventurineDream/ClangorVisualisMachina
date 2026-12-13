@@ -4,6 +4,7 @@ tempo = 126
 beats_per_bar = 3.5
 seed = 6010
 scene = "gusts-across-the-cove"
+key = "D mixolydian"
 
 [[notes]]
 member = "Dorrie Mudd"

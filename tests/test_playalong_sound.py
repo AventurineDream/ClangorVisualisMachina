@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import audition_playalong  # noqa: E402
 
-BAND_IDS = ("B-01", "B-02", "B-03", "B-04", "B-05")
+BAND_IDS = ("B-01", "B-02", "B-03", "B-04", "B-05", "B-06")
 ALL_PATCHES = [
     pytest.param(patch, id=f"{stem}-{patch.name}")
     for stem, band in bundled_sets().items()

@@ -4,6 +4,7 @@ tempo = 90
 beats_per_bar = 3
 seed = 6004
 scene = "drizzle-on-the-tackle-box"
+key = "E dorian"
 
 [[notes]]
 member = "Rook Halliday"

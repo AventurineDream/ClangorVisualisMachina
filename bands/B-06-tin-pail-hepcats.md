@@ -95,6 +95,18 @@ Tin Pail Hepcats are a six-piece cozy game band that splits its heritage evenly.
 
 Swung 4/4 at walking tempos sits beside waltzes and jigs in 3/4 and 6/8, with one odd meter (5/4 or 7/8) on a record side. Piano comps in shells, banjo rolls in eighths around a fifth-string drone, guitar alternates pompe chops and thumb-picked bass, and every bebop head lands on a folk cadence.
 
+## Play-along
+
+Tab opens play-along while any Tin Pail Hepcats album plays; keys 1 to 5 choose these instruments. Their patches are in `src/clangor_visualis_machina/playalong/instruments/B-06.toml`.
+
+| Key | Instrument | Sound | Why it fits |
+|---|---|---|---|
+| 1 | Porch Fiddle | A sweet bowed folk fiddle that slides a little | It sings long notes over Rook Halliday's banjo rolls, a folk lead the band has no member for. |
+| 2 | Creek Clarinet | A woody clarinet, dark and close | It runs bebop lines beside Juniper Pell's piano in a reed voice nobody in the band plays. |
+| 3 | Pocket Harmonica | A small diatonic harp with hand tremolo | It wails over Tansy Burl's washboard and Marlo Fennick's guitar chop like a porch-blues guest. |
+| 4 | Dockside Vibes | Soft-mallet vibraphone bars with a slow pulse | It comps and runs above Dorrie Mudd's walking bass for the band's bebop side. |
+| 5 | Tin Whistle | A breathy whistle with a quick chiff | It plays jig ornaments high above the banjo, away from every member's register. |
+
 ## Discography
 
 | ID | Title | Year | Length | Tracks | Made with |
@@ -104,3 +116,4 @@ Swung 4/4 at walking tempos sits beside waltzes and jigs in 3/4 and 6/8, with on
 ## Provenance
 
 - Written 2026-12-12 by Claude Code with anthropic/claude-opus-5-5 for Aven's NEW B-06 commission (seed: a cozy game band, equal parts folk and bebop, on piano, banjo, washboard, acoustic guitar, cajon, snare and double bass); all members are original fictional personas.
+- Added the Play-along section on 2026-12-13, before the album PR, when the band/album spec began requiring one; nothing else changed.

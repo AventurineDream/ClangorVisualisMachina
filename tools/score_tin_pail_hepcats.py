@@ -1809,6 +1809,7 @@ def score_text(movement: Movement) -> str:
         f"beats_per_bar = {movement.bar_quarters:g}",
         f"seed = {6000 + movement.number}",
         f'scene = "{movement.card["slug"]}"',
+        f'key = "{movement.card["key"]}"',
     ]
     del num
     for note in notes:

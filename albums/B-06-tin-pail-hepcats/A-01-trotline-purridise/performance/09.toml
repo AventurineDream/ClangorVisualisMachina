@@ -4,6 +4,7 @@ tempo = 90
 beats_per_bar = 6
 seed = 6009
 scene = "old-whiskerjaw"
+key = "E major"
 
 [[notes]]
 member = "Dorrie Mudd"

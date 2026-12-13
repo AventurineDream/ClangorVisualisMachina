@@ -251,7 +251,7 @@ def test_spec_v2_rejects_invalid_commission_or_scene(tmp_path, kind, before, aft
             "visual-group",
             'playalong = "halo"',
             'playalong = "sparkle"',
-            "`playalong` must be one of: orbit, pressure, growth, trace, trail, halo",
+            "`playalong` must be one of: orbit, pressure, growth, trace, trail, bloom, halo",
             id="group-look-unknown",
         ),
         pytest.param(

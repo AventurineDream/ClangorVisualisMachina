@@ -11,7 +11,7 @@ name = "Visual Group Name"
 slug = "visual-group-name"
 status = "active"
 house_band = "B-NN"  # optional: delete if the group is nobody's house group
-playalong = "halo"  # orbit | pressure | growth | trace | trail | halo: the look that answers a
+playalong = "halo"  # orbit | pressure | growth | trace | trail | bloom | halo: the look that answers a
 # listener's play-along notes; a new group is "halo" until playalong/visuals.py gives it a look
 
 [[members]]
