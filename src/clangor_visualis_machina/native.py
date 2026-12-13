@@ -10,6 +10,11 @@ Analysis failures keep audio playable with an explicit quiet-visuals note.
 Prefetch workers are daemon threads and never delay terminal cleanup.
 The packaged archive is never modified.
 
+Tab opens play-along (`playalong.session`): while it is open a reader thread
+(`tty.KeyPump`) plays note keys the moment they arrive, the kitty keyboard
+protocol reports key releases where the terminal supports it, a strip above the
+transport shows the keyboard, and the scene answers the listener's notes.
+
 The stage shares its rows with a catalog cover when one is available. The
 framed, captioned panel sits at the left and is repainted after a layout or
 scene change. It is omitted silently when too narrow or short; a cover that
@@ -26,6 +31,7 @@ import contextlib
 import gzip
 import hashlib
 import json
+import math
 import os
 import re
 import select
@@ -60,9 +66,18 @@ from clangor_visualis_machina.library import (
     read_bundled_album,
 )
 from clangor_visualis_machina.palette import Palette
+from clangor_visualis_machina.playalong.hud import rows_for
+from clangor_visualis_machina.playalong.session import PlayAlong, movement_key, preferences_path
 from clangor_visualis_machina.session import _REDUCED_FIELD_SCALE
 from clangor_visualis_machina.tty import (
+    FOCUS_OFF,
+    FOCUS_ON,
+    KITTY_POP,
+    KITTY_PUSH,
+    KITTY_QUERY,
+    KeyboardReport,
     KeyDecoder,
+    KeyPump,
     MouseEvent,
     _on_sigterm,
     _size,
@@ -77,10 +92,15 @@ from clangor_visualis_machina.viz.score import Score, normalize_track
 from clangor_visualis_machina.viz.stage import Stage
 
 # Bump when sidecar fields change; warm plays never reparse the archive.
-EXTRACT_REVISION = "3"
+# 4: scores carry the movement's declared key for play-along key lock.
+EXTRACT_REVISION = "4"
 
 _VISUAL_LEAD_S = 0.025
 _SEEK_STEP_S = 10.0
+# Shuttle speeds that `l` steps through forward and `j` steps through in reverse.
+SHUTTLE_SPEEDS = (1.0, 2.0, 4.0)
+# Wall seconds a transient transport message (theme, speed) stays up.
+_TOAST_S = 2.5
 # Seconds a fresh movement's clock gets to settle after a seek before the
 # elapsed-time auto-advance may fire. A stale first reading (the previous
 # movement's position) must not end the new movement at once.
@@ -103,6 +123,10 @@ _ALBUM_DATA: dict[str, tuple[str, str]] = {
     "drowning-collective-buoyant.html.gz": ("undertow", "DC3_ALBUM"),
     "quiet-machinery-instruments-for-measuring-dusk.html.gz": ("dusk", "QM2_ALBUM"),
     "quiet-machinery-rooms-that-keep-time.html.gz": ("dusk", "QM3_ALBUM"),
+    "nurse-log-low-water-ward.html.gz": ("dusk", "NL4_ALBUM"),
+    "coupon-seance-antiphons-for-heavy-shoes.html.gz": ("vellum", "CS4_ALBUM"),
+    "drowning-collective-lanterns-under-load.html.gz": ("pocket", "DC4_ALBUM"),
+    "quiet-machinery-soft-ground-overhead.html.gz": ("haunt", "QM4_ALBUM"),
 }
 
 
@@ -641,6 +665,10 @@ class Mpv:
         """Pause or resume playback."""
         self.command(["set_property", "pause", paused])
 
+    def set_speed(self, rate: float) -> None:
+        """Play forward at `rate` (1, 2, or 4); mpv keeps the pitch by default."""
+        self.command(["set_property", "speed", float(rate)])
+
     def close(self) -> None:
         """Terminate mpv and remove its socket; safe to call twice."""
         try:
@@ -662,27 +690,31 @@ class Mpv:
 
 
 class Ffplay:
-    """ffplay audio-only fallback; wall clock from the requested start.
+    """ffplay audio-only fallback; wall clock from the latest launch.
 
-    ffplay cannot report position without video, so `position` counts
-    seconds since launch minus pauses. With `-nodisp` and no stdin it has
-    no pause key, so pause stops the process with SIGSTOP and resumes it
-    with SIGCONT. Seek is unsupported. `close` terminates the child.
+    ffplay cannot report position without video, so `position` counts wall
+    seconds since launch, minus pauses, times the speed. With `-nodisp` and no
+    stdin it has no keys, so pause stops the process with SIGSTOP and resumes it
+    with SIGCONT, while seek and speed relaunch it at the current position, with
+    an `atempo` filter for 2x and 4x. `close` terminates the child.
     """
 
     def __init__(self, media: Path, offset: float = 0.0) -> None:
         """Start ffplay on `media` at `offset` seconds; raises `NativeError`."""
-        args = [
-            "ffplay",
-            "-nodisp",
-            "-autoexit",
-            "-loglevel",
-            "error",
-            "-ss",
-            f"{offset:.3f}",
-            "-i",
-            str(media),
-        ]
+        self.media = media
+        self._origin = offset
+        self._speed = 1.0
+        self._paused_at: float | None = None
+        self._launch(offset)
+
+    def _launch(self, start: float) -> None:
+        """Start a child at `start` media seconds, honoring speed and pause."""
+        args = ["ffplay", "-nodisp", "-autoexit", "-loglevel", "error", "-ss", f"{start:.3f}"]
+        doublings = round(math.log2(self._speed)) if self._speed > 1 else 0
+        if doublings:
+            # One atempo stage per doubling: old ffmpeg builds cap each at 2.0.
+            args += ["-af", ",".join(["atempo=2.0"] * doublings)]
+        args += ["-i", str(self.media)]
         try:
             self.proc = subprocess.Popen(
                 args,
@@ -692,20 +724,33 @@ class Ffplay:
             )
         except FileNotFoundError as error:
             raise NativeError("ffplay was not found") from error
+        self._from = start
         self._start = time.monotonic()
-        self._paused_at: float | None = None
         self._paused_total = 0.0
+        if self._paused_at is not None:
+            with contextlib.suppress(OSError):
+                self.proc.send_signal(signal.SIGSTOP)
+            self._paused_at = self._start
 
     def position(self) -> float:
-        """Seconds played since launch, minus pauses; `_position` adds the start offset."""
-        now = time.monotonic()
-        if self._paused_at is not None:
-            return self._paused_at - self._start - self._paused_total
-        return now - self._start - self._paused_total
+        """Seconds from the first launch's offset; `_position` adds that offset."""
+        now = self._paused_at if self._paused_at is not None else time.monotonic()
+        played = max(0.0, now - self._start - self._paused_total)
+        return self._from - self._origin + played * self._speed
 
     def seek(self, seconds: float) -> None:
-        """Ffplay cannot seek mid-stream; always raises `NativeError`."""
-        raise NativeError("ffplay cannot seek; choose another movement")
+        """Relaunch ffplay at `seconds` from the media start, absolute."""
+        self.close()
+        self._launch(max(0.0, seconds))
+
+    def set_speed(self, rate: float) -> None:
+        """Relaunch at the current position playing at `rate` (1, 2, or 4)."""
+        if rate == self._speed:
+            return
+        here = self._origin + self.position()
+        self.close()
+        self._speed = rate
+        self._launch(here)
 
     def set_pause(self, paused: bool) -> None:
         """Stop or continue the ffplay child; track pause time for the clock."""
@@ -817,6 +862,78 @@ def _write_output(target: Any, payload: bytes) -> None:
     stream.flush()
 
 
+def shuttle(speed: float, key: str) -> float:
+    """Return the shuttle speed after pressing `key` at `speed`.
+
+    `l` cycles forward 1x, 2x, 4x, then 1x again; from any rewind it returns to
+    normal 1x play. `j` cycles rewind 1x, 2x, 4x, then 1x again; from any forward
+    speed it starts a 1x rewind.
+
+    Args:
+        speed: Current speed: 1, 2, or 4, negative while rewinding.
+        key: ``l`` or ``j``.
+
+    Returns:
+        The new speed.
+    """
+    if key == "l":
+        if speed < 0:
+            return 1.0
+        return SHUTTLE_SPEEDS[(SHUTTLE_SPEEDS.index(speed) + 1) % len(SHUTTLE_SPEEDS)]
+    if speed > 0:
+        return -1.0
+    return -SHUTTLE_SPEEDS[(SHUTTLE_SPEEDS.index(-speed) + 1) % len(SHUTTLE_SPEEDS)]
+
+
+def _speed_message(speed: float) -> str:
+    """Explain a new shuttle speed and the key that comes next."""
+    if speed == 1:
+        return "Normal speed"
+    if speed > 0:
+        after = shuttle(speed, "l")
+        return f"{speed:g}x speed · l again for {after:g}x"
+    return f"Rewinding {-speed:g}x, picture only · j faster · l plays"
+
+
+def _set_player_speed(player: Any, rate: float) -> None:
+    """Ask the audio player for a forward rate; raise if it cannot change speed."""
+    setter = getattr(player, "set_speed", None)
+    if setter is None:
+        if rate != 1:
+            raise NativeError("this audio player cannot change speed")
+        return
+    setter(rate)
+
+
+def _shift_speed(
+    player: Any, offset_s: float, elapsed: float, old: float, new: float, playing: bool
+) -> None:
+    """Move the audio player from shuttle speed `old` to `new`.
+
+    Rewind is silent: the audio pauses where it is while the loop runs the clock
+    backwards, and leaving rewind seeks the audio to the rewound position.
+
+    Args:
+        player: mpv, ffplay, or a test stand-in.
+        offset_s: Movement start within the media file, in seconds.
+        elapsed: Movement position now, in seconds.
+        old: Speed before the key.
+        new: Speed after the key.
+        playing: Whether playback is unpaused.
+
+    Raises:
+        NativeError: The player cannot seek or change speed.
+    """
+    if new < 0:
+        if old > 0:
+            player.set_pause(True)
+        return
+    _set_player_speed(player, new)
+    if old < 0:
+        player.seek(offset_s + elapsed)
+        player.set_pause(not playing)
+
+
 def _transport_bytes(
     entry: CatalogEntry,
     movement: Movement,
@@ -832,8 +949,15 @@ def _transport_bytes(
     tier: str,
     note: str,
     accent: str,
-) -> bytes:
-    """Paint absolute-addressed transport rows, including section progress ticks."""
+    speed: float = 1.0,
+    full_screen: bool = False,
+    playalong: bool = False,
+) -> tuple[bytes, list[tuple[str, str]]]:
+    """Paint absolute-addressed transport rows, including section progress ticks.
+
+    Returns:
+        The bytes and the status runs, which mouse clicks are matched against.
+    """
     duration = movement.duration_s
     section = score.section(elapsed)
     label = section.name if section is not None else movement.label or movement.family
@@ -846,13 +970,16 @@ def _transport_bytes(
         scene=f"{label} · {tier}",
         motion=motion,
         note=note,
+        speed=speed,
+        full_screen=full_screen,
+        playalong=playalong,
     )
     ticks = {
         min(width - 1, int(item.start_s / duration * width))
         for item in score.sections
         if duration > 0 and item.start_s > 0
     }
-    return nowplaying.transport(
+    painted = nowplaying.transport(
         width,
         height,
         progress=elapsed / duration if duration > 0 else 0.0,
@@ -862,6 +989,7 @@ def _transport_bytes(
         accent=accent,
         color_mode=color_mode,
     )
+    return painted, parts
 
 
 # Picture speed per motion mode: reduced matches the visual player's 0.22x,
@@ -883,14 +1011,31 @@ def play_native(
     source: bytes | None = None,
     player_factory: Callable[[Path, float], Any] | None = None,
     queue: Sequence[CatalogEntry] | None = None,
+    on_theme: Callable[[], Palette] | None = None,
+    playalong: PlayAlong | None = None,
 ) -> str:
     """Play `entry`'s album natively in the terminal until q or Escape.
 
     A splash appears during extraction, then audio drives the album-specific
-    scene. Space or k pauses, j/l seek by ten seconds, and left/right switch
-    movements; n/p and up/down remain movement aliases. m toggles motion, g
-    cycles glyph tiers, and f toggles a chrome-free full-screen stage. Full-screen
-    state persists across movements and terminal resizes.
+    scene. Space or k pauses. l cycles forward speed 1x, 2x, 4x and j cycles a
+    1x, 2x, 4x rewind (see `shuttle`); comma and period skip ten seconds, and
+    left/right switch movements; n/p and up/down remain movement aliases. m
+    toggles motion, g cycles glyph tiers, f toggles a chrome-free full-screen
+    stage, t asks `on_theme` for the next theme, and ? shows the controls.
+    Full-screen state persists across movements and terminal resizes; speed
+    returns to 1x when the movement changes.
+
+    Tab opens and closes play-along; while it is open the letters play notes,
+    Escape closes it, and only Space, left/right and Ctrl-C reach the transport.
+
+    Shuttle speeds move audio time only. Picture time keeps wall-clock pace at
+    any speed, so motion and flash behavior never exceed normal playback, and a
+    rewind does not reset scene feedback every frame. Rewind is silent: the audio
+    waits, and resumes from the rewound position when l is pressed. Reaching the
+    movement start while rewinding resumes normal play.
+
+    The mouse clicks the rail to jump, the state label to pause, and each status
+    hint to send its key.
     The caller's raw mode stays on: mpv and ffplay get no stdin, so the child
     cannot consume keys and terminal cleanup remains with the library. The
     cover panel is omitted when too narrow or short, and a cover that fails
@@ -911,6 +1056,9 @@ def play_native(
         source: Optional gzip archive bytes for deterministic tests.
         player_factory: Optional ``(path, offset_s)`` audio-player factory.
         queue: Optional ordered movements, which can span several installed albums.
+        on_theme: Optional callback for t; returns the next theme's palette.
+        playalong: Optional play-along state; tests pass one with a stand-in
+            sound process. By default settings persist in `preferences_path`.
 
     Returns:
         ``quit`` when the listener returns to the library.
@@ -971,6 +1119,8 @@ def play_native(
         raise NativeError("no catalog movements match the extracted album")
     index = next((i for i, item in enumerate(entries) if item == entry), 0)
     full_screen = False
+    along = playalong if playalong is not None else PlayAlong(path=preferences_path())
+    reserve = 0
     layout, canvas_rows = nowplaying.playback_layout(width, height, aspect, ratio, fullscreen=False)
     tier = budget_tier(requested_tier, layout.stage_cols, canvas_rows)
     stage = Stage(
@@ -989,11 +1139,81 @@ def play_native(
     player: Any = None
     mouse = os.isatty(fd) and hasattr(target, "isatty") and target.isatty()
     mouse = mouse and os.environ.get("TERM") != "dumb"
-    decoder = KeyDecoder(mouse=mouse)
+    decoder = KeyDecoder(mouse=mouse, releases=True)
+    pump: KeyPump | None = None
+    backlog: list[Any] = []
+
+    def read_keys(timeout: float) -> tuple[list[Any], bool]:
+        """Collect keys for up to `timeout` seconds: from the pump while it runs."""
+        if backlog:
+            keys = backlog[:]
+            backlog.clear()
+            return keys, True
+        if pump is not None:
+            keys = pump.wait(timeout)
+            return keys, bool(keys)
+        remaining = decoder.hold_remaining()
+        if remaining is not None:
+            timeout = min(timeout, remaining)
+        readable, _, _ = select.select([fd], [], [], timeout)
+        return (decoder.feed(os.read(fd, 64)) if readable else decoder.flush()), bool(readable)
+
+    def toggle_playalong() -> None:
+        """Open or close play-along: keyboard protocol, reader thread and strip rows.
+
+        The controls guide closes too: its keys mean something else while playing along.
+        """
+        nonlocal pump, reserve, layout, canvas_rows, dirty, repaint, keys_shown
+        keys_shown = False
+        if along.toggle():
+            # Releases and focus reports, then ask which keyboard flags took effect.
+            _write_output(target, KITTY_PUSH + FOCUS_ON + KITTY_QUERY)
+            pump = KeyPump(fd, decoder, along.route, along.idle)
+        else:
+            if pump is not None:
+                backlog.extend(pump.stop())
+                pump = None
+            _write_output(target, KITTY_POP + FOCUS_OFF)
+        reserve = rows_for(width, height) if along.active else 0
+        layout, canvas_rows = nowplaying.playback_layout(
+            width, height, aspect, ratio, fullscreen=full_screen, reserve=reserve
+        )
+        stage.resize(layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top)
+        dirty = repaint = True
+
+    def playalong_key(key: Any) -> bool:
+        """Spend play-along's own keys; False hands the key to the transport.
+
+        Releases are never transport actions. Tab opens and closes play-along,
+        and Escape closes it. While it is open, notes and sound controls play,
+        and only Space, left/right, the mouse and Ctrl-C reach the transport.
+        """
+        if isinstance(key, KeyboardReport):
+            along.set_enhanced(bool(key.flags & 2))
+            return True
+        if getattr(key, "event", "press") == "release" or key in ("focus_in", "focus_out"):
+            if along.active:
+                along.route(key)
+            return True
+        if key == "tab" or (key == "esc" and along.active):
+            toggle_playalong()
+            return True
+        if not along.active:
+            return False
+        if along.route(key):
+            return True
+        return not (isinstance(key, MouseEvent) or key in (" ", "left", "right", "quit"))
+
     hover_until = 0.0
     overlay_drawn = False
+    overlay_shown = False
     playing = True
     note = ""
+    speed = 1.0
+    rewind_from = rewind_wall = anchor_wall = 0.0
+    toast, toast_until = "", 0.0
+    keys_shown = False
+    last_parts: list[tuple[str, str]] = []
     dirty = True
     repaint = False
     pending_open = True
@@ -1016,7 +1236,7 @@ def play_native(
                 analysis_request = None
                 if not full_screen:
                     layout, canvas_rows = nowplaying.playback_layout(
-                        width, height, aspect, ratio, fullscreen=False
+                        width, height, aspect, ratio, fullscreen=False, reserve=reserve
                     )
                     stage.resize(
                         layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top
@@ -1058,14 +1278,11 @@ def play_native(
                             )
                             card_drawn = False
                         _write_output(target, SYNC_BEGIN + loading + SYNC_END)
-                        timeout = 0.05
-                        remaining = decoder.hold_remaining()
-                        if remaining is not None:
-                            timeout = min(timeout, remaining)
-                        readable, _, _ = select.select([fd], [], [], timeout)
-                        keys = decoder.feed(os.read(fd, 64)) if readable else decoder.flush()
+                        keys, _ = read_keys(0.05)
                         step = 0
                         for key in keys:
+                            if playalong_key(key):
+                                continue
                             if key in ("q", "Q", "esc", "quit"):
                                 return "quit"
                             if key in ("n", "right", "down"):
@@ -1074,10 +1291,18 @@ def play_native(
                                 step -= 1
                             elif key in (" ", "k", "K"):
                                 playing = not playing
+                            elif key in ("t", "T") and on_theme is not None:
+                                palette = on_theme()
+                                dirty = repaint = True
                             elif key in ("f", "F"):
                                 full_screen = not full_screen
                                 layout, canvas_rows = nowplaying.playback_layout(
-                                    width, height, aspect, ratio, fullscreen=full_screen
+                                    width,
+                                    height,
+                                    aspect,
+                                    ratio,
+                                    fullscreen=full_screen,
+                                    reserve=reserve,
                                 )
                                 stage.resize(
                                     layout.stage_cols,
@@ -1109,6 +1334,14 @@ def play_native(
                 )
                 stage.open(movement, features, score)
                 stage.repaint()
+                along.follow(
+                    band=playing_entry.album.band,
+                    family=album.family,
+                    palette=movement.palette,
+                    seed=movement.seed,
+                    key=movement_key(playing_entry.album.asset, native_index, data.score, score),
+                    bpm=movement.bpm,
+                )
                 accent = nowplaying.album_accent(cover_rgb, movement.palette, palette)
                 note = _joined_notes(
                     "" if features is not None else "audio analysis unavailable · quiet visuals",
@@ -1149,8 +1382,9 @@ def play_native(
             size = _size(fd)
             if size != (width, height):
                 width, height = size
+                reserve = rows_for(width, height) if along.active else 0
                 layout, canvas_rows = nowplaying.playback_layout(
-                    width, height, aspect, ratio, fullscreen=full_screen
+                    width, height, aspect, ratio, fullscreen=full_screen, reserve=reserve
                 )
                 stage.resize(
                     layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top
@@ -1161,7 +1395,22 @@ def play_native(
                 tier = desired_tier
                 stage.set_tier(tier)
                 dirty = repaint = True
-            elapsed = max(0.0, _position(player, data.offset_s) - data.offset_s)
+            if speed < 0:
+                elapsed = rewind_from
+                if playing:
+                    elapsed = max(0.0, rewind_from + speed * (started - rewind_wall))
+                if elapsed <= 0.0:
+                    # Rewound to the start: resume normal play from there.
+                    try:
+                        _shift_speed(player, data.offset_s, 0.0, speed, 1.0, playing)
+                    except NativeError as error:
+                        note = str(error)
+                    speed = 1.0
+                    anchor_clock, anchor_scene, anchor_wall = 0.0, scene_s, started
+                    captured_clock = None
+                    toast, toast_until = "Back at the start · normal speed", started + _TOAST_S
+            else:
+                elapsed = max(0.0, _position(player, data.offset_s) - data.offset_s)
             card_live = started - opened_at < nowplaying.TITLE_CARD_S
             if card_drawn and not card_live:
                 # The card covered cells the stage's encoder believes are on screen.
@@ -1173,18 +1422,34 @@ def play_native(
                 stage.repaint()
                 dirty = True
             overlay_drawn = overlay_visible
-            if playing:
+            if playing and speed == 1:
                 scene_s = max(0.0, anchor_scene + (elapsed - anchor_clock) * _MOTION_RATES[motion])
+            elif playing:
+                # Away from 1x the picture keeps wall-clock pace (see the docstring).
+                scene_s = max(0.0, anchor_scene + (started - anchor_wall) * _MOTION_RATES[motion])
             held = not playing or motion == "still"
-            if dirty or not held:
+            along.frame()
+            # The listener's notes keep drawing over a paused picture, never in still motion.
+            lively = along.visuals.active and motion != "still"
+            if overlay_shown and not lively:
+                # One more frame wipes the last of the faded notes off a held picture.
+                dirty = True
+            if dirty or not held or lively:
                 if held and captured_clock is not None:
                     frame_t, frame_tau = captured_clock
                 else:
-                    lead = _VISUAL_LEAD_S if not held else 0.0
+                    lead = _VISUAL_LEAD_S if not held and speed == 1 else 0.0
                     frame_t = min(duration, elapsed + lead)
                     frame_tau = scene_s + lead * _MOTION_RATES[motion]
-                canvas = stage.frame(frame_t, frame_tau, motion=motion)
+                canvas = stage.frame(
+                    frame_t,
+                    frame_tau,
+                    motion=motion,
+                    overlay=along.visuals if along.visuals.active else None,
+                    now=started,
+                )
                 captured_clock = frame_t, frame_tau
+                overlay_shown = lively
                 dirty = False
             card = b""
             if height == 1 and not full_screen:
@@ -1204,6 +1469,9 @@ def play_native(
                     color_mode=color_mode,
                 )
                 card_drawn = card_drawn or bool(card)
+            guide = (
+                nowplaying.keys_overlay(width, height, palette, color_mode) if keys_shown else b""
+            )
             prefix = b""
             if repaint:
                 prefix = nowplaying.canvas_prefix(
@@ -1218,34 +1486,63 @@ def play_native(
                     accent=accent,
                 )
                 repaint = False
-            transport = (
-                b""
-                if full_screen and not overlay_visible
-                else _transport_bytes(
+            # Full screen keeps the strip on the bottom rows and floats the transport above it.
+            bottom = height - reserve if full_screen else height
+            if toast and started >= toast_until:
+                toast = ""
+            transport = b""
+            if not full_screen or overlay_visible:
+                transport, last_parts = _transport_bytes(
                     entries[index],
                     movement,
                     score,
                     elapsed,
                     width,
-                    height,
+                    bottom,
                     palette,
                     color_mode,
                     playing=playing,
                     motion=motion,
                     tier=tier,
-                    note=note,
+                    note=_joined_notes(toast, note),
                     accent=accent,
+                    speed=speed,
+                    full_screen=full_screen,
+                    playalong=along.active,
                 )
+            extra = b""
+            if along.active:
+                help_card, help_closed = along.help(
+                    left=layout.stage_left,
+                    top=layout.stage_top,
+                    cols=layout.stage_cols,
+                    rows=canvas_rows,
+                    palette=palette,
+                    accent=accent,
+                    color_mode=color_mode,
+                    ascii_only=tier == "ascii",
+                )
+                if help_closed:
+                    stage.repaint()
+                    dirty = True
+                extra = help_card + along.strip(
+                    width=width,
+                    top=nowplaying.strip_top(height, reserve, fullscreen=full_screen),
+                    rows=reserve,
+                    palette=palette,
+                    accent=accent,
+                    color_mode=color_mode,
+                    ascii_only=tier == "ascii",
+                )
+            _write_output(
+                target,
+                SYNC_BEGIN + prefix + canvas + card + guide + extra + transport + SYNC_END,
             )
-            _write_output(target, SYNC_BEGIN + prefix + canvas + card + transport + SYNC_END)
-            period = 0.2 if held else 1.0 / 30.0
+            # Play-along keeps the strip and the listener's notes at full frame rate.
+            period = 0.2 if held and not (along.active or lively) else 1.0 / 30.0
             # Each deadline begins with this frame; slow draws drop frames, never catch up.
             timeout = max(0.0, period - (time.monotonic() - started))
-            remaining = decoder.hold_remaining()
-            if remaining is not None:
-                timeout = min(timeout, remaining)
-            readable, _, _ = select.select([fd], [], [], timeout)
-            keys = decoder.feed(os.read(fd, 64)) if readable else decoder.flush()
+            keys, readable = read_keys(timeout)
             # All-motion reporting can send several events before a frame is due.
             # Coalesce passive events while retaining immediate key and click actions.
             while (
@@ -1254,45 +1551,72 @@ def play_native(
                 and all(isinstance(event, MouseEvent) and not event.primary_click for event in keys)
             ):
                 now = time.monotonic()
-                if full_screen and any(event.row >= max(1, height - 2) for event in keys):
+                if full_screen and any(event.row >= max(1, bottom - 2) for event in keys):
                     hover_until = now + 3
                 remaining_frame = started + period - now
                 if remaining_frame <= 0:
                     keys = []
                     break
-                remaining_escape = decoder.hold_remaining(now=now)
-                if remaining_escape is not None:
-                    remaining_frame = min(remaining_frame, remaining_escape)
-                readable, _, _ = select.select([fd], [], [], remaining_frame)
-                keys = decoder.feed(os.read(fd, 64)) if readable else decoder.flush()
+                keys, readable = read_keys(remaining_frame)
             step = 0
             for key in keys:
+                if playalong_key(key):
+                    continue
                 seek_to = None
+                now = time.monotonic()
                 if isinstance(key, MouseEvent):
-                    if not full_screen or key.row < max(1, height - 2):
+                    if full_screen and key.row >= max(1, bottom - 2):
+                        hover_until = now + 3
+                    if not key.primary_click:
                         continue
-                    hover_until = time.monotonic() + 3
-                    if (
-                        key.primary_click
-                        and height >= nowplaying.RAIL_MIN_ROWS
-                        and key.row == height - 1
-                    ):
-                        seek_to = duration * min(1.0, (key.col - 1) / max(1, width - 1))
+                    if keys_shown:
+                        keys_shown = False
+                        stage.repaint()
+                        dirty = repaint = True
+                        continue
+                    shown = not full_screen or overlay_visible
+                    # The transport sits on `bottom`: above the play-along strip in full screen.
+                    if bottom >= nowplaying.RAIL_MIN_ROWS and key.row == bottom - 1:
+                        seek_to = duration * nowplaying.rail_fraction(key.col - 1, width, palette)
+                    elif key.row == bottom and shown:
+                        clicked = nowplaying.status_click(last_parts, key.col - 1)
+                        if clicked is None or playalong_key(clicked):
+                            continue
+                        key = clicked
                     else:
                         continue
+                if keys_shown:
+                    # Any key closes the guide; q still leaves at once.
+                    if key in ("q", "Q", "quit"):
+                        return "quit"
+                    keys_shown = False
+                    stage.repaint()
+                    dirty = repaint = True
+                    continue
                 if key in ("q", "Q", "esc", "quit"):
                     return "quit"
-                if key in (" ", "k", "K"):
+                if key in ("?", "f1"):
+                    keys_shown = True
+                elif key in (" ", "k", "K"):
                     playing = not playing
-                    player.set_pause(not playing)
+                    if speed > 0:
+                        player.set_pause(not playing)
                     if full_screen:
-                        hover_until = time.monotonic() + 3
-                    anchor_clock, anchor_scene = elapsed, scene_s
+                        hover_until = now + 3
+                    anchor_clock, anchor_scene, anchor_wall = elapsed, scene_s, now
+                    rewind_from, rewind_wall = elapsed, now
+                elif key in ("t", "T"):
+                    if on_theme is not None:
+                        palette = on_theme()
+                        accent = nowplaying.album_accent(cover_rgb, movement.palette, palette)
+                        stage.repaint()
+                        dirty = repaint = True
+                        toast, toast_until = f"Theme: {palette.name}", now + _TOAST_S
                 elif key in ("f", "F"):
                     full_screen = not full_screen
                     hover_until = 0.0
                     layout, canvas_rows = nowplaying.playback_layout(
-                        width, height, aspect, ratio, fullscreen=full_screen
+                        width, height, aspect, ratio, fullscreen=full_screen, reserve=reserve
                     )
                     stage.resize(
                         layout.stage_cols, canvas_rows, left=layout.stage_left, top=layout.stage_top
@@ -1300,32 +1624,51 @@ def play_native(
                     dirty = repaint = True
                 elif key in ("m", "M"):
                     motion = moving if motion == "still" else "still"
-                    anchor_clock = elapsed
-                    anchor_scene = elapsed if motion == "full" else scene_s
+                    anchor_clock, anchor_wall = elapsed, now
+                    anchor_scene = elapsed if motion == "full" and speed == 1 else scene_s
                 elif key in ("g", "G"):
                     requested_tier = TIER_ORDER[(TIER_ORDER.index(tier) + 1) % len(TIER_ORDER)]
                     dirty = True
-                elif seek_to is not None or key in ("j", "J", "l", "L"):
-                    delta = _SEEK_STEP_S if key in ("l", "L") else -_SEEK_STEP_S
-                    rel = (
-                        seek_to if seek_to is not None else min(duration, max(0.0, elapsed + delta))
-                    )
-                    if full_screen:
-                        hover_until = time.monotonic() + 3
+                    toast, toast_until = f"Picture detail: {requested_tier}", now + _TOAST_S
+                elif key in ("j", "J", "l", "L"):
+                    new_speed = shuttle(speed, key.lower())
                     try:
-                        player.seek(data.offset_s + rel)
+                        _shift_speed(player, data.offset_s, elapsed, speed, new_speed, playing)
                     except NativeError as error:
-                        note = str(error)
+                        toast, toast_until = str(error), now + _TOAST_S
                     else:
-                        elapsed = rel
-                        anchor_scene = anchor_clock = scene_s = rel
-                        stage.seek()
+                        speed = new_speed
+                        rewind_from, rewind_wall = elapsed, now
+                        anchor_clock, anchor_scene, anchor_wall = elapsed, scene_s, now
+                        # Not a seek: a held (paused or still) picture keeps its
+                        # captured instant so it does not jump.
                         dirty = True
-                        captured_clock = None
+                        toast, toast_until = _speed_message(speed), now + _TOAST_S
+                    if full_screen:
+                        hover_until = now + 3
+                elif key in (",", "<", ".", ">"):
+                    delta = -_SEEK_STEP_S if key in (",", "<") else _SEEK_STEP_S
+                    seek_to = min(duration, max(0.0, elapsed + delta))
                 elif key in ("right", "n", "down"):
                     step += 1
                 elif key in ("left", "p", "up"):
                     step -= 1
+                if seek_to is not None:
+                    if full_screen:
+                        hover_until = now + 3
+                    try:
+                        if speed > 0:
+                            player.seek(data.offset_s + seek_to)
+                    except NativeError as error:
+                        note = str(error)
+                    else:
+                        elapsed = seek_to
+                        rewind_from, rewind_wall = seek_to, now
+                        anchor_scene = anchor_clock = scene_s = seek_to
+                        anchor_wall = now
+                        stage.seek()
+                        dirty = True
+                        captured_clock = None
             if step == 0:
                 proc = getattr(player, "proc", None)
                 returncode = proc.poll() if proc is not None else None
@@ -1341,13 +1684,18 @@ def play_native(
                 index = (index + step) % len(entries)
                 player.close()
                 player = None
+                along.let_go()
                 pending_open = True
                 anchor_scene = anchor_clock = 0.0
                 scene_s = 0.0
                 playing = True
+                speed = 1.0
     finally:
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
         try:
+            if pump is not None:
+                pump.stop()
+                _write_output(target, KITTY_POP + FOCUS_OFF)
             if mouse:
                 _write_output(target, b"\x1b[?1003l\x1b[?1006l")
         finally:
@@ -1355,4 +1703,7 @@ def play_native(
                 if player is not None:
                     player.close()
             finally:
-                signal.signal(signal.SIGTERM, previous_sigterm)
+                try:
+                    along.close()
+                finally:
+                    signal.signal(signal.SIGTERM, previous_sigterm)

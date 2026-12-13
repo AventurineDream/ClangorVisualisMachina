@@ -11,6 +11,8 @@ name = "Visual Group Name"
 slug = "visual-group-name"
 status = "active"
 house_band = "B-NN"  # optional: delete if the group is nobody's house group
+playalong = "halo"  # orbit | pressure | growth | trace | trail | bloom | halo: the look that answers a
+# listener's play-along notes; a new group is "halo" until playalong/visuals.py gives it a look
 
 [[members]]
 name = "Visual One"
@@ -53,6 +55,8 @@ Description paragraph.
 - **Motifs:** The forms this group returns to.
 - **Palette:** Color families for background, midground, primary, secondary, accent, and highlight roles.
 - **Motion:** How sound and score move the picture; audio moves geometry, never flashes light.
+- **Play-along:** How the group answers a listener's played notes over its scenes, as shapes
+  under the player's flash caps.
 - **Avoid:** What this group does not draw.
 
 ## Discography

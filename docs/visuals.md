@@ -259,6 +259,39 @@ still` holds a complete composition; `m` holds/releases during playback. Pause
 also retains exact pixels, while transport can update. Seeks and movement changes
 refresh the composition. Playback targets 30 fps; held transport targets 5 fps.
 
+## Play-along layer
+
+With play-along open (`Tab`), the listener's notes draw over every scene in its visual group's
+look: Coupon Seance House Visuals (V-01) tilt orbital rings with a travelling satellite and bow a
+ribbon while a note is held; Drowning Collective House Visuals (V-02) raise buoyant pressure bodies
+that ripple at the surface; Nurse Log House Visuals (V-03) release spores and grow a swaying stem
+for a held note; Quiet Machinery House Visuals (V-04) draw measuring traces whose apertures open
+while held; Softtrail Cartography (V-05) extends map trails from note to note at constant light;
+Hourglass Bloom (V-06) opens a wordless window whose mirrored petals unfold while a note is held
+and fold into a tipping hourglass when it is let go.
+Pitch class sets the column, so the screen reads like the keyboard, and register sets the height;
+each instrument takes its own palette color. The layer sits after the tone map, so a paused or
+still picture stays exact beneath it. Moving marks add at most 0.06 linear luminance per pixel,
+glows at most 0.12 with a 0.25 s rise and a 1 s fall, and the layer adds at most 0.03 to the mean,
+so rapid playing cannot flash the screen; `tests/test_playalong_visuals.py` runs every look through
+the flash meter. Reduced motion slows and dims it, and still motion draws none.
+
+## Coupon Seance — *Antiphons for Heavy Shoes*
+
+The `vellum` family pairs Coupon Seance with V-02 (Silt Index and Nerve Current) under
+the commission's rave-on-worn-paper direction: contorting stain pressure bodies and
+unpainted paper voids, separate score currents and fractures per voice, and soft pastel
+prism cones whose hues cycle as the geometry travels. Each movement keeps its written
+axis — diagonal beams, an orbital notched wheel, a radial twelve-cone fan, and a depth
+corridor of gong rings and kotekan lattices — and bold block-letter stamps name the
+structural hinges. Quiet sections fold the cones toward the paper reserve; reduced
+motion travels less far and still holds the captured frame.
+
+```bash
+uv run python -m clangor_visualis_machina.viz.preview vellum 1 --sheet 6 --out /tmp/vellum.png
+uv run python -m clangor_visualis_machina.viz.preview vellum all --audit
+```
+
 ## Preview and measurement
 
 The dedicated native preview is separate from the abstract `aav preview`:

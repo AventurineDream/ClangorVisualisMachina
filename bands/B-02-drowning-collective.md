@@ -87,6 +87,18 @@ through it.
   hands as two players.
 - **Production layers:** Piano-derived texture that holds memory around the attacks.
 
+## Play-along
+
+Tab opens play-along while any Drowning Collective album plays; keys 1 to 5 choose these instruments. Their patches are in `src/clangor_visualis_machina/playalong/instruments/B-02.toml`.
+
+| Key | Instrument | Sound | Why it fits |
+|---|---|---|---|
+| 1 | Memory Piano | A felted piano voice that rings long | A third piano voice beside Iris Current's two hands: the band's memory layer. |
+| 2 | Pressure Bass | A melodic electronic bass that slides between notes | It answers Mica Low's lines in the same pitched electronic register. |
+| 3 | Reef Kalimba | Dry, woody thumb-piano tines | Short attacks for odd-meter figures between the two piano voices. |
+| 4 | Tide Bells | Soft bells that bloom and drift | Light under water, close to the electroacoustic air around the piano. |
+| 5 | Silt Pad | A dark, slow pad | It settles under Pax Lilt's kit and holds a chord while the meter turns. |
+
 ## Discography
 
 | ID | Title | Year | Length | Tracks | Made with |
@@ -94,6 +106,7 @@ through it.
 | A-01 | Are We Fish? | 2026 | 27:00 | 6 | not recorded |
 | A-02 | The Shape That Stays | 2026 | 27:12 | 6 | openai-codex/gpt-6.1-sol |
 | A-03 | Buoyant | 2026 | 34:11 | 8 | anthropic/claude-opus-5-5 |
+| A-04 | Lanterns Under Load | 2026 | 48:05 | 8 | openai-codex/gpt-6.1-sol |
 
 ## Provenance
 
@@ -109,3 +122,5 @@ through it.
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
 - Discography row for A-03, Buoyant, added 2026-11-28 by the Drowning Collective swarm in Claude Code
   with anthropic/claude-opus-5-5; nothing else changed.
+- Added the A-04 discography row on 2026-12-05 in Codex CLI with openai-codex/gpt-6.1-sol.
+- Added the Play-along section on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

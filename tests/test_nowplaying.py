@@ -113,7 +113,7 @@ def test_without_a_cover_the_accent_follows_the_movement_palette() -> None:
     assert album_accent(None, (), palette) == album_accent(None, ("nonsense",), palette)
 
 
-def test_native_transport_hints_show_jkl_and_track_arrows() -> None:
+def test_native_transport_hints_show_speed_pause_theme_and_track_arrows() -> None:
     parts = status_parts(
         120,
         playing=True,
@@ -126,8 +126,10 @@ def test_native_transport_hints_show_jkl_and_track_arrows() -> None:
     )
     text = "".join(value for value, _ in parts)
     assert "←/→ track" in text
-    assert "j/l seek" in text
-    assert "k/space pause" in text
+    assert "j/l speed" in text
+    assert "space pause" in text
+    assert "t theme" in text
+    assert text.rstrip().endswith("q back")
 
 
 def _rail(progress: float, width: int = 20) -> str:

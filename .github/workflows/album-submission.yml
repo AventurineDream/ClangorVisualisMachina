@@ -1,0 +1,36 @@
+name: Album submission
+
+on:
+  pull_request:
+    paths:
+      - 'albums/**'
+      - 'bands/**'
+      - 'visual-groups/**'
+      - 'catalog-index.json'
+      - 'src/clangor_visualis_machina/catalog-index.json'
+      - 'tools/check_album_submission.py'
+      - '.github/workflows/album-submission.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - name: Ensure FFmpeg MP3 encoder
+        run: |
+          if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libmp3lame; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - run: uv run python -m clangor_visualis_machina.registry
+      - name: Render and audit changed Studio albums
+        env:
+          BASE_REV: ${{ github.event.pull_request.base.sha }}
+        run: uv run python tools/check_album_submission.py "$BASE_REV"

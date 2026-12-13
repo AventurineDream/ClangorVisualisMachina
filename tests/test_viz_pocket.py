@@ -371,3 +371,47 @@ def test_sunlight_in_the_rot_sections_open_bridges_and_clearings(index):
 def test_unknown_scene_is_rejected():
     with pytest.raises(ValueError, match="unknown pocket scene"):
         build_scene(replace(_movement(0), scene="unknown"))
+
+
+_FESTIVAL = (
+    ("berth-of-low-lanterns", "Hold the Lantern Low", 360, 84, (7, 8)),
+    ("fifth-step-approach", "The Ramp Has a Backbeat", 370, 96, (4, 4)),
+    ("step-lift-canopy", "The Lift Misses a Step", 348, 120, (5, 4)),
+    ("canopy-tether-drift", "The Canopy Lets Go", 364, 135, (9, 8)),
+    ("rootwell-soundcheck", "Soundcheck Below the Roots", 356, 80, (4, 4)),
+    ("seven-step-river", "The River Borrows a Bar", 375, 84, (7, 8)),
+    ("crown-garland", "The Roof Holds", 352, 165, (11, 8)),
+    ("two-banks-one-ferry", "The Last Ferry Waits", 360, 100, (5, 4)),
+)
+_FESTIVAL_PALETTE = ("#101631", "#263f59", "#ffc76a", "#86bc94", "#f28bab", "#7ce9ff")
+
+
+@pytest.mark.parametrize("index", range(8))
+def test_festival_scenes_paint_deterministically_and_hold(index) -> None:
+    """Each Lanterns Under Load scene paints finite color and holds at zero dt."""
+    scene_key, title, duration, bpm, meter = _FESTIVAL[index]
+    movement = Movement(
+        "pocket",
+        index,
+        8,
+        title,
+        scene_key,
+        scene_key,
+        duration,
+        _FESTIVAL_PALETTE,
+        bpm,
+        meter,
+        505000 + index,
+    )
+    scene = build_scene(movement)
+    surface = Surface(96, 28, 2, 4)
+    scene.render(surface, _frame(30))
+    first = surface.rgb.copy()
+    assert np.isfinite(first).all()
+    assert first.max() > 0.2
+    # Saturated festival color: some channel clearly dominates somewhere.
+    assert (first.max(axis=2) - first.min(axis=2)).max() > 0.15
+    scene.render(surface, _frame(30, dt=0))
+    assert np.array_equal(surface.rgb, first)
+    scene.render(surface, _frame(45, energy=0))
+    assert np.isfinite(surface.rgb).all()

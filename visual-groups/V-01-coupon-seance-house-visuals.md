@@ -7,6 +7,7 @@ name = "Coupon Seance House Visuals"
 slug = "coupon-seance-house-visuals"
 status = "active"
 house_band = "B-01"
+playalong = "orbit"
 
 [[members]]
 name = "June Orbit"
@@ -60,6 +61,7 @@ started.
 - **Palette:** Space-black background, deep violet midground, dusty rose primary, orbital indigo secondary, mint accent, and warm gold highlight.
 - **Motion:** Rings follow sections and the bass register, keys sit on the orbit as points, and
   bowed or theremin lines leave fading traces; audio moves geometry, never flashes light.
+- **Play-along:** Each note the listener plays tilts an orbital ring with a travelling satellite at its pitch's column; a held note bows a ribbon until it is let go. Added light stays under the player's flash caps.
 - **Avoid:** Beat-synchronized flashing, literal store imagery on every album, and marks that no
   part of the music made.
 
@@ -69,6 +71,7 @@ started.
 |---|---|---|---|---|
 | B-01 | A-02 | Buy One, Haunt One Free | 2026 | 6 |
 | B-01 | A-03 | More Room to Move | 2026 | 6 |
+| B-04 | A-04 | Soft Ground Overhead | 2026 | 12 |
 
 ## Provenance
 
@@ -80,3 +83,5 @@ started.
 - Written in migration: the group name (a placeholder for Aven to rename), personas, description,
   visual language, media and influences.
 - Added A-03 More Room to Move and its six scenes to the discography on 2026-11-28 by Malachite in OhMyPi with openai-codex/gpt-6.1-sol; all pre-existing content is unchanged.
+- Added Quiet Machinery's A-04 Soft Ground Overhead and its twelve scenes to the discography on 2026-12-05 by Claude Code with anthropic/claude-opus-5-5; all pre-existing content is unchanged.
+- Added `playalong = "orbit"` and the Play-along bullet on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

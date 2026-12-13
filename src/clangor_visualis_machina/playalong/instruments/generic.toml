@@ -1,0 +1,97 @@
+# Instruments for an album whose band has no play-along set of its own.
+version = 1
+band = ""
+name = "Any band"
+
+[[instruments]]
+name = "Soft Keys"
+engine = "fm"
+summary = "A gentle electric piano."
+range = [36, 96]
+octave = 4
+level = 0.78
+room = 0.35
+release = 0.3
+brightness = 0.4
+vibrato = "amplitude"
+vibrato_depth = 0.1
+vibrato_rate = 4.5
+[instruments.params]
+ratio = 1.0
+index = 1.6
+index_decay = 0.5
+decay = 2.5
+click = 0.3
+
+[[instruments]]
+name = "Nylon Pluck"
+engine = "pluck"
+summary = "A nylon-string guitar."
+range = [40, 88]
+octave = 4
+level = 0.44
+room = 0.3
+release = 0.2
+brightness = 0.4
+vibrato_depth = 0.06
+[instruments.params]
+decay = 2.0
+damping = 0.6
+position = 0.2
+noise = 0.2
+
+[[instruments]]
+name = "Glass Bell"
+engine = "mallet"
+summary = "A small struck bell."
+range = [60, 100]
+octave = 5
+level = 0.41
+room = 0.5
+release = 0.6
+brightness = 0.5
+vibrato = "amplitude"
+vibrato_depth = 0.05
+[instruments.params]
+ratios = [1.0, 2.76, 5.4]
+decay = 2.5
+damping = 0.7
+hardness = 0.5
+
+[[instruments]]
+name = "Wooden Flute"
+engine = "wind"
+summary = "A breathy wooden flute."
+range = [60, 96]
+octave = 4
+level = 0.64
+room = 0.4
+attack = 0.05
+release = 0.12
+vibrato_depth = 0.11
+voices = 1
+glide = 0.03
+[instruments.params]
+harmonics = [1.0, 0.3, 0.1, 0.04]
+noise = 0.35
+chiff = 0.4
+
+[[instruments]]
+name = "Warm Pad"
+engine = "pad"
+summary = "A slow, warm pad."
+range = [36, 84]
+octave = 4
+level = 0.65
+room = 0.55
+attack = 0.5
+release = 1.5
+brightness = 0.4
+vibrato_depth = 0.05
+vibrato_rate = 4.0
+[instruments.params]
+stack = 3
+detune = 8
+partials = 10
+tilt = 1.7
+movement = 0.4

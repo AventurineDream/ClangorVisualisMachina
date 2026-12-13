@@ -135,3 +135,12 @@ def test_harmonic_sidecar_exports_the_performed_pitch():
     note = Note("Player", "violin", 0, 0.5, midi=60, articulation="harmonic")
     score = Score.from_payload(score_payload(PerformanceScore("Harmonic", 1, (note,))))
     assert score.sounding("Player", 0.2)["midi"].tolist() == [72]
+
+
+def test_a_declared_key_reaches_the_native_score_for_play_along():
+    note = Note("Player", "violin", 0, 0.5, midi=62)
+    payload = score_payload(PerformanceScore("Keyed", 1, (note,), key="D dorian"))
+    assert payload["key"] == {"name": "D dorian"}
+    assert "key" not in score_payload(PerformanceScore("Unkeyed", 1, (note,)))
+    with pytest.raises(ValueError, match="tonic and mode"):
+        PerformanceScore("Bad", 1, (note,), key="somewhere nice")

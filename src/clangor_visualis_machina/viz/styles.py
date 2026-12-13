@@ -37,8 +37,12 @@ class Style:
             ident, material = data["group"], data["material"]
             if not isinstance(ident, str) or not re.fullmatch(r"V-[0-9]{2,3}", ident):
                 raise ValueError("expected a visual group ID such as V-01")
-            if material not in {"etch", "current", "grain", "mineral"}:
+            if material not in {"etch", "current", "grain", "mineral", "resin", "bloom"}:
                 raise ValueError("unknown material")
+            if (ident == "V-05") != (material == "resin"):
+                raise ValueError("V-05 uses its resin trail painter")
+            if (ident == "V-06") != (material == "bloom"):
+                raise ValueError("V-06 uses its hourglass bloom painter")
             colors = tuple(linear(data["palette"][role]) for role in ROLES)
             period, rotation = data["period"], data["rotation"]
             density, symmetry = data["density"], data["symmetry"]
@@ -59,6 +63,21 @@ class StyleScene(Scene):
     def __init__(self, movement, style: Style):
         super().__init__(movement)
         self.style = style
+        self._trail = None
+        if style.ident == "V-05":
+            from .albums.velvet_acacia import VelvetAcaciaScene
+
+            self._trail = VelvetAcaciaScene(movement, colors=style.colors)
+        elif style.ident == "V-06":
+            from .albums.tin_pail_hepcats import HourglassBloomScene
+
+            # Own cues keep their scene palettes; other albums borrow the house palette.
+            self._trail = HourglassBloomScene(movement, colors=style.colors)
+
+    def resize(self, surface) -> None:
+        """Resize a native V-05 or V-06 painter when a style preview changes canvas size."""
+        if self._trail is not None:
+            self._trail.resize(surface)
 
     def _material(self, x, y, t):
         material = self.style.material
@@ -74,6 +93,9 @@ class StyleScene(Scene):
 
     def render(self, surface, frame) -> None:
         """Paint a fractal field, contrasting orbits, and per-voice foreground bodies."""
+        if self._trail is not None:
+            self._trail.render(surface, frame)
+            return
         style = self.style
         t = frame.tau / style.period
         base, mid, primary, secondary, accent, highlight = style.colors

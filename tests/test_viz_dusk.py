@@ -440,3 +440,168 @@ def test_adversarial_rasterized_output(index, energy, rate, fixture):
 def test_unknown_scene_is_rejected():
     with pytest.raises(ValueError, match="unknown dusk scene"):
         build_scene(replace(_movement(0), scene="unknown"))
+
+
+# Nurse Log A-04 "Low Water Ward" chapters: B-03 paired with V-04 house visuals.
+_WARD_CHAPTERS = (
+    ("fractal-ward", "FRACTAL / WARD", 467, 54, ("#04140f", "#0d3327", "#c77dff"), (4, 4)),
+    ("search-sweep", "SEARCH / SWEEP", 405, 72, ("#04141c", "#0d2f38", "#d17bff"), (4, 4)),
+    ("recovery-beacon", "RECOVERY / BEACON", 400, 66, ("#0a0f1e", "#1c2f3a", "#c77dff"), (5, 4)),
+)
+
+
+def _ward_movement(index):
+    scene, label, duration, bpm, palette, meter = _WARD_CHAPTERS[index]
+    return Movement(
+        "dusk", index, 3, label, scene, scene, duration, palette, bpm, meter, 606000 + index
+    )
+
+
+def _ward_score():
+    """Build a Nurse Log score: kit with cymbals, sub-bass, harp, fuzz guitar, reeds, rain."""
+    rows = []
+
+    def row(part, kind, time, duration, midi, velocity, pan=0.0, voice="note"):
+        rows.append(
+            {
+                "part": part,
+                "kind": kind,
+                "time": float(time),
+                "duration": float(duration),
+                "midi": midi,
+                "velocity": float(velocity),
+                "pan": float(pan),
+                "voice": voice,
+            }
+        )
+
+    for step in range(60):
+        t = step * 0.5
+        row("drums", "kick", t, 0.2, 36, 0.9, voice="kick")
+        row("drums", "snare", t + 0.25, 0.15, 38, 0.8, voice="snare")
+        row("drums", "hat", t + 0.125, 0.08, 42, 0.5, voice="hat")
+        row("drums", "ride", t, 0.4, 51, 0.55, voice="ride")
+        if step % 8 == 0:
+            row("drums", "china", t, 0.6, 52, 0.85, voice="china")
+        if step == 20:
+            row("drums", "crash", t, 0.8, 49, 0.95, voice="crash")
+        row("bass", "note", t, 0.45, 38 + step % 5, 0.85, voice="pedal")
+        row("harp", "note", t + 0.1, 0.3, 62 + (step * 3) % 12, 0.6, pan=0.2, voice="pluck")
+        if step % 4 == 2:
+            row("guitar", "note", t, 0.18, 50 + step % 7, 0.75, pan=-0.2, voice="stab")
+        if step % 2 == 0:
+            row("tenor", "note", t, 0.4, 58 + step % 9, 0.6, pan=-0.3, voice="head")
+            row("baritone", "note", t + 0.25, 0.4, 46 + step % 5, 0.55, pan=0.3, voice="head")
+    row("rain", "noise", 0.0, 30.0, 60, 0.2, voice="original-rain")
+    payload = normalize_track(
+        "dusk",
+        {
+            "events": rows,
+            "bpm": 72,
+            "meter": "4/4",
+            "color": list(_WARD_CHAPTERS[0][4]),
+            "sections": [{"name": "A1", "start": 0, "end": 30, "intensity": 0.8}],
+        },
+    )
+    return Score.from_payload(payload)
+
+
+@pytest.mark.parametrize("index", range(3))
+def test_ward_deterministic_finite_and_animated(index):
+    movement = _ward_movement(index)
+    a, b = build_scene(movement), build_scene(movement)
+    sa, sb = Surface(80, 24, 2, 4), Surface(80, 24, 2, 4)
+    score = _ward_score()
+    images = []
+    for t in (2.0, 6.0, 15.0, 28.0):
+        frame = _frame(t, t=t, score=score)
+        a.render(sa, frame)
+        b.render(sb, frame)
+        np.testing.assert_array_equal(sa.rgb, sb.rgb)
+        assert sa.rgb.dtype == np.float32
+        assert np.isfinite(sa.rgb).all()
+        assert sa.rgb.max() - sa.rgb.min() > 0.015
+        assert np.count_nonzero(sa.rgb) > sa.rgb.size * 0.3
+        images.append(sa.rgb.copy())
+    assert not np.array_equal(images[0], images[1])
+    assert np.mean(np.abs(images[0] - images[-1])) > 0.0001
+
+
+@pytest.mark.parametrize("index", range(3))
+def test_ward_hold_and_seek(index):
+    scene = build_scene(_ward_movement(index))
+    surface = Surface(72, 20, 2, 4)
+    scene.render(surface, _frame(5, t=5.0, score=_ward_score()))
+    held = surface.rgb.copy()
+    for t in (11, 500, 1000):
+        scene.render(surface, _frame(5, dt=0, t=t, score=_ward_score(), progress=0.99))
+        np.testing.assert_array_equal(surface.rgb, held)
+    scene.seek()
+    fresh = build_scene(_ward_movement(index))
+    other = Surface(72, 20, 2, 4)
+    frame = _frame(31, dt=0, energy=0)
+    scene.render(surface, frame)
+    fresh.render(other, frame)
+    np.testing.assert_array_equal(surface.rgb, other.rgb)
+
+
+@pytest.mark.parametrize("index", range(3))
+def test_ward_zero_energy_ignores_score(index):
+    movement = _ward_movement(index)
+    a, b = build_scene(movement), build_scene(movement)
+    sa, sb = Surface(60, 18, 2, 4), Surface(60, 18, 2, 4)
+    for tau in (10, 11, 30):
+        a.render(sa, _frame(tau, energy=0, score=_ward_score(), progress=0.99))
+        b.render(sb, _frame(tau, energy=0))
+        np.testing.assert_array_equal(sa.rgb, sb.rgb)
+
+
+@pytest.mark.parametrize("index", range(3))
+def test_ward_scored_notes_mark_each_chapter(index):
+    movement = _ward_movement(index)
+    a, b = build_scene(movement), build_scene(movement)
+    sa, sb = Surface(80, 24, 2, 4), Surface(80, 24, 2, 4)
+    for _ in range(30):
+        a.render(sa, _frame(100, t=8.0, score=_ward_score()))
+        b.render(sb, _frame(100, t=8.0))
+    assert np.mean(np.abs(sa.rgb - sb.rgb)) > 0.00001
+
+
+@pytest.mark.parametrize("index", (0, 2))
+def test_ward_growth_ratchets_with_kit_hits(index):
+    # The ward and the beacon grow one step per kick or snare hit, so a later
+    # instant with more hits behind it carries more lit geometry.
+    scene = build_scene(_ward_movement(index))
+    surface = Surface(80, 24, 2, 4)
+    score = _ward_score()
+    scene.render(surface, _frame(2, t=2.0, score=score))
+    early = float(surface.rgb.sum())
+    scene.render(surface, _frame(28, t=28.0, score=score))
+    late = float(surface.rgb.sum())
+    assert late > early * 1.05
+
+
+def test_ward_sweep_lags_the_hit_count():
+    # One frame at a late instant leaves the sweep partway to its target; the
+    # same instant reached in small steps lets it catch up, so the pictures differ.
+    score = _ward_score()
+    jumped = build_scene(_ward_movement(1))
+    stepped = build_scene(_ward_movement(1))
+    sj, ss = Surface(80, 24, 2, 4), Surface(80, 24, 2, 4)
+    jumped.render(sj, _frame(20, t=20.0, score=score))
+    for k in range(60):
+        t = 20.0 * (k + 1) / 60
+        stepped.render(ss, _frame(t, t=t, score=score))
+    assert np.mean(np.abs(sj.rgb - ss.rgb)) > 0.00001
+
+
+def test_ward_chapters_are_distinct_pictures():
+    score = _ward_score()
+    images = []
+    for index in range(3):
+        surface = Surface(80, 24, 2, 4)
+        build_scene(_ward_movement(index)).render(surface, _frame(12, t=12.0, score=score))
+        images.append(surface.rgb.copy())
+    for i in range(3):
+        for j in range(i + 1, 3):
+            assert np.mean(np.abs(images[i] - images[j])) > 0.0001
