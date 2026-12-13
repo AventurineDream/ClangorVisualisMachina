@@ -75,3 +75,18 @@ ID, roster, expression bounds, and production layers. The room seed fixes
 the impulse response independently of the track seed. Change a band's room
 or a member's instrument and core settings in the rig alongside the band
 doc.
+
+## Preview rendered movements
+
+Set `scene` in the performance score to the scene key understood by the album
+painter. Preview the stage against the rendered audio before bundling it, then
+audit every movement against the visual group's style, as the album submission
+gate does:
+
+```sh
+uv run python -m clangor_visualis_machina.viz.preview <family> 1 --rendered <album-dir>/rendered --live
+uv run python -m clangor_visualis_machina.viz.preview <family> all --rendered <album-dir>/rendered --audit --style visual-groups/styles/<V-NN>.toml
+```
+
+A new visual group adds its own `visual-groups/styles/<V-NN>.toml`; any ID the
+registry accepts loads, and `resin` and `bloom` stay reserved for V-05 and V-06.

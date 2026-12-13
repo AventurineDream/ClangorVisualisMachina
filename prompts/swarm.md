@@ -7,7 +7,8 @@ repo-capable agent works in a fresh branch/worktree, writes the docs and render 
 verifies the album locally, then stops and asks whether you want a local preview or a pull request.
 It must not push, open a PR, merge, publish, or upload release assets before that choice. A chat-only
 agent returns the files and the commands still needed; it must not claim the album is rendered. If a
-chat-only reply stops before END OF OUTPUT, answer "continue".
+chat-only reply stops before END OF OUTPUT, answer "continue". Optional review text for the four
+founding bands' A-03 records is in prompts/round-3-review-snippets.md.
 
 Maintainers: the four templates in section 6 are verbatim copies of templates/*.md, and
 tests/test_registry.py fails when they drift. Change the spec, the templates, the validator and this
