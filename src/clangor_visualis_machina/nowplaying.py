@@ -73,11 +73,16 @@ _RAIL_STEPS = 8
 RAIL_MIN_ROWS = 10
 # Widest first; the first that fits is shown. Full screen keeps its way out.
 _KEY_HINTS = (
-    "←/→ track  j/l speed  space pause  f full  t theme  ? keys  q back",
+    "←/→ track  j/l speed  space pause  f full  t theme  tab play along  ? keys  q back",
+    "←/→ track  j/l speed  space pause  tab play along  ? keys  q back",
+    "tab play along  ? keys  q back",
     "f full  ? keys  q back",
 )
 _FULL_SCREEN_HINTS = (*_KEY_HINTS, "f full  q back")
 _WAY_OUT = "q back"
+# While play-along is open the letters play notes; only these keys move the music.
+_PLAYALONG_HINTS = ("space pause  ←/→ track  tab leave play-along", "tab leave")
+_PLAYALONG_WAY_OUT = "tab leave"
 # Columns the movement title keeps before a wider key hint is offered.
 _TITLE_ROOM = 28
 # The fewest note columns worth showing; below this only the way out is kept.
@@ -169,13 +174,41 @@ def layout(width: int, canvas_rows: int, aspect: float, ratio: float | None) -> 
     )
 
 
+def transport_rows(height: int) -> int:
+    """Rows the transport takes at the bottom: rail and status, or status alone."""
+    return 2 if height >= RAIL_MIN_ROWS else 1
+
+
+def strip_top(height: int, reserve: int, *, fullscreen: bool) -> int:
+    """One-based row where a `reserve`-row strip begins, just above the transport.
+
+    Full screen has no transport rows, so the strip sits on the bottom rows.
+    """
+    return height - reserve + 1 - (0 if fullscreen else transport_rows(height))
+
+
 def playback_layout(
-    width: int, height: int, aspect: float, ratio: float | None, *, fullscreen: bool
+    width: int,
+    height: int,
+    aspect: float,
+    ratio: float | None,
+    *,
+    fullscreen: bool,
+    reserve: int = 0,
 ) -> tuple[Layout, int]:
-    """Reserve insets for panel borders and a blank row above the transport."""
+    """Reserve insets for panel borders and a blank row above the transport.
+
+    Args:
+        width: Terminal columns.
+        height: Terminal rows.
+        aspect: Cell height divided by cell width.
+        ratio: Cover width over height, or None without a cover.
+        fullscreen: Give the stage every row but `reserve`.
+        reserve: Rows kept free above the transport for the play-along strip.
+    """
     if fullscreen:
-        return Layout(0, width, None), height
-    outer = max(1, height - (2 if height >= RAIL_MIN_ROWS else 1))
+        return Layout(0, width, None), max(1, height - reserve)
+    outer = max(1, height - transport_rows(height) - reserve)
     if width < 12 or outer < 7:
         return layout(width, outer, aspect, ratio), outer
     inner = outer - 3
@@ -615,6 +648,7 @@ def status_parts(
     note: str,
     speed: float = 1.0,
     full_screen: bool = False,
+    playalong: bool = False,
 ) -> list[tuple[str, str]]:
     """Fit the status row as styled runs that keep the state, clock, and way out.
 
@@ -635,6 +669,7 @@ def status_parts(
         note: Transport note, or empty.
         speed: Shuttle rate; anything but 1 is named in the state label.
         full_screen: Keep ``f full`` in the narrow hints, the way back out.
+        playalong: Play-along is open: hints name its keys and Tab is the way out.
 
     Returns:
         ``(text, role)`` runs whose texts join to at most `width` columns. Roles
@@ -648,17 +683,21 @@ def status_parts(
     middle += [(_single_column(title), "title"), (f" · {_single_column(scene)}", "dim")]
     if motion != "full":
         middle.append((f" · motion {motion}", "dim"))
+    way_out = _PLAYALONG_WAY_OUT if playalong else _WAY_OUT
     used = sum(len(text) for text, _ in left)
     if note:
         # A long note is shortened with … rather than dropped, while a readable
         # part of it fits beside the state, the clock, and the way out.
-        room_for_note = width - used - len(f"  {_WAY_OUT}") - 4
+        room_for_note = width - used - len(f"  {way_out}") - 4
         clipped = _clip(note, room_for_note) if room_for_note >= _MIN_NOTE else ""
-        rights = [[(_WAY_OUT, "hint")]]
+        rights = [[(way_out, "hint")]]
         if clipped:
-            rights.insert(0, [(clipped, "note"), (f"  {_WAY_OUT}", "hint")])
+            rights.insert(0, [(clipped, "note"), (f"  {way_out}", "hint")])
     else:
-        rights = [[(hint, "hint")] for hint in (_FULL_SCREEN_HINTS if full_screen else _KEY_HINTS)]
+        hints = (
+            _PLAYALONG_HINTS if playalong else (_FULL_SCREEN_HINTS if full_screen else _KEY_HINTS)
+        )
+        rights = [[(hint, "hint")] for hint in hints]
     right = rights[-1]
     # A wider key hint only wins while the title keeps `_TITLE_ROOM` columns (or all
     # it needs); a note keeps its old priority, and the last choice is taken regardless.
@@ -674,12 +713,12 @@ def status_parts(
         # long as they fit; at the narrowest the way out wins over the clock.
         for parts in (
             [*left, ("  ", "dim"), *right],
-            [*left, (" ", "dim"), (_WAY_OUT, "hint")],
-            [(" ", "dim"), (_WAY_OUT, "hint")],
+            [*left, (" ", "dim"), (way_out, "hint")],
+            [(" ", "dim"), (way_out, "hint")],
         ):
             if sum(len(text) for text, _ in parts) <= width:
                 return parts
-        return [(_WAY_OUT[:width], "hint")]
+        return [(way_out[:width], "hint")]
     fitted: list[tuple[str, str]] = []
     left_room = room
     if sum(len(text) for text, _ in middle) > room:
@@ -816,11 +855,21 @@ PLAYBACK_KEYS: tuple[tuple[str, str], ...] = (
     ("f", "full screen on or off"),
     ("m / g", "motion on or off / picture detail"),
     ("t", "next theme"),
+    ("Tab", "play along: the letters play notes"),
     ("mouse", "click the timeline to jump, or a key below"),
     ("q or Esc", "back to the library"),
 )
 # First word of a hint segment -> the key a click on that segment sends.
-_HINT_KEYS = {"←/→": "right", "j/l": "l", "space": " ", "f": "f", "t": "t", "?": "?", "q": "q"}
+_HINT_KEYS = {
+    "←/→": "right",
+    "j/l": "l",
+    "space": " ",
+    "f": "f",
+    "t": "t",
+    "tab": "tab",
+    "?": "?",
+    "q": "q",
+}
 
 
 def keys_overlay(width: int, height: int, palette: Palette, color_mode: str) -> bytes:

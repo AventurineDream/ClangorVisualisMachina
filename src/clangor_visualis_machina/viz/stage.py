@@ -2,10 +2,15 @@
 
 Playback and preview supply audio and picture clocks. Held pictures reuse their exact
 pixels, preventing feedback accumulation; scores are calmed once here, never by albums.
+A play-along layer, when given, is screened over the finished picture each frame and
+never stored in it, so a held picture stays exact beneath the listener's notes.
 """
+
+from __future__ import annotations
 
 from dataclasses import replace
 from time import perf_counter
+from typing import Protocol
 
 import numpy as np
 
@@ -20,6 +25,13 @@ from .surface import Surface
 
 _ENERGY = {"full": 1.0, "reduced": 0.35, "still": 0.0}
 _CROSSFADE_S = 1.5  # Picture seconds: pauses and still mode must not advance a transition.
+
+
+class Overlay(Protocol):
+    """A layer drawn over the finished picture, such as `playalong.visuals.LiveVisuals`."""
+
+    def paint(self, surface: Surface, now: float, motion: str) -> None:
+        """Composite onto the tone-mapped picture in place at monotonic `now`."""
 
 
 def _calmed_score(score: Score | None, energy: float) -> Score | None:
@@ -208,13 +220,23 @@ class Stage:
         self._fade_from = None
         self.encoder.invalidate()
 
-    def frame(self, t: float, tau: float, *, motion: str) -> bytes:
+    def frame(
+        self,
+        t: float,
+        tau: float,
+        *,
+        motion: str,
+        overlay: Overlay | None = None,
+        now: float = 0.0,
+    ) -> bytes:
         """Render changed canvas rows, without a synchronized-output wrapper.
 
         Args:
             t: Movement-relative audio time in seconds.
             tau: Motion-scaled picture time in seconds; supplied by the caller.
             motion: full, reduced, or still. A repeated tau holds exact pixels.
+            overlay: Optional layer painted over the picture, outside the held copy.
+            now: Monotonic seconds handed to the overlay, which keeps its own clock.
 
         Returns:
             Cursor-addressed UTF-8/ANSI bytes; unchanged pictures return empty bytes.
@@ -277,6 +299,8 @@ class Stage:
             else:
                 np.copyto(self._picture, self.surface.rgb)
             self._last_frame = frame
+        if overlay is not None:
+            overlay.paint(self.surface, now, motion)
         self._last_tau, self._last_motion = tau, motion
         self._redraw = False
         rendered = perf_counter()

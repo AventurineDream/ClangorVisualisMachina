@@ -1433,9 +1433,9 @@ def test_paused_tier_redraw_reuses_the_captured_visual_clock(
         def __getattr__(self, name):
             return getattr(self.stage, name)
 
-        def frame(self, t, tau, *, motion):
+        def frame(self, t, tau, *, motion, **overlay):
             clocks.append((t, tau))
-            return self.stage.frame(t, tau, motion=motion)
+            return self.stage.frame(t, tau, motion=motion, **overlay)
 
     monkeypatch.setattr(native, "Stage", RecordingStage)
     _play(
@@ -2128,9 +2128,33 @@ def test_status_clicks_map_to_their_keys() -> None:
     )
     text = "".join(value for value, _ in parts)
     assert nowplaying.status_click(parts, text.index("PLAYING")) == " "
-    for label, key in (("j/l speed", "l"), ("t theme", "t"), ("? keys", "?"), ("q back", "q")):
+    for label, key in (
+        ("j/l speed", "l"),
+        ("t theme", "t"),
+        ("tab play along", "tab"),
+        ("? keys", "?"),
+        ("q back", "q"),
+    ):
         assert nowplaying.status_click(parts, text.index(label) + 1) == key
     assert nowplaying.status_click(parts, text.index("0:00")) is None
+
+
+def test_play_along_status_clicks_pause_change_movement_and_leave() -> None:
+    """While playing along the hints still click: space, the arrows, and Tab to leave."""
+    parts = nowplaying.status_parts(
+        120,
+        playing=True,
+        clock="0:00 / 1:00",
+        position="",
+        title="T",
+        scene="s",
+        motion="full",
+        note="",
+        playalong=True,
+    )
+    text = "".join(value for value, _ in parts)
+    for label, key in (("space pause", " "), ("←/→ track", "right"), ("tab leave", "tab")):
+        assert nowplaying.status_click(parts, text.index(label) + 1) == key
 
 
 def _launches(monkeypatch: pytest.MonkeyPatch) -> list[list[str]]:

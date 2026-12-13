@@ -99,16 +99,26 @@ as a brief, not as text to quote.
 
 ### 2.1 Bands and visual groups
 
-- A pasted doc is binding: its members, instruments, orders, Keep and Avoid bullets and production
-  layers. Never add an instrument nobody in the band plays, and never credit a production layer (such
-  as rain or room air) as a member.
+- A pasted doc is binding: its members, instruments, orders, Keep and Avoid bullets, production
+  layers and play-along instruments. Never add an instrument nobody in the band plays, and never credit
+  a production layer (such as rain or room air) as a member.
 - A NEW band gets a doc written from its seed with the band template: at least two musicians, at least
   one musician who also composes, specific instruments (never a voice: albums are instrumental), two
   or three genre tags, and two to five influences per member (genres, scenes or traditions, never real
   artists). No member is based on a real person. Write the personas first, then the description,
   shaped by them.
+- A NEW band also offers three to five play-along instruments: voices a listener improvises with
+  over its albums, on keys 1 to N in the player. Each fits the band's register and harmony beside the
+  members' parts without doubling one, and obeys the band's Avoid bullet. List them in the band doc's
+  `## Play-along` table and define them, with the same names in the same order, in
+  `src/clangor_visualis_machina/playalong/instruments/B-NN.toml`. Copy an existing band's file for
+  the format: `playalong/patches.py` documents every key and its range. A repo-capable agent auditions
+  them with `uv run python tools/audition_playalong.py B-NN` and fixes any instrument it flags.
 - A NEW visual group has two or three members, each with a medium (their tool) and a responsibility
-  (what they own in a scene).
+  (what they own in a scene). Its card sets `playalong = "halo"`, the look the player gives a group
+  it has no code for, unless a repo-capable agent also adds the group to `LOOKS` in
+  `src/clangor_visualis_machina/playalong/visuals.py`. Its `**Play-along:**` bullet says how its scenes
+  answer a listener's played notes.
 
 ### 2.2 Composition
 
@@ -155,6 +165,10 @@ as a brief, not as text to quote.
   composed picture, and the same moment always draws the same frame.
 - A scene has a slug unique on the album, an upper-case label, and three palette colors: background,
   body, highlight.
+- Listeners can play along over every scene. The player draws their notes over it in the visual
+  group's look (its card's `playalong`), composited after the scene, so a scene needs no play-along
+  code. A repo-capable agent that adds a new scene family maps it to the album's visual group in
+  `FAMILY_GROUPS` in `src/clangor_visualis_machina/playalong/visuals.py`.
 
 ### 2.6 Names, cover, credits
 
@@ -196,7 +210,10 @@ This section is mandatory for a repo-capable agent. Work on a fresh branch/workt
    score per track under `performance/` (see `docs/studio.md`), `cover.jpg` from the chosen cover
    direction, and any scene painters or visual-style files the scenes need. A bespoke render script
    is acceptable only when Studio cannot express the album; it must be committed, deterministic,
-   and documented in the handoff. Never overwrite an existing bundled archive or cover.
+   and documented in the handoff. Never overwrite an existing bundled archive or cover. Each
+   performance score copies its track doc's `key` (such as `key = "F dorian"`), which play-along's
+   in-key lock follows. A NEW band also needs its play-along instruments file, auditioned (section
+   2.1).
 2. Render locally with the band rig when one exists, for example:
    `uv run cvm render albums/<band>/<album> --rig bands/rigs/<band>.toml --output <new-dir>`.
    Keep generated MP3/score output out of git unless the repository rules for the chosen route say
@@ -469,7 +486,9 @@ END OF OUTPUT
 - Track files are printed as `tracks/<NN>-<track slug>.md`, relative to the album folder, because the
   album has no title until after its last track. They belong in the `tracks/` folder next to the
   album's `album.md`. Band and visual group files use their full paths from section 3.2.
-- Band and visual group docs: print the whole doc when it is NEW. When it was pasted and the scope is
+- Band and visual group docs: print the whole doc when it is NEW. A NEW band's play-along instruments
+  file follows its doc as `File: src/clangor_visualis_machina/playalong/instruments/B-NN.toml` in a
+  four-backtick `toml` block. When it was pasted and the scope is
   `album`, `EP`, `LP` or `2LP`, print it again with a discography row for this album and a Provenance bullet saying so,
   and change nothing else. When the scope is `test`, don't print pasted docs.
 - The check line confirms, with numbers: the form's bars per section equal the chart's; each head's
@@ -486,8 +505,8 @@ END OF OUTPUT
   `CONTINUE FROM: <the next file or part>`. When the user replies "continue", carry on from there
   without repeating anything.
 - Chat-only agents must also list the exact commands still needed to save the files, run the
-  registry, render with the band rig, audit every movement, preview/install locally, and open the
-  album PR. Do not claim any of those steps happened.
+  registry, audition a NEW band's play-along instruments, render with the band rig, audit every
+  movement, preview/install locally, and open the album PR. Do not claim any of those steps happened.
 
 ## 6. Templates
 
@@ -497,7 +516,7 @@ header exactly as it is.
 #### Template: band
 
 ````markdown
-<!-- Band template, spec v2 (docs/spec/band-album-spec.md §1.1, §1.3, §5). Save as
+<!-- Band template, spec v2 (docs/spec/band-album-spec.md §1.1, §1.3, §5, §5.1). Save as
 bands/B-NN-<slug>.md, replace every placeholder, and check it with
 `uv run python -m clangor_visualis_machina.registry`. Comments like this one are guidance; the validator ignores
 them, so you may keep or delete them. -->
@@ -569,6 +588,19 @@ Description paragraph.
 
 Describe the band's signature meters, voicings, phrasing and playing pocket.
 
+## Play-along
+
+<!-- Three to five instruments a listener can improvise with over this band's albums, on keys 1 to N
+in this order. Each one fits the band's register and harmony without doubling a member. Define them
+in src/clangor_visualis_machina/playalong/instruments/B-NN.toml with the same names, in the same
+order, and audition them with `uv run python tools/audition_playalong.py B-NN` (spec §5.1). -->
+
+| Key | Instrument | Sound | Why it fits |
+|---|---|---|---|
+| 1 | First Instrument | What it sounds like | Why it fits beside the band. |
+| 2 | Second Instrument | What it sounds like | Why it fits beside the band. |
+| 3 | Third Instrument | What it sounds like | Why it fits beside the band. |
+
 ## Discography
 
 <!-- One row per album; "Made with" is every model, or "not recorded". A new band keeps the header
@@ -598,6 +630,8 @@ name = "Visual Group Name"
 slug = "visual-group-name"
 status = "active"
 house_band = "B-NN"  # optional: delete if the group is nobody's house group
+playalong = "halo"  # orbit | pressure | growth | trace | trail | halo: the look that answers a
+# listener's play-along notes; a new group is "halo" until playalong/visuals.py gives it a look
 
 [[members]]
 name = "Visual One"
@@ -640,6 +674,8 @@ Description paragraph.
 - **Motifs:** The forms this group returns to.
 - **Palette:** Color families for background, midground, primary, secondary, accent, and highlight roles.
 - **Motion:** How sound and score move the picture; audio moves geometry, never flashes light.
+- **Play-along:** How the group answers a listener's played notes over its scenes, as shapes
+  under the player's flash caps.
 - **Avoid:** What this group does not draw.
 
 ## Discography
@@ -1013,13 +1049,16 @@ Band and visual group docs
 
 5. Band: two or three genres; `instrumental = true`; at least two musicians; a musician who composes;
    instruments for every musician and none that is a voice; two to five influences per member;
-   `[process]` lists each composer or musician once per order.
+   `[process]` lists each composer or musician once per order; a `## Play-along` table of three to
+   five instruments, keys 1 up in order, matching the band's instruments file name for name.
 6. Visual group: two or three members, each with a medium, a responsibility and two to five
-   influences; `order` lists each member once.
+   influences; `order` lists each member once; `playalong` is the look the player uses for the group
+   (`halo` for a new one).
 7. `## Members` has a `### <name>` for each card member in card order, each a single paragraph of 60
    to 140 words; the description is a single paragraph of 60 to 160 words.
 8. Band `## Sound` bullets start `**Core sound:**`, `**Keep:**` and `**Avoid:**`; group
-   `## Visual language` bullets start `**Motifs:**`, `**Palette:**`, `**Motion:**` and `**Avoid:**`.
+   `## Visual language` bullets start `**Motifs:**`, `**Palette:**`, `**Motion:**`, `**Play-along:**`
+   and `**Avoid:**`.
 9. Discography tables keep their headers. Band rows: `A-NN`, title, year, `m:ss`, track count, models
    or `not recorded`. Group rows: `B-NN`, `A-NN`, title, year, scene count.
 

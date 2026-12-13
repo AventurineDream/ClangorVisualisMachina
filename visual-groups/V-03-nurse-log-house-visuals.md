@@ -7,6 +7,7 @@ name = "Nurse Log House Visuals"
 slug = "nurse-log-house-visuals"
 status = "active"
 house_band = "B-03"
+playalong = "growth"
 
 [[members]]
 name = "Cedar Loom"
@@ -59,6 +60,7 @@ part of the same forest.
 - **Palette:** Forest-black background, bark midground, moss primary, rust secondary, slate accent, and amber highlight.
 - **Motion:** The bass anchors the floor, the harp traces branch routes, the reeds drift and the
   kit moves the spores; audio moves geometry, never flashes light.
+- **Play-along:** Each note the listener plays releases spores from the floor at its pitch's column; a held note grows a swaying stem. Added light stays under the player's flash caps.
 - **Avoid:** Bright flashes, cartoon foliage, and motion that runs ahead of the score.
 
 ## Discography
@@ -81,3 +83,4 @@ part of the same forest.
   media and influences.
 - Added A-03 Sunlight in the Rot and its six scenes to the discography on 2026-11-28 by Antigravity with gemini/Carbon; all pre-existing content is unchanged.
 - Added the B-02 A-04 discography row with eight scenes on 2026-12-05 in Codex CLI with openai-codex/gpt-6.1-sol.
+- Added `playalong = "growth"` and the Play-along bullet on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

@@ -85,6 +85,18 @@ Velvet Acacia puts a clean guitar and bass clarinet above a woody upright bass, 
 
 Mostly 4/4 with late snare and straight or lightly swung subdivisions; occasional 12/8 keeps four clear pulses. Guitar upper extensions move by step, upright attacks precede the next chord sparingly, and clarinet phrases leave a breath every two bars.
 
+## Play-along
+
+Tab opens play-along while any Velvet Acacia album plays; keys 1 to 5 choose these instruments. Their patches are in `src/clangor_visualis_machina/playalong/instruments/B-05.toml`.
+
+| Key | Instrument | Sound | Why it fits |
+|---|---|---|---|
+| 1 | Resin Guitar | A dry, warm clean electric guitar | A second clean guitar beside Neri Coil for chord stabs and fills, never fuzz. |
+| 2 | Dusk Flugelhorn | A dark, round flugelhorn | A melody voice over the groove that leaves Olin Reed's bass clarinet its register. |
+| 3 | Pollen Flute | A light flute | It rides above Olin Reed's breathing low woodwind. |
+| 4 | Chamber Cello | A warm bowed cello | It bows long notes over Tavi Root's plucked upright for the band's chamber side. |
+| 5 | Halo Whistle | A pure, soft whistle that glides only a little | It sits beside Suri Halo's restrained theremin and, like it, avoids constant swoops. |
+
 ## Discography
 
 | ID | Title | Year | Length | Tracks | Made with |
@@ -94,3 +106,4 @@ Mostly 4/4 with late snare and straight or lightly swung subdivisions; occasiona
 ## Provenance
 
 - Written 2026-12-08 by Codex with openai-codex/gpt-6.1-sol for Aven's NEW B-05 commission; all members are original fictional personas.
+- Added the Play-along section on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

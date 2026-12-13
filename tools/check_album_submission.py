@@ -97,6 +97,26 @@ def _check_catalog_indexes(root: Path, changed: set[Path]) -> None:
     parse_index(copies[0].read_bytes())
 
 
+def _check_key(score: Path, track_key: str) -> None:
+    """A new album's score copies its track doc's key, which play-along's key lock follows.
+
+    Only a key the player can read (a tonic and a mode, such as ``D dorian``) is required;
+    a track doc that describes its harmony some other way leaves the score's key to estimation.
+    Albums already published are not asked to change their scores: a changed score would
+    re-render and re-release them, so their keys go in ``playalong.keys.CURATED`` instead.
+    """
+    from clangor_visualis_machina.playalong.keys import parse_key
+
+    if parse_key(track_key) is None:
+        return
+    declared = tomllib.loads(score.read_text()).get("key", "")
+    if declared != track_key:
+        raise ValueError(
+            f"{score}: key must copy the track doc's key {track_key!r} for play-along "
+            f"(found {declared!r})"
+        )
+
+
 def _check_album(root: Path, album: Path, *, is_new: bool, previously_studio: bool) -> bool:
     """Render and audit one affected album, returning whether it was checked."""
     album_card_path = album / "album.md"
@@ -115,6 +135,9 @@ def _check_album(root: Path, album: Path, *, is_new: bool, previously_studio: bo
             f"{album}: requires one Studio performance score per track "
             f"({len(scores)} scores for {len(tracks)} tracks)"
         )
+    if is_new:  # a published album keeps its scores; CURATED keys cover it
+        for score, track in zip(scores, tracks, strict=True):
+            _check_key(score, _card(album / track)["track"].get("key", ""))
     cover = album / "cover.jpg"
     if not cover.is_file() or cover.read_bytes()[:3] != b"\xff\xd8\xff":
         raise ValueError(f"{album}: requires a JPEG cover.jpg")

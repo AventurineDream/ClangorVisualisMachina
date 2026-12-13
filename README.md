@@ -128,6 +128,7 @@ You can also start in a particular theme:
 | `m` | Hold the picture still, or let it move again. The music keeps playing. |
 | `g` | Change the picture's detail level, if some shapes look wrong in your terminal. |
 | `t` | Next theme. |
+| `Tab` | Play along with the band (see below). |
 | `?` | Show these controls over the picture. Any key closes them. |
 | `q` or `Esc` | Back to the library. |
 
@@ -142,6 +143,56 @@ How the speeds behave:
 - **The picture:** it keeps its normal pace at every speed, so fast playback never makes it
   flash or move faster.
 - **New movements:** speed returns to 1× when the movement changes.
+
+## Playing along
+
+Press `Tab` while a movement plays to improvise with the band. The album keeps playing. A
+strip at the bottom shows the keys, your instrument, the movement's key and your settings.
+Press `Tab` or `Esc` to stop playing along.
+
+```text
+  w e       i o p        C♯ D♯     F♯ G♯ A♯
+ a s d f   j k l ;      C  D  E  F  G  A  B  C
+```
+
+| Key | What it does |
+|---|---|
+| `a s d f j k l ;` | Play the white notes, C up to the next C. |
+| `w e` and `i o p` | Play the sharps (the black keys) above them. `g` and `h` stay silent, so each hand has its own group. |
+| `Shift` + a note | Play it with an accent. |
+| `1`–`5` | Choose an instrument. Each band has its own five, chosen to sit with its members: Coupon Seance's musical saw, Nurse Log's alto saxophone, Quiet Machinery's bronze gender, and so on. |
+| `,` / `.` | Octave down or up. |
+| `-` / `=` | Softer or louder. |
+| `[` / `]` | Darker or brighter tone. |
+| `/` | Vibrato: off, natural or deep. |
+| `\` | Space: dry, room, hall or echo. |
+| `'` | Sustain: notes keep ringing after you let go. |
+| `↑` / `↓` | Bend the pitch while a note is held. |
+| `0` | Key lock: *off* plays every note, *in key* silences notes outside the movement's key, and *snap* moves them to the nearest note in the key. |
+| `Backspace` | Silence everything. |
+| `?` | Show every play-along key. |
+
+While you play along, `Space` still pauses and `←` / `→` still change movement. The other
+playback keys do nothing, so a stray `q` never stops the album.
+
+Things worth knowing:
+- **The picture answers you.** Your notes draw over the scene in the visual group's own
+  style: orbital rings, pressure bodies, spores and stems, measuring traces, or map trails,
+  coloured by instrument. The light they add is capped, so fast playing can't make the
+  screen flash. Reduced motion calms them and still motion turns them off.
+- **Holding notes and chords.** In terminals that support the kitty keyboard protocol
+  (kitty, for one), a note lasts exactly as long as you hold its key, and chords work.
+  Elsewhere a held key is heard through key repeat, which only repeats the newest key, so
+  use `'` (sustain) to hold chords. The `?` card says which case you're in.
+- **Sound.** Notes go to PipeWire (`pw-cat`), PulseAudio (`pacat`), ALSA (`aplay`) or
+  `ffplay`, whichever is found first. Set `CVM_PLAYALONG_SINK` to choose one. The strip
+  tells you if none is found.
+- **The key.** The key lock uses the key written in the track's score or docs. When there
+  isn't one, it's worked out from the score's notes.
+- **Your choices are remembered** for each band in
+  `$XDG_DATA_HOME/clangor-visualis-machina/playalong.json` (`~/.local/share` by default).
+
+Each band doc lists its instruments under `## Play-along`.
 
 ## Library controls
 
@@ -199,6 +250,11 @@ band, album and track number.
   theme, or start with `cvm --no-color`.
 - **The picture is too busy.** Press `m` to hold it still. You can also start calmer with
   `cvm play --motion reduced`, or start held with `--motion still`. The music is unaffected.
+- **No sound when playing along.** The strip says "no audio output for play-along" when it
+  can't find `pw-cat`, `pacat`, `aplay` or `ffplay`. Install one of them (PipeWire's
+  `pw-cat` has the least delay), or set `CVM_PLAYALONG_SINK` to the one you have.
+- **Letters do nothing, or `q` won't leave.** Play-along is open, so the letters play
+  notes. Press `Tab` or `Esc` to stop playing along.
 - **Stuck on a screen.** Press `?` for help, `Esc` to go back, or `q` to leave.
 
 The pictures follow the music's shape rather than flashing on the beat. The built-in flash
@@ -338,11 +394,14 @@ To make an album, fill in the Commission block at the top of [prompts/swarm.md](
 - `src/clangor_visualis_machina/albums/` — authorized public album HTML archives.
 - `src/clangor_visualis_machina/artwork/` — the bundled A-01 and A-02 cover JPEGs, hash-checked on load.
 - `src/clangor_visualis_machina/registry.py`, `notation.py` — the band/album doc validator and its notation checks.
+- `src/clangor_visualis_machina/playalong/` — play-along: key map, performer, synthesizer process, key lock, HUD, live visuals, and each band's instruments (`instruments/B-NN.toml`).
 - `bands/`, `visual-groups/`, `albums/` — band, visual group, album and track docs.
 - `templates/`, `prompts/` — doc templates and the swarm prompt.
 - `assets/icons/` — the piano-camera app icon set and the Omarchy themeable icon kit.
 - `tests/` — isolated color, Omarchy, layout, clock, CLI, library, input, and band/album doc tests.
-- `tools/` — the glyph-shape generator and the git pre-commit hook installer.
+- `tools/` — the glyph-shape generator, the git pre-commit hook installer, the album submission
+  gate, and `audition_playalong.py`, which checks each band's play-along instruments for
+  balance, peaks and CPU.
 - `docs/` — architecture, decisions, the scene guide, README screenshots, and spikes.
 - `docs/plans/` — project roadmap.
 

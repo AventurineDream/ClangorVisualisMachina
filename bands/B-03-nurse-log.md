@@ -137,6 +137,18 @@ from a fallen log: slowly, out of weight, with light coming in through the gaps.
   blurs around the kick.
 - **Production layers:** Rain.
 
+## Play-along
+
+Tab opens play-along while any Nurse Log album plays; keys 1 to 5 choose these instruments. Their patches are in `src/clangor_visualis_machina/playalong/instruments/B-03.toml`.
+
+| Key | Instrument | Sound | Why it fits |
+|---|---|---|---|
+| 1 | Fern Harp | A plucked harp that rings through the fuzz | A second harp beside Mira Fern, audible through dense sections as the band asks. |
+| 2 | Moss Fuzz | A slow, thick fuzz lead | Hollis Chord's fuzz color for a lead line; leave gaps for the band's breath. |
+| 3 | Peat Alto | An alto saxophone that scoops into notes | It sits above Tavi Reed's tenor and Quinn Reed's baritone instead of doubling them. |
+| 4 | Hollow Log | A tuned slit drum, wood struck softly | A pitched pulse on the acoustic floor that stays clear of Oren Floor's kit. |
+| 5 | Rain Organ | A dark, wheezing pump organ | It holds a chord under the rain without blurring Briar Root's sub-bass. |
+
 ## Discography
 
 | ID | Title | Year | Length | Tracks | Made with |
@@ -160,3 +172,4 @@ from a fallen log: slowly, out of weight, with light coming in through the gaps.
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
 - Added A-03 Sunlight in the Rot to the discography on 2026-11-28 by Antigravity with gemini/Carbon; all pre-existing content is unchanged.
 - Added A-04 Low Water Ward to the discography on 2026-12-05 by Rhodochrosite with meta/muse; all pre-existing content is unchanged.
+- Added the Play-along section on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

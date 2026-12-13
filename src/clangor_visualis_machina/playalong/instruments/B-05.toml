@@ -1,0 +1,110 @@
+# Velvet Acacia play-along instruments. Dry clean guitar, breathing low
+# woodwind, upright bass, restrained theremin and a Latin-equipped kit. No added
+# keyboards and no fuzz, as the band avoids: guitar, brass, flute, cello, whistle.
+version = 1
+band = "B-05"
+name = "Velvet Acacia"
+
+[[instruments]]
+name = "Resin Guitar"
+engine = "pluck"
+summary = "A second clean electric guitar, dry and warm, for chord stabs and fills."
+range = [40, 88]
+octave = 4
+level = 0.44
+room = 0.2
+release = 0.15
+brightness = 0.45
+vibrato_depth = 0.08
+vibrato_rate = 5.5
+voices = 6
+[instruments.params]
+decay = 1.8
+damping = 0.65
+position = 0.15
+stiffness = 0.08
+noise = 0.2
+
+[[instruments]]
+name = "Dusk Flugelhorn"
+engine = "reed"
+summary = "A dark, round flugelhorn for melodies over the groove."
+range = [52, 84]
+octave = 4
+level = 0.63
+room = 0.25
+attack = 0.04
+release = 0.18
+brightness = 0.35
+vibrato_depth = 0.1
+vibrato_rate = 5.0
+voices = 1
+glide = 0.05
+[instruments.params]
+tilt = 1.5
+partials = 18
+odd = 0.0
+bloom = 0.8
+scoop = 0.25
+noise = 0.06
+
+[[instruments]]
+name = "Pollen Flute"
+engine = "wind"
+summary = "A light flute riding above the bass clarinet's breath."
+range = [60, 96]
+octave = 5
+level = 0.6
+room = 0.3
+attack = 0.04
+release = 0.12
+brightness = 0.5
+vibrato_depth = 0.11
+vibrato_rate = 5.2
+voices = 1
+glide = 0.03
+[instruments.params]
+harmonics = [1.0, 0.35, 0.12, 0.05]
+noise = 0.3
+chiff = 0.45
+
+[[instruments]]
+name = "Chamber Cello"
+engine = "bowed"
+summary = "A warm bowed cello for the chamber side of the groove; hold notes across the rests."
+range = [36, 76]
+octave = 3
+level = 0.64
+room = 0.25
+attack = 0.09
+release = 0.3
+brightness = 0.4
+vibrato_depth = 0.14
+vibrato_rate = 5.3
+voices = 3
+[instruments.params]
+partials = 20
+tilt = 1.1
+formant = 520
+formant_gain = 1.4
+noise = 0.15
+
+[[instruments]]
+name = "Halo Whistle"
+engine = "wind"
+summary = "A pure, soft whistle that glides only a little, beside Suri's restrained theremin."
+range = [64, 100]
+octave = 5
+level = 0.61
+room = 0.35
+attack = 0.06
+release = 0.2
+brightness = 0.3
+vibrato_depth = 0.18
+vibrato_rate = 5.8
+voices = 1
+glide = 0.12
+[instruments.params]
+harmonics = [1.0, 0.06, 0.02]
+noise = 0.12
+chiff = 0.15
