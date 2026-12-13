@@ -1,0 +1,14 @@
+group = "V-06"
+material = "bloom"
+rotation = 0.2
+period = 40
+density = 6
+symmetry = 6
+
+[palette]
+background = "#0f3b3f"
+midground = "#2f5d62"
+primary = "#c9bfa5"
+secondary = "#1d2a6b"
+accent = "#8a63c9"
+highlight = "#c3d94e"

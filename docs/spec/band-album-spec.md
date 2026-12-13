@@ -292,7 +292,7 @@ name = "…"                      # required
 slug = "…"                      # required
 status = "active"               # required: active | retired
 house_band = "B-05"             # optional: the band this group is the house group of
-playalong = "trail"             # required: orbit | pressure | growth | trace | trail | halo
+playalong = "trail"             # required: orbit | pressure | growth | trace | trail | bloom | halo
 
 [[members]]                     # two or three
 name = "…"                      # required, unique in the group
@@ -313,8 +313,9 @@ empty) and `## Provenance`.
 `playalong` names the look the player draws over the group's scenes when a listener plays along. Each
 look is code in `src/clangor_visualis_machina/playalong/visuals.py`: `orbit` (V-01, orbital rings and
 bowed ribbons), `pressure` (V-02, rising pressure bodies and ripples), `growth` (V-03, spores and stems),
-`trace` (V-04, measuring traces and apertures), `trail` (V-05, map trails between notes) and `halo`
-(rings and soft halos, for any group the player has no look for). The value MUST be the look the player
+`trace` (V-04, measuring traces and apertures), `trail` (V-05, map trails between notes), `bloom`
+(V-06, wordless windows that unfold mirrored petals) and `halo` (rings and soft halos, for any group
+the player has no look for). The value MUST be the look the player
 actually uses for the group, so a new group is `halo` until `LOOKS` in that module names it and a new
 scene family is mapped to the group in `FAMILY_GROUPS`. The `**Play-along:**` bullet says in words how
 the group answers a played note. Every look follows the visual rules: geometry moves at once, and the

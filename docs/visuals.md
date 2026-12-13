@@ -266,7 +266,9 @@ look: Coupon Seance House Visuals (V-01) tilt orbital rings with a travelling sa
 ribbon while a note is held; Drowning Collective House Visuals (V-02) raise buoyant pressure bodies
 that ripple at the surface; Nurse Log House Visuals (V-03) release spores and grow a swaying stem
 for a held note; Quiet Machinery House Visuals (V-04) draw measuring traces whose apertures open
-while held; Softtrail Cartography (V-05) extends map trails from note to note at constant light.
+while held; Softtrail Cartography (V-05) extends map trails from note to note at constant light;
+Hourglass Bloom (V-06) opens a wordless window whose mirrored petals unfold while a note is held
+and fold into a tipping hourglass when it is let go.
 Pitch class sets the column, so the screen reads like the keyboard, and register sets the height;
 each instrument takes its own palette color. The layer sits after the tone map, so a paused or
 still picture stays exact beneath it. Moving marks add at most 0.06 linear luminance per pixel,

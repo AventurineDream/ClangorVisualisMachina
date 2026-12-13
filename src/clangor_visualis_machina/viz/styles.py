@@ -34,12 +34,14 @@ class Style:
             data = tomllib.load(stream)
         try:
             ident, material = data["group"], data["material"]
-            if ident not in {"V-01", "V-02", "V-03", "V-04", "V-05"}:
-                raise ValueError("expected a visual group ID from V-01 to V-05")
-            if material not in {"etch", "current", "grain", "mineral", "resin"}:
+            if ident not in {"V-01", "V-02", "V-03", "V-04", "V-05", "V-06"}:
+                raise ValueError("expected a visual group ID from V-01 to V-06")
+            if material not in {"etch", "current", "grain", "mineral", "resin", "bloom"}:
                 raise ValueError("unknown material")
             if (ident == "V-05") != (material == "resin"):
                 raise ValueError("V-05 uses its resin trail painter")
+            if (ident == "V-06") != (material == "bloom"):
+                raise ValueError("V-06 uses its hourglass bloom painter")
             colors = tuple(linear(data["palette"][role]) for role in ROLES)
             period, rotation = data["period"], data["rotation"]
             density, symmetry = data["density"], data["symmetry"]
@@ -65,9 +67,14 @@ class StyleScene(Scene):
             from .albums.velvet_acacia import VelvetAcaciaScene
 
             self._trail = VelvetAcaciaScene(movement, colors=style.colors)
+        elif style.ident == "V-06":
+            from .albums.tin_pail_hepcats import HourglassBloomScene
+
+            # Own cues keep their scene palettes; other albums borrow the house palette.
+            self._trail = HourglassBloomScene(movement, colors=style.colors)
 
     def resize(self, surface) -> None:
-        """Resize V-05's native painter when a style preview changes canvas size."""
+        """Resize a native V-05 or V-06 painter when a style preview changes canvas size."""
         if self._trail is not None:
             self._trail.resize(surface)
 
