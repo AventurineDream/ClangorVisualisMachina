@@ -30,7 +30,15 @@ MODES = {
     "sub-bass": ((1, 2, 3, 4, 5), (1, 0.15, 0.18, 0.08, 0.07)),
     "fuzz-guitar": ((1, 2, 3, 4, 5, 6, 7), (1, 0.59, 0.33, 0.22, 0.12, 0.08, 0.07)),
     "clean-guitar": ((1, 2.001, 3.004, 4.009, 5.016, 6.026), (1, 0.48, 0.19, 0.13, 0.06, 0.025)),
+    # A tight head and steel strings keep the banjo's upper partials almost as loud as its root.
+    "banjo": ((1, 2, 3, 4, 5, 6, 7, 8), (1, 0.82, 0.66, 0.52, 0.4, 0.3, 0.21, 0.14)),
+    "acoustic-guitar": (
+        (1, 2.001, 3.003, 4.006, 5.01, 6.015, 7.02),
+        (1, 0.62, 0.42, 0.3, 0.18, 0.12, 0.07),
+    ),
 }
+# Unpitched hand percussion: MIDI numbers select a stroke rather than a pitch.
+HAND_PERCUSSION = frozenset({"washboard", "cajon", "brush-snare"})
 SUSTAINED = frozenset(
     {
         "violin",
@@ -77,6 +85,59 @@ def _percussion(note: Note, t: np.ndarray, noise: np.ndarray) -> np.ndarray:
     return (0.8 * np.sin(TAU * frequency * t) + 0.35 * noise) * np.exp(-27 * t)
 
 
+def _hand(note: Note, t: np.ndarray, noise: np.ndarray) -> np.ndarray:
+    """Model thimbles on a washboard, a wired cajon box, and a brushed snare.
+
+    Washboard strokes: 69 tap, 73 short scrape, 74 long scrape, 56 cup bell.
+    Cajon strokes: 36 bass, 38 slap, 37 fingertip. Brush snare strokes: 38 tap,
+    40 accent, 37 rim click, 39 sweep held for the note's gate.
+    """
+    midi = round(note.midi)
+    gate = max(note.gate, 0.01)
+    if note.instrument == "washboard":
+        if midi == 56:
+            return sum(
+                level * np.sin(TAU * 1180 * ratio * t) * np.exp(-(9 + 4 * ratio) * t)
+                for ratio, level in ((1, 0.7), (1.48, 0.38), (2.05, 0.2))
+            )
+        click = _filtered_noise(noise, (2500, 12000))
+        if midi in {73, 74}:
+            # Thimbles cross the ridges at a steady rate; each ridge is a tiny click.
+            rate = 84 + (18 if midi == 74 else 6) * np.clip(t / gate, 0, 1)
+            phase = np.remainder(np.cumsum(rate) / RATE, 1)
+            pulses = np.exp(-phase * 7)
+            shape = np.sin(np.pi * np.clip(t / gate, 0, 1)) ** 0.6
+            return 1.5 * click * pulses * shape
+        ring = sum(
+            level * np.sin(TAU * frequency * t)
+            for frequency, level in ((3150, 0.22), (4720, 0.14), (6930, 0.08))
+        )
+        return 1.9 * click * np.exp(-260 * t) + 1.6 * ring * np.exp(-70 * t)
+    if note.instrument == "cajon":
+        if midi == 36:
+            frequency = 78 + 40 * np.exp(-60 * t)
+            body = np.sin(TAU * np.cumsum(frequency) / RATE) * np.exp(-13 * t)
+            return 1.15 * body + 0.35 * np.sin(TAU * 155 * t) * np.exp(-30 * t)
+        wires = _filtered_noise(noise, (1800, 7500))
+        if midi == 38:
+            tone = 0.6 * np.sin(TAU * 290 * t) * np.exp(-34 * t)
+            tone += 0.35 * np.sin(TAU * 520 * t) * np.exp(-50 * t)
+            return tone + 0.8 * wires * np.exp(-18 * t)
+        tip = _filtered_noise(noise, (900, 5200)) * np.exp(-55 * t)
+        return 0.5 * tip + 0.3 * np.sin(TAU * 260 * t) * np.exp(-45 * t)
+    bristles = _filtered_noise(noise, (1200, 9000))
+    if midi == 39:
+        # A sweep circles the head twice per gate; its level never jumps.
+        circle = 0.62 + 0.38 * np.sin(TAU * 2 * t / gate) ** 2
+        return 0.42 * bristles * circle * np.sin(np.pi * np.clip(t / gate, 0, 1)) ** 0.8
+    if midi == 37:
+        return 0.7 * np.sin(TAU * 1650 * t) * np.exp(-90 * t) + 0.3 * bristles * np.exp(-120 * t)
+    body = 0.5 if midi == 40 else 0.25
+    shell = np.sin(TAU * 190 * t) + 0.4 * np.sin(TAU * 330 * t)
+    decay = 20 if midi == 40 else 26
+    return bristles * np.exp(-decay * t) + body * shell * np.exp(-38 * t)
+
+
 def synthesize(note: Note, rng: np.random.Generator, phrase_seconds: float) -> np.ndarray:
     """Generate a band-limited mono voice with a declicked release."""
     gate = note.gate
@@ -86,6 +147,8 @@ def synthesize(note: Note, rng: np.random.Generator, phrase_seconds: float) -> n
     noise = rng.standard_normal(len(t))
     if note.instrument in {"drums", "percussion"}:
         sample = _percussion(note, t, noise)
+    elif note.instrument in HAND_PERCUSSION:
+        sample = _hand(note, t, noise)
     elif note.instrument in {"rain", "room-air"}:
         rain = note.instrument == "rain"
         sample = _filtered_noise(noise, (460, 9200) if rain else (45, 430))
@@ -107,6 +170,9 @@ def _pitched(
     if note.glide_from is not None or note.articulation == "slide":
         origin = note.glide_from if note.glide_from is not None else note.midi - 2
         pitch += (origin - note.midi) * np.clip(1 - t / note.glide_seconds, 0, 1) ** 2
+    if instrument == "banjo":
+        # A plucked banjo string starts sharp and settles as the head stops ringing.
+        pitch = pitch + 0.15 * np.exp(-45 * t)
     frequency = 440 * np.exp2((pitch - 69) / 12)
     phase = TAU * np.cumsum(frequency) / RATE
     drift = 0.12 * np.sin(TAU * (note.onset + t) / phrase_seconds)
@@ -121,6 +187,8 @@ def _pitched(
         "piano-memory": 0.85,
         "clean-guitar": 2.8,
         "upright-bass": 3.4,
+        "banjo": 4.2,
+        "acoustic-guitar": 2.4,
     }
     for ratio, level in zip(ratios, levels, strict=True):
         cutoff = np.clip((RATE * 0.47 - frequency * ratio) / 1200, 0, 1)
@@ -153,6 +221,20 @@ def _pitched(
             result = signal.sosfilt(
                 signal.butter(2, 2200 + 2200 * note.brightness, fs=RATE, output="sos"), result
             )
+    if instrument == "banjo":
+        # The drum head adds a nasal formant and a short plunk under every pluck.
+        result = 0.75 * result + 0.6 * _filtered_noise(result, (900, 4800))
+        result += 0.09 * np.sin(TAU * 410 * t) * np.exp(-28 * t)
+        result += 0.09 * _filtered_noise(noise, (1500, 7000)) * np.exp(-180 * t)
+        result = signal.sosfilt(signal.butter(2, 7000, fs=RATE, output="sos"), result)
+    if instrument == "acoustic-guitar":
+        # Air and top-plate modes give the wooden body without a pickup's lowpass.
+        result += 0.10 * np.sin(TAU * 98 * t) * np.exp(-18 * t)
+        result += 0.07 * np.sin(TAU * 205 * t) * np.exp(-26 * t)
+        result += 0.05 * _filtered_noise(noise, (1100, 6000)) * np.exp(-160 * t)
+        result = signal.sosfilt(
+            signal.butter(2, 2800 + 3000 * note.brightness, fs=RATE, output="sos"), result
+        )
     if instrument in {"piano", "tine-keys", "marimba", "harp"}:
         result += 0.16 * noise * np.exp(-190 * t)
     if instrument == "fuzz-guitar":

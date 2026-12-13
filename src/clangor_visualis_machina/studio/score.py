@@ -34,6 +34,11 @@ INSTRUMENTS = frozenset(
         "percussion",
         "fuzz-guitar",
         "clean-guitar",
+        "banjo",
+        "acoustic-guitar",
+        "washboard",
+        "cajon",
+        "brush-snare",
         "rain",
         "room-air",
         "piano-memory",
@@ -108,7 +113,15 @@ class Note:
     @property
     def sounding_midi(self) -> float:
         """Return the target pitch shared by the synthesizer and the score export."""
-        unpitched = {"drums", "percussion", "rain", "room-air"}
+        unpitched = {
+            "drums",
+            "percussion",
+            "rain",
+            "room-air",
+            "washboard",
+            "cajon",
+            "brush-snare",
+        }
         transposes = self.articulation == "harmonic" and self.instrument not in unpitched
         return self.midi + 12 if transposes else self.midi
 
