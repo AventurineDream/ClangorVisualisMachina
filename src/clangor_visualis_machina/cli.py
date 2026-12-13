@@ -519,6 +519,15 @@ def main(argv: list[str] | None = None) -> int:
         return menubar_main(args_list[1:])
     parser = _make_parser()
     args = parser.parse_args(args_list)
+    if args.command == "commission":
+        from clangor_visualis_machina.commission import main as commission
+
+        forwarded: list[str] = []
+        if args.theme:
+            forwarded.extend(["--theme", args.theme])
+        if args.no_color:
+            forwarded.append("--no-color")
+        return commission(forwarded)
     try:
         if args.command == "tracks":
             return _tracks()

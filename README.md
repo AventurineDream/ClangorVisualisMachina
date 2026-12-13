@@ -217,6 +217,7 @@ album or track to select it, then click it again to play or open it.
 | `C` | Name a new playlist. |
 | `p` | Add the highlighted track to a playlist. Choose one with the arrow keys, then press Enter. |
 | `P` | Open your playlists. Enter views one, `R` renames it. Playlists are saved. |
+| `N` | Open the guided Commission wizard to request a new album from an AI assistant. |
 | `PgUp` / `PgDn`, `Home` / `End` | Jump five rows, or to the first or last item. |
 | `T` | Next theme. |
 | `?` or `F1` | Help. |
@@ -280,12 +281,14 @@ shells.
 
 ### Commission an album
 
-Run `cvm commission` or press uppercase `N` in the library. Choose an existing
-band and visual group or describe new ones, then choose the release format and
-answer the optional direction and feedback questions. Type a name or keyword to
-search a list, then pick its number. At the summary, press `e` to edit an answer
-or Enter to copy the prompt. Paste it into your coding agent and send it. You
-can also print or save the prompt.
+Press uppercase `N` (or click **Commission** on wide screens) in the library, or run
+`uv run cvm commission`. A themed step-by-step guide walks you through picking a band and
+visual team (or inventing new ones from a short starting idea, called a "seed"), choosing a
+record length (EP, LP, 2LP, or a 1-track practice test), and optionally describing the
+musical mood and visual look in everyday words, with examples alongside every question.
+Use the arrow keys or click with the mouse, press `Esc` to step back, `T` to switch themes,
+or `?` for a plain-English glossary. At the summary screen, press `Enter` to copy your
+finished prompt (or save/preview it), then paste it into your AI assistant and press Enter.
 
 ### Album downloads
 
