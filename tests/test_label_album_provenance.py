@@ -32,6 +32,8 @@ def _card(steering: bool) -> str:
         (CARD.format(body='custom_steering = "true"\n'), False),
         ("# Album\n\nNo card at all.\n", False),
         ("```toml\n[provenance\ncustom_steering = true\n```\n", False),
+        (_card(True).replace("\n", "\r\n"), True),
+        (_card(False).replace("\n", "\r\n"), False),
     ],
 )
 def test_only_a_card_that_records_custom_steering_counts(monkeypatch, text, expected):

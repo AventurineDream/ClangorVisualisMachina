@@ -33,8 +33,10 @@ def custom_steered(text: str) -> bool:
 
     A missing or malformed card counts as not steered. The registry and the
     submission gate reject those separately, and a label must not fail the job.
+    Line endings are normalized first, since the registry reads files with
+    universal newlines but API content arrives as raw bytes and may use CRLF.
     """
-    match = _CARD.search(text)
+    match = _CARD.search(text.replace("\r\n", "\n").replace("\r", "\n"))
     if not match:
         return False
     try:
