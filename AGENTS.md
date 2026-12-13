@@ -101,6 +101,7 @@ Do not add private band content or choose a code/media license on Aven's behalf.
 - `templates/` — band, visual group, album and track templates.
 - `prompts/swarm.md` — the commission prompt: repo agents render/verify then ask local preview or PR; chat-only agents return files and commands still needed.
 - `tools/check_album_submission.py` — CI gate for changed/new Studio album submissions.
+- `tools/label_album_provenance.py` — labels album PRs `custom-steered` from their cards, read as data under `pull_request_target`.
 - `.github/PULL_REQUEST_TEMPLATE/album-submission.md` — album PR checklist and preview/PR provenance.
 - `docs/spec/` — the band/album spec and its worked test.
 - `tests/` — isolated palette, layout, CLI, transport, library, input, and band/album doc tests.

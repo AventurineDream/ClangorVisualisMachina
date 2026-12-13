@@ -45,6 +45,10 @@ without a commission or explicit invitation.
 - CI runs `tools/check_album_submission.py` for changed/new Studio albums.
   Legacy albums without performance scores are exempt from retroactive Studio
   requirements.
+- Custom feedback is welcome. When an album card records it
+  (`custom_steering = true` in `[provenance]`), a workflow labels the PR
+  `custom-steered` so the reviewer reads the card's public `steering_summary`.
+  The label follows the card and comes off if the steering is cleared.
 
 ## Forks
 
