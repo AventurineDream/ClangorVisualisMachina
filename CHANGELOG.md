@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Redesign the Commission wizard (`cvm commission` and `N` / **Commission** in the library) with the app's themed fixed-grid UI: the Trumpet Mushroom header, a clickable 7-step progress bar, two-column explanation cards showing each band's musicians and visual team's artists, wrapped text boxes with a live character counter, mouse selection and action-bar buttons, `T` theme switching, a plain-English glossary (`?`), and beginner-friendly explanations and examples for seeds, musical and visual direction, record lengths, and AI model credits.
+
 - Install FFmpeg with its MP3 encoder in the Studio publication runner before rendering, matching the album submission gate.
 
 - Add the commissioned B-05 Velvet Acacia and V-05 Softtrail Cartography debut LP source, *Every Path Leans Closer*: six neo-soul movements (30:28), deterministic Studio performances, clean guitar/bass clarinet/upright bass voices, and first-person cosmic Joshua Tree trail scenes. Public media publication remains gated on owner approval.
