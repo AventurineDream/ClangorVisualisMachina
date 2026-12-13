@@ -42,16 +42,22 @@ _ESC = "\x1b"
 # 50 ms joins a CSI split across read(fd, 64) without making a lone Escape
 # wait through the 250 ms idle poll. ncurses' 1 s ESCDELAY would feel stuck.
 ESCAPE_HOLD_S = 0.05
-_CSI = {
-    "A": "up",
-    "B": "down",
-    "C": "right",
-    "D": "left",
-    "H": "home",
-    "F": "end",
-    "I": "focus_in",
-    "O": "focus_out",
+_ARROWS = {"A": "up", "B": "down", "C": "right", "D": "left", "H": "home", "F": "end"}
+# Focus reports (`ESC [ I` / `ESC [ O`) arrive only while play-along asks for them.
+_CSI = {**_ARROWS, "I": "focus_in", "O": "focus_out"}
+# `ESC [ n ~` editing keys, and `ESC O x` (SS3) keys that terminals send for F1 and,
+# in application cursor mode, for arrows and Home/End.
+_TILDE = {
+    "1": "home",
+    "7": "home",
+    "4": "end",
+    "8": "end",
+    "2": "insert",
+    "3": "delete",
+    "5": "pgup",
+    "6": "pgdn",
 }
+_SS3 = {"P": "f1", **_ARROWS}
 # Kitty keyboard protocol flags play-along pushes: disambiguate escape codes (1),
 # report press/repeat/release (2), report the shifted key (4), and report every
 # key as an escape code (8) so plain letters have releases too.
@@ -73,7 +79,6 @@ _KITTY_KEYPAD = {57399 + digit: str(digit) for digit in range(10)} | {
     57414: "enter",
     57415: "=",
 }
-_KITTY_TILDE = {2: "insert", 3: "delete", 5: "pageup", 6: "pagedown", 7: "home", 8: "end"}
 # Modifier bits after the protocol's +1 (Caps Lock and Num Lock bits are ignored).
 _SHIFT, _ALT, _CTRL, _SUPER, _HYPER, _META = 1, 2, 4, 8, 16, 32
 
@@ -174,7 +179,7 @@ def _kitty_key(text: str) -> str | KeyboardReport | None:
     shift = bool(bits & _SHIFT)
     code = codes[0]
     if final != "u":
-        name = _CSI.get(final) if final != "~" else _KITTY_TILDE.get(code)
+        name = _TILDE.get(str(code)) if final == "~" else _SS3.get(final)
         return None if name is None else Key(name, event, shift=shift)
     if bits & _CTRL:
         return Key("quit", event) if code == ord("c") and not bits & (_ALT | _SUPER) else None
@@ -209,8 +214,12 @@ def _take_one(
     """
     char = text[0]
     if char == _ESC:
-        if len(text) == 1 or (text[1] == "[" and not _csi_final(text)):
+        if len(text) == 1 or (text[1] in "[O" and len(text) == 2):
             return None, 0, True
+        if text[1] == "[" and not _csi_final(text):
+            return None, 0, True
+        if text[1] == "O":
+            return _SS3.get(text[2], "unknown"), 3, False
         if text[1] != "[":
             return "esc", 1, False
         end = _csi_end(text)
@@ -218,9 +227,10 @@ def _take_one(
             return _mouse(text[: end + 1]), end + 1, False
         sequence = text[: end + 1]
         if text[end] in "u~" or text.startswith("\x1b[?") or ";" in sequence:
-            # Kitty keys, the query reply, ``CSI 3~`` and modified arrows such
-            # as ``CSI 1;2A`` (with ``:3`` for a release under the protocol).
-            # A key with no meaning here (a lone Shift, Ctrl+D) is dropped.
+            # Kitty keys, the query reply, editing keys such as ``CSI 5~`` and
+            # modified arrows such as ``CSI 1;2A`` (with ``:3`` for a release
+            # under the protocol). A key with no meaning here (a lone Shift,
+            # Ctrl+D) is dropped.
             return _kitty_key(sequence), end + 1, False
         return _CSI.get(text[end], "unknown"), end + 1, False
     if char == "\x03":

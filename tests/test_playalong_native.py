@@ -10,6 +10,7 @@ import struct
 import termios
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -71,12 +72,16 @@ class Player:
 def _session(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
-    script: list[tuple[float, bytes]],
+    script: list[tuple[float, bytes | Callable[[bytes], bytes]]],
     *,
     size: tuple[int, int] = (30, 100),
     tracks: int = 1,
 ) -> tuple[str, bytes, list[Engine], list[Player], Path]:
-    """Play a fake Nurse Log movement, typing `script` as (delay, bytes) steps."""
+    """Play a fake Nurse Log movement, typing `script` as (delay, bytes) steps.
+
+    A step may instead give a function of the output so far, for input that
+    depends on the screen, such as a click on a hint.
+    """
     monkeypatch.setenv("TERM", "xterm-256color")
     master, slave = pty.openpty()
     fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", *size, 0, 0))
@@ -127,9 +132,9 @@ def _session(
         deadline = time.monotonic() + 10
         while b"PLAYING" not in output and time.monotonic() < deadline:
             time.sleep(0.02)
-        for delay, data in script:
+        for delay, step in script:
             time.sleep(delay)
-            os.write(master, data)
+            os.write(master, step(bytes(output)) if callable(step) else step)
 
     rescue = threading.Timer(20, lambda: os.write(master, b"\x1b[99;5u\x03"))
     threading.Thread(target=drain, daemon=True).start()
@@ -231,3 +236,37 @@ def test_a_small_terminal_plays_along_on_a_single_line(tmp_path, monkeypatch) ->
     assert result == "quit" and _notes(engines[0]) == [62]
     screen = _screen(output[: output.index(KITTY_POP)], 9, 50)
     assert any("Fern Harp" in line for line in screen)
+
+
+def _click(text: str, rows: int = 30, cols: int = 100) -> Callable[[bytes], bytes]:
+    """Return a script step that left-clicks `text` where it shows on the bottom row."""
+
+    def click(output: bytes) -> bytes:
+        bottom = _screen(output, rows, cols)[-1]
+        col = bottom.index(text) + 2
+        return f"\x1b[<0;{col};{rows}M\x1b[<0;{col};{rows}m".encode()
+
+    return click
+
+
+def test_tab_closes_the_controls_guide_and_a_click_on_its_hint_leaves(
+    tmp_path, monkeypatch
+) -> None:
+    script = [
+        (0.3, b"?"),  # the playback controls guide
+        (0.4, b"\t"),  # Tab plays along and puts the guide away
+        (0.4, b"a"),
+        (0.4, _click("tab leave")),  # the status row's hint leaves play-along
+        (0.5, b"q"),
+    ]
+    result, output, engines, _, _ = _session(tmp_path, monkeypatch, script)
+    assert result == "quit"
+    assert _notes(engines[0]) == [60]
+    opened = output.index(KITTY_PUSH)
+    assert b"PLAYBACK CONTROLS" in output[:opened]
+    playing = _screen(output[: output.index(KITTY_POP)], 30, 100)
+    assert not any("PLAYBACK CONTROLS" in line for line in playing)
+    assert any("PLAY-ALONG" in line for line in playing)
+    after = _screen(output, 30, 100)
+    assert not any("PLAY-ALONG" in line for line in after)
+    assert "tab play along" in after[-1]

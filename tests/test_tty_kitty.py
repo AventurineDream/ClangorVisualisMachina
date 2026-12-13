@@ -46,7 +46,7 @@ def test_shift_is_reported_and_the_shifted_key_used() -> None:
 
 def test_named_keypad_and_arrow_keys_decode() -> None:
     keys = _decode(b"\x1b[9u\x1b[27u\x1b[127u\x1b[32u\x1b[57400u\x1b[57409u\x1b[1;1:3A\x1b[5~")
-    assert keys == ["tab", "esc", "backspace", " ", "1", ".", "up", "pageup"]
+    assert keys == ["tab", "esc", "backspace", " ", "1", ".", "up", "pgup"]
     assert keys[6].event == "release"
 
 
