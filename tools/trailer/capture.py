@@ -457,13 +457,15 @@ def run(spec: dict[str, Any]) -> dict[str, Any]:
 def _encode(chunks: list, origin: float, duration: float, spec: dict[str, Any]) -> int:
     """Replay recorded output into the emulator and pipe frames to ffmpeg.
 
-    Frame k shows every write made up to half a frame after ``origin + k/FPS``.
+    Frame k shows every write made up to half a frame after ``origin + k/fps``,
+    at the spec's ``fps`` (the trailer's frame rate; 30 when absent).
     """
+    fps = int(spec.get("fps", FPS))
     cols, rows = spec["cols"], spec["rows"]
     cell_w, cell_h = spec["cell"]
     screen = Screen(cols, rows)
     raster = Rasterizer(cell_w, cell_h, font_scale=spec.get("font_scale", 0.8))
-    count = round(duration * FPS)
+    count = round(duration * fps)
     out = Path(spec["out"])
     out.parent.mkdir(parents=True, exist_ok=True)
     encoder = subprocess.Popen(
@@ -479,7 +481,7 @@ def _encode(chunks: list, origin: float, duration: float, spec: dict[str, Any]) 
             "-s",
             f"{cols * cell_w}x{rows * cell_h}",
             "-r",
-            str(FPS),
+            str(fps),
             "-i",
             "-",
             "-c:v",
@@ -497,7 +499,7 @@ def _encode(chunks: list, origin: float, duration: float, spec: dict[str, Any]) 
     assert encoder.stdin is not None
     index = 0
     for frame in range(count):
-        due = origin + frame / FPS + 0.5 / FPS
+        due = origin + frame / fps + 0.5 / fps
         while index < len(chunks) and chunks[index][0] <= due:
             screen.feed(chunks[index][1])
             index += 1

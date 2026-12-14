@@ -405,11 +405,18 @@ def duck(voice: np.ndarray, rate: int, depth_db: float) -> np.ndarray:
     return curve.astype(np.float32)
 
 
-def master(mix: np.ndarray, rate: int, target: float, ceiling: float, work: Path) -> np.ndarray:
+def master(
+    mix: np.ndarray,
+    rate: int,
+    target: float,
+    ceiling: float,
+    work: Path,
+    limiter: Callable[[np.ndarray, int, float, Path], np.ndarray] | None = None,
+) -> np.ndarray:
     """Gain the mix to `target` LUFS and limit it under `ceiling` dBTP.
 
-    The limiter lowers loudness a little, so the gain is corrected and the
-    limit applied again.
+    The limiter lowers loudness a little, so the gain is raised by what it
+    cost and the limit applied again.
 
     Args:
         mix: ``(samples, 2)`` float.
@@ -417,19 +424,22 @@ def master(mix: np.ndarray, rate: int, target: float, ceiling: float, work: Path
         target: Integrated loudness, LUFS.
         ceiling: True-peak ceiling, dBTP.
         work: Folder for intermediate files.
+        limiter: Peak limiter; defaults to `limit`, tests inject one.
 
     Returns:
         The mastered mix.
     """
+    limiter = limiter or limit
+    # `current` is the loudness the gain is computed from; lowering it raises the gain.
     current = loudness(mix, rate)
     out = mix
-    for _ in range(3):
+    for _ in range(4):
         trial = mix * 10 ** ((target - current) / 20)
-        out = limit(trial, rate, ceiling - 0.6, work)
+        out = limiter(trial, rate, ceiling - 0.6, work)
         measured = loudness(out, rate)
         if abs(measured - target) < 0.1:
             break
-        current -= measured - target
+        current += measured - target
     return out
 
 

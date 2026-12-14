@@ -63,16 +63,46 @@ def _fingerprint() -> str:
     return digest.hexdigest()[:16]
 
 
-def capture_spec(plan: Plan, shot: Shot, geometry: dict[str, Any]) -> tuple[dict[str, Any], float]:
+def ui_state(root: Path = ROOT) -> str:
+    """Digest what the library and the wizard paint besides the player's code.
+
+    The library lists the published catalog and marks installed albums, and the
+    wizard reads the band and visual group docs, so a change to any of them
+    recaptures those shots while the scenes stay cached.
+
+    Args:
+        root: Repository root.
+
+    Returns:
+        A short hex digest.
+    """
+    from clangor_visualis_machina import releases
+
+    digest = hashlib.sha256()
+    catalog = releases.load_catalog()
+    installed = releases.installed_catalog(releases.data_root())
+    for name in sorted(catalog):
+        digest.update(f"{name}\0{catalog[name]!r}\0{name in installed}\n".encode())
+    for path in sorted([*root.glob("bands/*.md"), *root.glob("visual-groups/*.md")]):
+        digest.update(path.name.encode() + b"\0" + path.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def capture_spec(
+    plan: Plan, shot: Shot, geometry: dict[str, Any], state: str = ""
+) -> tuple[dict[str, Any], float]:
     """Describe the capture one shot needs in one format.
 
     A synced shot captures its own track from just before the earliest
     media position its read-head reaches, long enough for the furthest.
+    Captures record at the trailer's frame rate.
 
     Args:
         plan: The edit.
         shot: The shot.
         geometry: ``cols``, ``rows`` and ``cell`` for the format.
+        state: `ui_state`, kept in library and wizard specs so their cache
+            follows the catalog and the docs.
 
     Returns:
         The capture spec (without ``out``) and the trailer second of its first frame.
@@ -80,10 +110,11 @@ def capture_spec(plan: Plan, shot: Shot, geometry: dict[str, Any]) -> tuple[dict
     fps = int(plan.config["trailer"]["fps"])
     start, end = shot_span(plan, shot)
     base = {"cols": geometry["cols"], "rows": geometry["rows"], "cell": list(geometry["cell"])}
-    base["theme"] = shot.theme
+    base.update(theme=shot.theme, fps=fps)
     if not shot.synced:
         spec = dict(base, kind=shot.kind, preroll=0.5, duration=round(end - start + 0.2, 3))
         spec["keys"] = [list(key) for key in shot.keys]
+        spec["state"] = state
         if shot.kind == "commission":
             spec["root"] = str(ROOT)
         return spec, start
@@ -288,13 +319,14 @@ def main(argv: list[str] | None = None) -> int:
     print(f"edit: {plan.length:.3f} s of {plan.config['trailer']['duration']:.0f} s", flush=True)
 
     fingerprint = _fingerprint()
+    state = ui_state()
     specs: list[dict[str, Any]] = []
     slots: list[tuple[str, int, float]] = []
     for name in formats:
         geometry = plan.config["formats"][name]
         for index, shot in enumerate(plan.shots):
             kind = "scene" if shot.kind in ("scene", "endcard") else "ui"
-            spec, origin = capture_spec(plan, shot, geometry[kind])
+            spec, origin = capture_spec(plan, shot, geometry[kind], state)
             specs.append(spec)
             slots.append((name, index, origin))
     print(f"capturing {len(specs)} shots ({args.jobs} at a time)", flush=True)

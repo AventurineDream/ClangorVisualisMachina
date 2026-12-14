@@ -168,3 +168,29 @@ def test_keys_encode_for_legacy_and_kitty_terminals(tools):
     assert capture.key_bytes("j", kitty=True) == b"\x1b[106u"
     assert capture.key_bytes("j", kitty=True, release=True) == b"\x1b[106;1:3u"
     assert capture.key_bytes("j", kitty=True, shift=True) == b"\x1b[106;2u"
+
+
+def test_master_makes_up_what_the_limiter_costs(tools, tmp_path):
+    audio = tools[1]
+    rng = np.random.default_rng(7)
+    mix = (0.05 * rng.standard_normal((48000 * 4, 2))).astype(np.float32)
+
+    def costly(signal, rate, ceiling, work):
+        return signal * 10 ** (-2.0 / 20)  # a limiter that always costs 2 dB
+
+    out = audio.master(mix, 48000, -14.0, -1.0, tmp_path, limiter=costly)
+    assert audio.loudness(out) == pytest.approx(-14.0, abs=0.1)
+
+
+def test_captures_follow_the_frame_rate_and_the_library_follows_the_catalog(tools):
+    tools[0]  # puts tools/trailer on the path
+    import render
+
+    edit = _plan(tools)
+    geometry = edit.config["formats"]["landscape"]
+    by_kind = {shot.kind: shot for shot in edit.shots}
+    scene, _ = render.capture_spec(edit, by_kind["scene"], geometry["scene"], "abc")
+    library, _ = render.capture_spec(edit, by_kind["library"], geometry["ui"], "abc")
+    assert scene["fps"] == library["fps"] == edit.config["trailer"]["fps"]
+    assert library["state"] == "abc"
+    assert "state" not in scene
