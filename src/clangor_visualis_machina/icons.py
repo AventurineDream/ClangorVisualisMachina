@@ -15,7 +15,7 @@ set as the app's icon: a ``clangor-visualis-machina.desktop`` launcher plus the 
 PNGs in the freedesktop hicolor theme under ``$XDG_DATA_HOME``, the variant's
 ``AppIcon.svg`` as the scalable hicolor icon, an AppStream metainfo file
 under ``metainfo/``, the piano-camera menubar icon as
-``clangor-visualis-machina-menubar`` at 18/36/54 and scalable
+``clangor-visualis-machina-menubar-piano`` at 18/36/54 and scalable
 SVG, and a ``clangor-visualis-machina-menubar.desktop`` menubar shortcut. Only files this
 app owns are written; no desktop or Omarchy configuration is edited. macOS has no
 app bundle in this repository, so install there reports the .icns location instead of
@@ -545,7 +545,7 @@ def installed_menubar(
             / "hicolor"
             / f"{size}x{size}"
             / "apps"
-            / "clangor-visualis-machina-menubar.png"
+            / "clangor-visualis-machina-menubar-piano.png"
         ).is_file()
     )
 
@@ -758,7 +758,9 @@ def install(
         source_file = menubar_dir / relative
         if not source_file.is_file():
             continue
-        target = icons_dir / f"{size}x{size}" / "apps" / "clangor-visualis-machina-menubar.png"
+        target = (
+            icons_dir / f"{size}x{size}" / "apps" / "clangor-visualis-machina-menubar-piano.png"
+        )
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source_file, target)
         menubar_written.append(target)
@@ -766,7 +768,7 @@ def install(
     menubar_svg_source = menubar_dir / "PianoCameraMenubar.svg"
     if menubar_svg_source.is_file():
         menubar_svg_target = (
-            icons_dir / "scalable" / "apps" / "clangor-visualis-machina-menubar.svg"
+            icons_dir / "scalable" / "apps" / "clangor-visualis-machina-menubar-piano.svg"
         )
         menubar_svg_target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(menubar_svg_source, menubar_svg_target)
@@ -774,6 +776,15 @@ def install(
     if menubar_written:
         menubar_desktop = apps_dir / "clangor-visualis-machina-menubar.desktop"
         menubar_desktop.write_text(menubar_desktop_entry(launcher), encoding="utf-8")
+    # Remove pre-rename menubar files so hosts cannot serve the old
+    # trumpet-mushroom artwork from the legacy icon name.
+    for size in _MENUBAR_HICOLOR:
+        (icons_dir / f"{size}x{size}" / "apps" / "clangor-visualis-machina-menubar.png").unlink(
+            missing_ok=True
+        )
+    (icons_dir / "scalable" / "apps" / "clangor-visualis-machina-menubar.svg").unlink(
+        missing_ok=True
+    )
     refreshed = _refresh_caches(apps_dir, icons_dir) if refresh else False
     return InstallResult(
         variant=name,
