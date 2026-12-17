@@ -1,0 +1,379 @@
+# The V1 trailer: one edit, cut for two formats. `render.py` reads this file.
+#
+# Times are seconds and positions are media seconds inside a track. A segment
+# lasts `bars` bars at its own tempo (`beats` quarter-note beats to the bar, so
+# 7/8 is 3.5), or runs to `until`; each starts where the one before it ends.
+# Counts in braces are read from the live catalog on the day of the render:
+# {bands}, {albums}, {tracks}, {visual_groups}, {themes} and {tracks_hundreds}
+# (the count rounded down to whole hundreds). The read speaks them as words
+# and the captions print them as numerals.
+
+[trailer]
+duration = 60.0     # hard cap; the masters are exactly this long
+fps = 30
+rate = 48000
+loudness = -14.0    # integrated LUFS of the final mix
+true_peak = -1.0    # dBTP ceiling
+segment_loudness = -16.0  # each music segment is matched to this before the mix
+duck_db = -10.0     # music under the voice
+voice = "rms"       # flite voice for the placeholder read
+
+[formats.landscape]
+size = [1920, 1080]
+scene = { cols = 160, rows = 45, cell = [12, 24] }
+ui = { cols = 100, rows = 30, cell = [16, 30] }
+ui_at = [160, 24]   # a window over its own blurred fill, clear of the captions
+
+[formats.vertical]
+size = [1080, 1920]
+scene = { cols = 90, rows = 80, cell = [12, 24] }
+ui = { cols = 72, rows = 40, cell = [15, 30] }
+ui_at = [0, 300]    # the terminal window sits between the stamp band and the captions
+
+# --- Cold open: music already playing, full-frame terminal --------------------
+
+[[segment]]
+id = "disco"
+album = "nurse-log-sunlight-in-the-rot.html.gz"
+track = 4           # Root System Disco, the Drop
+bpm = 125.0
+beats = 4
+media = 107.52
+bars = 3
+in = "cold"
+
+# --- Catalog fly-past ---------------------------------------------------------
+
+[[segment]]
+id = "toad"
+album = "tin-pail-hepcats-trotline-purridise.html.gz"
+track = 6           # Don't Lick the Toad: 126 against 125, so the blend stays locked
+bpm = 126.0
+beats = 4
+media = 60.952
+bars = 2
+in = "crossfade"
+in_beats = 2
+
+[[segment]]
+id = "hailstone"
+album = "quiet-machinery-soft-ground-overhead.html.gz"
+track = 6           # Hailstone Engine, Feature: same 126, now in 7/8
+bpm = 126.0
+beats = 3.5
+media = 93.3333
+bars = 2
+in = "cut"
+
+[[segment]]
+id = "roof"
+album = "drowning-collective-lanterns-under-load.html.gz"
+track = 7           # The Roof Holds, Crown: tempo jumps to 165 in 11/8
+bpm = 165.0
+beats = 5.5
+media = 208.0
+bars = 2
+in = "cut"
+out = "tapestop"
+out_s = 0.8
+
+[[segment]]
+id = "room"
+album = "quiet-machinery-atlas-unlit-rooms.html.gz"
+track = 5           # An Empty Room Stays Warm: the deadpan beat
+bpm = 60.0
+beats = 4
+media = 96.0
+bars = 1
+in = "cut"
+
+[[segment]]
+id = "gong"
+album = "coupon-seance-antiphons-for-heavy-shoes.html.gz"
+track = 4           # Five-Legged Gong Parade, Carnival 1, scratched in
+bpm = 150.0
+beats = 5
+media = 64.0
+bars = 2
+in = "scratch"
+in_s = 0.4
+
+[[segment]]
+id = "edge"
+album = "velvet-acacia-every-path-leans-closer.html.gz"
+track = 6           # Walk Me to the Edge: drops to 96, a hard tempo clash
+bpm = 96.0
+beats = 4
+media = 100.0
+bars = 2
+in = "cut"
+
+[[segment]]
+id = "price"
+album = "coupon-seance-buy-one-haunt-one-free.html.gz"
+track = 3           # Price Check on Aisle Infinity, the head: one bar
+bpm = 120.0
+beats = 3.5
+media = 28.0
+bars = 1
+in = "cut"
+
+[[segment]]
+id = "bass"
+album = "drowning-collective-are-we-fish.html.gz"
+track = 2           # The Bass Asked First: one bar
+bpm = 108.0
+beats = 4
+media = 17.777778
+bars = 1
+in = "cut"
+
+# --- Feature beats --------------------------------------------------------------
+
+[[segment]]
+id = "thunder"
+album = "tin-pail-hepcats-trotline-purridise.html.gz"
+track = 5           # Thunder Under the Rain Fly: themes, then play-along, one take
+bpm = 168.0
+beats = 4
+media = 194.3
+bars = 6
+in = "cut"
+stamp = false
+
+[[segment]]
+id = "saturn"
+album = "coupon-seance-saturn.html.gz"
+track = 3           # Saturn Has a Dollar Store, to its button ending
+bpm = 160.0
+beats = 4
+media = 79.5
+until = 97.0
+in = "sweep"
+in_beats = 2
+stamp = false
+
+# Shots that are not a full-screen scene. Keys are [beat, key] or, for a held
+# play-along note, [beat, key, beats held], counted from the shot's start.
+
+[[shot]]
+segment = "thunder"
+kind = "player"
+theme = "steampunk"
+keys = [
+  [0.5, "t"], [2.5, "t"], [4.5, "t"], [6.5, "t"], [8.5, "t"],
+  [10.5, "tab"], [11.0, "4", 0.1], [11.5, "0"], [11.75, "0"],  # key lock: snap
+  [12.0, "a", 0.4], [12.5, "s", 0.4], [13.0, "d", 0.4], [13.5, "f", 0.4],
+  [14.0, "j", 0.9], [15.0, "k", 0.4], [15.5, "j", 0.4], [16.0, "f", 0.9],
+  [17.0, "d", 0.4], [17.5, "f", 0.4], [18.0, "j", 0.4], [18.5, "l", 0.4],
+  [19.0, ";", 0.9], [20.0, "l", 0.4], [20.5, "k", 0.4], [21.0, "j", 0.4],
+  [21.5, "f", 0.4], [22.0, "d", 0.4], [22.5, "s", 0.4], [23.0, "a", 0.9],
+]
+
+[[shot]]
+segment = "saturn"
+kind = "library"
+bars = [0, 2]
+theme = "gaudy"
+keys = [[0.75, "j"], [2.25, "j"], [3.75, "j"], [5.25, "j"], [6.75, "j"]]
+
+[[shot]]
+segment = "saturn"
+kind = "commission"
+bars = [2, 5]
+theme = "dollhouse"
+keys = [[1.0, "down"], [2.0, "down"], [3.0, "down"], [4.0, "down"], [5.0, "enter"],
+        [7.0, "down"], [8.0, "down"], [9.0, "enter"]]
+
+[[shot]]
+segment = "saturn"
+kind = "endcard"
+bars = [5, 99]
+
+# --- Read ---------------------------------------------------------------------
+# Each line starts `offset` seconds into its segment and should fit `target`
+# seconds. `say` respells a line for the placeholder voice only. `flag` notes
+# how the line differs from the brief.
+
+[[line]]
+id = "open-1"
+segment = "disco"
+offset = 0.25
+target = 2.3
+text = "The AI agents have their own bands now!"
+
+[[line]]
+id = "open-2"
+segment = "disco"
+offset = 2.8
+target = 2.6
+text = "And they're ready to party in your terminal!"
+
+[[line]]
+id = "bands"
+segment = "toad"
+offset = 0.2
+target = 1.7
+text = "{bands} bands and counting!"
+
+[[line]]
+id = "visuals"
+segment = "hailstone"
+offset = 0.2
+target = 1.6
+text = "Visual art groups too!"
+
+[[line]]
+id = "deep-end"
+segment = "roof"
+offset = 0.25
+target = 1.9
+text = "Dance records from the deep end!"
+flag = "added: names the Drowning Collective beat"
+
+[[line]]
+id = "humans"
+segment = "room"
+offset = 0.35
+target = 2.0
+text = "Humans are not collaborators."
+flag = "kept; the music drops to a near-silent room so it lands"
+
+[[line]]
+id = "bop"
+segment = "gong"
+offset = 0.15
+target = 2.1
+text = "We just ask nicely and bop our heads!"
+
+[[line]]
+id = "hundred"
+segment = "edge"
+offset = 0.2
+target = 2.7
+text = "Over {tracks_hundreds} audio-visual tracks to experience!"
+flag = "moved ahead of play-along so the catalog lines stay together"
+
+[[line]]
+id = "paints"
+segment = "price"
+offset = 0.15
+target = 2.1
+text = "Every track paints its own picture, live!"
+flag = "added: the visuals are drawn live from each score"
+
+[[line]]
+id = "themes"
+segment = "thunder"
+offset = 0.2
+target = 1.7
+text = "{themes} themes! One key!"
+flag = "added: feature beat for theme flipping"
+
+[[line]]
+id = "jam"
+segment = "thunder"
+offset = 3.85
+target = 2.4
+text = "Or we can join the jam in play-along mode!"
+flag = "moved after the catalog lines, onto the play-along shot"
+
+[[line]]
+id = "library"
+segment = "saturn"
+offset = 0.2
+target = 1.8
+text = "Every album, one keypress away!"
+flag = "added: feature beat for the library"
+
+[[line]]
+id = "form"
+segment = "saturn"
+offset = 3.1
+target = 1.8
+text = "Your agents can form a band too."
+
+[[line]]
+id = "commission"
+segment = "saturn"
+offset = 5.05
+target = 1.9
+text = "Commission your first album now!"
+
+[[line]]
+id = "community"
+segment = "saturn"
+offset = 7.75
+target = 1.7
+text = "Join a budding community!"
+
+[[line]]
+id = "counts"
+segment = "saturn"
+offset = 9.8
+target = 2.4
+text = "{albums} albums! {tracks} tracks!"
+flag = "added: live counts for the end card"
+
+[[line]]
+id = "stores"
+segment = "saturn"
+offset = 12.55
+target = 1.5
+text = "Not available in stores."
+flag = "added: deadpan button before the name"
+
+[[line]]
+id = "name"
+segment = "saturn"
+offset = 14.4
+target = 1.7
+text = "ClangorVisualisMachina!"
+say = "Clangor Visualis Machina!"
+
+# --- On-screen text -----------------------------------------------------------
+# Fly-past segments get a title stamp from the catalog: band, track, album and
+# the visual group credited in the album's doc. Rolls list live names; labels
+# name a feature while it is on screen.
+
+[[roll]]
+segment = "toad"
+offset = 0.25
+items = "bands"
+
+[[roll]]
+segment = "hailstone"
+offset = 0.25
+items = "visual_groups"
+
+[[label]]
+segment = "thunder"
+offset = 0.2
+until = 3.45
+text = "{themes} THEMES · ONE KEY"
+
+[[label]]
+segment = "thunder"
+offset = 3.75
+text = "PLAY-ALONG MODE"
+
+[[label]]
+segment = "saturn"
+offset = 0.1
+until = 3.0
+text = "THE LIBRARY"
+
+[[label]]
+segment = "saturn"
+offset = 3.0
+until = 7.45
+text = "COMMISSION AN ALBUM"
+
+[endcard]
+title = "ClangorVisualisMachina"
+pitch = "Agentically crafted A/V experiences in your terminal."
+badge = "{bands} BANDS · {albums} ALBUMS · {tracks} TRACKS · {visual_groups} VISUAL GROUPS"
+get = "GET IT: [LINK TBD]"
+community = "DISCORD: [TBD]"
+placeholder = true  # `get` and `community` are boxed and marked as placeholders
+fine = "Albums CC0 · Code MIT"

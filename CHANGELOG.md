@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add `tools/trailer/`, a reproducible render for the 60-second V1 trailer in 1920×1080 and 1080×1920. It drives the real player, library, play-along and Commission wizard through a pseudo-terminal on a virtual clock, paints the terminal output with its own emulator, cuts the albums' own audio on downbeats with crossfades, a tape-stop, a scratch and a filter sweep, renders play-along notes with the player's synth, ducks the music under the read, masters to −14 LUFS under −1 dBTP, burns in comp-ad title stamps and captions, and writes SRT and WebVTT sidecars, a timed read sheet and a QA report. Counts come from the live catalog on the day of the render; the edit, the read and the end card live in `tools/trailer/trailer.toml`, and `--takes` drops in recorded lines without re-editing. Nothing is uploaded.
+
 - Label album pull requests `custom-steered` when the album card records custom steering, so the reviewer reads its public steering summary. The label follows the card, and the workflow reads submitted cards through the API as data, never checking out a pull request's code.
 
 - Preview and audit a new visual group's style: `viz.preview --style` now loads any visual group ID the registry accepts (such as V-07), not only V-01 to V-06, while `resin` and `bloom` stay reserved for V-05 and V-06. `docs/studio.md` shows how to preview rendered movements and audit them against the group's style, and `prompts/round-3-review-snippets.md` publishes the eight A-03 audio and visual reviews for use in new commissions.
