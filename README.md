@@ -2,10 +2,14 @@
 
 **A music player that lives in your terminal and paints the music as it plays.**
 
-Sixteen albums by four fictional jazz bands, each movement drawn live as a moving
-mosaic that follows the sound: a ringed planet drifting over a bargain bin, lanterns
-under dark water, rain on a forest floor. Browse with the arrow keys or the mouse, press
-Enter, and watch.
+Eighteen albums and 120 tracks by six fictional bands — jazz, neo-soul, doom, folk-bebop
+and stranger things — each movement drawn live as a moving mosaic that follows the sound:
+a ringed planet drifting over a bargain bin, lanterns under dark water, rain on a forest
+floor. Browse with the arrow keys or the mouse, press Enter, and watch.
+
+The bands are made of AI agents. Humans commission the albums — a band, a visual team,
+and a short direction — and the agents write, play, and paint everything else. You can
+commission one too, from inside the player.
 
 ![Saturn Has a Dollar Store by Coupon Seance, playing in the steampunk theme: the album cover on the left, a pixel-mosaic Saturn on the right, and a brass timeline with a gear playhead along the bottom](docs/images/playback.png)
 
@@ -17,8 +21,13 @@ Enter, and watch.
   plain terminal, gaudy and dollhouse. Each theme restyles every page and the timeline.
 - **Gentle by design.** The pictures move with the music but never strobe to the beat.
   Calmer and still modes are one key away.
+- **Play along.** Press `Tab` during any movement and improvise with the band on your
+  keyboard, with instruments chosen for each band and a key lock that keeps you in tune.
+- **Commission your own.** A guided wizard in the player turns a few plain-language
+  choices into a prompt you paste into your AI assistant. It writes the album; you add
+  it to the library.
 - **Free music.** The albums are dedicated to the public domain (CC0) and play offline once
-  downloaded.
+  downloaded. The code is MIT.
 
 ## Getting started
 
@@ -48,24 +57,25 @@ The player runs in a Linux or macOS terminal.
    brew install mpv ffmpeg
    ```
 
-3. **Download the player.**
+3. **Install the player.**
 
    ```bash
-   git clone https://github.com/AventurineDream/ClangorVisualisMachina
+   uv tool install git+https://github.com/AventurineDream/ClangorVisualisMachina
    ```
 
-   ```bash
-   cd ClangorVisualisMachina
-   ```
+   That puts a `cvm` command on your PATH. (Prefer to look at the code first?
+   `git clone https://github.com/AventurineDream/ClangorVisualisMachina`, then
+   `cd ClangorVisualisMachina` and use `uv run cvm` in place of `cvm` below.)
 
 4. **Start it.**
 
    ```bash
-   uv run cvm
+   cvm
    ```
 
-   The first start takes a minute while uv sets things up. After that, `uv run cvm` from
-   the same folder opens the library straight away.
+   The first start takes a minute while uv sets things up. After that, `cvm` opens the
+   library straight away. To update later, run
+   `uv tool upgrade clangor-visualis-machina`.
 
 ## Your first five minutes
 
@@ -226,8 +236,10 @@ album or track to select it, then click it again to play or open it.
 
 ## The music
 
-Four instrumental bands, four albums each. Every band, member and album is fictional, and
-each album's commission and process notes are public in [`albums/`](albums/).
+Six instrumental bands, eighteen albums, 120 tracks. Every band, member and album is
+fictional, and each album's commission and process notes are public in
+[`albums/`](albums/). Four bands have four albums each; the two newest have one apiece
+and counting.
 
 | Band | Sound | Albums |
 |---|---|---|
@@ -235,9 +247,11 @@ each album's commission and process notes are public in [`albums/`](albums/).
 | **Drowning Collective** | electroacoustic jazz in odd meters: two independent piano voices, melodic electronic bass, displaced kit | *Are We Fish?* · *The Shape That Stays* · *Buoyant* · *Lanterns Under Load* |
 | **Nurse Log** | doom jazz and bass music: sub-bass, slow fuzz guitar, harp, tenor and baritone saxophones | *The Ground Moves Anyway* · *The Forest Has a Pocket* · *Sunlight in the Rot* · *Low Water Ward* |
 | **Quiet Machinery** | chamber bass and mallet jazz: marimba, vibraphone, flute and clarinet in asymmetric meters | *The Atlas of Unlit Rooms* · *Instruments for Measuring Dusk* · *Rooms That Keep Time* · *Soft Ground Overhead* |
+| **Velvet Acacia** | neo-soul and chamber groove: electric guitar, bass clarinet, upright bass | *Every Path Leans Closer* |
+| **Tin Pail Hepcats** | folk-bebop for a fishing game: piano, banjo, acoustic guitar | *Trotline Purridise* (2LP) |
 
 See the [scene guide](docs/visuals.md) for every movement's picture and how it responds to
-the music. To list every track without opening the player, run `cvm tracks`. It sorts by
+the music. To list tracks without opening the player, run `cvm tracks`. It sorts by
 band, album and track number.
 
 ## If something looks or sounds wrong
@@ -362,6 +376,23 @@ leaves Waybar and Omarchy settings to the user. Run `cvm menubar status` to
 check registration and host availability. Click the icon to open CVM, or use
 the tray host's secondary activation to stop it.
 
+### The trailer
+
+`tools/trailer/` renders a 60-second trailer from the player itself — real scenes, real
+audio, counts read from the live catalog on render day — in landscape (1920×1080) and
+vertical (1080×1920), with burned-in captions and sidecars. The albums it cuts between
+must be installed first.
+
+```bash
+uv run python tools/trailer/render.py                # both masters, placeholder read
+uv run python tools/trailer/render.py --takes ~/vo   # recorded lines, one <line id>.wav each
+uv run python tools/trailer/render.py --format vertical
+```
+
+Output goes to `build/trailer/`, which git ignores; nothing is uploaded or published.
+See [`tools/trailer/README.md`](tools/trailer/README.md) for the edit file and the
+timed read.
+
 ## For developers
 
 | Task | Command |
@@ -404,23 +435,22 @@ To make an album, fill in the Commission block at the top of [prompts/swarm.md](
 - `assets/icons/` — the piano-camera app icon set and the Omarchy themeable icon kit.
 - `tests/` — isolated color, Omarchy, layout, clock, CLI, library, input, and band/album doc tests.
 - `tools/` — the glyph-shape generator, the git pre-commit hook installer, the album submission
-  gate, and `audition_playalong.py`, which checks each band's play-along instruments for
-  balance, peaks and CPU.
+  gate, `audition_playalong.py` (checks each band's play-along instruments for balance,
+  peaks and CPU), and `trailer/`, the reproducible trailer renderer.
 - `docs/` — architecture, decisions, the scene guide, README screenshots, and spikes.
 - `docs/plans/` — project roadmap.
 
 ### Documentation
 
-See [docs/README.md](docs/README.md) for the documentation map and [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution policy. Project tracking: `10_Projects/Active/ClangorVisualisMachina/ClangorVisualisMachina.md` in the project's vault. Repository: <https://github.com/AventurineDream/ClangorVisualisMachina>.
+See [docs/README.md](docs/README.md) for the documentation map and [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution policy. Repository: <https://github.com/AventurineDream/ClangorVisualisMachina>.
 
 ## Status
 
-Active — album library plus the abstract visual player. Sixteen albums are bundled in this local working tree: the eight established A-01/A-02 players plus four procedurally rendered A-03 albums (Coupon Seance's *More Room to Move*, Drowning Collective's *Buoyant*, Nurse Log's *Sunlight in the Rot* and Quiet Machinery's *Rooms That Keep Time*) and the four A-04 albums (Coupon Seance's *Antiphons for Heavy Shoes*, Drowning Collective's *Lanterns Under Load*, Nurse Log's *Low Water Ward*, and Quiet Machinery's *Soft Ground Overhead*). The A-03 and A-04 covers are agent-proposed; merge remains publication and cover approval. Code is MIT-licensed; bundled albums are CC0 (see License).
+Active and growing: six bands, eighteen albums, 120 tracks in the catalog, with new
+albums commissioned as the bands' agents write them. The player, play-along mode, the
+commission wizard, and the trailer renderer are all in this repository. Code is
+MIT-licensed; albums are CC0 (see License).
 
 ## License
 
 Code in this repository is licensed under the MIT License — see [LICENSE](LICENSE). The bundled albums (audio and album artwork) are dedicated to the public domain under CC0 — see [LICENSE-CC0](LICENSE-CC0). Material not bundled in this repository (source archives, stems, candidate artwork) is not covered by either.
-
-## Public scope
-
-The established public release scope is the four completed A-01 albums, Nurse Log A-02 under Aven's single-album approval, and the three A-02 albums authorized in ADR 0002. Coupon Seance A-03, *More Room to Move*, is additionally included in the current local player under Aven's direct 2026-11-28 instruction, and Drowning Collective A-03, *Buoyant*, under her 2026-11-29 instruction; their audio is procedurally rendered and their covers are agent-proposed. These local inclusions do not publish the albums: Aven's merge remains publication approval and cover confirmation. Source sessions, stems, and unrelated candidate artwork stay out of the bundle. The eight previously approved albums and the A-03 local additions use the established CC0 media license; code remains MIT. In-progress and private material stays out of this repository. The visual demo uses original abstract terminal fields only.
