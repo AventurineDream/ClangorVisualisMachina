@@ -217,7 +217,7 @@ def test_install_also_installs_menubar_icon(tmp_path: Path) -> None:
             / "hicolor"
             / f"{size}x{size}"
             / "apps"
-            / "clangor-visualis-machina-menubar.png"
+            / "clangor-visualis-machina-menubar-piano.png"
         )
         assert installed in result.menubar_paths
         assert installed.is_file()
@@ -454,10 +454,10 @@ def test_menubar_icon_is_piano_camera_and_packaged() -> None:
         PIANO_CAMERA_BODY,
         PIANO_CAMERA_COLORS,
         PIANO_CAMERA_PLATE,
+        cvm_cells,
         menubar_asset_bytes,
         menubar_package_dir,
         menubar_svg,
-        piano_camera_cells,
     )
 
     svg = menubar_svg()
@@ -492,20 +492,21 @@ def test_menubar_icon_is_piano_camera_and_packaged() -> None:
         assert any(r > 180 and 90 < g < 200 and b < 90 for r, g, b in rgbs)
         assert any(r < 90 and 60 < g < 140 and b > 60 for r, g, b in rgbs)
 
-    badge = piano_camera_cells(color_mode="truecolor")
+    badge = cvm_cells(color_mode="truecolor")
     assert len(badge) == 3
     assert all(len(row) == 7 for row in badge)
+    assert "".join(cell.char for cell in badge[1]).strip() == "CVM"
     badge_colors = {cell.fg for row in badge for cell in row if cell.fg} | {
         cell.bg for row in badge for cell in row if cell.bg
     }
     assert badge_colors <= set(PIANO_CAMERA_COLORS) | {""}
     assert PIANO_CAMERA_PLATE in badge_colors
     assert PIANO_CAMERA_BODY in badge_colors
-    mono = piano_camera_cells(color_mode="none")
+    mono = cvm_cells(color_mode="none")
     assert ["".join(cell.char for cell in row) for row in mono] == [
-        ".-----.",
-        "|# #o|>",
-        "'-----'",
+        "       ",
+        "  CVM  ",
+        "  ---  ",
     ]
 
 
@@ -568,7 +569,7 @@ def test_menubar_shortcut_install_and_cli(tmp_path: Path, monkeypatch, capsys) -
     shortcut = menubar_desktop_path(env=env)
     assert shortcut.is_file()
     desktop_text = shortcut.read_text(encoding="utf-8")
-    assert "Icon=clangor-visualis-machina-menubar" in desktop_text
+    assert "Icon=clangor-visualis-machina-menubar-piano" in desktop_text
     assert "Name=ClangorVisualisMachina Menubar" in desktop_text
     scalable_svg = (
         Path(env["XDG_DATA_HOME"])
@@ -576,7 +577,7 @@ def test_menubar_shortcut_install_and_cli(tmp_path: Path, monkeypatch, capsys) -
         / "hicolor"
         / "scalable"
         / "apps"
-        / "clangor-visualis-machina-menubar.svg"
+        / "clangor-visualis-machina-menubar-piano.svg"
     )
     assert scalable_svg.is_file()
 

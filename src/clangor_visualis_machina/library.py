@@ -60,10 +60,7 @@ from clangor_visualis_machina.catalog import (
     sort_entries_by,
 )
 from clangor_visualis_machina.menubar import (
-    PIANO_CAMERA_BODY,
-    PIANO_CAMERA_INK,
-    PIANO_CAMERA_PLATE,
-    piano_camera_cells,
+    cvm_cells,
 )
 from clangor_visualis_machina.paint import Cell, _put, _single_column, _text_row, render_ansi
 from clangor_visualis_machina.palette import Palette
@@ -1403,27 +1400,22 @@ def _action_row(state: LibraryState, width: int, palette: Palette, color_mode: s
     return row
 
 
-def _stamp_piano_camera_badge(
+def _stamp_cvm_badge(
     rows: list[list[Cell]],
     palette: Palette,
     color_mode: str,
 ) -> None:
-    """Stamp the piano-camera icon badge into the top-left of `rows`."""
+    """Stamp the CVM letter badge into the top-left of `rows`."""
     if not rows:
         return
     width = len(rows[0])
     if len(rows) >= 3 and width >= 16:
-        badge = piano_camera_cells(palette, color_mode=color_mode)
+        badge = cvm_cells(palette, color_mode=color_mode)
         for r_idx, badge_row in enumerate(badge[: len(rows)]):
             for c_idx, cell in enumerate(badge_row[:width]):
                 rows[r_idx][c_idx] = cell
     elif width >= 12:
-        if color_mode == "none":
-            _put(rows[0], 0, "/\\", palette.accent, palette.background)
-        else:
-            rows[0][0] = Cell("▄", PIANO_CAMERA_PLATE, palette.background)
-            rows[0][1] = Cell("█", PIANO_CAMERA_BODY, PIANO_CAMERA_INK)
-            rows[0][2] = Cell("▄", PIANO_CAMERA_PLATE, palette.background)
+        _put(rows[0], 0, "CVM", palette.accent, palette.background)
 
 
 def _header_rows(
@@ -1439,7 +1431,7 @@ def _header_rows(
     entries: Sequence[CatalogEntry],
     color_mode: str,
 ) -> list[list[Cell]]:
-    """Paint the header with the piano-camera icon badge, status, and sort mode."""
+    """Paint the header with the CVM letter badge, status, and sort mode."""
     if header_height <= 0:
         return []
     rows = [_blank(width, palette) for _ in range(header_height)]
@@ -1447,7 +1439,7 @@ def _header_rows(
         _put(rows[0], 0, "AAV"[:width], palette.accent, palette.background)
         return rows
 
-    _stamp_piano_camera_badge(rows, palette, color_mode)
+    _stamp_cvm_badge(rows, palette, color_mode)
     offset = 8 if (header_height >= 3 and width >= 24) else (4 if width >= 20 else 0)
 
     page_titles = {
