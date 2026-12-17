@@ -178,3 +178,17 @@ def test_prompt_gives_members_a_say_they_can_leave_unused() -> None:
     assert "Any member may decline" in prompt
     assert "Don't make up a note" in prompt
     assert "swarm" not in prompt.lower()
+
+
+def test_spacing_the_registry_accepts_does_not_change_the_pages(tmp_path: Path) -> None:
+    """The registry ignores stray spaces around names, so the generator must too."""
+    files = released(tmp_path)
+    tidy = build(tmp_path)
+    for old, new in (
+        ("- Member One — instrument: Round 2", "- Member One — instrument : Round 2"),
+        ("- Visual Two: Round 1", "- Visual Two : Round 1"),
+        ("- Picked by Member Two: Take 2", "- Picked by Member Two : Take 2"),
+    ):
+        swap(files["track"], old, new)
+    assert [str(problem) for problem in validate_roots([tmp_path])] == []
+    assert build(tmp_path) == tidy

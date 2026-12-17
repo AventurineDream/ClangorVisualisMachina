@@ -135,10 +135,11 @@ def _selections(doc: _Doc, number: int, *, visual: bool) -> list[Selection]:
         for child in _child(top, title).children:
             match = None if visual else _SLOT.match(child.title)
             slot = (match["member"], match["part"]) if match else (child.title, "visuals")
+            slot = (slot[0].strip(), slot[1].strip())  # the registry ignores stray spaces too
             texts = [text for _, text in _bullets(child)]
             takes = [take["text"] for text in texts if (take := _TAKE.match(text))]
             pick = next(found for text in texts if (found := _PICK.match(text)))
-            slots[slot] = (takes, (pick["who"], int(pick["take"])))
+            slots[slot] = (takes, (pick["who"].strip(), int(pick["take"])))
         rounds.append(slots)
     found = []
     pattern = _GROUP_CHOICE if visual else _BAND_CHOICE
@@ -146,7 +147,7 @@ def _selections(doc: _Doc, number: int, *, visual: bool) -> list[Selection]:
         choice = pattern.match(text)
         if choice is None:
             continue
-        slot = (choice["member"], "visuals" if visual else choice["part"])
+        slot = (choice["member"].strip(), "visuals" if visual else choice["part"].strip())
         kept = (int(choice["round"]), int(choice["take"]))
         found.append(
             Selection(
