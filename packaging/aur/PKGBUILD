@@ -1,0 +1,38 @@
+# Maintainer: AventurineDream <https://github.com/AventurineDream>
+# NOTE: written against the planned v0.1.0 tag, which does not exist yet.
+# Before submitting to the AUR: tag v0.1.0, replace the SKIP checksum with
+# the real sha256 of the release tarball, and regenerate .SRCINFO
+# (makepkg --printsrcinfo > .SRCINFO).
+pkgname=clangor-visualis-machina
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Terminal album library and visual player: albums by fictional agent bands, painted live"
+arch=('any')
+url="https://github.com/AventurineDream/ClangorVisualisMachina"
+license=('MIT' 'CC0-1.0')
+depends=('python' 'python-numpy' 'python-pillow' 'python-scipy'
+         'python-dbus-next' 'mpv' 'ffmpeg')
+makedepends=('python-build' 'python-installer' 'python-setuptools')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "ClangorVisualisMachina-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "ClangorVisualisMachina-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  # Desktop entry, metainfo, and scalable icon also arrive via the wheel's
+  # data-files; install the hicolor PNG sizes explicitly so launchers and
+  # docks have raster fallbacks at every size.
+  local icon_dir="src/clangor_visualis_machina/app_icons/default"
+  local size
+  for size in 16 32 128 256 512; do
+    install -Dm644 "$icon_dir/AppIcon.iconset/icon_${size}x${size}.png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/$pkgname.png"
+  done
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 LICENSE-CC0 "$pkgdir/usr/share/licenses/$pkgname/LICENSE-CC0"
+}
