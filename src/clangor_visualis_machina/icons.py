@@ -667,6 +667,9 @@ _METAINFO_XML = """<?xml version="1.0" encoding="UTF-8"?>
     <name>Aventurine Atalanta</name>
   </developer>
   <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-17"/>
+  </releases>
 </component>
 """
 
