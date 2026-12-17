@@ -4,7 +4,7 @@
 listener through commissioning a Spec v2 album without assuming terminal familiarity:
 
 - On an interactive TTY, `run_commission` renders a fixed-grid, theme-aware wizard
-  using the same 2-color Trumpet Mushroom header, theme ornaments and borders, high-
+  using the same piano-camera badge header, theme ornaments and borders, high-
   contrast palette roles, mouse selection, and clickable bottom action bar as the
   album library. Every question explains technical terms (such as "seed", "musical
   direction", "visual direction", "release format", and "model ID") in everyday
@@ -41,7 +41,7 @@ from clangor_visualis_machina.library import (
     _Button,
     _framed_rows,
     _ornamented,
-    _stamp_mushroom_badge,
+    _stamp_piano_camera_badge,
     _window_start,
 )
 from clangor_visualis_machina.paint import (
@@ -2243,7 +2243,7 @@ def _commission_header(
     color_mode: str,
     hits: list[_Hit] | None,
 ) -> list[list[Cell]]:
-    """Paint the Trumpet Mushroom badge, ornamented title, and 7-step progress bar."""
+    """Paint the piano-camera badge, ornamented title, and 7-step progress bar."""
     if header_height <= 0:
         return []
     bg = palette.background
@@ -2252,7 +2252,7 @@ def _commission_header(
         _put(rows[0], 0, "COMMISSION"[:width], palette.accent, bg)
         return rows
 
-    _stamp_mushroom_badge(rows, palette, color_mode)
+    _stamp_piano_camera_badge(rows, palette, color_mode)
     offset = 8 if (header_height >= 3 and width >= 24) else (4 if width >= 20 else 0)
 
     title = _ornamented("WATCH MUSIC · COMMISSION AN ALBUM", palette, color_mode)

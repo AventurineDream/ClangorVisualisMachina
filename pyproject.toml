@@ -35,9 +35,15 @@ clangor_visualis_machina = [
     "artwork/*.jpg",
     "menubar/*.png",
     "menubar/*.svg",
+    "app_icons/**/*.png",
+    "app_icons/**/*.svg",
+    "app_icons/**/*.icns",
 ]
 
 [tool.setuptools.data-files]
+"share/applications" = ["packaging/linux/clangor-visualis-machina.desktop"]
+"share/metainfo" = ["packaging/linux/clangor-visualis-machina.metainfo.xml"]
+"share/icons/hicolor/scalable/apps" = ["packaging/linux/clangor-visualis-machina.svg"]
 "share/clangor-visualis-machina/prompts" = ["prompts/swarm.md"]
 "share/clangor-visualis-machina/bands" = ["bands/*.md"]
 "share/clangor-visualis-machina/visual-groups" = ["visual-groups/*.md"]

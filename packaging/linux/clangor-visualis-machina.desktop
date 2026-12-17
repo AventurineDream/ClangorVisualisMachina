@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ClangorVisualisMachina
+GenericName=Terminal Album Library and Visual Player
+Comment=Albums by fictional agent bands, painted live in your terminal
+Exec=cvm
+TryExec=cvm
+Terminal=true
+Icon=clangor-visualis-machina
+Categories=AudioVideo;Audio;Player;
+Keywords=music;album;terminal;visualizer;agents;jazz;
+StartupNotify=false

@@ -2,9 +2,9 @@
 
 `cli.py` calls `run_library` for bare `cvm` and `cvm play`. The frame
 is a fixed character grid painted with the active palette and topped with the
-2-color Trumpet Mushroom icon (`#e8a838` golden cap/stem and `#3b2314` deep
-umber hollow/gills). `NO_COLOR` uses the no-color renderer, and a `>` mark
-keeps the active selection visible without color.
+piano-camera app icon badge (teal plate, orange camera body, cream keys).
+`NO_COLOR` uses the no-color renderer, and a `>` mark keeps the active
+selection visible without color.
 
 Layout and pages:
 - Main library (`page == "library"`): bands scroll vertically in the left third,
@@ -60,9 +60,10 @@ from clangor_visualis_machina.catalog import (
     sort_entries_by,
 )
 from clangor_visualis_machina.menubar import (
-    TRUMPET_MUSHROOM_PRIMARY,
-    TRUMPET_MUSHROOM_SECONDARY,
-    trumpet_mushroom_cells,
+    PIANO_CAMERA_BODY,
+    PIANO_CAMERA_INK,
+    PIANO_CAMERA_PLATE,
+    piano_camera_cells,
 )
 from clangor_visualis_machina.paint import Cell, _put, _single_column, _text_row, render_ansi
 from clangor_visualis_machina.palette import Palette
@@ -1402,17 +1403,17 @@ def _action_row(state: LibraryState, width: int, palette: Palette, color_mode: s
     return row
 
 
-def _stamp_mushroom_badge(
+def _stamp_piano_camera_badge(
     rows: list[list[Cell]],
     palette: Palette,
     color_mode: str,
 ) -> None:
-    """Stamp the 2-color Trumpet Mushroom icon into the top-left of `rows`."""
+    """Stamp the piano-camera icon badge into the top-left of `rows`."""
     if not rows:
         return
     width = len(rows[0])
     if len(rows) >= 3 and width >= 16:
-        badge = trumpet_mushroom_cells(palette, color_mode=color_mode)
+        badge = piano_camera_cells(palette, color_mode=color_mode)
         for r_idx, badge_row in enumerate(badge[: len(rows)]):
             for c_idx, cell in enumerate(badge_row[:width]):
                 rows[r_idx][c_idx] = cell
@@ -1420,9 +1421,9 @@ def _stamp_mushroom_badge(
         if color_mode == "none":
             _put(rows[0], 0, "/\\", palette.accent, palette.background)
         else:
-            rows[0][0] = Cell("▄", TRUMPET_MUSHROOM_PRIMARY, palette.background)
-            rows[0][1] = Cell("█", TRUMPET_MUSHROOM_PRIMARY, TRUMPET_MUSHROOM_SECONDARY)
-            rows[0][2] = Cell("▄", TRUMPET_MUSHROOM_PRIMARY, palette.background)
+            rows[0][0] = Cell("▄", PIANO_CAMERA_PLATE, palette.background)
+            rows[0][1] = Cell("█", PIANO_CAMERA_BODY, PIANO_CAMERA_INK)
+            rows[0][2] = Cell("▄", PIANO_CAMERA_PLATE, palette.background)
 
 
 def _header_rows(
@@ -1438,7 +1439,7 @@ def _header_rows(
     entries: Sequence[CatalogEntry],
     color_mode: str,
 ) -> list[list[Cell]]:
-    """Paint the header with the 2-color Trumpet Mushroom icon, status, and sort mode."""
+    """Paint the header with the piano-camera icon badge, status, and sort mode."""
     if header_height <= 0:
         return []
     rows = [_blank(width, palette) for _ in range(header_height)]
@@ -1446,7 +1447,7 @@ def _header_rows(
         _put(rows[0], 0, "AAV"[:width], palette.accent, palette.background)
         return rows
 
-    _stamp_mushroom_badge(rows, palette, color_mode)
+    _stamp_piano_camera_badge(rows, palette, color_mode)
     offset = 8 if (header_height >= 3 and width >= 24) else (4 if width >= 20 else 0)
 
     page_titles = {
@@ -2025,7 +2026,7 @@ def compose_library(
 ) -> list[list[Cell]]:
     """Return an exact `height` by `width` library frame.
 
-    The library header displays the 2-color Trumpet Mushroom icon. On the main
+    The library header displays the piano-camera icon badge. On the main
     library view, bands scroll vertically on the left third and the highlighted
     band's albums scroll horizontally across the middle and right third. `Tab`
     shows album details, and Bands and Albums have dedicated pages.

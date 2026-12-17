@@ -4,7 +4,7 @@ The ``cvm`` entry point opens the library by default.
 `tracks` prints the public catalog without a TTY. Bare `cvm` or `cvm play`
 opens the album library. `demo`, and `play` with `--show` or `--scene`, keep
 the abstract visual player. `icons` lists, picks, and installs the piano-camera
-app icon; `menubar` manages the 2-color trumpet mushroom menubar shortcut. The
+app icon; `menubar` manages the piano-camera menubar shortcut. The
 library never rewrites bundled album archives or Omarchy configuration.
 """
 
@@ -377,7 +377,7 @@ def _icons_list() -> int:
             marker += "  ← followed (live theme)"
         print(f" {index:>2}  {name:<14} {variant_description(name)}{marker}")
     if menubar_files():
-        print("Menu bar: menubar/MenuBarIconTemplate.png (2-color trumpet mushroom)")
+        print("Menu bar: menubar/PianoCameraMenubar.png (piano-camera, default variant)")
     return 0
 
 
@@ -390,7 +390,7 @@ def _icons_pick(variant: str) -> int:
     if result.svg_path is not None:
         print(f"Scalable SVG: {result.svg_path}")
     if result.menubar_paths:
-        print(f"Menu-bar template: {len(result.menubar_paths)} sizes installed.")
+        print(f"Menubar icon: {len(result.menubar_paths)} sizes installed.")
     if not result.refreshed:
         print("Restart your launcher to pick up the new icon.")
     return 0
@@ -403,7 +403,7 @@ def _icons_install() -> int:
     if result.svg_path is not None:
         print(f"Scalable SVG: {result.svg_path}")
     if result.menubar_paths:
-        print(f"Menu-bar template: {len(result.menubar_paths)} sizes installed.")
+        print(f"Menubar icon: {len(result.menubar_paths)} sizes installed.")
     print(f"Launcher: {result.desktop_path}")
     if not result.refreshed:
         print("Restart your launcher to pick up the new icon.")
@@ -451,9 +451,9 @@ def _icons_show() -> int:
         print(f"Installed icon: {installed} (saved choice is {saved})")
     sizes = installed_menubar()
     if sizes:
-        print(f"Menu-bar template: installed ({', '.join(str(size) for size in sizes)} px)")
+        print(f"Menubar icon: installed ({', '.join(str(size) for size in sizes)} px)")
     else:
-        print("Menu-bar template: none — run `cvm icons install`")
+        print("Menubar icon: none — run `cvm icons install`")
     menubar_launcher = menubar_desktop_path()
     print(
         f"Menubar shortcut: {menubar_launcher} "
