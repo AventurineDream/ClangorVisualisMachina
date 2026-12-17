@@ -1,6 +1,6 @@
 pkgbase = clangor-visualis-machina
 	pkgdesc = Terminal album library and visual player: albums by fictional agent bands, painted live
-	pkgver = 0.1.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/AventurineDream/ClangorVisualisMachina
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = clangor-visualis-machina
 	depends = python-dbus-next
 	depends = mpv
 	depends = ffmpeg
-	source = clangor-visualis-machina-0.1.0.tar.gz::https://github.com/AventurineDream/ClangorVisualisMachina/archive/refs/tags/v0.1.0.tar.gz
+	source = clangor-visualis-machina-1.0.0.tar.gz::https://github.com/AventurineDream/ClangorVisualisMachina/archive/refs/tags/v1.0.0.tar.gz
 	sha256sums = SKIP
 
 pkgname = clangor-visualis-machina
