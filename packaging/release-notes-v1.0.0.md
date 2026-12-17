@@ -1,4 +1,4 @@
-# ClangorVisualisMachina v0.1.0
+# ClangorVisualisMachina v1.0.0
 
 A music player that lives in your terminal and paints the music as it plays.
 

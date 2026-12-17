@@ -12,4 +12,4 @@ Bare ``play`` opens the album library: Enter plays a movement in the
 terminal. ``demo`` is the visual reel.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
