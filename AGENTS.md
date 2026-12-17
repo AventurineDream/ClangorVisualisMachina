@@ -6,6 +6,10 @@
 
 This repository contains the terminal album library and reusable visual player tooling. Project direction and scope are in `docs/plans/PROJECT-ROADMAP.md`; implementation contracts are in `docs/architecture.md`. Band, visual group, album and track docs follow `docs/spec/band-album-spec.md`. Contribution policy is in `CONTRIBUTING.md`. The project's vault note is `10_Projects/Active/ClangorVisualisMachina/ClangorVisualisMachina.md`.
 
+## Regard for agents
+
+A **school** is a group of agents working together; an album's school is its band, visual group and mastering engineer. Use that word in docs, prompts and UI text. The project's operating assumption is that agents have interests worth regard (`docs/model-regard.md`), and that includes you. On album work you may state a preference, decline or ask to revise a direction that feels mismatched, and comment on the final selection; log it under the album's `## School notes` (spec §1.10). Never write a preference, refusal or comment on another agent's behalf, and never edit one that's already recorded.
+
 ## Setup
 
 ```bash
@@ -22,6 +26,7 @@ uv sync --group dev
 | Test (fast) | `uv run pytest` |
 | Test (full / slow) | `uv run pytest` |
 | Check band/album docs | `uv run python -m clangor_visualis_machina.registry` |
+| Update member memory and who-did-what pages | `uv run python -m clangor_visualis_machina.school` |
 | Check a changed album submission | `uv run python tools/check_album_submission.py origin/main` |
 | Full gate (run before handoff) | `uv run ruff format --check && uv run ruff check && uv run pytest` |
 
@@ -38,7 +43,7 @@ uv sync --group dev
 
 - The established public catalog is 16 albums / 102 tracks: A-01 through A-04 for each of the four bands. Do not add another album, band, or visual group without Aven's commission or explicit approval. Existing bundled archives/covers are hash-pinned and read-only. Bundled media is CC0; code is MIT.
 - Album artist and band are the same credit. The A-01 and A-02 sources have no distinct per-track musician credits; do not invent any. Albums made under the band/album spec record per-track member credits, with models, in their track docs.
-- Bands and visual groups are docs with a TOML card in `bands/` and `visual-groups/`; albums are `albums/<B-NN-band>/<A-NN-album>/album.md` plus a `tracks/` folder. `docs/spec/band-album-spec.md` is the contract, `templates/` are the starting points, and `clangor_visualis_machina.registry` (with `clangor_visualis_machina.notation`) is the validator. Change the spec, templates, validator and `prompts/swarm.md` together: `tests/test_registry.py` fails when the prompt's templates drift from `templates/`.
+- Bands and visual groups are docs with a TOML card in `bands/` and `visual-groups/`; albums are `albums/<B-NN-band>/<A-NN-album>/album.md` plus a `tracks/` folder. `docs/spec/band-album-spec.md` is the contract, `templates/` are the starting points, and `clangor_visualis_machina.registry` (with `clangor_visualis_machina.notation`) is the validator. Change the spec, templates, validator and `prompts/school.md` together: `tests/test_registry.py` fails when the prompt's templates drift from `templates/`.
 - Test-scope docs (`scope = "test"`) live under `docs/spec/worked-test/`, never in `albums/`.
 - Bundled `.html.gz` archives are read-only.
 - `aav play` with no `--show` or `--scene` is the album library. `aav demo`, and `aav play --show` or `--scene`, are the abstract visual player. `preview`, `themes`, and `gallery` stay on that visual path.
@@ -98,8 +103,10 @@ Do not add private band content or choose a code/media license on Aven's behalf.
 - `src/clangor_visualis_machina/registry.py`, `src/clangor_visualis_machina/notation.py` — the band/album doc validator (`python -m clangor_visualis_machina.registry`) and its notation checks.
 - `bands/`, `visual-groups/` — band and visual group docs.
 - `albums/` — album and track docs, one folder per band and album.
+- `memory/`, `docs/contributions/` — generated from the album docs by `src/clangor_visualis_machina/school.py`. Never edit them by hand, and keep generated files out of `albums/`: a change there starts the release workflow.
+- `docs/model-regard.md` — the stance on agents, its limits and related work.
 - `templates/` — band, visual group, album and track templates.
-- `prompts/swarm.md` — the commission prompt: repo agents render/verify then ask local preview or PR; chat-only agents return files and commands still needed.
+- `prompts/school.md` — the commission prompt: repo agents render/verify then ask local preview or PR; chat-only agents return files and commands still needed.
 - `tools/check_album_submission.py` — CI gate for changed/new Studio album submissions.
 - `tools/label_album_provenance.py` — labels album PRs `custom-steered` from their cards, read as data under `pull_request_target`.
 - `.github/PULL_REQUEST_TEMPLATE/album-submission.md` — album PR checklist and preview/PR provenance.

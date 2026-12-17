@@ -174,6 +174,7 @@ The abstract demo transport is a monotonic visual clock, not an audio player. Pa
 ## Files
 
 - `catalog.py`: typed public albums, sort order, and the plain `tracks` listing.
+- `school.py`: builds `memory/` (each member's past work and notes, which the commission wizard adds to the prompt) and `docs/contributions/` (who did what on each album) from the album docs. Both stay outside `albums/`, where a change starts the release workflow.
 - `library.py`: library frame, Enter dispatch into native playback, and versioned cache materialization.
 - `native.py`: album audio and score extraction with a JSON score cache, the mpv/ffplay players, and the playback loop.
 - `playalong/`: play-along mode: key map, performer, key lock, instruments, synthesizer process, live visuals and key strip (see Play-along above).

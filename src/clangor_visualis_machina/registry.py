@@ -30,7 +30,7 @@ KINDS = ("band", "visual-group", "album", "track")
 """Doc kinds, as named in templates/ and validate_template()."""
 
 DIRECTION_LIMIT = 220
-"""Characters allowed in an album direction, a previous-album review or a swarm seed (spec §1.4)."""
+"""Characters allowed in an album direction, a previous-album review or a seed (spec §1.4)."""
 
 BLURB_LIMIT = 160
 """Characters allowed in an album's library blurb (spec §2)."""
@@ -74,6 +74,12 @@ _SECTIONS = {
         "Self-review",
     ),
 }
+# Optional sections, each placed right after the named required one. Albums made before school
+# notes existed (spec §1.10) have none, and a missing section is never filled in for them.
+_OPTIONAL_SECTIONS = {
+    "band": ("Sound", "Musical DNA"),
+    "album": ("Library blurb", "School notes"),
+}
 _COMPOSITION = ("Form", "Harmony", "Core rhythms", "Heads", "Lyrics")
 _RECORDING = ("Round 1", "Round 2", "Band decision")
 _VISUALS = ("Round 1", "Round 2", "Group decision", "Scene")
@@ -111,6 +117,15 @@ _BAND_CHOICE = re.compile(
     rf"^(?P<member>.+?){_DASH}(?P<part>.+?):\s*Round\s+(?P<round>\d),\s*Take\s+(?P<take>\d)\b"
 )
 _GROUP_CHOICE = re.compile(r"^(?P<member>.+?):\s*Round\s+(?P<round>\d),\s*Take\s+(?P<take>\d)\b")
+SCHOOL_NOTE = re.compile(
+    rf"^(?P<member>.+?){_DASH}(?P<kind>preference|declined|revision|comment)"
+    r"(?:\s+\(track\s+(?P<track>\d+)\))?:\s+(?P<text>\S.*)$"
+)
+"""One school note (spec §1.10): who speaks, the kind of note, an optional track, and the words."""
+
+COLLECTIVES = ("the band", "the group", "the school")
+"""Speakers for notes that members make together, or that the model makes outside any role."""
+
 _LABELED = re.compile(r"^\*\*(?P<label>[^*]+?):\*\*\s*(?P<value>.*)$")
 _CHECKBOX = re.compile(r"^\[(?P<mark>[ xX])\]\s+\S")
 _COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -585,9 +600,10 @@ def _dicts(value: Any) -> list[dict[str, Any]]:
 def _check_sections(ctx: _Context, doc: _Doc, kind: str) -> None:
     required = _SECTIONS[kind]
     expected = required
-    if kind == "band":
-        index = required.index("Sound") + 1
-        expected = (*required[:index], "Musical DNA", *required[index:])
+    if kind in _OPTIONAL_SECTIONS:
+        after, optional = _OPTIONAL_SECTIONS[kind]
+        index = required.index(after) + 1
+        expected = (*required[:index], optional, *required[index:])
     titles = [section.title for section in doc.sections]
     for section in doc.sections:
         if section.title not in expected:
@@ -1068,8 +1084,10 @@ def _check_album(doc: _Doc, ctx: _Context, album_dir: Path | None) -> set[Path]:
     _check_self_review(ctx, doc, review_items)
     _check_provenance(ctx, doc)
     if ctx.template or album_dir is None or not album:
+        _check_school_notes(ctx, doc, None, 0)
         return listed
     scope = _album_scope(ctx, doc, album)
+    _check_school_notes(ctx, doc, scope, len(_strs(album, "tracks")))
     summaries: list[_TrackSummary] = []
     for number, relative in enumerate(_strs(album, "tracks"), 1):
         track_path = (album_dir / relative).resolve()
@@ -1089,6 +1107,38 @@ def _check_album(doc: _Doc, ctx: _Context, album_dir: Path | None) -> set[Path]:
     ):
         ctx.add(doc, doc.card_line, "spec v2 albums need at least two scene motion axes")
     return listed
+
+
+def _check_school_notes(ctx: _Context, doc: _Doc, scope: _AlbumScope | None, tracks: int) -> None:
+    """Check who speaks in the optional school notes, never what they say (spec §1.10)."""
+    section = doc.section("School notes")
+    if section is None:
+        return
+    notes = _bullets(section)
+    if not notes:
+        ctx.add(doc, section.line, "'## School notes' needs notes, or '- None offered.'")
+    if [text for _, text in notes] == ["None offered."]:
+        return
+    speakers = (
+        {*scope.band_members, scope.house_engineer, *scope.group_members, *COLLECTIVES}
+        if scope
+        else None
+    )
+    for line, text in notes:
+        match = SCHOOL_NOTE.match(text)
+        if match is None:
+            ctx.add(
+                doc,
+                line,
+                "expected '- <member> — <preference, declined, revision or comment>: …', "
+                "with '(track N)' after the kind when it is about one track",
+            )
+            continue
+        if speakers is not None and match.group("member") not in speakers:
+            ctx.add(doc, line, f"{match.group('member')} is not a member of this album's school")
+        number = match.group("track")
+        if scope is not None and number and not 1 <= int(number) <= tracks:
+            ctx.add(doc, line, f"the album has no track {number}")
 
 
 def _check_commission(ctx: _Context, doc: _Doc, album: dict, commission: dict) -> None:

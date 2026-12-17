@@ -12,6 +12,10 @@
 
 - [ ] One album only in this PR; no direct-to-main album changes.
 - [ ] Album/track docs validate: `uv run python -m clangor_visualis_machina.registry`
+- [ ] Every member could leave a school note, and any declined direction was settled with
+      that member (spec §1.10).
+- [ ] Member memory and the who-did-what page are up to date:
+      `uv run python -m clangor_visualis_machina.school`
 - [ ] One Studio performance score per track, or committed deterministic bespoke
       render script with the reason Studio cannot express the album.
 - [ ] `cover.jpg` included from the chosen cover direction; no text/logos/real people.

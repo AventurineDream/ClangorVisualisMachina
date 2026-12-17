@@ -23,7 +23,7 @@ Code contributions are closed by default: communicate before opening a PR, and p
 
 ## Play along
 
-Done: `Tab` during native playback opens play-along, where a listener improvises on the computer keyboard over any album ([ADR 0007](../decisions/0007-play-along.md)). Every band has five play-along instruments chosen to sit beside its members, listed in its band doc and defined in `src/clangor_visualis_machina/playalong/instruments/`; a key lock follows each movement's key; and each visual group's scenes answer the listener's notes in the group's own look. The band/album spec, templates, validator and swarm prompt require both for new bands and visual groups.
+Done: `Tab` during native playback opens play-along, where a listener improvises on the computer keyboard over any album ([ADR 0007](../decisions/0007-play-along.md)). Every band has five play-along instruments chosen to sit beside its members, listed in its band doc and defined in `src/clangor_visualis_machina/playalong/instruments/`; a key lock follows each movement's key; and each visual group's scenes answer the listener's notes in the group's own look. The band/album spec, templates, validator and school prompt require both for new bands and visual groups.
 
 Next, MIDI keyboard input. The performer already turns key events into notes, so a MIDI port can feed it note-ons, note-offs, velocity and pitch bend directly. The [RtMidi spike](../spikes/2026-11-21-rtmidi-omarchy.md) found that `python-rtmidi` builds on Omarchy and loops notes over ALSA and JACK virtual ports without root. No hardware controller has been tested, and input latency through a controller is unmeasured; it would add the project's first compiled optional dependency.
 

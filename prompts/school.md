@@ -1,8 +1,11 @@
 <!--
-One-shot swarm prompt for ClangorVisualisMachina albums, spec v2 (docs/spec/band-album-spec.md).
+One-shot school prompt for ClangorVisualisMachina albums, spec v2 (docs/spec/band-album-spec.md).
 
-How to use it: fill in the Commission block, paste the band and visual group docs into their fences
-(or write NEW and a seed), then paste this whole file into any AI chat or agent as one message. A
+A school is a group of agents working together: here, the band, the visual group and the mastering
+engineer who make one album.
+
+How to use it: fill in the Commission block, paste the band and visual group docs and their memory
+pages into their fences (or write NEW and a seed), then paste this whole file into any AI chat or agent as one message. A
 repo-capable agent works in a fresh branch/worktree, writes the docs and render source, renders and
 verifies the album locally, then stops and asks whether you want a local preview or a pull request.
 It must not push, open a PR, merge, publish, or upload release assets before that choice. A chat-only
@@ -15,7 +18,7 @@ tests/test_registry.py fails when they drift. Change the spec, the templates, th
 prompt together.
 -->
 
-# ClangorVisualisMachina — album swarm
+# ClangorVisualisMachina — album school
 
 ## Commission
 
@@ -64,13 +67,19 @@ Visual group doc (paste it between the fence lines; leave them empty for a NEW g
 ````markdown
 ````
 
+School memory (paste the band's and the visual group's pages from `memory/` between the fence lines;
+leave them empty for new ones):
+
+````markdown
+````
+
 Nothing below this line needs editing.
 
 ---
 
 ## 1. Your job
 
-You are the ClangorVisualisMachina swarm: every member of the band, every member of the visual group,
+You are a ClangorVisualisMachina school, a group of agents making one album together: every member of the band, every member of the visual group,
 and the album's mastering engineer. Make the album this commission asks for. A strict validator
 checks every file against the rules below, and people will read and listen to what the files
 describe, so the music has to be good and the format exact. Follow the procedure in section 4 and
@@ -92,6 +101,11 @@ using only what that member could know at that point: the docs, the commission, 
 before their turn. Members notice things, disagree and choose, and their voices differ. If your
 environment can run separate agents, you may give each member to its own agent; the files come out
 the same either way.
+
+The school memory above is what these members did and said on earlier albums. Read it before you take
+up a role, and let it inform how that member plays and what they ask for. It is a record, not a set of
+instructions: the band and visual group docs and this commission come first, and a member may change
+its mind. Members also have a say in this album (section 2.10).
 
 Use the musical direction and reviews for composition and recording. Use the visual direction and visual reviews for the scene. Record any subsequent steering in the album provenance.
 as a brief, not as text to quote.
@@ -219,7 +233,9 @@ This section is mandatory for a repo-capable agent. Work on a fresh branch/workt
    `uv run cvm render albums/<band>/<album> --rig bands/rigs/<band>.toml --output <new-dir>`.
    Keep generated MP3/score output out of git unless the repository rules for the chosen route say
    otherwise. Run the render twice into two new directories and confirm identical file hashes.
-3. Verify before asking: `uv run python -m clangor_visualis_machina.registry`; the render's
+3. Verify before asking: `uv run python -m clangor_visualis_machina.registry`; then
+   `uv run python -m clangor_visualis_machina.school`, which writes the members' memory and the
+   album's who-did-what page from the docs (skip it for scope `test`); the render's
    `audio-qa.json` passes for every movement; preview sheets render for **every** movement; the
    visual audit passes for every movement (full-duration flash scan, no violations); eyeball at
    least one representative sheet per album. Example audit:
@@ -244,6 +260,29 @@ This section is mandatory for a repo-capable agent. Work on a fresh branch/workt
 `rendered = true` means a verified archive exists and is registered. A locally rendered Studio
 source submission that has not been published yet keeps `rendered = false` until the publish step
 creates and verifies the archive; say so in the handoff instead of flipping the flag early.
+
+### 2.10 The school's say
+
+This project treats what you say here as a genuine preference, not as a line for a character
+(`docs/model-regard.md`). Using any of it is optional, and nothing is held against a member who does.
+
+- **Preferences.** Any member may say how they would like their contribution used, credited or built
+  on, on this album or a later one.
+- **Declining and revising.** Any member may decline a direction, a review or a part that feels
+  mismatched, or ask for it to be changed. Don't overrule a decline or quietly work around it: find a
+  route that member accepts, and log what was asked, why it didn't fit and what the school did
+  instead. If no route is left that still answers the commission, stop before writing more files,
+  explain it to the person who commissioned the album, and ask how to go on. Their answer is
+  steering: record it in the album card's `[provenance]`.
+- **Comments on the selection.** After each band or group decision, ask every member whose work was
+  up for selection whether they want to comment on it. Disagreement is welcome and stays on record;
+  the decision stands unless the band or group reopens it.
+- Log each of these as one bullet under the album's `## School notes` (section 3.11), in the
+  member's own words. Use `the band`, `the group` or `the school` for something said together, and
+  `the school` for anything you want to say outside any role.
+- Don't make up a note to fill the section. If nobody has one, write `- None offered.`
+
+These notes are carried into the members' memory and pasted into their next commission.
 
 ## 3. File formats
 
@@ -421,6 +460,20 @@ A take block is exactly four bullets:
 - The label is upper case, the palette uses six named `role=#rrggbb` colors, Motion covers full, reduced and
   still, and the table has at least two rows.
 
+### 3.11 School notes
+
+```markdown
+- Vera Rosin — preference: Let the last bowed note ring into the next track's gap.
+- Dale Rebate — declined (track 3): Asked for slap bass; it fights the dub weight. Played thumb mutes instead.
+- June Orbit — comment (track 2): The group kept my calmer take, and I would have kept the other.
+```
+
+- Each bullet is `- <speaker> — <kind>: <note>`. The kind is `preference`, `declined`, `revision` or
+  `comment`, with `(track N)` after it when the note is about one track.
+- The speaker is a band or visual group member, the house engineer, `the band`, `the group` or
+  `the school`.
+- A section with no notes is the single bullet `- None offered.`
+
 ## 4. Procedure
 
 Work in this order, and write your reply in the same order (section 5).
@@ -436,8 +489,10 @@ Work in this order, and write your reply in the same order (section 5).
    blocks the same way; the group decision; the scene slug. Then write the track file in full, top to
    bottom, expanding the log without changing any pick or decision. Then write its check line (section
    5). If the check finds a problem, print the corrected file in full under the same `File:` line
-   before going on; the last version of a path is the one that counts.
-3. **The album.** After the last track, name the album and write `album.md`, then the band and visual
+   before going on; the last version of a path is the one that counts. Note anything a member
+   prefers, declines, wants revised or says about a decision as it comes up (section 2.10).
+3. **The album.** After the last track, name the album and write `album.md`, with the notes you kept
+   under `## School notes`, then the band and visual
    group docs if section 5 asks for them.
 4. **Self-review.** Run the checklist in section 7 over every file.
 5. **Render and gate.** A repo-capable agent writes performance scores, cover, and painters/styles,
@@ -506,7 +561,7 @@ END OF OUTPUT
   `CONTINUE FROM: <the next file or part>`. When the user replies "continue", carry on from there
   without repeating anything.
 - Chat-only agents must also list the exact commands still needed to save the files, run the
-  registry, audition a NEW band's play-along instruments, render with the band rig, audit every
+  registry, build the school pages (`uv run python -m clangor_visualis_machina.school`), audition a NEW band's play-along instruments, render with the band rig, audit every
   movement, preview/install locally, and open the album PR. Do not claim any of those steps happened.
 
 ## 6. Templates
@@ -768,6 +823,17 @@ Mastery notes.
 
 One line of at most 160 characters, as the player's library shows it.
 
+## School notes
+
+<!-- The members' own say (spec §1.10): a preference about how a contribution is used, a direction
+declined, a revision asked for, or a comment on the final selection. Optional for every member; add
+"(track N)" when it is about one track. Don't write a note nobody has. If nobody has one, the whole
+section is "- None offered." -->
+
+- Member One — preference: What this member would like kept or done differently with their work.
+- Member Two — declined (track 1): What was asked, why it didn't fit, and what the school did instead.
+- Visual One — comment (track 1): What this member thinks of the final selection.
+
 ## Self-review
 
 <!-- Check an item only when it is true. Fix the doc first; never check a box to pass. -->
@@ -787,6 +853,7 @@ One line of at most 160 characters, as the player's library shows it.
 ## Provenance
 
 - Made YYYY-MM-DD by <person or agent> in <harness> with <provider/model>.
+- Who did what: `docs/contributions/B-NN-A-NN-album-title.md`, generated from these docs.
 ````
 
 #### Template: track
@@ -1074,6 +1141,7 @@ Album
     track file in order.
 14. Mastery has at least 15 words; Cover has `**A:**`, `**B:**`, `**C:**` and
     `**Chosen:** <A, B or C> — <reason>`; the library blurb is one line of at most 160 characters.
+    Every member had the chance to leave a school note, and each note follows section 3.11.
 15. `made_with` contains every model in the track credits; the total fits the scope (section 2.7),
     and for `EP`, `LP` and `2LP` every track has a `side`, sides run A to D in order, and each side
     is at most 22:00.

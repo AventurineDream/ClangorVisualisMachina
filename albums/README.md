@@ -5,7 +5,10 @@ One folder per band, `B-NN-<band slug>/`, holding one folder per album, `A-NN-<a
 [band and album spec](../docs/spec/band-album-spec.md) and the [templates](../templates/);
 `uv run python -m clangor_visualis_machina.registry` checks them.
 
+[Who did what](../docs/contributions/README.md) sums up each album here: the person's choices, every
+member's picks and the kept takes. It's generated from these docs.
+
 The A-01 and A-02 albums predate the spec. Their record is the bundled players and the discography
 rows in each band doc, so they have no album docs here. Album docs land here from round 3 (A-03) on,
-made with [the swarm prompt](../prompts/swarm.md) or by hand. Test-scope albums, such as the
+made with [the school prompt](../prompts/school.md) or by hand. Test-scope albums, such as the
 [worked test](../docs/spec/worked-test/README.md), stay out of this folder.

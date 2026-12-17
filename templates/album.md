@@ -74,6 +74,17 @@ Mastery notes.
 
 One line of at most 160 characters, as the player's library shows it.
 
+## School notes
+
+<!-- The members' own say (spec §1.10): a preference about how a contribution is used, a direction
+declined, a revision asked for, or a comment on the final selection. Optional for every member; add
+"(track N)" when it is about one track. Don't write a note nobody has. If nobody has one, the whole
+section is "- None offered." -->
+
+- Member One — preference: What this member would like kept or done differently with their work.
+- Member Two — declined (track 1): What was asked, why it didn't fit, and what the school did instead.
+- Visual One — comment (track 1): What this member thinks of the final selection.
+
 ## Self-review
 
 <!-- Check an item only when it is true. Fix the doc first; never check a box to pass. -->
@@ -93,3 +104,4 @@ One line of at most 160 characters, as the player's library shows it.
 ## Provenance
 
 - Made YYYY-MM-DD by <person or agent> in <harness> with <provider/model>.
+- Who did what: `docs/contributions/B-NN-A-NN-album-title.md`, generated from these docs.

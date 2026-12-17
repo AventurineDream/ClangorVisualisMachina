@@ -38,9 +38,10 @@ clangor_visualis_machina = [
 ]
 
 [tool.setuptools.data-files]
-"share/clangor-visualis-machina/prompts" = ["prompts/swarm.md"]
+"share/clangor-visualis-machina/prompts" = ["prompts/school.md"]
 "share/clangor-visualis-machina/bands" = ["bands/*.md"]
 "share/clangor-visualis-machina/visual-groups" = ["visual-groups/*.md"]
+"share/clangor-visualis-machina/memory" = ["memory/*.md"]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8", "pyte>=0.8.2"]
