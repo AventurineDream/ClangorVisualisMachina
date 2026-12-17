@@ -198,16 +198,18 @@ def test_cli_icons_pick_installs_and_shows(tmp_path: Path, monkeypatch, capsys) 
     assert desktop_path(env=env).is_file()
 
 
-def test_install_also_installs_menubar_template(tmp_path: Path) -> None:
+def test_install_also_installs_menubar_icon(tmp_path: Path) -> None:
     env = _xdg(tmp_path)
     data = Path(env["XDG_DATA_HOME"])
     result = pick_variant("default", env=env, data_home=data, refresh=False)
     assert len(result.menubar_paths) == 3
     expected = {
-        18: "MenuBarIconTemplate.png",
-        36: "MenuBarIconTemplate@2x.png",
-        54: "MenuBarIconTemplate@3x.png",
+        18: "PianoCameraMenubar.png",
+        36: "PianoCameraMenubar@2x.png",
+        54: "PianoCameraMenubar@3x.png",
     }
+    from clangor_visualis_machina.menubar import menubar_package_dir
+
     for size, filename in expected.items():
         installed = (
             data
@@ -215,11 +217,11 @@ def test_install_also_installs_menubar_template(tmp_path: Path) -> None:
             / "hicolor"
             / f"{size}x{size}"
             / "apps"
-            / "clangor-visualis-machina-menubar.png"
+            / "clangor-visualis-machina-menubar-piano.png"
         )
         assert installed in result.menubar_paths
         assert installed.is_file()
-        assert installed.read_bytes() == (icon_root() / "menubar" / filename).read_bytes()
+        assert installed.read_bytes() == (menubar_package_dir() / filename).read_bytes()
     assert installed_menubar(env=env, data_home=data) == (18, 36, 54)
 
 
@@ -233,11 +235,11 @@ def test_cli_icons_show_reports_menubar(tmp_path: Path, monkeypatch, capsys) -> 
     monkeypatch.setenv("XDG_CONFIG_HOME", env["XDG_CONFIG_HOME"])
     monkeypatch.setenv("XDG_DATA_HOME", env["XDG_DATA_HOME"])
     assert main(["icons", "show"]) == 0
-    assert "Menu-bar template: none" in capsys.readouterr().out
+    assert "Menubar icon: none" in capsys.readouterr().out
     assert main(["icons", "pick", "default"]) == 0
     assert main(["icons", "show"]) == 0
     shown = capsys.readouterr().out
-    assert "Menu-bar template: installed (18, 36, 54 px)" in shown
+    assert "Menubar icon: installed (18, 36, 54 px)" in shown
 
 
 def _omarchy_state(tmp_path: Path, *, slug: str, colors: dict[str, str]) -> Path:
@@ -443,51 +445,106 @@ def test_cli_icons_follow_without_omarchy(tmp_path: Path, monkeypatch, capsys) -
     assert load_follow_theme(env=env) is True
 
 
-def test_menubar_icon_is_two_color_trumpet_mushroom_and_packaged() -> None:
-    """The menubar SVG and 18/36/54 PNGs are a 2-color trumpet mushroom."""
+def test_menubar_icon_is_piano_camera_and_packaged() -> None:
+    """The menubar SVG and 18/36/54 PNGs are the piano-camera artwork."""
     from PIL import Image
 
+    from clangor_visualis_machina.icons import asset_icon_root
     from clangor_visualis_machina.menubar import (
-        TRUMPET_MUSHROOM_COLORS,
-        TRUMPET_MUSHROOM_PRIMARY,
-        TRUMPET_MUSHROOM_SECONDARY,
+        PIANO_CAMERA_BODY,
+        PIANO_CAMERA_COLORS,
+        PIANO_CAMERA_PLATE,
+        cvm_cells,
         menubar_asset_bytes,
+        menubar_package_dir,
         menubar_svg,
-        trumpet_mushroom_cells,
     )
 
     svg = menubar_svg()
-    assert "trumpet-body" in svg
-    assert "trumpet-hollow" in svg
+    # The menubar master is the default variant's simplified 32 px artwork.
+    small_master = asset_icon_root() / "default" / "AppIcon-32.svg"
+    assert svg == small_master.read_text(encoding="utf-8")
+    assert svg == (menubar_package_dir() / "PianoCameraMenubar.svg").read_text(encoding="utf-8")
+    assert svg == (asset_icon_root() / "menubar" / "PianoCameraMenubar.svg").read_text(
+        encoding="utf-8"
+    )
     colors = {c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}", svg)}
-    assert colors == set(TRUMPET_MUSHROOM_COLORS)
-    assert (icon_root() / "menubar" / "MenuBarIconTemplate.svg").read_text(encoding="utf-8") == svg
+    assert PIANO_CAMERA_PLATE in colors
+    assert PIANO_CAMERA_BODY in colors or "#f7a600" in colors or "#ffb21f" in colors
 
-    expected_rgbs = {(232, 168, 56), (59, 35, 20)}
     for size, name in (
-        (18, "MenuBarIconTemplate.png"),
-        (36, "MenuBarIconTemplate@2x.png"),
-        (54, "MenuBarIconTemplate@3x.png"),
+        (18, "PianoCameraMenubar.png"),
+        (36, "PianoCameraMenubar@2x.png"),
+        (54, "PianoCameraMenubar@3x.png"),
     ):
-        asset_path = icon_root() / "menubar" / name
+        asset_path = asset_icon_root() / "menubar" / name
         assert menubar_asset_bytes(name) == asset_path.read_bytes()
+        assert menubar_asset_bytes(name) == (menubar_package_dir() / name).read_bytes()
         image = Image.open(asset_path)
         assert image.size == (size, size)
-        opaque_rgbs = {
+        # Orange body and teal plate both survive at tray size.
+        rgbs = [
             image.getpixel((x, y))[:3]
             for y in range(size)
             for x in range(size)
-            if image.getpixel((x, y))[3] > 0
-        }
-        assert opaque_rgbs == expected_rgbs
+            if image.getpixel((x, y))[3] > 200
+        ]
+        assert any(r > 180 and 90 < g < 200 and b < 90 for r, g, b in rgbs)
+        assert any(r < 90 and 60 < g < 140 and b > 60 for r, g, b in rgbs)
 
-    badge = trumpet_mushroom_cells(color_mode="truecolor")
+    badge = cvm_cells(color_mode="truecolor")
     assert len(badge) == 3
     assert all(len(row) == 7 for row in badge)
+    assert "".join(cell.char for cell in badge[1]).strip() == "CVM"
     badge_colors = {cell.fg for row in badge for cell in row if cell.fg} | {
         cell.bg for row in badge for cell in row if cell.bg
     }
-    assert badge_colors == {TRUMPET_MUSHROOM_PRIMARY, TRUMPET_MUSHROOM_SECONDARY}
+    assert badge_colors <= set(PIANO_CAMERA_COLORS) | {""}
+    assert PIANO_CAMERA_PLATE in badge_colors
+    assert PIANO_CAMERA_BODY in badge_colors
+    mono = cvm_cells(color_mode="none")
+    assert ["".join(cell.char for cell in row) for row in mono] == [
+        "       ",
+        "  CVM  ",
+        "  ---  ",
+    ]
+
+
+def test_packaged_icon_mirror_matches_asset_masters() -> None:
+    """app_icons/ in the package mirrors the installable asset subset."""
+    from clangor_visualis_machina.icons import asset_icon_root
+
+    packaged = icon_root()
+    assert packaged.name == "app_icons"
+    masters = asset_icon_root()
+    checked = 0
+    for path in sorted(packaged.rglob("*")):
+        if path.is_file():
+            master = masters / path.relative_to(packaged)
+            assert master.is_file(), path
+            assert path.read_bytes() == master.read_bytes(), path
+            checked += 1
+    assert checked == 99
+
+
+def test_packaging_linux_files_match_installer_output() -> None:
+    """packaging/linux copies match what the installer writes."""
+    from clangor_visualis_machina.icons import asset_icon_root, desktop_entry, metainfo_xml
+
+    packaging = asset_icon_root().parents[2] / "packaging" / "linux"
+    assert (packaging / "clangor-visualis-machina.metainfo.xml").read_text(
+        encoding="utf-8"
+    ) == metainfo_xml()
+    assert (packaging / "clangor-visualis-machina.desktop").read_text(
+        encoding="utf-8"
+    ) == desktop_entry(Path("cvm"))
+    assert (packaging / "clangor-visualis-machina.svg").read_bytes() == (
+        asset_icon_root() / "default" / "AppIcon.svg"
+    ).read_bytes()
+    entry = desktop_entry(Path("/opt/cvm bin/cvm"))
+    assert 'Exec="/opt/cvm bin/cvm"' in entry
+    assert "Icon=clangor-visualis-machina" in entry
+    assert "Terminal=true" in entry
 
 
 def test_menubar_shortcut_install_and_cli(tmp_path: Path, monkeypatch, capsys) -> None:
@@ -502,17 +559,17 @@ def test_menubar_shortcut_install_and_cli(tmp_path: Path, monkeypatch, capsys) -
     monkeypatch.setenv("XDG_DATA_HOME", env["XDG_DATA_HOME"])
     assert main(["menubar", "show"]) == 0
     initial = capsys.readouterr().out
-    assert "2-color trumpet mushroom" in initial
+    assert "Menubar icon: piano-camera" in initial
     assert "missing" in initial
 
     assert main(["menubar", "install"]) == 0
     installed_out = capsys.readouterr().out
-    assert "Installed 2-color trumpet mushroom menubar icon" in installed_out
+    assert "Installed piano-camera menubar icon" in installed_out
 
     shortcut = menubar_desktop_path(env=env)
     assert shortcut.is_file()
     desktop_text = shortcut.read_text(encoding="utf-8")
-    assert "Icon=clangor-visualis-machina-menubar" in desktop_text
+    assert "Icon=clangor-visualis-machina-menubar-piano" in desktop_text
     assert "Name=ClangorVisualisMachina Menubar" in desktop_text
     scalable_svg = (
         Path(env["XDG_DATA_HOME"])
@@ -520,7 +577,7 @@ def test_menubar_shortcut_install_and_cli(tmp_path: Path, monkeypatch, capsys) -
         / "hicolor"
         / "scalable"
         / "apps"
-        / "clangor-visualis-machina-menubar.svg"
+        / "clangor-visualis-machina-menubar-piano.svg"
     )
     assert scalable_svg.is_file()
 

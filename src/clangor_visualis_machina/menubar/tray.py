@@ -1,4 +1,4 @@
-"""Expose the packaged mushroom as a freedesktop StatusNotifierItem."""
+"""Expose the packaged piano-camera icon as a freedesktop StatusNotifierItem."""
 
 # D-Bus signatures are annotations interpreted by dbus-next.
 # ruff: noqa: F821
@@ -24,9 +24,9 @@ _WATCHER = "org.kde.StatusNotifierWatcher"
 _WATCHER_PATH = "/StatusNotifierWatcher"
 _PROPERTIES = "org.freedesktop.DBus.Properties"
 _ICON_FILES = (
-    "MenuBarIconTemplate.png",
-    "MenuBarIconTemplate@2x.png",
-    "MenuBarIconTemplate@3x.png",
+    "PianoCameraMenubar.png",
+    "PianoCameraMenubar@2x.png",
+    "PianoCameraMenubar@3x.png",
 )
 
 

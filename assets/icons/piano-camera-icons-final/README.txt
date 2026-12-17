@@ -14,9 +14,10 @@ AppIcon.iconset/ with all 10 sizes, and AppIcon.icns):
   mono-dark      light grey body on a near-black plate (pure greyscale)
   mono-light     dark grey body on a light grey plate (pure greyscale)
 16 px and 32 px use simplified artwork, recoloured to match.
-The menu bar icon (menubar/MenuBarIconTemplate*) is a simple 2-color trumpet mushroom
-(#e8a838 golden chanterelle cap/stem and #3b2314 deep umber funnel hollow/gills), packaged
-with the menubar shortcut in clangor_visualis_machina.menubar.
+The menu bar icon (menubar/PianoCameraMenubar*) is this same piano-camera artwork at
+tray size: the simplified 32 px master (default variant) rendered to 18/36/54 px PNGs,
+packaged with the menubar shortcut in clangor_visualis_machina.menubar. It always uses
+the default variant, whichever app-icon variant is picked.
 
 How alternate icons work on macOS (please check against Apple's current docs)
 --------------------------------------------------------------------------------
