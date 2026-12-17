@@ -335,9 +335,15 @@ def _open_library(args: argparse.Namespace) -> int:
 
 def _tracks() -> int:
     """Print the sorted public catalog without a TTY or a browser launch."""
-    from clangor_visualis_machina.catalog import format_catalog
+    from clangor_visualis_machina.catalog import (
+        catalog_entries,
+        format_catalog,
+        sort_entries,
+    )
+    from clangor_visualis_machina.releases import load_catalog
 
-    print(format_catalog())
+    albums = [release.album for release in load_catalog().values()]
+    print(format_catalog(sort_entries(albums) or catalog_entries()))
     return 0
 
 
