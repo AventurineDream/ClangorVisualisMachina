@@ -8,7 +8,7 @@ alongside. The assets are packaged both in this subpackage and under
 default variant (orange body on a teal plate), whichever app-icon variant
 is picked, so the tray mark stays recognizable. On Linux, installing the
 app icon or menubar shortcut writes the hicolor
-``clangor-visualis-machina-menubar`` icons and the
+``clangor-visualis-machina-menubar-piano`` icons and the
 ``clangor-visualis-machina-menubar.desktop`` shortcut launcher.
 """
 
@@ -38,26 +38,14 @@ PIANO_CAMERA_COLORS: tuple[str, str, str, str] = (
     PIANO_CAMERA_INK,
 )
 
-MENUBAR_ICON_NAME = "clangor-visualis-machina-menubar"
+# Renamed from ...-menubar when the artwork changed from the trumpet
+# mushroom to the piano-camera: StatusNotifier hosts cache themed
+# icons by name, so reusing the old name kept serving the mushroom.
+MENUBAR_ICON_NAME = "clangor-visualis-machina-menubar-piano"
+LEGACY_MENUBAR_ICON_NAME = "clangor-visualis-machina-menubar"
 MENUBAR_DESKTOP_FILENAME = "clangor-visualis-machina-menubar.desktop"
 MENUBAR_SIZES: tuple[int, ...] = (18, 36, 54)
 MENUBAR_ASSET_STEM = "PianoCameraMenubar"
-
-# Compact 3-row terminal art of the piano-camera icon. Each character picks
-# a (foreground, background) pair from _BADGE_COLORS; ` ` is background.
-_TERMINAL_BADGE_MASK: tuple[str, ...] = (
-    " pbbb p",
-    "pbkwebt",
-    " pkwk p",
-)
-_BADGE_COLORS = {
-    "p": (PIANO_CAMERA_PLATE, PIANO_CAMERA_PLATE),
-    "b": (PIANO_CAMERA_BODY, PIANO_CAMERA_BODY),
-    "k": (PIANO_CAMERA_INK, PIANO_CAMERA_KEYS),
-    "w": (PIANO_CAMERA_KEYS, PIANO_CAMERA_KEYS),
-    "e": (PIANO_CAMERA_INK, PIANO_CAMERA_KEYS),
-    "t": (PIANO_CAMERA_INK, PIANO_CAMERA_BODY),
-}
 
 
 def menubar_package_dir() -> Path:
@@ -132,17 +120,17 @@ def menubar_desktop_entry(executable: Path, *, command: str = "menubar tray") ->
     )
 
 
-def piano_camera_cells(
+def cvm_cells(
     palette: Palette | None = None,
     *,
     color_mode: str = "truecolor",
     background: str | None = None,
 ) -> list[list[Cell]]:
-    """Render the piano-camera icon as a 3x7 terminal cell badge.
+    """Render the letters CVM as a 3x7 terminal cell badge.
 
-    In color modes the badge uses the default variant's colors: teal plate,
-    orange camera body, cream piano keys, and ink outlines/eye. In no-color
-    mode it preserves the silhouette with plain ASCII characters.
+    The piano-camera artwork does not read at terminal cell size, so the
+    CLI badge is the letters instead: cream CVM on the icon's teal plate,
+    with an orange rule under it. In no-color mode it is plain ASCII.
 
     Args:
         palette: Optional active palette for the surrounding background color.
@@ -155,24 +143,29 @@ def piano_camera_cells(
     bg = background if background is not None else (palette.background if palette else "")
     if color_mode == "none":
         mono_lines = (
-            ".-----.",
-            "|# #o|>",
-            "'-----'",
+            "       ",
+            "  CVM  ",
+            "  ---  ",
         )
         return [[Cell(ch, "", "") for ch in row] for row in mono_lines]
+    accent = palette.accent if palette else PIANO_CAMERA_BODY
     rows: list[list[Cell]] = []
-    for line in _TERMINAL_BADGE_MASK:
-        row: list[Cell] = []
-        for ch in line:
-            if ch == " ":
-                row.append(Cell(" ", PIANO_CAMERA_BODY, bg))
-            else:
-                fg, cell_bg = _BADGE_COLORS[ch]
-                glyph = "●" if ch == "e" else ("▶" if ch == "t" else "█")
-                if ch == "k":
-                    glyph = "▓"
-                row.append(Cell(glyph, fg, cell_bg))
-        rows.append(row)
+    rows.append([Cell(" ", PIANO_CAMERA_PLATE, PIANO_CAMERA_PLATE)] * 7)
+    rows.append(
+        [Cell(" ", PIANO_CAMERA_PLATE, PIANO_CAMERA_PLATE)]
+        + [Cell(ch, PIANO_CAMERA_KEYS, PIANO_CAMERA_PLATE) for ch in " CVM "]
+        + [Cell(" ", PIANO_CAMERA_PLATE, PIANO_CAMERA_PLATE)]
+    )
+    rows.append(
+        [Cell(" ", PIANO_CAMERA_PLATE, PIANO_CAMERA_PLATE)]
+        + [Cell("─", accent, PIANO_CAMERA_PLATE)] * 5
+        + [Cell(" ", PIANO_CAMERA_PLATE, PIANO_CAMERA_PLATE)]
+    )
+    # Keep the surrounding background visible at the badge corners.
+    rows[0][0] = Cell(" ", PIANO_CAMERA_PLATE, bg)
+    rows[0][6] = Cell(" ", PIANO_CAMERA_PLATE, bg)
+    rows[2][0] = Cell(" ", PIANO_CAMERA_PLATE, bg)
+    rows[2][6] = Cell(" ", PIANO_CAMERA_PLATE, bg)
     return rows
 
 
@@ -212,6 +205,12 @@ def install_menubar_shortcut(
     svg = icons / "scalable" / "apps" / f"{MENUBAR_ICON_NAME}.svg"
     svg.parent.mkdir(parents=True, exist_ok=True)
     svg.write_bytes(menubar_asset_bytes(f"{MENUBAR_ASSET_STEM}.svg"))
+    # Remove the pre-rename icon files so no host can keep serving the
+    # old trumpet-mushroom artwork from the legacy name.
+    for size in MENUBAR_SIZES:
+        legacy = icons / f"{size}x{size}" / "apps" / f"{LEGACY_MENUBAR_ICON_NAME}.png"
+        legacy.unlink(missing_ok=True)
+    (icons / "scalable" / "apps" / f"{LEGACY_MENUBAR_ICON_NAME}.svg").unlink(missing_ok=True)
     shortcut = menubar_desktop_path(data_home=home)
     shortcut.parent.mkdir(parents=True, exist_ok=True)
     shortcut.write_text(menubar_desktop_entry(launcher), encoding="utf-8")
@@ -303,6 +302,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 __all__ = [
+    "LEGACY_MENUBAR_ICON_NAME",
     "MENUBAR_ASSET_STEM",
     "MENUBAR_DESKTOP_FILENAME",
     "MENUBAR_ICON_NAME",
@@ -312,6 +312,7 @@ __all__ = [
     "PIANO_CAMERA_INK",
     "PIANO_CAMERA_KEYS",
     "PIANO_CAMERA_PLATE",
+    "cvm_cells",
     "install_menubar_shortcut",
     "launch_menubar_shortcut",
     "main",
@@ -320,5 +321,4 @@ __all__ = [
     "menubar_desktop_path",
     "menubar_package_dir",
     "menubar_svg",
-    "piano_camera_cells",
 ]
