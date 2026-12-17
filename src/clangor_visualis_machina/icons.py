@@ -1,18 +1,21 @@
 """App icon variants, saved choice, theme follow, and Linux desktop installation.
 
-The piano-camera icon set ships under
+The piano-camera icon set (Petrichor/Laminoth) lives under
 ``assets/icons/piano-camera-icons-final/``: a ``default/`` set plus eight color
 variants, each with a 1024 PNG, SVG masters, a full AppIcon.iconset, and a
-macOS .icns. A separate ``menubar/`` icon is a simple 2-color trumpet mushroom
-(``#e8a838`` golden cap/stem and ``#3b2314`` umber funnel hollow/gills), also
-packaged in ``clangor_visualis_machina.menubar``.
+macOS .icns. The installable subset is mirrored into the package as
+``clangor_visualis_machina/app_icons/`` so an installed ``cvm`` (uv tool,
+wheel) can install the application without a repo checkout; a test pins the
+mirror to the asset masters. The menubar/tray icon is the same piano-camera
+artwork at tray size, packaged in ``clangor_visualis_machina.menubar``.
 
 The picker is the ``cvm icons`` command. It records the user's variant in
 ``$XDG_CONFIG_HOME/clangor-visualis-machina/icons.toml`` and, on Linux, installs the chosen
 set as the app's icon: a ``clangor-visualis-machina.desktop`` launcher plus the iconset
 PNGs in the freedesktop hicolor theme under ``$XDG_DATA_HOME``, the variant's
-``AppIcon.svg`` as the scalable hicolor icon, the 2-color trumpet mushroom
-menubar icon as ``clangor-visualis-machina-menubar`` at 18/36/54 and scalable
+``AppIcon.svg`` as the scalable hicolor icon, an AppStream metainfo file
+under ``metainfo/``, the piano-camera menubar icon as
+``clangor-visualis-machina-menubar-piano`` at 18/36/54 and scalable
 SVG, and a ``clangor-visualis-machina-menubar.desktop`` menubar shortcut. Only files this
 app owns are written; no desktop or Omarchy configuration is edited. macOS has no
 app bundle in this repository, so install there reports the .icns location instead of
@@ -113,19 +116,22 @@ _HICOLOR_PNGS = {
 # dock cannot keep showing a stale file after a pick.
 _STALE_UNMANAGED_SIZES = (22, 24, 48)
 
-# Menu-bar template size -> template file. The template has no color
-# variants; it is installed identically for every variant.
+# Menubar icon size -> packaged file. The menubar icon always uses the
+# default variant; it is installed identically for every app-icon variant.
 _MENUBAR_HICOLOR = {
-    18: "MenuBarIconTemplate.png",
-    36: "MenuBarIconTemplate@2x.png",
-    54: "MenuBarIconTemplate@3x.png",
+    18: "PianoCameraMenubar.png",
+    36: "PianoCameraMenubar@2x.png",
+    54: "PianoCameraMenubar@3x.png",
 }
 
 _MENUBAR_FILES = (
-    "MenuBarIconTemplate.png",
-    "MenuBarIconTemplate@2x.png",
-    "MenuBarIconTemplate@3x.png",
+    "PianoCameraMenubar.png",
+    "PianoCameraMenubar@2x.png",
+    "PianoCameraMenubar@3x.png",
 )
+
+APP_ID = "clangor-visualis-machina"
+METAINFO_FILENAME = "clangor-visualis-machina.metainfo.xml"
 
 
 class IconError(ValueError):
@@ -145,19 +151,32 @@ class InstallResult:
     removed_stale: tuple[Path, ...] = ()
     menubar_svg_path: Path | None = None
     menubar_desktop_path: Path | None = None
+    metainfo_path: Path | None = None
 
 
 def icon_root(*, root: Path | None = None) -> Path:
     """Return the bundled piano-camera icon set directory.
 
+    The packaged mirror (``clangor_visualis_machina/app_icons``) wins so an
+    installed ``cvm`` works without a repo checkout; the asset masters are
+    the fallback in a source tree where the mirror was removed.
+
     Args:
         root: Optional icon set directory override, primarily for tests.
 
     Returns:
-        The ``assets/icons/piano-camera-icons-final`` directory.
+        The icon set directory holding ``default/`` and ``variants/``.
     """
     if root is not None:
         return root
+    packaged = Path(__file__).resolve().parent / "app_icons"
+    if (packaged / "default").is_dir():
+        return packaged
+    return Path(__file__).resolve().parents[2] / "assets" / "icons" / "piano-camera-icons-final"
+
+
+def asset_icon_root() -> Path:
+    """Return the asset-master icon set directory in a repo checkout."""
     return Path(__file__).resolve().parents[2] / "assets" / "icons" / "piano-camera-icons-final"
 
 
@@ -201,14 +220,14 @@ def variant_dir(name: str, *, root: Path | None = None) -> Path:
 
 
 def menubar_files(*, root: Path | None = None) -> tuple[Path, ...]:
-    """Return the menu-bar template images that exist in the icon set.
+    """Return the piano-camera menubar images that exist in the icon set.
 
     Args:
         root: Optional icon set directory override, primarily for tests.
     """
-    menubar = icon_root(root=root) / "menubar"
-    if not menubar.is_dir() and root is None:
-        menubar = Path(__file__).resolve().parent / "menubar"
+    menubar = Path(__file__).resolve().parent / "menubar"
+    if root is not None:
+        menubar = icon_root(root=root) / "menubar"
     return tuple(path for path in (menubar / name for name in _MENUBAR_FILES) if path.is_file())
 
 
@@ -510,7 +529,7 @@ def installed_menubar(
     env: dict[str, str] | None = None,
     data_home: Path | None = None,
 ) -> tuple[int, ...]:
-    """Return the installed menu-bar template sizes, or an empty tuple.
+    """Return the installed piano-camera menubar sizes, or an empty tuple.
 
     Args:
         env: Optional environment mapping for XDG overrides.
@@ -526,7 +545,7 @@ def installed_menubar(
             / "hicolor"
             / f"{size}x{size}"
             / "apps"
-            / "clangor-visualis-machina-menubar.png"
+            / "clangor-visualis-machina-menubar-piano.png"
         ).is_file()
     )
 
@@ -570,6 +589,86 @@ def _refresh_caches(apps_dir: Path, icons_dir: Path) -> bool:
             continue
         refreshed = refreshed and result.returncode == 0
     return refreshed
+
+
+def desktop_entry(executable: Path) -> str:
+    """Build the freedesktop ``.desktop`` contents for the application.
+
+    Args:
+        executable: Path to the ``cvm`` entry point.
+
+    Returns:
+        Complete UTF-8 desktop entry text. ``Terminal=true`` because the
+        player is a terminal application; the piano-camera icon is the
+        hicolor ``clangor-visualis-machina`` icon installed alongside.
+    """
+    quoted = _quote(str(executable))
+    return (
+        "[Desktop Entry]\n"
+        "Type=Application\n"
+        "Name=ClangorVisualisMachina\n"
+        "GenericName=Terminal Album Library and Visual Player\n"
+        "Comment=Albums by fictional agent bands, painted live in your terminal\n"
+        f"Exec={quoted}\n"
+        f"TryExec={quoted}\n"
+        "Terminal=true\n"
+        f"Icon={APP_ID}\n"
+        "Categories=AudioVideo;Audio;Player;\n"
+        "Keywords=music;album;terminal;visualizer;agents;jazz;\n"
+        "StartupNotify=false\n"
+    )
+
+
+def metainfo_xml() -> str:
+    """Return the AppStream metainfo for the application.
+
+    The same text ships in ``packaging/linux/`` for distro packagers; a
+    test pins the two copies together.
+    """
+    return _METAINFO_XML
+
+
+_METAINFO_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>clangor-visualis-machina</id>
+  <name>ClangorVisualisMachina</name>
+  <summary>Terminal album library and visual player</summary>
+  <description>
+    <p>
+      A music player that lives in your terminal and paints the music as it
+      plays. Eighteen albums by six fictional bands of AI agents, each
+      movement drawn live as a moving mosaic that follows the sound.
+    </p>
+    <p>
+      Browse the library with the keyboard or mouse, play along with the
+      band, switch themes with one key, and commission new albums from
+      inside the player. Albums are CC0 and play offline once downloaded;
+      the code is MIT.
+    </p>
+  </description>
+  <launchable type="desktop-id">clangor-visualis-machina.desktop</launchable>
+  <icon type="stock">clangor-visualis-machina</icon>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+  </categories>
+  <keywords>
+    <keyword>music</keyword>
+    <keyword>album</keyword>
+    <keyword>terminal</keyword>
+    <keyword>visualizer</keyword>
+    <keyword>agents</keyword>
+  </keywords>
+  <url type="homepage">https://github.com/AventurineDream/ClangorVisualisMachina</url>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="org.clangorvisualismachina">
+    <name>Aventurine Atalanta</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+</component>
+"""
 
 
 def install(
@@ -628,18 +727,10 @@ def install(
     icons_dir = home / "icons" / "hicolor"
     desktop = apps_dir / "clangor-visualis-machina.desktop"
     apps_dir.mkdir(parents=True, exist_ok=True)
-    desktop.write_text(
-        "[Desktop Entry]\n"
-        "Type=Application\n"
-        "Name=ClangorVisualisMachina\n"
-        "Comment=Terminal album library and visual player\n"
-        f"Exec={_quote(str(launcher))}\n"
-        f"TryExec={_quote(str(launcher))}\n"
-        "Terminal=true\n"
-        "Icon=clangor-visualis-machina\n"
-        "Categories=AudioVideo;Player;\n",
-        encoding="utf-8",
-    )
+    desktop.write_text(desktop_entry(launcher), encoding="utf-8")
+    metainfo = home / "metainfo" / METAINFO_FILENAME
+    metainfo.parent.mkdir(parents=True, exist_ok=True)
+    metainfo.write_text(metainfo_xml(), encoding="utf-8")
     written: list[Path] = []
     for size, relative in _HICOLOR_PNGS.items():
         target = icons_dir / f"{size}x{size}" / "apps" / "clangor-visualis-machina.png"
@@ -660,22 +751,24 @@ def install(
             continue
         removed_stale.append(stale)
     menubar_written: list[Path] = []
-    menubar_dir = icon_root(root=root) / "menubar"
-    if not menubar_dir.is_dir() and root is None:
-        menubar_dir = Path(__file__).resolve().parent / "menubar"
+    menubar_dir = Path(__file__).resolve().parent / "menubar"
+    if root is not None:
+        menubar_dir = icon_root(root=root) / "menubar"
     for size, relative in _MENUBAR_HICOLOR.items():
         source_file = menubar_dir / relative
         if not source_file.is_file():
             continue
-        target = icons_dir / f"{size}x{size}" / "apps" / "clangor-visualis-machina-menubar.png"
+        target = (
+            icons_dir / f"{size}x{size}" / "apps" / "clangor-visualis-machina-menubar-piano.png"
+        )
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source_file, target)
         menubar_written.append(target)
     menubar_svg_target: Path | None = None
-    menubar_svg_source = menubar_dir / "MenuBarIconTemplate.svg"
+    menubar_svg_source = menubar_dir / "PianoCameraMenubar.svg"
     if menubar_svg_source.is_file():
         menubar_svg_target = (
-            icons_dir / "scalable" / "apps" / "clangor-visualis-machina-menubar.svg"
+            icons_dir / "scalable" / "apps" / "clangor-visualis-machina-menubar-piano.svg"
         )
         menubar_svg_target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(menubar_svg_source, menubar_svg_target)
@@ -683,6 +776,15 @@ def install(
     if menubar_written:
         menubar_desktop = apps_dir / "clangor-visualis-machina-menubar.desktop"
         menubar_desktop.write_text(menubar_desktop_entry(launcher), encoding="utf-8")
+    # Remove pre-rename menubar files so hosts cannot serve the old
+    # trumpet-mushroom artwork from the legacy icon name.
+    for size in _MENUBAR_HICOLOR:
+        (icons_dir / f"{size}x{size}" / "apps" / "clangor-visualis-machina-menubar.png").unlink(
+            missing_ok=True
+        )
+    (icons_dir / "scalable" / "apps" / "clangor-visualis-machina-menubar.svg").unlink(
+        missing_ok=True
+    )
     refreshed = _refresh_caches(apps_dir, icons_dir) if refresh else False
     return InstallResult(
         variant=name,
@@ -694,6 +796,7 @@ def install(
         removed_stale=tuple(removed_stale),
         menubar_svg_path=menubar_svg_target,
         menubar_desktop_path=menubar_desktop,
+        metainfo_path=metainfo,
     )
 
 

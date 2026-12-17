@@ -377,23 +377,23 @@ A show TOML file requires `title`, positive `duration` in seconds, and a non-emp
 
 ### App icon and menu-bar shortcut
 
-The piano-camera icon set lives under `assets/icons/piano-camera-icons-final/`: the default orange-on-teal set plus eight color variants, each with a 1024 PNG, SVG masters, a full AppIcon.iconset, and a macOS .icns, plus a menu-bar template icon.
+The piano-camera icon set (Petrichor/Laminoth) lives under `assets/icons/piano-camera-icons-final/`: the default orange-on-teal set plus eight color variants, each with a 1024 PNG, SVG masters, a full AppIcon.iconset, and a macOS .icns. The installable subset is packaged inside the Python package (`clangor_visualis_machina/app_icons/`), so `cvm icons install` works from an installed `cvm` with no repo checkout. Distro packagers get `packaging/linux/` (desktop entry, AppStream metainfo, scalable icon), also wired as setuptools data-files.
 
 ```bash
 uv run cvm icons            # list the nine variants
 uv run cvm icons pick red-orange   # save the choice and install it
 uv run cvm icons install    # install the saved variant (or the default)
 uv run cvm icons show       # saved variant and install state
-uv run cvm menubar show     # show the 2-color trumpet mushroom menubar shortcut
-uv run cvm menubar install  # install the menubar shortcut and trumpet mushroom icon
+uv run cvm menubar show     # show the piano-camera menubar shortcut
+uv run cvm menubar install  # install the menubar shortcut and piano-camera icon
 ```
 
-On Linux, `install` writes `~/.local/share/applications/clangor-visualis-machina.desktop` (which launches `cvm` in a terminal), `~/.local/share/applications/clangor-visualis-machina-menubar.desktop` (the menubar shortcut), and the chosen variant's iconset PNGs into `~/.local/share/icons/hicolor/` (plus the 2-color trumpet mushroom menu-bar icon as `clangor-visualis-machina-menubar` at 18/36/54 and scalable SVG), then refreshes the desktop and icon caches when their tools exist. Only files this app owns are written; no desktop or Omarchy configuration is edited. The choice is saved in `~/.config/clangor-visualis-machina/icons.toml`.
+On Linux, `install` packages CVM as an application: it writes `~/.local/share/applications/clangor-visualis-machina.desktop` (which launches `cvm` in a terminal, with the piano-camera icon), an AppStream metainfo file in `~/.local/share/metainfo/`, `~/.local/share/applications/clangor-visualis-machina-menubar.desktop` (the menubar shortcut), and the chosen variant's iconset PNGs into `~/.local/share/icons/hicolor/` (plus the piano-camera menubar icon as `clangor-visualis-machina-menubar-piano` at 18/36/54 and scalable SVG), then refreshes the desktop and icon caches when their tools exist. Only files this app owns are written; no desktop or Omarchy configuration is edited. The choice is saved in `~/.config/clangor-visualis-machina/icons.toml`.
 
-macOS has no app bundle in this repository, so `install` there reports the chosen variant's .icns path instead of installing; the picker still saves the choice. The menu-bar icon is a 2-color trumpet mushroom (`#e8a838` golden cap/stem and `#3b2314` umber hollow/gills) packaged in `clangor_visualis_machina.menubar`.
+macOS has no app bundle in this repository, so `install` there reports the chosen variant's .icns path instead of installing; the picker still saves the choice. The menubar icon is the piano-camera artwork at tray size (the simplified 32 px master, default variant) packaged in `clangor_visualis_machina.menubar`.
 
-Run `cvm menubar tray` in a Linux desktop session to show the trumpet mushroom
-in a StatusNotifier tray. After `cvm menubar install`, the **ClangorVisualisMachina
+Run `cvm menubar tray` in a Linux desktop session to show the piano-camera
+icon in a StatusNotifier tray. After `cvm menubar install`, the **ClangorVisualisMachina
 Menubar** desktop entry starts the same companion. Waybar needs its existing
 `tray` module enabled. The app installs its own icon and desktop entry and
 leaves Waybar and Omarchy settings to the user. Run `cvm menubar status` to

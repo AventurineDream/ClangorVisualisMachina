@@ -21,8 +21,7 @@ from clangor_visualis_machina.library import (
     uninstall_album,
 )
 from clangor_visualis_machina.menubar import (
-    TRUMPET_MUSHROOM_PRIMARY,
-    TRUMPET_MUSHROOM_SECONDARY,
+    PIANO_CAMERA_PLATE,
 )
 from clangor_visualis_machina.paint import render_plain
 from clangor_visualis_machina.palette import builtin_palettes
@@ -49,8 +48,8 @@ def test_cvm_is_default_cli_launch_command(monkeypatch) -> None:
     ]
 
 
-def test_library_incorporates_two_color_trumpet_mushroom_icon() -> None:
-    """The overhauled library header renders the 2-color Trumpet Mushroom icon."""
+def test_library_incorporates_cvm_letter_badge() -> None:
+    """The library header renders the CVM letter badge."""
     entries = catalog_entries()
     palette = builtin_palettes()[0]
     state = LibraryState()
@@ -66,8 +65,7 @@ def test_library_incorporates_two_color_trumpet_mushroom_icon() -> None:
     top_left_colors = {cell.fg for row in rows[:3] for cell in row[:7] if cell.fg} | {
         cell.bg for row in rows[:3] for cell in row[:7] if cell.bg
     }
-    assert TRUMPET_MUSHROOM_PRIMARY in top_left_colors
-    assert TRUMPET_MUSHROOM_SECONDARY in top_left_colors
+    assert PIANO_CAMERA_PLATE in top_left_colors
     plain = render_plain(rows)
     assert "WATCH MUSIC" in plain
     assert "BANDS (↑/↓)" in plain
@@ -83,7 +81,7 @@ def test_library_incorporates_two_color_trumpet_mushroom_icon() -> None:
         color_mode="none",
     )
     mono_plain = render_plain(mono_rows)
-    assert "/\\___/\\" in mono_plain
+    assert "CVM" in mono_plain
 
 
 def test_vertical_band_and_horizontal_album_navigation_and_tab_details() -> None:
