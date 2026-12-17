@@ -95,3 +95,17 @@ def test_glyph_tier_reaches_library_without_overriding_auto_environment(monkeypa
     assert main(["play", "--glyphs", "ascii", "--theme", "void"]) == 0
     assert main(["play", "--theme", "void"]) == 0
     assert seen == ["ascii", "auto"]
+
+
+def test_tracks_lists_the_release_catalog(monkeypatch, capsys) -> None:
+    """`cvm tracks` follows the release catalog, not the bundled subset."""
+    from types import SimpleNamespace
+
+    from clangor_visualis_machina.catalog import ALBUMS
+
+    fake = {album.asset: SimpleNamespace(album=album) for album in ALBUMS[:2]}
+    monkeypatch.setattr("clangor_visualis_machina.releases.load_catalog", lambda: fake)
+    assert main(["tracks"]) == 0
+    out = capsys.readouterr().out
+    expected_tracks = sum(len(album.tracks) for album in ALBUMS[:2])
+    assert f"2 albums \u00b7 {expected_tracks} tracks" in out

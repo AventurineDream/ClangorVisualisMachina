@@ -825,8 +825,12 @@ def test_library_sort_modes_keep_highlight_and_show_selected_album_details() -> 
         assert highlighted.album.description.split()[0].encode() in album_panel
 
 
-def test_tracks_listing_follows_catalog_order_without_ansi(capsys) -> None:
+def test_tracks_listing_follows_catalog_order_without_ansi(monkeypatch, capsys) -> None:
     """`aav tracks` is a sorted plain catalog and does not need a TTY."""
+    from types import SimpleNamespace
+
+    fake = {album.asset: SimpleNamespace(album=album) for album in ALBUMS}
+    monkeypatch.setattr("clangor_visualis_machina.releases.load_catalog", lambda: fake)
     assert main(["tracks", "--theme", "made-up", "--no-color"]) == 0
     listed = capsys.readouterr().out
     assert "\x1b" not in listed
