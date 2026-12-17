@@ -10,6 +10,10 @@ bash packaging/pyinstaller/build-linux-zip.sh
 
 - onedir layout: `cvm` executable plus `_internal/`; butler patches
   per-file between uploads, and startup doesn't unpack an archive.
+- The Commission wizard's prompt, band and visual group docs and
+  member memory are bundled from the wheel's
+  `share/clangor-visualis-machina` data-files in `pyproject.toml`, so
+  `N` works from the zip. Add new wizard data there, not here.
 - PyInstaller is a build-only tool (`uv run --with pyinstaller`),
   not a runtime dependency.
 - mpv and ffmpeg are **not** bundled (size + licensing); they are a

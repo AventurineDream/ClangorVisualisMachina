@@ -163,6 +163,12 @@ _Hit = tuple[int, int, int, tuple[str, object]]
 
 def _root() -> Path:
     """Locate the checkout or installed share folder holding `prompts/school.md`."""
+    # The portable build (packaging/pyinstaller/cvm.spec) bundles the share folder in the app.
+    bundle = getattr(sys, "_MEIPASS", None)
+    if getattr(sys, "frozen", False) and bundle:
+        candidate = Path(bundle) / _DATA
+        if (candidate / "prompts" / "school.md").is_file():
+            return candidate
     candidate = Path(__file__).resolve().parents[2]
     if (candidate / "prompts" / "school.md").is_file():
         return candidate

@@ -192,3 +192,19 @@ def test_spacing_the_registry_accepts_does_not_change_the_pages(tmp_path: Path) 
         swap(files["track"], old, new)
     assert [str(problem) for problem in validate_roots([tmp_path])] == []
     assert build(tmp_path) == tidy
+
+
+def test_portable_build_finds_its_bundled_prompt(tmp_path: Path, monkeypatch) -> None:
+    """A frozen app reads the share folder bundled inside it, not a checkout beside it."""
+    import sys
+
+    from clangor_visualis_machina.commission import _root
+
+    share = tmp_path / "share" / "clangor-visualis-machina"
+    (share / "prompts").mkdir(parents=True)
+    (share / "prompts" / "school.md").write_text("prompt\n")
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "_MEIPASS", str(tmp_path), raising=False)
+    assert _root() == share
+    monkeypatch.delattr(sys, "frozen")
+    assert _root() == ROOT

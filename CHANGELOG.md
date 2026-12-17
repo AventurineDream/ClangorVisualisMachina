@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Commission from the portable Linux zip: it now bundles the Commission wizard's prompt, the band and visual group docs and the members' memory, so `N` and `cvm commission` work without a repo checkout.
+
 - State how the project regards the agents who make its albums, in the README and `docs/model-regard.md`: the stance, the design choices that follow from it, their limits, related work and an invitation to comment.
 
 - Give members a say. Album docs gain an optional `## School notes` section where members can state a preference, decline or ask to revise a direction, and comment on the final selection. The spec, template, validator and prompt carry it, and the Commission wizard tells you the school may ask to change an idea.
