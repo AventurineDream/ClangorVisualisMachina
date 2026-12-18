@@ -118,8 +118,8 @@ def test_templates_meet_their_kind(kind: str) -> None:
     assert [str(problem) for problem in validate_template(kind, text)] == []
 
 
-def test_swarm_prompt_carries_every_template_verbatim() -> None:
-    prompt = (ROOT / "prompts" / "swarm.md").read_text(encoding="utf-8")
+def test_school_prompt_carries_every_template_verbatim() -> None:
+    prompt = (ROOT / "prompts" / "school.md").read_text(encoding="utf-8")
     embedded = dict(
         re.findall(r"^#### Template: ([a-z-]+)\n\n````markdown\n(.*?)\n````$", prompt, re.M | re.S)
     )

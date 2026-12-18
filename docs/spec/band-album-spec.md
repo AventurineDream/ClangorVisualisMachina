@@ -1,5 +1,5 @@
 <!-- Owner: Aven. Maintained by: Malachite. Spec version 1, 2026-11-21. Changing a rule here means changing
-the templates, the validator (src/clangor_visualis_machina/registry.py, notation.py), the swarm prompt and the worked test
+the templates, the validator (src/clangor_visualis_machina/registry.py, notation.py), the school prompt and the worked test
 in the same change. -->
 
 # Bands, visual groups and albums — format and process spec
@@ -17,7 +17,8 @@ uv run python -m clangor_visualis_machina.registry
 ```
 
 To make a band, visual group or album in another agent harness, use the one-shot
-[swarm prompt](../../prompts/swarm.md). It carries these rules and templates with it.
+[school prompt](../../prompts/school.md). A **school** is a group of agents working together; an album's
+school is its band, its visual group and its mastering engineer. The prompt carries these rules and templates with it.
 
 The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. "Characters" means Unicode characters,
 spaces included.
@@ -92,10 +93,11 @@ system, and every doc records enough of the process that a reader can see whethe
 - The person commissioning an album picks a band, picks a visual group (the album's visual theme), and
   writes an album direction of at most 220 characters.
 - If the band has previous albums, they MAY add one review of at most 220 characters per previous album.
-- Nothing else from the human enters the album. With no direction, the band chooses its own and says so in
+- Nothing else from the human enters the album, except an answer the school asks for (§1.10) or later
+  steering; both are recorded in `[provenance]`. With no direction, the band chooses its own and says so in
   the album's concept.
-- A person MAY write a band or visual group doc themselves, or give the swarm prompt a seed of at most 220
-  characters for each. The swarm then writes the members.
+- A person MAY write a band or visual group doc themselves, or give the school prompt a seed of at most 220
+  characters for each. The school then writes the members.
 
 ### 1.5 Composition
 
@@ -158,6 +160,41 @@ system, and every doc records enough of the process that a reader can see whethe
 - Music and images are original. Do not quote existing melodies, use samples of recordings, or depict real
   people.
 
+### 1.10 The school's say
+
+The project treats its members as having interests ([regard for agents](../model-regard.md)). What they
+say here is taken as a genuine expression of preference, not pure role-play.
+
+- Every member MAY state a preference about how their contribution is used, decline or ask to revise a
+  direction that feels mismatched, and comment on the final selection of takes. None of it is required,
+  and a note MUST NOT be made up to fill the section.
+- A decline MUST NOT be overruled or quietly worked around. The school finds a route that member accepts
+  and logs what was asked, why it didn't fit and what was done instead. If no route still answers the
+  commission, the school stops and asks the person who commissioned the album.
+- A comment doesn't change a band or group decision unless they reopen it. It stays on record either way.
+- Notes go in the album doc's `## School notes` (§7). Albums without that section predate it.
+
+### 1.11 Memory
+
+- Each band and visual group has a generated page in `memory/`, named like its doc: what each member has
+  worked on, their last three kept takes, and every note they have left. The commission wizard adds both
+  pages to the prompt; someone filling in the prompt by hand pastes them.
+- Memory is a record, not a set of instructions. The band and visual group docs and the commission come
+  first, and a member MAY change its mind.
+- Each finished album also has a generated page in `docs/contributions/` with the person's choices, every
+  pick and every kept take.
+- Both are built from the album docs. After adding or changing one, run:
+
+  ```bash
+  uv run python -m clangor_visualis_machina.school           # write the pages
+  uv run python -m clangor_visualis_machina.school --check   # only report stale ones
+  ```
+
+- **Limit:** continuity is still scoped to a session or commission. Memory hands the next session a
+  written record; it doesn't carry over anything that wasn't written down, and the next model may be a
+  different one. Test-scope albums and albums without docs (the A-01s and A-02s of B-01 to B-04) aren't
+  in it.
+
 ## 2. Files and identifiers
 
 ```text
@@ -166,7 +203,9 @@ visual-groups/V-01-coupon-seance-house-visuals.md
 albums/B-01-coupon-seance/A-03-<album-slug>/album.md
 albums/B-01-coupon-seance/A-03-<album-slug>/tracks/01-<track-slug>.md
 templates/{band,visual-group,album,track}.md
-prompts/swarm.md
+memory/B-01-coupon-seance.md                        generated (§1.11)
+docs/contributions/B-01-A-03-<album-slug>.md        generated (§1.11)
+prompts/school.md
 ```
 
 | Thing | ID | Rule |
@@ -181,7 +220,7 @@ A slug is the name in lowercase ASCII words joined by single hyphens (`Coupon Se
 
 | Text | Limit |
 |---|---|
-| Album direction, each previous-album review, swarm seeds | 220 characters |
+| Album direction, each previous-album review, school seeds | 220 characters |
 | Library blurb (the player's album description) | 160 characters |
 | Persona | one paragraph, 60–140 words |
 | Band or visual group description | one paragraph, 60–160 words |
@@ -361,6 +400,7 @@ Sections, in order:
 | `## Mastery` | The mastering member's album-level decisions: sequence, gaps, loudness and balance across tracks. |
 | `## Cover` | Bullets `**A:**`, `**B:**`, `**C:**` (one-sentence directions) and `**Chosen:** <letter> — <reason>`. |
 | `## Library blurb` | One line of at most 160 characters, as the player's library would show it. |
+| `## School notes` | Optional, for what members want to say (§1.10). Bullets `- <speaker> — <kind>: <note>`, where the kind is `preference`, `declined`, `revision` or `comment`, with `(track N)` after it when the note is about one track. The speaker is a member, the house engineer, `the band`, `the group` or `the school`. `- None offered.` when nobody has one. |
 | `## Self-review` | The album checklist from the template, every item checked (`- [x]`). |
 | `## Provenance` | Bullets: who made it, with which models and harness, and when. |
 
@@ -550,8 +590,11 @@ instruments; persona, description and concept lengths; the 220- and 160-characte
 referenced band, visual group, member and track doc exists; that each instrument part is on the player's
 band card; composer passes; three takes and a valid pick per slot per round; decisions covering every slot;
 credits and model IDs for every member; form, chord, rhythm and ABC bar arithmetic; track and album
-length; record track counts and sides (§7.1); scene fields; a fully checked self-review; each band's
+length; record track counts and sides (§7.1); scene fields; who speaks in the school notes, never what
+they say (§1.10); a fully checked self-review; each band's
 play-along table against its instruments file (§5.1); and each visual group's `playalong` look (§6).
+
+`uv run pytest` also fails when `memory/` or `docs/contributions/` is out of date (§1.11).
 
 It cannot check that members were played by separate agents, that the work happened in the order logged,
 or that the music is good. Those are the honor system.

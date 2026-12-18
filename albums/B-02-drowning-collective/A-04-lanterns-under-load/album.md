@@ -88,4 +88,4 @@ Two piano voices, a melodic sub and a restless kit move from reggae offbeats to 
 
 ## Provenance
 
-- Made 2026-12-05 by the Drowning Collective and Nurse Log House Visuals swarm in Codex CLI with openai-codex/gpt-6.1-sol.
+- Made 2026-12-05 by the Drowning Collective and Nurse Log House Visuals school in Codex CLI with openai-codex/gpt-6.1-sol.

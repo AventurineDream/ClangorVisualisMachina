@@ -83,7 +83,7 @@ The look is named in each visual group's card (`playalong`), and the validator c
 above the transport (`nowplaying.playback_layout(reserve=)`); in full screen it covers the stage's
 bottom rows. The status row shows `tab play along`.
 
-**Docs and process.** The band/album spec (§5.1, §6), templates, validator and swarm prompt now
+**Docs and process.** The band/album spec (§5.1, §6), templates, validator and school prompt now
 require a band doc's `## Play-along` table to match its instruments file, and a visual group to name
 its look. Bands' and groups' public docs list theirs. The album submission gate requires a new
 Studio album's scores to carry each track's key when the player can read it.

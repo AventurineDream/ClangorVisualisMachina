@@ -112,7 +112,7 @@ def test_new_commission_can_search_and_print_with_published_ids_reserved(
     data["albums"][0].update(band_id="B-05", visual_group_id="V-05")
     index = parse_index(json.dumps(data).encode())
     (root / "prompts").mkdir()
-    (root / "prompts/swarm.md").write_text((repository / "prompts/swarm.md").read_text())
+    (root / "prompts/school.md").write_text((repository / "prompts/school.md").read_text())
     monkeypatch.setattr("clangor_visualis_machina.commission.load_catalog", lambda: index)
     answers = iter(["new band", "1", "New music", "", "New visuals", "", "2", "", "", "", "p"])
     monkeypatch.setattr("builtins.input", lambda *_: next(answers))

@@ -141,7 +141,7 @@ class Choice:
 
 @dataclass(frozen=True, slots=True)
 class Commission:
-    """Visible inputs that fill the stock swarm prompt."""
+    """Visible inputs that fill the stock school prompt."""
 
     band: str
     visual_group: str
@@ -162,14 +162,20 @@ _Hit = tuple[int, int, int, tuple[str, object]]
 
 
 def _root() -> Path:
-    """Locate the checkout or installed share folder holding `prompts/swarm.md`."""
+    """Locate the checkout or installed share folder holding `prompts/school.md`."""
+    # The portable build (packaging/pyinstaller/cvm.spec) bundles the share folder in the app.
+    bundle = getattr(sys, "_MEIPASS", None)
+    if getattr(sys, "frozen", False) and bundle:
+        candidate = Path(bundle) / _DATA
+        if (candidate / "prompts" / "school.md").is_file():
+            return candidate
     candidate = Path(__file__).resolve().parents[2]
-    if (candidate / "prompts" / "swarm.md").is_file():
+    if (candidate / "prompts" / "school.md").is_file():
         return candidate
     try:
         package = distribution("clangor-visualis-machina")
         for file in package.files or ():
-            if file.as_posix().endswith(f"{_DATA}/prompts/swarm.md"):
+            if file.as_posix().endswith(f"{_DATA}/prompts/school.md"):
                 return Path(package.locate_file(file)).resolve().parents[1]
     except PackageNotFoundError:
         pass
@@ -200,6 +206,12 @@ def _documents(root: Path, folder: str, key: str) -> dict[str, tuple[dict, list[
             members = list(parsed.get("members", ()))
             documents[card["id"]] = (card, members, text)
     return documents
+
+
+def _memory(root: Path, *idents: str) -> str:
+    """Join what earlier albums recorded about these bands or groups; new ones have none."""
+    pages = [path for ident in idents for path in sorted((root / "memory").glob(f"{ident}-*.md"))]
+    return "\n".join(page.read_text(encoding="utf-8") for page in pages)
 
 
 def _rank(query: str, options: list[Choice]) -> list[Choice]:
@@ -671,9 +683,13 @@ def load_commission_catalog(root: Path) -> CommissionCatalog:
 
 
 def build_prompt(
-    template: str, request: Commission, band_doc: str = "", group_doc: str = ""
+    template: str,
+    request: Commission,
+    band_doc: str = "",
+    group_doc: str = "",
+    memory: str = "",
 ) -> str:
-    """Fill labeled input lines and attach the two selected public reference docs."""
+    """Fill labeled input lines and attach the two public docs and the members' memory."""
     if request.scope == "test":
         template = template.replace("albums/", "docs/spec/worked-test/")
         template = (
@@ -709,7 +725,11 @@ def build_prompt(
         )
         if count != 1:
             raise ValueError(f"stock prompt is missing {label}")
-    for heading, doc in (("Band doc", band_doc), ("Visual group doc", group_doc)):
+    for heading, doc in (
+        ("Band doc (paste", band_doc),
+        ("Visual group doc (paste", group_doc),
+        ("School memory (paste", memory),
+    ):
         pattern = r"(^\x60\x60\x60\x60markdown\n)(?=\x60\x60\x60\x60$)"
         start = template.index(heading)
         template = template[:start] + re.sub(
@@ -857,7 +877,7 @@ _TEXT_SPECS: dict[str, _TextPromptSpec] = {
         card_title="IDEAS FOR MUSICAL DIRECTION",
         card_intro=(
             "Mention a feeling, energy, tempo, story, or which instruments should step forward. "
-            "No music-theory terms needed."
+            "No music-theory terms needed. The band may ask to change an idea that doesn't fit."
         ),
         examples=(
             '"Warm late-night groove you can nod your head to, with room for the bass to sing."',
@@ -894,7 +914,7 @@ _TEXT_SPECS: dict[str, _TextPromptSpec] = {
         card_title="IDEAS FOR VISUAL DIRECTION",
         card_intro=(
             "Suggest colors, lighting, shapes, scenery, or how calm or lively the motion should "
-            "feel. Scenes never strobe to the beat."
+            "feel. Scenes never strobe to the beat. The artists may ask to change an idea."
         ),
         examples=(
             '"Deep ocean teals and warm amber lantern light, with currents that widen on solos."',
@@ -980,7 +1000,7 @@ class CommissionState:
 def new_commission_state(root: Path, *, pause_on_finish: bool = False) -> CommissionState:
     """Create a fresh interactive `CommissionState` loaded from `root`."""
     catalog = load_commission_catalog(root)
-    template = (root / "prompts" / "swarm.md").read_text(encoding="utf-8")
+    template = (root / "prompts" / "school.md").read_text(encoding="utf-8")
     first_band = catalog.band_options[0].value
     band = f"NEW {catalog.next_band_id}" if first_band == "NEW" else first_band
     house = catalog.house_group_for(band)
@@ -1044,7 +1064,8 @@ def rendered_prompt(state: CommissionState) -> str:
     """Render the complete ready-to-paste Spec v2 prompt for `state`."""
     band_doc = state.catalog.bands.get(state.band, ({}, [], ""))[2]
     group_doc = state.catalog.groups.get(state.visual_group, ({}, [], ""))[2]
-    return build_prompt(state.template, to_commission(state), band_doc, group_doc)
+    memory = _memory(state.catalog.root, state.band, state.visual_group)
+    return build_prompt(state.template, to_commission(state), band_doc, group_doc, memory)
 
 
 def _suggested_filename(state: CommissionState, directory: Path | None = None) -> str:
@@ -1127,8 +1148,8 @@ def _summary_choices(state: CommissionState) -> list[Choice]:
             detail_title="PREVIEW GENERATED PROMPT",
             detail_meta=("Scroll with ↑/↓, PgUp/PgDn, or the mouse wheel",),
             detail_body=(
-                "Inspect the exact instructions, band dossier, visual team dossier, and "
-                "templates that your AI assistant will receive."
+                "Inspect the exact instructions, band and visual team dossiers, what their "
+                "members remember from earlier albums, and the templates your AI will receive."
             ),
         ),
     ]
@@ -2165,6 +2186,9 @@ _COMMISSION_HELP: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = (
         (
             ("Commission", "Your creative brief for a new instrumental album"),
             ("Band & Visuals", "Fictional musicians and artists who make the record"),
+            ("School", "The group of AI agents who make one album together"),
+            ("Their say", "Members may state preferences or decline an idea"),
+            ("Memory", "What members did and said before, added for you"),
             ("Seed", "A 1-2 sentence starting idea when inventing a group"),
             ("Record length", "EP (short), LP (full album), 2LP (double), or Test"),
             ("Music direction", "Optional mood, groove, or tempo ideas (or leave blank)"),
@@ -2803,7 +2827,7 @@ def run_commission(
     """Run the interactive themed commission wizard on an alternate-screen TTY.
 
     Args:
-        root: Repository or installed data root holding `prompts/swarm.md` and docs.
+        root: Repository or installed data root holding `prompts/school.md` and docs.
         palette: Active palette (used for colors and theme chrome).
         color_mode: ``truecolor``, ``256``, or ``none``.
         input_stream: Optional TTY input stream (defaults to ``sys.stdin``).
@@ -3122,7 +3146,7 @@ def _stream_wizard(root: Path, *, pause_on_finish: bool) -> None:
         explanation=(
             "Suggest a mood, tempo, groove, or story in everyday words (for example: 'Warm "
             "late-night neo-soul groove with melodic basslines'), or press Enter while blank "
-            "so the band decides."
+            "so the band decides. The band may ask to change an idea that doesn't fit."
         ),
     )
     reviews = recording_reviews(band)
@@ -3148,7 +3172,7 @@ def _stream_wizard(root: Path, *, pause_on_finish: bool) -> None:
         reviews,
         visual_reviews(group, album),
     )
-    template = (root / "prompts" / "swarm.md").read_text(encoding="utf-8")
+    template = (root / "prompts" / "school.md").read_text(encoding="utf-8")
 
     def edit(work: Commission) -> Commission:
         fields = [
@@ -3261,7 +3285,8 @@ def _stream_wizard(root: Path, *, pause_on_finish: bool) -> None:
 
         band_doc = catalog.bands.get(work.band, ({}, [], ""))[2]
         group_doc = catalog.groups.get(work.visual_group, ({}, [], ""))[2]
-        prompt = build_prompt(template, work, band_doc, group_doc)
+        memory = _memory(root, work.band, work.visual_group)
+        prompt = build_prompt(template, work, band_doc, group_doc, memory)
         if action in ("", "y"):
             try:
                 copied = _clipboard(prompt)

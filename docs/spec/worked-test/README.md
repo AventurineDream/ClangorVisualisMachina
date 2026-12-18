@@ -1,6 +1,6 @@
-# Worked test: one track per band through the swarm prompt
+# Worked test: one track per band through the school prompt
 
-This folder tests [the swarm prompt](../../../prompts/swarm.md) end to end. Each of the four bands made
+This folder tests [the school prompt](../../../prompts/school.md) end to end. Each of the four bands made
 one test track for an A-03 album from a filled-in commission, in one reply with no revision pass. The
 files are kept as the model wrote them. They are test-scope docs (`scope = "test"`), not releases, so
 they live here and not in `albums/`. `tests/test_registry.py` validates them with the repository docs.
@@ -12,7 +12,7 @@ uv run python -m clangor_visualis_machina.registry . docs/spec/worked-test
 
 ## Method
 
-- The prompt was `prompts/swarm.md` with its Commission block filled in as below. Each band's doc and
+- The prompt was `prompts/school.md` with its Commission block filled in as below. Each band's doc and
   its house visual group's doc were pasted from `bands/` and `visual-groups/`.
 - Every run was one stateless call, `completion(prompt, model="slow")`, in omp's eval tool. On this
   workstation that tier is `anthropic/claude-opus-5-5`. There was no system prompt, no tools and no

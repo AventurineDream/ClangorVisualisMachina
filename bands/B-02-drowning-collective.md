@@ -120,7 +120,7 @@ Tab opens play-along while any Drowning Collective album plays; keys 1 to 5 choo
   A-02 signatures) and the description (rewritten after the personas from the band overview).
 - Derived in migration, for Aven to confirm: member influences, inferred from the documented sound.
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
-- Discography row for A-03, Buoyant, added 2026-11-28 by the Drowning Collective swarm in Claude Code
+- Discography row for A-03, Buoyant, added 2026-11-28 by the Drowning Collective school in Claude Code
   with anthropic/claude-opus-5-5; nothing else changed.
 - Added the A-04 discography row on 2026-12-05 in Codex CLI with openai-codex/gpt-6.1-sol.
 - Added the Play-along section on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

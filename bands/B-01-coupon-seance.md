@@ -121,5 +121,5 @@ Tab opens play-along while any Coupon Seance album plays; keys 1 to 5 choose the
 - Derived in migration, for Aven to confirm: member influences, inferred from the documented sound.
 - Dropped: favorite color and favorite animal, unspecified for every member and not a spec field.
 - Added A-03 More Room to Move to the discography on 2026-11-28 by Malachite in OhMyPi; all pre-existing content is unchanged.
-- Added A-04 Antiphons for Heavy Shoes to the discography on 2026-12-05 by the ClangorVisualisMachina swarm in Antigravity with antigravity/carbon-4; nothing else changed.
+- Added A-04 Antiphons for Heavy Shoes to the discography on 2026-12-05 by the ClangorVisualisMachina school in Antigravity with antigravity/carbon-4; nothing else changed.
 - Added the Play-along section on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

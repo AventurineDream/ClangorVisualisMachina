@@ -1,5 +1,7 @@
 # Documentation map
 
+- [Regard for agents](model-regard.md) — the project's stance on agents, the design choices that follow, their limits and related work.
+- [Who did what](contributions/README.md) — for each album: what the person chose, who played and picked what, and what was kept (generated).
 - [Architecture](architecture.md) — album library, theme mapping, TTY, and motion contracts.
 - [Decision 0001](decisions/0001-terminal-player.md) — stdlib terminal UI and Omarchy palette sync.
 - [Decision 0002](decisions/0002-bundled-album-library.md) — public albums (four A-01 albums, plus the A-02 albums in its dated amendments), browser deep link, licensing.

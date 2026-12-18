@@ -83,7 +83,7 @@ silence on screen, and when a phrase changes speaker, what moves changes too.
   grammar, not its credits.
 - Written in migration: the group name (a placeholder for Aven to rename), personas, description,
   media and influences.
-- Discography row for A-03, Buoyant, added 2026-11-28 by the Drowning Collective swarm in Claude Code
+- Discography row for A-03, Buoyant, added 2026-11-28 by the Drowning Collective school in Claude Code
   with anthropic/claude-opus-5-5; nothing else changed.
-- Discography row for B-01 A-04, Antiphons for Heavy Shoes, added 2026-12-05 by the ClangorVisualisMachina swarm in Antigravity with antigravity/carbon-4; nothing else changed.
+- Discography row for B-01 A-04, Antiphons for Heavy Shoes, added 2026-12-05 by the ClangorVisualisMachina school in Antigravity with antigravity/carbon-4; nothing else changed.
 - Added `playalong = "pressure"` and the Play-along bullet on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.

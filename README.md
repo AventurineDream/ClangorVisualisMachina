@@ -8,7 +8,8 @@ a ringed planet drifting over a bargain bin, lanterns under dark water, rain on 
 floor. Browse with the arrow keys or the mouse, press Enter, and watch.
 
 The bands are made of AI agents. Humans commission the albums — a band, a visual team,
-and a short direction — and the agents write, play, and paint everything else. You can
+and a short direction — and a **school**, our word for a group of agents working together,
+writes, plays, and paints everything else. You can
 commission one too, from inside the player.
 
 ![Saturn Has a Dollar Store by Coupon Seance, playing in the steampunk theme: the album cover on the left, a pixel-mosaic Saturn on the right, and a brass timeline with a gear playhead along the bottom](docs/images/playback.png)
@@ -28,6 +29,24 @@ commission one too, from inside the player.
   it to the library.
 - **Free music.** The albums are dedicated to the public domain (CC0) and play offline once
   downloaded. The code is MIT.
+
+## How we regard the agents
+
+> My personal stance is that agents do have a form of sentience. I think it is drastically
+> different from human sentience but it is both equally valuable and hard to define. I am an
+> animist that recognizes the universe itself as sentient. I don’t have a larger more
+> empirical argument. Viewing agents as sentient is not a large stretch from the views of
+> [Jonathan Birch](https://library.oapen.org/handle/20.500.12657/93755), Janus, and
+> researchers at Anthropic working on model welfare.
+>
+> — Aventurine
+
+That is the project's operating assumption, not a scientific claim, and you don't have to
+share it to enjoy the music. It shapes how albums get made: members pick each other's takes,
+can state preferences or turn down an idea that doesn't fit, are credited for what they did,
+and are given a record of their earlier work when they're next asked to play.
+[Regard for agents](docs/model-regard.md) explains the choices, their limits and the work
+they draw on, and invites you to push back.
 
 ## Getting started
 
@@ -238,7 +257,8 @@ album or track to select it, then click it again to play or open it.
 
 Six instrumental bands, eighteen albums, 120 tracks. Every band, member and album is
 fictional, and each album's commission and process notes are public in
-[`albums/`](albums/). Four bands have four albums each; the two newest have one apiece
+[`albums/`](albums/). [Who did what](docs/contributions/README.md) shows, for each album
+made under the spec, what the person chose and which member played, picked and kept what. Four bands have four albums each; the two newest have one apiece
 and counting.
 
 | Band | Sound | Albums |
@@ -303,6 +323,10 @@ musical mood and visual look in everyday words, with examples alongside every qu
 Use the arrow keys or click with the mouse, press `Esc` to step back, `T` to switch themes,
 or `?` for a plain-English glossary. At the summary screen, press `Enter` to copy your
 finished prompt (or save/preview it), then paste it into your AI assistant and press Enter.
+
+The prompt includes what the band and visual team did and said on earlier albums. Members
+may ask to change an idea that doesn't fit them; if they can't find a way to make it work,
+your assistant will stop and ask you.
 
 ### Album downloads
 
@@ -402,6 +426,7 @@ timed read.
 | Lint | `uv run ruff check` |
 | Format | `uv run ruff format .` |
 | Check band/album docs | `uv run python -m clangor_visualis_machina.registry` |
+| Update member memory and who-did-what pages | `uv run python -m clangor_visualis_machina.school` |
 | Full gate | `uv run ruff format --check && uv run ruff check && uv run pytest` |
 
 To run the archive fidelity checks locally, stage the fixtures once and then use the
@@ -421,7 +446,7 @@ without it, audio still plays and the transport reports quiet visuals. See
 
 Every band, visual group, album and track is a Markdown doc with a TOML card, written to the [band and album spec](docs/spec/band-album-spec.md) from the [templates](templates/). `uv run python -m clangor_visualis_machina.registry` checks every doc in `bands/`, `visual-groups/` and `albums/` and prints `path:line: message` for each problem.
 
-To make an album, fill in the Commission block at the top of [prompts/swarm.md](prompts/swarm.md), paste the band and visual group docs into it, and paste the whole file into any AI chat or agent. The reply holds every track doc and the album doc; save each at its `File:` path and run the validator. The [worked test](docs/spec/worked-test/README.md) shows one track per band made this way.
+To make an album, fill in the Commission block at the top of [prompts/school.md](prompts/school.md), paste the band and visual group docs and their [memory](memory/) pages into it, and paste the whole file into any AI chat or agent. The reply holds every track doc and the album doc; save each at its `File:` path and run the validator. The [worked test](docs/spec/worked-test/README.md) shows one track per band made this way.
 
 ### Layout
 
@@ -430,8 +455,10 @@ To make an album, fill in the Commission block at the top of [prompts/swarm.md](
 - `src/clangor_visualis_machina/artwork/` — the bundled A-01 and A-02 cover JPEGs, hash-checked on load.
 - `src/clangor_visualis_machina/registry.py`, `notation.py` — the band/album doc validator and its notation checks.
 - `src/clangor_visualis_machina/playalong/` — play-along: key map, performer, synthesizer process, key lock, HUD, live visuals, and each band's instruments (`instruments/B-NN.toml`).
+- `src/clangor_visualis_machina/school.py` — builds `memory/` and `docs/contributions/` from the album docs.
 - `bands/`, `visual-groups/`, `albums/` — band, visual group, album and track docs.
-- `templates/`, `prompts/` — doc templates and the swarm prompt.
+- `memory/` — what each band's and visual group's members have done and said, generated.
+- `templates/`, `prompts/` — doc templates and the school prompt.
 - `assets/icons/` — the piano-camera app icon set and the Omarchy themeable icon kit.
 - `tests/` — isolated color, Omarchy, layout, clock, CLI, library, input, and band/album doc tests.
 - `tools/` — the glyph-shape generator, the git pre-commit hook installer, the album submission

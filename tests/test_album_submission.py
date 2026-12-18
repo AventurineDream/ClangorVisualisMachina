@@ -120,7 +120,7 @@ def test_new_studio_album_renders_twice_and_audits(tmp_path, monkeypatch):
 
 
 def test_prompt_requires_render_then_preview_or_pr_choice():
-    prompt = (Path(__file__).resolve().parents[1] / "prompts/swarm.md").read_text()
+    prompt = (Path(__file__).resolve().parents[1] / "prompts/school.md").read_text()
     assert "Would you like to preview it locally, or should I open a PR?" in prompt
     assert "Do not push, open a PR, merge, publish, or upload release assets" in prompt
     assert "chat-only" in prompt.lower()
