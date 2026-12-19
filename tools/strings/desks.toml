@@ -1,0 +1,21 @@
+[players.SoloPizz]
+preset="violin"
+section={players=1,pizzicato=1}
+[players.SixPizz]
+preset="violin"
+section={players=6,timing_ms=32,tuning_cents=9,pizzicato=6}
+[players.SoloBow]
+preset="violin"
+build={plate_mm=2.74, damping=1.14}
+contact={position=0.201,attack_ms=103}
+section={players=1,pizzicato=0}
+[players.SixBow]
+preset="violin"
+build={plate_mm=2.74, damping=1.14}
+contact={position=0.201,attack_ms=103}
+section={players=6,timing_ms=32,tuning_cents=9,pizzicato=0}
+[players.Split]
+preset="violin"
+build={plate_mm=2.74, damping=1.14}
+contact={position=0.201,attack_ms=103}
+section={players=6,timing_ms=32,tuning_cents=9,pizzicato=3}

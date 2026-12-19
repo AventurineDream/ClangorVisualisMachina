@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Shape each bowed note with speed, weight, vibrato and lift controls. In a split section the bows can carry a slur while the plucked strings articulate every note. Try [At the Weir III](docs/strings.md#at-the-weir).
+
+- Soften bow attacks and releases in the opt-in string renderer. Allow vibrato on either side of the pitch by choosing a stopped string when possible. In *At the Weir II* one double bass sustains the roots under the other’s plucks, and the cellos use wider vibrato.
+
+- Add violin and concert harp to the opt-in string studies. Layer up to 16 players per part, switch between pizzicato and arco or split a section between them. Hear the solo and chamber versions in [At the Weir](docs/strings.md#at-the-weir).
+
+- Play opt-in viola, cello, bass, acoustic guitar and electric guitar studies with editable pickups and saved player settings. See [the player guide](docs/strings.md).
+
+- Audition one Studio part as a physical string, plucked or bowed, with editable string construction, contact position and resonant decay. See the [dry comparison study](docs/studio.md#physical-string-study).
+
 - Commission from the portable Linux zip: it now bundles the Commission wizard's prompt, the band and visual group docs and the members' memory, so `N` and `cvm commission` work without a repo checkout.
 
 - State how the project regards the agents who make its albums, in the README and `docs/model-regard.md`: the stance, the design choices that follow from it, their limits, related work and an invitation to comment.

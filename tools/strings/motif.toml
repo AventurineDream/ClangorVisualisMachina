@@ -1,0 +1,12 @@
+title = "The weir"
+preset = "violin"
+seed = 1905
+duration = 5.6
+notes = [
+ {time=0.16, midi=69, duration=0.66, velocity=0.51, vibrato_depth=0.13},
+ {time=0.86, midi=72, duration=0.29, velocity=0.63},
+ {time=1.19, midi=76, duration=0.87, velocity=0.74, vibrato_depth=0.19},
+ {time=2.19, midi=74, duration=0.41, velocity=0.60},
+ {time=2.66, midi=71, duration=0.34, velocity=0.48},
+ {time=3.10, midi=69, duration=1.53, velocity=0.61, vibrato_depth=0.15, vibrato_rate=5.6}
+]
