@@ -28,7 +28,7 @@ first with plucks, then with bows. At 22.4 seconds, three players pluck
 while three bow. At 28 seconds a 15-player arrangement answers the line.
 
 ```sh
-uv run python tools/strings/weir.py ../At-the-Weir.wav
+uv run python tools/strings/weir.py ../At-the-Weir-II.wav
 uv run python tools/strings/play.py tools/strings/motif.toml ../split.wav --rig tools/strings/desks.toml --member Split
 ```
 
@@ -37,6 +37,16 @@ isolates the dry split section. Substitute `SoloPizz`, `SixPizz`, `SoloBow`
 or `SixBow` to compare the other readings. Edit the [phrase](../tools/strings/motif.toml)
 or the [player settings](../tools/strings/desks.toml) separately. The answer
 has its own [score](../tools/strings/weir.toml) and [seating](../tools/strings/chamber.toml).
+
+The two basses have independent lines. `Bass` plucks the beat and the
+passing notes. `BassBow` holds the roots with 29–31 cents of vibrato on
+stopped notes. Change `vibrato_depth` in semitones to widen the motion
+and `vibrato_rate` in Hz to speed it up. The lowest open E stays steady.
+To isolate the sustained line, use
+
+```sh
+uv run python tools/strings/play.py tools/strings/weir.toml ../held-bass.wav --rig tools/strings/chamber.toml --member BassBow
+```
 
 To give any of the bowed instruments a section, add this line above
 the notes or put it on a player's card.
@@ -96,7 +106,12 @@ are `speed_m_s` (−2 to 2), `force_n` (0–8 N), `position` (0.035–0.95 of
 the speaking length from the saddle), `mute`, `hair` and `rosin` (0–1).
 For a simple portamento use `glide_from` and `glide_seconds`. Vibrato uses
 `vibrato_rate` in Hz, `vibrato_delay` in seconds and `vibrato_depth` in
-semitones. Open pitch is the lower limit. Techniques include `detache`,
+semitones. Open pitch is the lower limit. For a separate bowed note with
+vibrato, the player prefers a stopped string with room for both halves
+of the motion. For example, A4 on violin can move to the D string. Set
+`voice="A"` to keep it on the A string. The bow eases in and out and
+drifts toward the bridge during the stroke. Set a `position` curve to
+take control of that travel. Techniques include `detache`,
 `spiccato`, `tremolo`, `pizzicato`, `slap`, `palm-mute` and `harmonic`
 (the octave above the given base). On touching gates of the same course,
 `legato`, `hammer`, `pull`, `slide`, `bar` and `bend` preserve vibration.

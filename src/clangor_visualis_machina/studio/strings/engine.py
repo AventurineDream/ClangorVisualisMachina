@@ -21,6 +21,16 @@ def _ports(body, rate):
     return np.exp((2j * np.pi * hz - loss) / rate), np.sqrt(2 * loss * gain / 0.012) * 0.24
 
 
+def _bow_response(modes, fundamental, position):
+    """Approximate the rounded slip corner and the bridge's upper resonance."""
+    # Near the bridge, more of the upper partials survive. Retain a narrower
+    # band of hair texture above the rolloff. These are listening estimates.
+    hz = modes * fundamental
+    knee = (730 + 510 * math.sqrt(fundamental / 440)) * (0.19 / max(0.055, position)) ** 0.38
+    rolloff = 1 / np.sqrt(1 + (hz / knee) ** 3.5)
+    return rolloff + 0.32 * np.exp(-0.5 * ((hz - 3410) / 930) ** 2)
+
+
 def _bank(take, rate):
     setup = take.setup
     n = len(setup.strings) * _MAX_MODES
@@ -148,6 +158,7 @@ def render(take, rate: int, *, timing_ms=0, chair=0) -> np.ndarray:
                 surface[start:end] += m.texture(k, end - start, rate)
                 shape, point = spatial(length, modes, m, u)
                 if e.contact.gesture == "bow":
+                    bridge[used] *= _bow_response(modes, length.hz, point)
                     # The initial catch deflects the lowest free mode before slip.
                     # Suppress higher-mode capture without prescribing its period.
                     rotation[used][1:] *= math.exp(-19 / rate)

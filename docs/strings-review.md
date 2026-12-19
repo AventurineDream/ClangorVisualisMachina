@@ -7,7 +7,30 @@ study and the initial local setup, body, electric, performance and listening
 drafts were the starting point. The editable material is in
 [`tools/strings`](../tools/strings). See the [player guide](strings.md).
 
-## At the Weir · section follow-up
+## At the Weir II · bow and bass revision
+
+The first cut had a bright, almost brass-like onset. A slower bow catch
+and lift, a moving contact point and a softer transfer of high partials
+to the bridge give the sustain more space. An early trial added too much
+hiss. The current stroke keeps more of the grain in the changing speed
+of the hair. The solo violin can still sound a little flute-like.
+
+The 32 kHz masters from `2432fb9` and this revision have identical opening
+pizzicato PCM. With both solo bow excerpts at −20 LUFS, the energy ratio
+of 1.5–5 kHz to 400 Hz–1.5 kHz fell from −11.5 to −16.3 dB. The same ratio
+for six bows fell from −10.0 to −16.2 dB. These measurements use Welch
+spectra over the full 5.6 seconds with 4096-sample windows and summed
+channel power. They describe a change in brightness, not acoustic accuracy.
+
+In the isolated low strings, listen for the held A in the cellos after
+the first bass attack. The central 80% of the estimated cello pitch spans
+about 65 cents, up from 35 cents in the original. That estimate uses
+the left channel of the two dry cellos at 3.76–4.91 seconds in the chamber
+score, a 100–120 Hz bandpass and the phase change over 10 ms intervals.
+The two performances interfere, so the span differs from the depth set
+on each individual player.
+
+### Listening guide
 
 The first five readings share a melody and room. Each measures −20 LUFS.
 Listen to the release of the last A in the plucked pair and the width
@@ -16,11 +39,12 @@ The section gets its spread from separate performances with small differences
 in attack, tuning and resonance. In the mixed reading a short fingertip
 attack sits on the front of the slower bow stroke.
 
-At 28 seconds the harp and two cellos open a new phrase. Two basses and
-three violas pluck against the bows. Three second violins arrive before
+At 28 seconds the harp and two cellos open a new phrase. One double bass
+and three violas pluck while the other bass sustains the roots with a bow.
+Three second violins arrive before
 four first violins take the tune. The final C sharp in the second violins
-turns A minor toward A major. The arrangement measures −17.02 LUFS with
-a peak estimate of −2.00 dBFS in the 32 kHz mix. The harp and violin are
+turns A minor toward A major. The arrangement measures −17.00 LUFS with
+a peak estimate of −2.24 dBFS in the 32 kHz mix. The harp and violin are
 synthesized estimates. No acoustic reference was used for calibration.
 
 ## Earlier studies

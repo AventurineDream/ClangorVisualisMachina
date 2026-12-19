@@ -39,7 +39,7 @@ class Motion:
         t = np.arange(start, start + count) / rate
         if e.contact.gesture == "bow":
             contact = np.minimum(1, self.force[window] * 6)
-            level = abs(self.speed[window]) * contact * (0.042 + 0.105 * np.exp(-t / 0.052))
+            level = abs(self.speed[window]) * contact * (0.016 + 0.084 * np.exp(-t / 0.056))
         else:
             sharpness = {"finger": 0.32, "felt": 0.19, "metal": 1.32}.get(e.contact.pick, 1)
             level = sharpness * e.note.velocity * 0.012 * np.exp(-t / 0.006)
@@ -92,15 +92,16 @@ class Motion:
         attack = min(gate * 0.4, (c.attack_ms or 50) * 0.001)
         envelope = np.ones(count)
         if not e.linked:
-            envelope *= np.minimum(1, t / attack)
+            envelope *= np.sin(np.pi / 2 * np.minimum(1, t / attack)) ** 2
         if not e.connects:
-            envelope *= np.minimum(1, (gate - t) / min(0.044, gate * 0.36))
+            envelope *= np.minimum(1, (gate - t) / min(0.138, gate * 0.41))
         if tech == "tremolo":
             velocity *= np.tanh(4 * np.sin(2 * np.pi * 6.5 * t))
         if tech == "spiccato":
             envelope *= np.maximum(0, 1 - u / 0.44) ** 0.6
         if not e.gesture.speed_m_s:
-            velocity *= 0.79 + 0.26 * np.sin(np.pi * u)
+            velocity *= 0.52 + 0.56 * np.sin(np.pi * u**0.72)
+            velocity *= 1 + 0.13 * wander
         normal = (
             c.force_n
             if c.force_n is not None
@@ -122,6 +123,11 @@ def spatial(length: SpeakingLength, modes: np.ndarray, motion: Motion, u: float)
     if c.gesture == "pluck":
         width += _PICKS[c.pick][1] * 0.001 / length.length_m
     point += motion.offset
+    if c.gesture == "bow" and not e.gesture.position:
+        # Let the bow travel a little toward the bridge as it takes the
+        # string. Keep the whole ribbon of hair on the speaking length.
+        drift = c.noise * (0.064 * np.cos(2 * np.pi * u) + 0.022 * u)
+        point = min(1 - width / 2, max(width / 2, point + drift))
     shape = np.sin(np.pi * modes * point) * np.sinc(modes * width / 2)
     if e.note.articulation == "harmonic":
         shape[::2] = 0
@@ -155,7 +161,7 @@ def friction(motion, shape, length, u, rate, start, end):
     inverse_mass = float(weights @ weights)
     static = 0.55 + 0.65 * e.value("rosin", u, c.rosin)
     hair = e.value("hair", u, c.hair)
-    speed = motion.speed[start:end] * (1 + 0.081 * motion.grain[start:end])
+    speed = motion.speed[start:end] * (1 + 0.145 * motion.grain[start:end])
     limit = motion.force[start:end] * static / rate
     slip_speed = 0.018 + 0.04 * hair
 

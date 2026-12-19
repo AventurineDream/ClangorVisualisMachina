@@ -84,3 +84,46 @@ def test_same_motif_different_players():
         take = load_take(EXAMPLES / "motif.toml", player, rig=EXAMPLES / "desks.toml")
         assert take.section.pizzicato == count
         assert len(take.gestures) == 6
+
+
+def test_vibrato_has_room_below_the_open_violin_a(tmp_path):
+    from clangor_visualis_machina.studio.strings.playing import allocate
+
+    def stroke(extra):
+        note = (
+            "{midi=69,duration=0.5,vibrato_rate=5,vibrato_depth=0.3,vibrato_delay=0" + extra + "}"
+        )
+        take = line(tmp_path, 'preset="violin"', note)
+        return allocate(
+            list(zip(take.score.notes, take.gestures, strict=True)), take.setup, take.contact, 16000
+        )[0]
+
+    event = stroke("")
+    pitches = [event.pitch(f) for f in np.linspace(0.21, 0.99, 100)]
+    assert event.string.name == "D"
+    assert min(pitches) < 68.78 and max(pitches) > 69.22
+    assert stroke(',voice="A"').string.name == "A"
+    assert stroke(',technique="pizzicato"').string.name == "A"
+
+
+def test_bowed_vibrato_leaves_room_for_double_stops(tmp_path):
+    take = line(
+        tmp_path,
+        'preset="violin"',
+        '{midi=69,duration=0.46,vibrato_depth=0.3},{voice="D",midi=62,time=0,duration=0.46}',
+    )
+    assert np.std(take.render(16000)) > 0
+
+
+def test_weir_bass_joins_plucked_attacks_to_sustained_vibrato():
+    def take(member):
+        return load_take(EXAMPLES / "weir.toml", member, rig=EXAMPLES / "chamber.toml")
+
+    pulse, line = take("Bass"), take("BassBow")
+    assert pulse.section.players == line.section.players == 1
+    assert pulse.contact.gesture == "pluck" and line.contact.gesture == "bow"
+    attacks = {(n.time, n.midi) for n in pulse.score.notes}
+    for note in line.score.notes:
+        assert (note.time, note.midi) in attacks
+        assert note.duration > 2
+        assert note.vibrato_depth >= 0.28 if note.midi > 28 else note.vibrato_depth == 0

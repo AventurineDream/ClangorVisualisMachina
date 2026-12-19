@@ -21,7 +21,12 @@ section = {players=2, width=0.42, tuning_cents=5, timing_ms=18}
 [players.Bass]
 preset = "double-bass"
 contact = {gesture="pluck", pick="finger", attack_ms=3.6, width_mm=10, position=0.31, noise=0.17}
-section = {players=2, width=0.25, pizzicato=2, timing_ms=26}
+section = {players=1, pizzicato=1, timing_ms=18}
+
+[players.BassBow]
+preset = "double-bass"
+contact = {position=0.19, attack_ms=148, width_mm=10}
+section = {players=1, timing_ms=13}
 
 [players.Harp]
 preset = "harp"

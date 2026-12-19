@@ -40,7 +40,22 @@ class Event:
             pitch += (n.glide_from - pitch) * max(0, 1 - elapsed / n.glide_seconds)
         if elapsed > n.vibrato_delay and n.vibrato_depth:
             t = elapsed - n.vibrato_delay
-            pitch += n.vibrato_depth * min(t / 0.08, 1) * np.sin(2 * np.pi * n.vibrato_rate * t)
+            cycles = n.vibrato_rate * t
+            ramp = min(t / 0.08, 1)
+            if self.contact.gesture == "bow":
+                cycles -= 0.022 * n.vibrato_rate * (1 - np.exp(-6 * t))
+                ramp *= 0.92 + 0.08 * np.cos(5.6 * t)
+            pitch += n.vibrato_depth * ramp * np.sin(2 * np.pi * cycles)
+        # The stopping finger settles during the catch. Preserve explicit
+        # slides and pitch curves, and keep unmodulated notes straight.
+        if (
+            self.contact.gesture == "bow"
+            and n.vibrato_depth
+            and not self.linked
+            and not self.gesture.pitch
+            and n.glide_from is None
+        ):
+            pitch -= 0.105 * np.exp(-elapsed / 0.064)
         return float(max(self.string.tuning_midi, pitch))
 
 
@@ -52,7 +67,8 @@ def allocate(
 
     previous = {}
     events = []
-    for note, g in sorted(pairs, key=lambda pair: pair[0].onset):
+    ordered = sorted(pairs, key=lambda pair: pair[0].onset)
+    for index, (note, g) in enumerate(ordered):
         start = round(rate * note.onset)
         stop = round(rate * (note.onset + note.gate))
         pitches = [note.midi, *(y for _, y in g.pitch)]
@@ -64,6 +80,17 @@ def allocate(
         if not choices:
             raise ValueError(f"unknown voice {note.voice!r}")
         choices.sort(key=lambda s: s.tuning_midi, reverse=True)
+        # Give left-hand vibrato room on both sides of the pitch. Keep an
+        # explicit course or an open string if there is no playable alternative.
+        touch = g.contact or contact
+        if (
+            touch.gesture == "bow"
+            and note.vibrato_depth
+            and not note.voice
+            and g.technique in ("normal", "arco", "detache")
+            and (index + 1 == len(ordered) or round(rate * ordered[index + 1][0].onset) > stop)
+        ):
+            choices.sort(key=lambda s: s.tuning_midi > min(pitches) - note.vibrato_depth)
         for s in choices:
             last = previous.get(s.name)
             if last is not None and events[last].stop > start:
@@ -85,7 +112,6 @@ def allocate(
         )
         if linked:
             events[last] = replace(events[last], connects=True)
-        touch = g.contact or contact
         if g.technique in ("hammer", "pull", "legato") and not linked and touch.gesture == "pluck":
             raise ValueError(f"{g.technique} needs a preceding note ending here on {s.name}")
         previous[s.name] = len(events)
