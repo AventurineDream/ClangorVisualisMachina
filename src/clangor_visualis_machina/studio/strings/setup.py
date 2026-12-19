@@ -57,6 +57,7 @@ class String:
     construction: str = "plain"
     winding: str | None = None
     damping: float = 1
+    core_flex: float = 1
 
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name.strip():
@@ -65,6 +66,7 @@ class String:
         bounded("scale_mm", self.scale_mm, 250, 1150)
         bounded("gauge_mm", self.gauge_mm, 0.15, 3.5)
         bounded("damping", self.damping, 0.25, 5)
+        bounded("core_flex", self.core_flex, 0.01, 1)
         _choice("core", self.core, _MATERIAL)
         _choice("construction", self.construction, _WRAP)
         if self.construction == "plain":
@@ -93,7 +95,8 @@ class String:
             wrap_loss_term = 0.22 if self.construction == "flatwound" else 0.08
             loss = 0.6 * loss + 0.4 * wrap_loss + wrap_loss_term
         mass *= math.pi * radius**2
-        rigidity = modulus * 1e9 * math.pi * (fraction * radius) ** 4 / 4
+        # Strands sliding against each other lower flexural rigidity, not tensile area.
+        rigidity = self.core_flex * modulus * 1e9 * math.pi * (fraction * radius) ** 4 / 4
         fundamental = 440 * 2 ** ((self.tuning_midi - 69) / 12)
         bend = math.pi**2 * rigidity / length**2
         tension = mass * (2 * length * fundamental) ** 2 - bend
@@ -102,7 +105,7 @@ class String:
                 f"{self.name}: {tension:.2f} N outside 3-350 N; change gauge or tuning"
             )
         strain = tension / (modulus * 1e9 * math.pi * (fraction * radius) ** 2)
-        if strain > (0.2 if modulus < 10 else 0.015):
+        if strain > (0.35 if modulus < 10 else 0.015):
             raise ValueError(f"{self.name}: excessive core strain; shorten scale or tune lower")
         ratio = 2 ** ((midi - self.tuning_midi) / 12)
         b = bend / tension
@@ -132,6 +135,7 @@ class Setup:
     saddle: str = "wood"
     action_mm: float = 2.5
     coupling: float = 0.35
+    stop_loss: float = 0.68
 
     def __post_init__(self) -> None:
         count = len(self.strings)
@@ -140,11 +144,12 @@ class Setup:
         _choice("nut", self.nut, _END_LOSS)
         _choice("saddle", self.saddle, _END_LOSS)
         bounded("action_mm", self.action_mm, 0.5, 12)
+        bounded("stop_loss", self.stop_loss, 0, 2)
         bounded("coupling", self.coupling, 0, 1)
 
     def end_loss(self, stopped: bool) -> float:
         """Replace the nut by a lossy finger when a note is stopped."""
-        return _END_LOSS[self.saddle] + (0.68 if stopped else _END_LOSS[self.nut])
+        return _END_LOSS[self.saddle] + (self.stop_loss if stopped else _END_LOSS[self.nut])
 
 
 @dataclass(frozen=True, slots=True)
@@ -156,6 +161,14 @@ class Contact:
     width_mm: float = 2
     attack_ms: float | None = None
     noise: float = 0.35
+    speed_m_s: float | None = None
+    force_n: float | None = None
+    direction: int = 1
+    rosin: float = 0.5
+    hair: float = 0.5
+    pick: str = "pick"
+    angle_deg: float = 12
+    mute: float = 0
 
     def __post_init__(self) -> None:
         if self.gesture not in ("pluck", "bow"):
@@ -163,5 +176,17 @@ class Contact:
         bounded("position", self.position, 0.035, 0.95)
         bounded("width_mm", self.width_mm, 0.2, 15)
         bounded("noise", self.noise, 0, 1)
+        if self.speed_m_s is not None:
+            bounded("speed_m_s", self.speed_m_s, 0, 2)
+        if self.force_n is not None:
+            bounded("force_n", self.force_n, 0, 8)
+        if type(self.direction) is not int or self.direction not in (-1, 1):
+            raise ValueError("bow direction must be -1 or 1")
+        bounded("rosin", self.rosin, 0, 1)
+        bounded("hair", self.hair, 0, 1)
+        bounded("mute", self.mute, 0, 1)
+        bounded("angle_deg", self.angle_deg, -85, 85)
+        if self.pick not in ("pick", "finger", "nail", "felt", "metal"):
+            raise ValueError("pick must be pick, finger, nail, felt or metal")
         if self.attack_ms is not None:
             bounded("attack_ms", self.attack_ms, 0.1, 5 if self.gesture == "pluck" else 300)

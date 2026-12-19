@@ -1,0 +1,168 @@
+"""Convert human-scale motion to finite impulses and bounded friction at the contact."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import numpy as np
+from scipy import signal
+
+from .playing import Event
+from .setup import SpeakingLength
+
+# Release time (ms), effective extra width (mm), relative kick.
+_PICKS = {
+    "pick": (0.58, 0.6, 1),
+    "finger": (1.7, 6, 0.91),
+    "nail": (0.43, 1, 1.06),
+    "felt": (2.4, 9, 0.78),
+    "metal": (0.28, 0.2, 1.09),
+}
+
+
+@dataclass(slots=True)
+class Motion:
+    """Local random variation is consumed only by this course."""
+
+    event: Event
+    speed: np.ndarray
+    force: np.ndarray
+    grain: np.ndarray
+    offset: float
+    release: np.ndarray
+
+    def texture(self, start, count, rate):
+        """Scale the mechanical scrape by bow travel or by pick and fret impacts."""
+        e = self.event
+        window = slice(start, start + count)
+        t = np.arange(start, start + count) / rate
+        if e.contact.gesture == "bow":
+            contact = np.minimum(1, self.force[window] * 6)
+            level = abs(self.speed[window]) * contact * (0.042 + 0.105 * np.exp(-t / 0.052))
+        else:
+            sharpness = {"finger": 0.32, "felt": 0.19, "metal": 1.32}.get(e.contact.pick, 1)
+            level = sharpness * e.note.velocity * 0.012 * np.exp(-t / 0.006)
+            if e.gesture.technique in ("hammer", "pull", "slide", "slap"):
+                level += e.note.velocity * 0.004 * np.exp(-t / 0.023)
+        return self.grain[window] * level
+
+    @classmethod
+    def make(cls, e: Event, rate: int, rng: np.random.Generator) -> Motion:
+        """Prepare the stroke envelope and the short pick travel independent of pitch."""
+        c, n = e.contact, e.note
+        count = e.stop - e.start
+        t = np.arange(count) / rate
+        u = t / n.gate
+        tech = e.gesture.technique
+        grain = (
+            signal.sosfilt(
+                signal.butter(2, [550, 6100], fs=rate, btype="bandpass", output="sos"),
+                rng.standard_normal(count),
+            )
+            * c.noise
+        )
+        knots = np.arange(0, n.gate + 0.026, 0.026)
+        wander = np.interp(t, knots, rng.standard_normal(len(knots))) * c.noise
+        offset = rng.uniform(-0.015, 0.015) * c.noise
+        if c.gesture == "pluck":
+            ms = c.attack_ms or _PICKS[c.pick][0]
+            length = min(
+                count,
+                max(
+                    2,
+                    round(
+                        ms
+                        * rate
+                        * 0.001
+                        * (1 + 0.22 * math.sin(math.radians(c.angle_deg)) + offset * 10)
+                    ),
+                ),
+            )
+            release = np.hanning(length + 2)[1:-1]
+            release *= np.maximum(0.1, 1 + grain[:length] * 0.47)
+            release /= release.sum()
+            return cls(e, np.empty(0), np.empty(0), grain, offset, release)
+
+        length = e.string.at(n.midi)
+        impedance = math.sqrt(length.kg_per_m * length.tension_n)
+        speed = c.speed_m_s if c.speed_m_s is not None else 0.29 * n.velocity**1.12
+        velocity = e.value("speed_m_s", u, c.direction * speed) * (1 + 0.082 * wander)
+        attack = min(n.gate * 0.4, (c.attack_ms or 50) * 0.001)
+        envelope = np.ones(count)
+        if not e.linked:
+            envelope *= np.minimum(1, t / attack)
+        if not e.connects:
+            envelope *= np.minimum(1, (n.gate - t) / min(0.044, n.gate * 0.36))
+        if tech == "tremolo":
+            velocity *= np.tanh(4 * np.sin(2 * np.pi * 6.5 * t))
+        if tech == "spiccato":
+            envelope *= np.maximum(0, 1 - u / 0.44) ** 0.6
+        if not e.gesture.speed_m_s:
+            velocity *= 0.79 + 0.26 * np.sin(np.pi * u)
+        normal = (
+            c.force_n
+            if c.force_n is not None
+            else np.minimum(8, impedance * abs(velocity) * (1.85 + 1.25 * n.pressure))
+        )
+        force = e.value("force_n", u, normal) * envelope * np.maximum(0, 1 + 0.105 * wander)
+        velocity *= envelope
+        return cls(e, velocity, force, grain, offset, np.empty(0))
+
+
+def spatial(length: SpeakingLength, modes: np.ndarray, motion: Motion, u: float):
+    """Project the finite width of hair or pick on mass-normalized modes."""
+    e = motion.event
+    c = e.contact
+    point = e.value("position", u, c.position)
+    width = c.width_mm * 0.001 / length.length_m
+    if width > 2 * min(point, 1 - point):
+        raise ValueError(f"{e.string.name}: narrow contact width or move away from the end")
+    if c.gesture == "pluck":
+        width += _PICKS[c.pick][1] * 0.001 / length.length_m
+    point += motion.offset
+    shape = np.sin(np.pi * modes * point) * np.sinc(modes * width / 2)
+    if e.note.articulation == "harmonic":
+        shape[::2] = 0
+    return shape, point
+
+
+def pick(length, modes, motion, shape, point, action):
+    """Triangular initial displacement and a much smaller noisy slip velocity."""
+    e = motion.event
+    c, n = e.contact, e.note
+    strength = 0.009 * n.velocity**1.22 * math.sqrt(0.00085 / (length.kg_per_m * length.length_m))
+    strength *= _PICKS[c.pick][2] / math.sqrt(1 + (1.4 * n.velocity / action) ** 2)
+    strength *= math.cos(math.radians(c.angle_deg) * 0.7)
+    strength *= {"hammer": 0.28, "pull": 0.42, "slap": 1.55}.get(e.gesture.technique, 1)
+    if e.linked and e.gesture.technique not in ("hammer", "pull"):
+        strength = 0
+    return (
+        strength
+        * shape
+        / (math.sin(math.pi * point) * modes * np.sqrt(1 + length.inharmonicity * modes**2))
+    )
+
+
+def friction(motion, shape, length, u, rate, start, end):
+    """Resolve a stuck contact if feasible, otherwise use velocity-weakening sliding."""
+    e = motion.event
+    c = e.contact
+    weights = shape * math.sqrt(2 / (length.kg_per_m * length.length_m))
+    inverse_mass = float(weights @ weights)
+    static = 0.55 + 0.65 * e.value("rosin", u, c.rosin)
+    hair = e.value("hair", u, c.hair)
+    speed = motion.speed[start:end] * (1 + 0.081 * motion.grain[start:end])
+    limit = motion.force[start:end] * static / rate
+    slip_speed = 0.018 + 0.04 * hair
+
+    def step(velocity, i):
+        relative = speed[i] - weights @ velocity
+        impulse = relative / max(1e-9, inverse_mass)
+        if abs(impulse) > limit[i]:
+            impulse = math.copysign(
+                limit[i] * (0.23 + 0.77 / (1 + abs(relative) / slip_speed)), relative
+            )
+        velocity += weights * impulse
+
+    return step
