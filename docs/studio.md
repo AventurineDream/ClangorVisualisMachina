@@ -78,6 +78,8 @@ doc.
 
 ## Physical string study
 
+For the newer family, continuous bow and pickup controls, see [Playing the V2 string studies](strings.md).
+
 From the checkout, write four mono 44.1 kHz PCM WAVs to a **new** directory outside Git:
 
 ```sh

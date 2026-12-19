@@ -1,0 +1,55 @@
+# One right-hand pattern for all standard tunings.
+preset = "om"
+title = "Hinge"
+seed = 84
+duration = 5.45
+[[notes]]
+time = 0.1
+frets = [-1,0,2,2,0,0]
+strum_ms = 47
+duration = 0.56
+velocity = 0.64
+[[notes]]
+time = 0.73
+voice = "B3"
+fret = 0
+duration = 0.16
+velocity = 0.41
+[[notes]]
+voice = "B3"
+fret = 1
+duration = 0.18
+technique = "hammer"
+[[notes]]
+voice = "B3"
+fret = 0
+duration = 0.23
+technique = "pull"
+[[notes]]
+voice = "G3"
+fret = 2
+duration = 0.24
+velocity = 0.94
+[[notes]]
+voice = "G3"
+fret = 4
+duration = 0.29
+technique = "slide"
+glide_from = 57
+glide_seconds = 0.105
+[[notes]]
+voice = "D3"
+fret = 0
+duration = 0.18
+technique = "palm-mute"
+[[notes]]
+voice = "D3"
+fret = 0
+duration = 0.18
+technique = "palm-mute"
+velocity = 0.39
+[[notes]]
+frets = [0,2,2,0,0,2]
+strum_ms = -58
+duration = 0.9
+velocity = 0.68

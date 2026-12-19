@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Play opt-in viola, cello, bass, acoustic guitar and electric guitar studies with editable pickups and saved player settings. See [the player guide](docs/strings.md).
+
 - Audition one Studio part as a physical string, plucked or bowed, with editable string construction, contact position and resonant decay. See the [dry comparison study](docs/studio.md#physical-string-study).
 
 - Commission from the portable Linux zip: it now bundles the Commission wizard's prompt, the band and visual group docs and the members' memory, so `N` and `cvm commission` work without a repo checkout.
