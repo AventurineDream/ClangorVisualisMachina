@@ -7,6 +7,7 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from ..score import Note, PerformanceScore
+from .section import Section
 from .setup import Contact, Setup, String, bounded
 
 if TYPE_CHECKING:
@@ -41,6 +42,7 @@ _TECHNIQUES = (
     "bend",
     "palm-mute",
     "pizzicato",
+    "arco",
     "detache",
 )
 
@@ -85,11 +87,17 @@ class Take:
     contact: Contact
     pickups: tuple[Pickup, ...]
     gestures: tuple[Gesture, ...]
+    section: Section | None = None
+    harp: bool = False
 
     def render(self, rate: int = 44100) -> np.ndarray:
         """Render without normalizing away the instrument's output level."""
         from .engine import render
 
+        if self.section is not None:
+            from .section import ensemble
+
+            return ensemble(self, rate)
         return render(self, rate)
 
 
@@ -130,6 +138,12 @@ def _instrument(name: str, build: dict, strings: dict) -> tuple[Instrument, str]
     if "strings" in build:
         raise ValueError("edit [strings.NAME], not build.strings")
     name = acoustic.ALIASES.get(name, name)
+    if name == "harp":
+        from .harp import concert_harp
+
+        if strings or build:
+            raise ValueError("use body and contact to edit the concert harp")
+        return concert_harp(), "harp"
     if name in bowed.PRESETS:
         # The afterlength resonances follow the edited courses, not the factory tuning.
         model = bowed.PRESETS[name]
@@ -187,6 +201,26 @@ def _contact(base: Contact, edits: dict) -> Contact:
         # Bow onset times can be much longer than a pick can stay on a string.
         edits.setdefault("attack_ms", None)
     return replace(base, **edits) if edits else base
+
+
+def _stroke(base, pizzicato, edits):
+    """Use soft fingertip contact on the fingerboard and hair near the bridge."""
+    kind = "pluck" if pizzicato else "bow"
+    if edits.setdefault("gesture", kind) != kind:
+        raise ValueError(f"this technique needs {kind} contact")
+    if base.gesture != kind:
+        edits.setdefault("position", 0.28 if pizzicato else 0.128)
+        edits.setdefault("width_mm", 5 if pizzicato else 7)
+        edits.setdefault("attack_ms", 0.85 if pizzicato else 58)
+    if pizzicato:
+        edits.setdefault("pick", "finger")
+    return _contact(base, edits)
+
+
+def change_stroke(g, base, pizzicato):
+    """Optionally assign the same line to separate plucking and bowing players."""
+    touch = _stroke(g.contact or base, pizzicato, {})
+    return replace(g, technique="pizzicato" if pizzicato else "arco", contact=touch)
 
 
 def _pickups(selection) -> tuple[Pickup, ...]:
@@ -259,12 +293,15 @@ def _events(row: dict, setup: Setup, contact: Contact, cursor: float):
     edits = _table(row.pop("contact", {}), "contact")
     if technique == "harmonic" and row.setdefault("articulation", "harmonic") != "harmonic":
         raise ValueError("harmonic needs harmonic articulation")
-    if technique in ("pizzicato", "slap", "palm-mute"):
+    if technique in ("slap", "palm-mute"):
         if edits.setdefault("gesture", "pluck") != "pluck":
             raise ValueError(f"{technique} needs pluck contact")
         if technique == "palm-mute":
             edits.setdefault("mute", 0.65)
-    touch = _contact(contact, edits) if edits else None
+    if technique in ("pizzicato", "arco"):
+        touch = _stroke(contact, technique == "pizzicato", edits)
+    else:
+        touch = _contact(contact, edits) if edits else None
     curves = {key: _curve(key, row.pop(key)) for key in _LIMITS if key in row}
     bend = _curve("bend", row.pop("bend")) if "bend" in row else ()
     if bend and "pitch" in curves:
@@ -281,7 +318,7 @@ def _events(row: dict, setup: Setup, contact: Contact, cursor: float):
         yield note, Gesture(touch, technique, **curves)
 
 
-_CARD = {"preset", "build", "strings", "setup", "body", "contact", "capo", "pickups"}
+_CARD = {"preset", "build", "strings", "setup", "body", "contact", "capo", "pickups", "section"}
 
 
 def load_take(path: Path, member: str | None = None, *, rig: Path | None = None) -> Take:
@@ -339,7 +376,18 @@ def load_take(path: Path, member: str | None = None, *, rig: Path | None = None)
         if "duration" not in data:
             data["duration"] = max(note.onset + note.duration for note in notes) + 2
         score = PerformanceScore(notes=tuple(notes), **data)
-        return Take(score, member, setup, resonator, contact, pickups, tuple(gestures))
+        section = Section(**_table(card["section"], "section")) if "section" in card else None
+        harp = card.get("preset") == "harp"
+        if harp and (
+            pickups
+            or "capo" in card
+            or "setup" in card
+            or (section and section.pizzicato not in (None, section.players))
+        ):
+            raise ValueError("harp uses plucked notes without capo, setup or pickups")
+        return Take(
+            score, member, setup, resonator, contact, pickups, tuple(gestures), section, harp
+        )
     except (KeyError, TypeError, ValueError) as error:
         source = f"{path} with {rig}" if rig else str(path)
         raise ValueError(f"{source}: {error}") from error

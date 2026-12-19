@@ -136,6 +136,7 @@ class Setup:
     action_mm: float = 2.5
     coupling: float = 0.35
     stop_loss: float = 0.68
+    tuning_cents: float = 0
 
     def __post_init__(self) -> None:
         count = len(self.strings)
@@ -144,6 +145,7 @@ class Setup:
         _choice("nut", self.nut, _END_LOSS)
         _choice("saddle", self.saddle, _END_LOSS)
         bounded("action_mm", self.action_mm, 0.5, 12)
+        bounded("tuning_cents", self.tuning_cents, -100, 100)
         bounded("stop_loss", self.stop_loss, 0, 2)
         bounded("coupling", self.coupling, 0, 1)
 

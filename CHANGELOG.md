@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add violin and concert harp to the opt-in string studies. Layer up to 16 players per part, switch between pizzicato and arco or split a section between them. Hear the solo and chamber versions in [At the Weir](docs/strings.md#at-the-weir).
+
 - Play opt-in viola, cello, bass, acoustic guitar and electric guitar studies with editable pickups and saved player settings. See [the player guide](docs/strings.md).
 
 - Audition one Studio part as a physical string, plucked or bowed, with editable string construction, contact position and resonant decay. See the [dry comparison study](docs/studio.md#physical-string-study).

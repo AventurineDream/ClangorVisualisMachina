@@ -21,6 +21,44 @@ a seeded room. To hear just the steel part of that trio, use
 uv run python tools/strings/play.py tools/strings/serein.toml ../steel.wav --rig tools/strings/players.toml --member Steel
 ```
 
+## At the Weir
+
+Play the same six notes on one violin and then six. Hear the difference
+first with plucks, then with bows. At 22.4 seconds, three players pluck
+while three bow. At 28 seconds a 15-player arrangement answers the line.
+
+```sh
+uv run python tools/strings/weir.py ../At-the-Weir.wav
+uv run python tools/strings/play.py tools/strings/motif.toml ../split.wav --rig tools/strings/desks.toml --member Split
+```
+
+The first command renders a 56-second stereo study at 32 kHz. The second
+isolates the dry split section. Substitute `SoloPizz`, `SixPizz`, `SoloBow`
+or `SixBow` to compare the other readings. Edit the [phrase](../tools/strings/motif.toml)
+or the [player settings](../tools/strings/desks.toml) separately. The answer
+has its own [score](../tools/strings/weir.toml) and [seating](../tools/strings/chamber.toml).
+
+To give any of the bowed instruments a section, add this line above
+the notes or put it on a player's card.
+
+```toml
+section = {players=6, pizzicato=3, timing_ms=25, tuning_cents=7, width=0.8, variation=0.7}
+```
+
+- `players` sets the number of independent instruments from 1 to 16 per part.
+  Rendering time grows roughly in proportion to this count.
+- `pizzicato` counts the players who pluck. Set it to 0 for all bows, or
+  to the player count for all plucks. These overrides give every note a
+  fresh attack. Omit the field to keep the written techniques, including
+  slurs and switches between `technique="pizzicato"` and `technique="arco"`.
+- `timing_ms` (0–60) limits early and late entrances. Chords and touching
+  gates move together within each player's part. `tuning_cents` (0–25)
+  spreads pitches above and below the part's tuning.
+- `width` (0–1) spreads the chairs across stereo. `variation` (0–1)
+  varies body modes, touch, vibrato and grain. Keep the member name and
+  score seed fixed to repeat a take. Set both spreads and variation to
+  zero for a unison control, and set width to zero for a centered pair.
+
 ## Three ways in
 
 - Bow a line in [Undertone](../tools/strings/undertone.toml). For sul ponticello try
@@ -91,8 +129,8 @@ pick = "nail"
 ```
 
 The Python boundary is `studio.strings.performance.load_take(path, member, rig=path)`
-with pathlib paths. Call `take.render(44100)` to get raw mono floats before
-pan, effects and mastering. The score inside is a Studio `PerformanceScore`.
+with pathlib paths. Call `take.render(44100)` to get dry mono floats or a
+`(frames, 2)` stereo array when `section` is present. The score inside is a Studio `PerformanceScore`.
 `preset(name)` resolves an immutable instrument for Python callers. For an
 existing Studio part, pass its score, member name, instrument setup, body,
 contact, a tuple of pickups and one `Gesture()` per member note to `Take`.
@@ -103,11 +141,18 @@ band cards is pending coordination with the V2 owner.
 
 ## Instrument map
 
-Bowed courses are viola C3 G3 D4 A4, cello C2 G2 D3 A3 and double-bass
-E1 A1 D2 G2. Use the names `viola`, `cello` or `double-bass`. Edit
+Bowed courses are violin G3 D4 A4 E5, viola C3 G3 D4 A4, cello C2 G2 D3 A3 and double-bass
+E1 A1 D2 G2. Use the names `violin`, `viola`, `cello` or `double-bass`. Edit
 length, width, ribs, arch, plate and afterlength in mm. The [build definition](../src/clangor_visualis_machina/studio/strings/bowed.py)
 also exposes stock density and stiffness, soundpost, bridge, fingerboard,
 tailpiece and losses. These are estimates scaled from a cello.
+
+For `preset="harp"` use MIDI courses C1–G7 (24–103). Courses ring together
+until damped, struck again or faded out. Use `articulation="muted"` for
+a short pluck or `technique="harmonic"` to sound an octave higher within
+range. Set contact position, attack time and width per note. The harp uses
+two slightly detuned planes of vibration and estimated soundboard modes.
+It has no pedal mechanism, fingering checks, bowed stroke or pitch curves.
 
 For acoustics, the dimensions below are illustrative mm. U, W and L stand
 for upper bout, waist and lower bout. Maker names overlap.

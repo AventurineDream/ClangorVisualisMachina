@@ -1,4 +1,4 @@
-"""Estimated arch, cavity and afterlength modes for three bowed instruments."""
+"""Estimated arch, cavity and afterlength modes for the bowed string family."""
 
 from dataclasses import dataclass
 from math import sqrt
@@ -95,6 +95,17 @@ def _set(names, pitches, scale, gauges):
 
 
 PRESETS = {
+    "violin": Bowed(
+        (*_set("GDA", (55, 62, 69), 328, (0.77, 0.54, 0.38)), String("E", 76, 328, 0.255)),
+        356,
+        206,
+        31,
+        2.65,
+        15,
+        55,
+        3.5,
+        damping=0.93,
+    ),
     "viola": Bowed(
         _set("CGDA", (48, 55, 62, 69), 372, (0.89, 0.66, 0.48, 0.34)), 411, 244, 38, 3.0, 16, 62, 4
     ),

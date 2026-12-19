@@ -103,6 +103,17 @@ def studies():
     phrase = load_take(HERE / "undertone.toml")
     for name in bowed.PRESETS:
         take = _using(phrase, preset(name))
+        if name == "violin":
+            # The original shared phrase starts below the G string.
+            upper = tuple(
+                replace(
+                    n,
+                    midi=n.midi + 12,
+                    glide_from=None if n.glide_from is None else n.glide_from + 12,
+                )
+                for n in take.score.notes
+            )
+            take = replace(take, score=replace(take.score, notes=upper))
         yield "arco", name, take
         yield "range", name, _range(take)
     hinge = load_take(HERE / "hinge.toml")

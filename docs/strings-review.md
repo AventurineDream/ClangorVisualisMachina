@@ -7,7 +7,23 @@ study and the initial local setup, body, electric, performance and listening
 drafts were the starting point. The editable material is in
 [`tools/strings`](../tools/strings). See the [player guide](strings.md).
 
-## What to listen for
+## At the Weir · section follow-up
+
+The first five readings share a melody and room. Each measures −20 LUFS.
+Listen to the release of the last A in the plucked pair and the width
+of the high E in the bowed pair. The dry solo sound can still be reedy.
+The section gets its spread from separate performances with small differences
+in attack, tuning and resonance. In the mixed reading a short fingertip
+attack sits on the front of the slower bow stroke.
+
+At 28 seconds the harp and two cellos open a new phrase. Two basses and
+three violas pluck against the bows. Three second violins arrive before
+four first violins take the tune. The final C sharp in the second violins
+turns A minor toward A major. The arrangement measures −17.02 LUFS with
+a peak estimate of −2.00 dBFS in the 32 kHz mix. The harp and violin are
+synthesized estimates. No acoustic reference was used for calibration.
+
+## Earlier studies
 
 1. **Serein** has three independent parts, each recalled by name. The cello
    arrives between two guitar attacks. The steel answers at 3.62 seconds and
@@ -21,7 +37,7 @@ drafts were the starting point. The editable material is in
    On the viola, a high partial could take over during D–F. A small starting
    deflection and extra damping above the fundamental helped. Sustained bows
    can still sound reedy, especially when playing close to the bridge.
-3. **Undertone** uses one overlapping register for the three bowed instruments.
+3. **Undertone** uses one overlapping register for viola, cello and bass. Violin plays an octave higher.
    In `arco`, listen to the reversal halfway through the long E. In `range`,
    compare attacks, tremolo and the lowest course. The bass and cello still
    sound close at the same pitch. Short spiccato and slap are approximations.

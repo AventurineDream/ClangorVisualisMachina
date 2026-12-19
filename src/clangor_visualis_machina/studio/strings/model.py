@@ -20,6 +20,7 @@ def _modes(length: SpeakingLength, setup: Setup, rate: int) -> tuple[np.ndarray,
     n = np.arange(1, _MAX_MODES + 1, dtype=float)
     b = length.inharmonicity
     hz = n * length.hz * np.sqrt((1 + b * n**2) / (1 + b))
+    hz *= 2 ** (setup.tuning_cents / 1200)
     cutoff = min(14000, 0.41 * rate)
     count = np.searchsorted(hz, cutoff)
     n, hz = n[:count], hz[:count]

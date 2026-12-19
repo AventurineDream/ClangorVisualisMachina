@@ -53,7 +53,8 @@ class Motion:
         c, n = e.contact, e.note
         count = e.stop - e.start
         t = np.arange(count) / rate
-        u = t / n.gate
+        gate = count / rate
+        u = t / gate
         tech = e.gesture.technique
         grain = (
             signal.sosfilt(
@@ -62,7 +63,7 @@ class Motion:
             )
             * c.noise
         )
-        knots = np.arange(0, n.gate + 0.026, 0.026)
+        knots = np.arange(0, gate + 0.026, 0.026)
         wander = np.interp(t, knots, rng.standard_normal(len(knots))) * c.noise
         offset = rng.uniform(-0.015, 0.015) * c.noise
         if c.gesture == "pluck":
@@ -88,12 +89,12 @@ class Motion:
         impedance = math.sqrt(length.kg_per_m * length.tension_n)
         speed = c.speed_m_s if c.speed_m_s is not None else 0.29 * n.velocity**1.12
         velocity = e.value("speed_m_s", u, c.direction * speed) * (1 + 0.082 * wander)
-        attack = min(n.gate * 0.4, (c.attack_ms or 50) * 0.001)
+        attack = min(gate * 0.4, (c.attack_ms or 50) * 0.001)
         envelope = np.ones(count)
         if not e.linked:
             envelope *= np.minimum(1, t / attack)
         if not e.connects:
-            envelope *= np.minimum(1, (n.gate - t) / min(0.044, n.gate * 0.36))
+            envelope *= np.minimum(1, (gate - t) / min(0.044, gate * 0.36))
         if tech == "tremolo":
             velocity *= np.tanh(4 * np.sin(2 * np.pi * 6.5 * t))
         if tech == "spiccato":
@@ -134,7 +135,9 @@ def pick(length, modes, motion, shape, point, action):
     strength = 0.009 * n.velocity**1.22 * math.sqrt(0.00085 / (length.kg_per_m * length.length_m))
     strength *= _PICKS[c.pick][2] / math.sqrt(1 + (1.4 * n.velocity / action) ** 2)
     strength *= math.cos(math.radians(c.angle_deg) * 0.7)
-    strength *= {"hammer": 0.28, "pull": 0.42, "slap": 1.55}.get(e.gesture.technique, 1)
+    strength *= {"hammer": 0.28, "pull": 0.42, "slap": 1.55, "pizzicato": 1.55}.get(
+        e.gesture.technique, 1
+    )
     if e.linked and e.gesture.technique not in ("hammer", "pull"):
         strength = 0
     return (

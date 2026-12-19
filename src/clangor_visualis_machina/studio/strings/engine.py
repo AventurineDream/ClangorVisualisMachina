@@ -44,7 +44,7 @@ def _bank(take, rate):
     return n, state, rotation, bridge, slots, lengths, rngs
 
 
-def render(take, rate: int) -> np.ndarray:
+def render(take, rate: int, *, timing_ms=0, chair=0) -> np.ndarray:
     """Return a dry member stem. Contacts move, but modal energy survives each block."""
     if take.pickups:
         from .pickups import finish, sense
@@ -57,7 +57,16 @@ def render(take, rate: int) -> np.ndarray:
     notes = [note for note in take.score.notes if note.member == take.member]
     if not notes:
         raise ValueError("select a member of this score")
+    timing_seed = [take.score.seed, chair, 825]
+    if take.harp:
+        from .harp import pluck_harp
+
+        return pluck_harp(take, notes, rate, frames, timing_ms, timing_seed)
     events = allocate(list(zip(notes, take.gestures, strict=True)), setup, take.contact, rate)
+    if timing_ms:
+        from .section import humanize
+
+        events = humanize(events, rate, frames, timing_ms, timing_seed)
     n, state, rotation, bridge, slots, lengths, rngs = _bank(take, rate)
     starts = defaultdict(list)
     ends = defaultdict(list)
@@ -122,6 +131,12 @@ def render(take, rate: int) -> np.ndarray:
                 rotation[slot] = bridge[slot] = 0
                 mute = e.value("mute", u, e.contact.mute)
                 r *= np.exp(-mute * (19 + 4 * modes) / rate)
+                if e.gesture.technique == "pizzicato":
+                    # A finger displaces the string laterally. As the extra tension
+                    # relaxes, pitch settles and the bright edge dies before the body.
+                    elapsed = k / rate
+                    pitch = 2 ** (0.016 * e.note.velocity**2 * math.exp(-elapsed / 0.030))
+                    r *= np.exp(1j * np.angle(r) * (pitch - 1) - (1.8 + 0.88 * modes) / rate)
                 if name in damping:
                     r *= math.exp(-420 / rate)
                 if e.note.articulation == "harmonic":
