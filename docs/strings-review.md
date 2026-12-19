@@ -7,6 +7,29 @@ study and the initial local setup, body, electric, performance and listening
 drafts were the starting point. The editable material is in
 [`tools/strings`](../tools/strings). See the [player guide](strings.md).
 
+## At the Weir III · six notes in four strokes
+
+The review film opens with the previous solo from `2cb1f70`. At 5.6 seconds
+the violin repeats the same notes and onsets. C leads into E under one
+up-bow. D and B share a down-bow. Listen for the last A to swell, steady
+and recede. The high E still has a reedy edge in isolation.
+
+Both solos measure −20 LUFS in the PCM comparison. This take changes
+both the playing and the modeled instrument. On the solo, six bows,
+split section and first violins, the plate thickness goes from 2.65 to
+2.74 mm and damping from 0.93 to 1.14. On the last A, power at 780–5000 Hz
+relative to 380–520 Hz rises from −13.7 to −8.5 dB. This measures how much
+upper detail comes through, without attributing it to either change alone.
+The estimate sums both channels of a Welch spectrum with 4096-sample windows
+from 3.28 to 4.32 seconds in each 32 kHz solo.
+
+Six violins enter at 11.2 seconds. At 16.8 seconds three of the six pluck
+every note while the other three keep the slurs. The chamber answer
+begins at 22.4 seconds. Only the first violin part changed in the answer.
+All six other dry parts matched the previous render sample for sample,
+including both bass lines. The 56-second command-line study keeps the
+original two plucked examples in place of the film's earlier solo.
+
 ## At the Weir II · bow and bass revision
 
 The first cut had a bright, almost brass-like onset. A slower bow catch

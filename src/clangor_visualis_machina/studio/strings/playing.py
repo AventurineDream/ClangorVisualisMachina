@@ -44,7 +44,7 @@ class Event:
             ramp = min(t / 0.08, 1)
             if self.contact.gesture == "bow":
                 cycles -= 0.022 * n.vibrato_rate * (1 - np.exp(-6 * t))
-                ramp *= 0.92 + 0.08 * np.cos(5.6 * t)
+                ramp *= self.value("vibrato_scale", fraction, 0.92 + 0.08 * np.cos(5.6 * t))
             pitch += n.vibrato_depth * ramp * np.sin(2 * np.pi * cycles)
         # The stopping finger settles during the catch. Preserve explicit
         # slides and pitch curves, and keep unmodulated notes straight.

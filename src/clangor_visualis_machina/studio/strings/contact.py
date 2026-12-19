@@ -39,7 +39,9 @@ class Motion:
         t = np.arange(start, start + count) / rate
         if e.contact.gesture == "bow":
             contact = np.minimum(1, self.force[window] * 6)
-            level = abs(self.speed[window]) * contact * (0.016 + 0.084 * np.exp(-t / 0.056))
+            # A change of finger under one bow has no new hair attack.
+            catch = 0 if e.linked else 0.084 * np.exp(-t / 0.056)
+            level = abs(self.speed[window]) * contact * (0.016 + catch)
         else:
             sharpness = {"finger": 0.32, "felt": 0.19, "metal": 1.32}.get(e.contact.pick, 1)
             level = sharpness * e.note.velocity * 0.012 * np.exp(-t / 0.006)
@@ -94,12 +96,19 @@ class Motion:
         if not e.linked:
             envelope *= np.sin(np.pi / 2 * np.minimum(1, t / attack)) ** 2
         if not e.connects:
-            envelope *= np.minimum(1, (gate - t) / min(0.138, gate * 0.41))
+            lift = min(0.138, gate * 0.41)
+            if e.gesture.release_ms is not None:
+                lift = min(e.gesture.release_ms / 1000, gate)
+            envelope *= np.minimum(1, (gate - t) / lift)
         if tech == "tremolo":
             velocity *= np.tanh(4 * np.sin(2 * np.pi * 6.5 * t))
         if tech == "spiccato":
             envelope *= np.maximum(0, 1 - u / 0.44) ** 0.6
-        if not e.gesture.speed_m_s:
+        # Relative strokes follow each player's velocity and direction,
+        # even in a section where the score is shared.
+        if e.gesture.bow_speed:
+            velocity *= e.value("bow_speed", u, 1)
+        elif not e.gesture.speed_m_s:
             velocity *= 0.52 + 0.56 * np.sin(np.pi * u**0.72)
             velocity *= 1 + 0.13 * wander
         normal = (
@@ -107,6 +116,8 @@ class Motion:
             if c.force_n is not None
             else np.minimum(8, impedance * abs(velocity) * (1.85 + 1.25 * n.pressure))
         )
+        if e.gesture.bow_weight:
+            normal = np.minimum(8, normal * e.value("bow_weight", u, 1))
         force = e.value("force_n", u, normal) * envelope * np.maximum(0, 1 + 0.105 * wander)
         velocity *= envelope
         return cls(e, velocity, force, grain, offset, np.empty(0))

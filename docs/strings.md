@@ -28,14 +28,16 @@ first with plucks, then with bows. At 22.4 seconds, three players pluck
 while three bow. At 28 seconds a 15-player arrangement answers the line.
 
 ```sh
-uv run python tools/strings/weir.py ../At-the-Weir-II.wav
-uv run python tools/strings/play.py tools/strings/motif.toml ../split.wav --rig tools/strings/desks.toml --member Split
+uv run python tools/strings/weir.py ../At-the-Weir-III.wav
+uv run python tools/strings/play.py tools/strings/cantabile.toml ../split.wav --rig tools/strings/desks.toml --member Split
 ```
 
 The first command renders a 56-second stereo study at 32 kHz. The second
-isolates the dry split section. Substitute `SoloPizz`, `SixPizz`, `SoloBow`
-or `SixBow` to compare the other readings. Edit the [phrase](../tools/strings/motif.toml)
-or the [player settings](../tools/strings/desks.toml) separately. The answer
+isolates the dry split section. Use [cantabile.toml](../tools/strings/cantabile.toml)
+with `SoloBow`, `SixBow` or `Split` for six notes in four bow strokes.
+Use [motif.toml](../tools/strings/motif.toml) with `SoloPizz` or `SixPizz`
+for the plucked readings. Both use [desks.toml](../tools/strings/desks.toml).
+The answer
 has its own [score](../tools/strings/weir.toml) and [seating](../tools/strings/chamber.toml).
 
 The two basses have independent lines. `Bass` plucks the beat and the
@@ -58,9 +60,10 @@ section = {players=6, pizzicato=3, timing_ms=25, tuning_cents=7, width=0.8, vari
 - `players` sets the number of independent instruments from 1 to 16 per part.
   Rendering time grows roughly in proportion to this count.
 - `pizzicato` counts the players who pluck. Set it to 0 for all bows, or
-  to the player count for all plucks. These overrides give every note a
-  fresh attack. Omit the field to keep the written techniques, including
-  slurs and switches between `technique="pizzicato"` and `technique="arco"`.
+  to the player count for all plucks. Plucking players attack every note.
+  Bowing players preserve `technique="legato"` on touching notes on the
+  same string. Omit the field to keep all written techniques, including
+  switches between `technique="pizzicato"` and `technique="arco"`.
 - `timing_ms` (0–60) limits early and late entrances. Chords and touching
   gates move together within each player's part. `tuning_cents` (0–25)
   spreads pitches above and below the part's tuning.
@@ -116,6 +119,29 @@ take control of that travel. Techniques include `detache`,
 (the octave above the given base). On touching gates of the same course,
 `legato`, `hammer`, `pull`, `slide`, `bar` and `bend` preserve vibration.
 Give slides and bends their own pitch path. Hammer and pull add a small impulse.
+
+### Shape a bowed note
+
+Try these lines inside a single `[[notes]]` entry. The player leans into
+the middle of the stroke, then narrows the vibrato as the bow lifts.
+
+```toml
+bow_speed = [[0,0.62],[0.4,1.14],[1,0.15]]
+bow_weight = [[0,1.24],[0.4,1.03],[1,0.79]]
+vibrato_depth = 0.26
+vibrato_scale = [[0,0.2],[0.46,1],[0.81,0.22],[1,0]]
+release_ms = 330
+```
+
+Each pair gives a fraction of the note and a multiplier. `bow_speed`
+and `bow_weight` run from 0 to 2. Speed replaces the default swell while
+retaining each player's base speed and direction. Weight scales the normal
+force after the speed change. Choose either relative or absolute control
+for each quantity. The absolute curves are `speed_m_s` and `force_n`.
+`vibrato_scale` runs from 0 to 1 and shapes the depth after the usual
+delay and onset ramp. `release_ms` (1–1000) sets the time spent lifting
+within the gate, capped at the gate length. A slur skips the lift until
+the last note of the stroke. These four controls apply only to bows.
 
 ## Keep a sound
 

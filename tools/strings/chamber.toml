@@ -1,5 +1,6 @@
 [players.First]
 preset = "violin"
+build = {plate_mm=2.74, damping=1.14}
 contact = {position=0.19, attack_ms=95}
 section = {players=4, width=0.48, tuning_cents=9, timing_ms=25}
 

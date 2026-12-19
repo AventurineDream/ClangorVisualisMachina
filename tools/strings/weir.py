@@ -27,7 +27,11 @@ PARTS = {
 
 def stem(name):
     """Play either the shared six-note line or one part of the chamber score."""
-    score, rig = ("motif", "desks") if name in DESKS else ("weir", "chamber")
+    if name in DESKS:
+        score = "motif" if name in ("SoloPizz", "SixPizz") else "cantabile"
+        rig = "desks"
+    else:
+        score, rig = "weir", "chamber"
     return load_take(HERE / f"{score}.toml", name, rig=HERE / f"{rig}.toml").render(RATE)
 
 

@@ -63,6 +63,10 @@ def pluck_harp(take, notes, rate, frames, timing_ms, seed):
             or g.rosin
             or g.speed_m_s
             or g.force_n
+            or g.bow_speed
+            or g.bow_weight
+            or g.vibrato_scale
+            or g.release_ms is not None
         ):
             raise ValueError("use fixed harp pitch and contact settings per note")
         strokes.append(

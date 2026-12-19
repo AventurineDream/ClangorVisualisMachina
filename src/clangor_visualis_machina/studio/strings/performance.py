@@ -27,6 +27,9 @@ _LIMITS = {
     "rosin": (0, 1),
     "hair": (0, 1),
     "mute": (0, 1),
+    "bow_speed": (0, 2),
+    "bow_weight": (0, 2),
+    "vibrato_scale": (0, 1),
 }
 _TECHNIQUES = (
     "normal",
@@ -60,12 +63,22 @@ class Gesture:
     rosin: Curve = ()
     hair: Curve = ()
     mute: Curve = ()
+    bow_speed: Curve = ()
+    bow_weight: Curve = ()
+    vibrato_scale: Curve = ()
+    release_ms: float | None = None
 
     def __post_init__(self) -> None:
         if self.technique not in _TECHNIQUES:
             raise ValueError(f"technique must be one of: {', '.join(_TECHNIQUES)}")
         if self.contact is not None and not isinstance(self.contact, Contact):
             raise ValueError("gesture contact must be a Contact")
+        if self.release_ms is not None:
+            bounded("release_ms", self.release_ms, 1, 1000)
+        if self.bow_speed and self.speed_m_s:
+            raise ValueError("choose relative bow_speed or absolute speed_m_s")
+        if self.bow_weight and self.force_n:
+            raise ValueError("choose relative bow_weight or absolute force_n")
         for name, limits in _LIMITS.items():
             previous = -1
             for x, y in getattr(self, name):
@@ -220,6 +233,9 @@ def _stroke(base, pizzicato, edits):
 def change_stroke(g, base, pizzicato):
     """Optionally assign the same line to separate plucking and bowing players."""
     touch = _stroke(g.contact or base, pizzicato, {})
+    # Only the bowing chairs carry a slur over a split section's next note.
+    if not pizzicato and g.technique == "legato":
+        return replace(g, contact=touch)
     return replace(g, technique="pizzicato" if pizzicato else "arco", contact=touch)
 
 
@@ -303,6 +319,7 @@ def _events(row: dict, setup: Setup, contact: Contact, cursor: float):
     else:
         touch = _contact(contact, edits) if edits else None
     curves = {key: _curve(key, row.pop(key)) for key in _LIMITS if key in row}
+    release = row.pop("release_ms", None)
     bend = _curve("bend", row.pop("bend")) if "bend" in row else ()
     if bend and "pitch" in curves:
         raise ValueError("choose bend (relative) or pitch (absolute), not both")
@@ -315,7 +332,7 @@ def _events(row: dict, setup: Setup, contact: Contact, cursor: float):
             for _, delta in bend:
                 bounded("bend semitones", delta, -24, 24)
             curves["pitch"] = tuple((x, note.midi + delta) for x, delta in bend)
-        yield note, Gesture(touch, technique, **curves)
+        yield note, Gesture(touch, technique, release_ms=release, **curves)
 
 
 _CARD = {"preset", "build", "strings", "setup", "body", "contact", "capo", "pickups", "section"}
