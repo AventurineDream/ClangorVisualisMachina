@@ -18,15 +18,20 @@ class VoiceCache:
     def render(self, note, rng, phrase, tempo, synth):
         """Render one voice or reuse an exact performance with the same patch."""
         if (
-            note.instrument not in ("wavetable", "subtractive", "vector", "additive")
+            note.instrument not in ("wavetable", "subtractive", "vector", "additive", "sax")
             or self.limit <= 0
         ):
             return synth(note, rng, phrase, tempo=tempo)
         # The patch uses its own deterministic seeds. Only the legacy shared
         # noise draw depends on event order. Never cache coupled returns.
+        # A bass or alto key may be outside the default tenor range. Keep
+        # the model during Note validation and snapshot the full patch below.
+        model = None
+        if note.instrument == "sax":
+            model = {"model": (note.synth or {}).get("model", "tenor")}
         key = (
             tempo,
-            replace(note, time=0, microtiming=0, synth=None, play=None),
+            replace(note, time=0, microtiming=0, synth=model, play=None),
             repr(note.synth),
             repr(note.play),
         )

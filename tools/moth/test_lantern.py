@@ -53,3 +53,10 @@ def test_flight_bounds():
     ]:
         with pytest.raises(ValueError):
             check(score() | value)
+
+
+def test_decimal_beat_boundaries():
+    """Touching beats such as 1.66 + 0.34 can differ by one floating-point step."""
+    check(score() | dict(notes=[[1, 0.66, 60, 0.5], [1.66, 0.34, 62, 0.5]]))
+    with pytest.raises(ValueError):
+        check(score() | dict(notes=[[1, 0.66, 60, 0.5], [1.659, 0.34, 62, 0.5]]))

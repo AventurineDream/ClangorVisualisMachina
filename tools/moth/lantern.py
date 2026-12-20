@@ -67,7 +67,7 @@ def check(data):
             or not all(
                 bounded(v, lo, hi)
                 for v, (lo, hi) in zip(
-                    row, [(last, 100), (0.08, 32), (32, 84), (0.01, 1)], strict=True
+                    row, [(max(0, last - 1e-9), 100), (0.08, 32), (32, 84), (0.01, 1)], strict=True
                 )
             )
             or (row[0] + row[1]) * 60 / data["tempo"] > data["duration"]

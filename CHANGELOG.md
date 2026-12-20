@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Play [Nightjar](docs/nightjar.md), three saxes with breath, bends and tonguing.
+  Try the new Lantern duet and edit its flight or the horn parts.
+
 - Audition [Lantern moth](tools/moth/README.md) as a wingbeat, flyby or melodic voice.
 
 - Play [Filigree](docs/filigree.md) from editable partial banks, a pad, bell or bass.
