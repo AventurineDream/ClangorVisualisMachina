@@ -20,19 +20,34 @@ from .score import PerformanceScore
 
 def score_payload(score: PerformanceScore) -> dict:
     """Export the normalized JSON-safe score consumed by the native stage."""
-    events = [
-        {
-            "part": "drums" if note.instrument == "drums" else note.member,
-            "voice": note.voice or note.member,
-            "kind": note.instrument,
-            "time": note.onset,
-            "duration": note.gate,
-            "midi": note.sounding_midi,
-            "velocity": note.velocity,
-            "pan": note.pan,
-        }
-        for note in score.notes
-    ]
+    events = []
+    for note in score.notes:
+        keys = note.line.steps if note.line else ()
+        contacts = (
+            tuple(
+                (
+                    note.onset + at,
+                    note.line.velocities[j] if note.line.velocities else note.velocity,
+                )
+                for j, (at, _) in enumerate(keys)
+            )
+            if keys
+            else note.contacts
+        )
+        for i, (at, velocity) in enumerate(contacts):
+            end = contacts[i + 1][0] if i + 1 < len(contacts) else note.onset + note.gate
+            events.append(
+                {
+                    "part": "drums" if note.instrument == "drums" else note.member,
+                    "voice": note.voice or note.member,
+                    "kind": note.instrument,
+                    "time": at,
+                    "duration": note.gate if len(contacts) == 1 else min(note.gate, end - at),
+                    "midi": keys[i][1] if keys else note.sounding_midi,
+                    "velocity": velocity,
+                    "pan": note.pan,
+                }
+            )
     track = {"events": events, "bpm": score.tempo, "duration": score.duration}
     if score.key:
         track["key"] = score.key
@@ -62,6 +77,10 @@ def _intro(score: PerformanceScore) -> tuple:
                 round(note.sounding_midi, 1),
                 round(note.gate, 2),
                 note.articulation,
+                note.openness if note.openness is not None else -1,
+                note.pedal_pressure if note.pedal_pressure is not None else -1,
+                note.stroke_rate or 0,
+                note.line.steps if note.line else (),
             )
             for note in score.notes
             if note.onset < first + 4

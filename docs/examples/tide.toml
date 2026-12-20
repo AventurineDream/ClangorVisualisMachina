@@ -1,0 +1,70 @@
+title = "Tide pool"
+tempo = 92
+tempo_curve = [[8, 104], [16, 92]]
+duration = 12
+seed = 47
+
+[presets]
+Player = "Live room"
+Bass = "Maw"
+Keys = "Gill"
+
+[[drums]]
+member = "Player"
+midi = 36
+at = [0, 1.5, 3.25, 4, 6.75, 8, 9.5, 11.25, 12, 14.75]
+velocity = [0.94, 0.72, 0.67, 0.99, 0.7, 0.91, 0.72, 0.7, 0.97, 0.72]
+
+[[drums]]
+member = "Player"
+midi = 38
+at = [2, 6, 10, 14]
+articulation = ["normal", "flam", "normal", "drag"]
+velocity = 0.84
+timing = [12, 0, 15, 0]
+
+[[drums]]
+member = "Player"
+midi = 42
+at = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 12.5, 13.5, 14.5, 15.5]
+humanize = 9
+openness = 0.15
+velocity = 0.48
+
+[[phrases]]
+id = "call"
+member = "Bass"
+pitches = [38, 45, 41, 38]
+beats = [2, 0.5, 0.5, 1]
+legato = true
+velocity = [0.88, 0.62, 0.72, 0.94]
+grid.hunger = [[0, 0.2], [0.5, 0.86], [0.75, 0.04], [1.5, 0.8], [2, 0.3], [3.25, 0.67]]
+
+[[phrases]]
+member = "Keys"
+beat = 4
+pitches = [[57, 60, 64], [60, 64, 67], [55, 59, 62]]
+beats = [1.5, 0.5, 2]
+velocity = [0.42, 0.32, 0.47]
+answer.breath = "call.hunger"
+play.width = 0.56
+
+[[phrases]]
+member = "Bass"
+beat = 8
+pitches = [38, 45, 50, 45, 41, 38]
+beats = [1, 0.75, 0.25, 0.5, 0.5, 5]
+legato = true
+glide = 0.09
+play.hunger = [0.1, 0.95, 0.27, 0.81, 0.1]
+play.distance = [0, 0.2, 0.8]
+
+[[phrases]]
+member = "Keys"
+beat = 8
+pitches = [[57, 60, 64], [60, 64, 67], [57, 62, 65]]
+beats = [2, 2, 4]
+legato = true
+velocity = [0.4, 0.46, 0.32]
+play.breath = [0.24, 0.81, 0.06]
+play.pan = [0.22, 0.78, 0.5]

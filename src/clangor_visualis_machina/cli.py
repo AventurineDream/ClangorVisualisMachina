@@ -16,6 +16,7 @@ import os
 import sys
 from pathlib import Path
 
+from clangor_visualis_machina import VERSION_LABEL
 from clangor_visualis_machina.icons import (
     IconError,
     desktop_path,
@@ -126,6 +127,7 @@ def _make_parser() -> argparse.ArgumentParser:
             "`follow` follows the live Omarchy theme, `show` reports it."
         ),
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION_LABEL}")
     parser.add_argument(
         "command",
         nargs="?",
@@ -140,6 +142,9 @@ def _make_parser() -> argparse.ArgumentParser:
             "menubar",
             "shell-init",
             "render",
+            "mix",
+            "audition",
+            "preset",
             "commission",
         ),
         default="play",
@@ -511,6 +516,18 @@ def main(argv: list[str] | None = None) -> int:
         from clangor_visualis_machina.commission import main as commission
 
         return commission(args_list[1:])
+    if args_list and args_list[0] == "preset":
+        from clangor_visualis_machina.studio.presets import command
+
+        return command(args_list[1:])
+    if args_list and args_list[0] == "audition":
+        from clangor_visualis_machina.studio.audition import command
+
+        return command(args_list[1:])
+    if args_list and args_list[0] == "mix":
+        from clangor_visualis_machina.studio.quickmix import command
+
+        return command(args_list[1:])
     if args_list and args_list[0] == "render":
         from clangor_visualis_machina.studio.render import command
 

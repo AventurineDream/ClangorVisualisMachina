@@ -751,7 +751,12 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
     card = _card_tables(
         ctx,
         doc,
-        {"band": ("table", True), "members": ("tables", True), "process": ("table", False)},
+        {
+            "band": ("table", True),
+            "members": ("tables", True),
+            "presets": ("tables", False),
+            "process": ("table", False),
+        },
     )
     names: list[str] = []
     if card is not None:
@@ -779,6 +784,8 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
                 composers.append(name)
         if not ctx.template and (rig := _str(band, "rig")):
             _check_band_rig(ctx, doc, rig, _str(band, "id"), musicians)
+        elif card.get("presets") and not ctx.template:
+            ctx.add(doc, doc.card_line, "member presets require a Studio rig")
         if len(musicians) < 2:
             ctx.add(doc, doc.card_line, "a band needs at least two musicians (spec §1.1)")
         if not set(musicians) & set(composers):

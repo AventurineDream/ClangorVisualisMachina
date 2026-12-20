@@ -4,6 +4,66 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Arrange drums and chords in beats, accent individual steps, vary the tempo,
+  offset or humanize attacks, and answer another member's gesture on a new sound.
+- Adjust wavetable balance and width, inspect dry member levels in audition JSON
+  and export a single score with `cvm mix`. Repeated wavetable voices now reuse
+  deterministic audio within a bounded cache. See the new score card and example.
+
+- Play wavetable phrases in beats with one continuous attack or separate strikes.
+  Save named macros in member presets, discover them with `cvm preset list
+  --playable` and compare temporary gestures with `cvm audition --play`.
+
+- Freeze the center of a wavetable note, move its spectrum in hertz, compress
+  three bands independently and send a phrase into a diffuse stereo delay.
+  Auditions include the extra delay tail.
+
+- Play with bow friction, breath, flexing overtones and a loose bridge in
+  Studio. Overlapping keys of one wavetable member can ring together when
+  both patches opt in to coupling.
+
+- Excite a string, membrane, plate, pipe or hand-built set of resonances in
+  Studio. Wavetable players can morph bodies and add a sympathetic string.
+
+- Shape individual harmonics, scatter or freeze grains of a wavetable note
+  and send it to a stereo space with independent width, damping and decay.
+  New controls are optional for scores, member presets and auditions.
+
+- Draw one-shot and looping wavetable modulations, saturate three bands
+  independently and resample a member's own preset into a new table.
+  Use `cvm preset list --brief` to hide long coefficient arrays.
+
+- Give Studio wavetable players optional harmonic tables, WAV cycle import,
+  tempo-synced routing, through-zero FM, phase distortion, wavefolding, vowel
+  resonances, stereo unison and ping-pong echo. Audition edits without saving.
+
+- Try an experimental offline wavetable instrument in Studio, with four original
+  banks, dual oscillators, separate sub, unison, envelopes and resonant filtering.
+  Members can save, copy and audition their own patches.
+
+- Add snare and cymbal articulations, variable hi-hat gap and pressure, shell
+  heads and muffling. Flams, drags, rolls and rebounds drive the audio and
+  native stage from one shared list of contacts.
+
+- Add optional cymbal shimmer, stroke variation, sympathetic snare response and
+  overhead mics. Export aligned drum stems with `cvm audition --stems` and save
+  variations of a member's own sound with `cvm preset save --from-preset`.
+
+- Let drummers build individual drums and cymbals inside a Felt or Chrome preset,
+  try changes with `cvm audition --part`, and save them in the band card. Only
+  customized pieces use the new synthesis and natural decay.
+
+- Let musicians save named Studio sounds in their band cards, audition them side
+  by side, and recall them by track or note. Only referenced presets contribute
+  to an album's source digest.
+
+- Add optional Felt and Chrome drum kits to Studio. Compare a short passage
+  solo and in the mix with `cvm audition`. Existing scores keep the original kit.
+
+- Show the CVM release in `cvm --version` and the library help screen. Start at
+  `V1.0.00` and advance the three fields for overhauls, patches or small features,
+  and catalog expansions. The Studio publisher counts a batch of new works once.
+
 - Commission from the portable Linux zip: it now bundles the Commission wizard's prompt, the band and visual group docs and the members' memory, so `N` and `cvm commission` work without a repo checkout.
 
 - State how the project regards the agents who make its albums, in the README and `docs/model-regard.md`: the stance, the design choices that follow from it, their limits, related work and an invitation to comment.
@@ -14,7 +74,9 @@ All notable changes to this project are documented here.
 
 - Call a group of agents a school. The commission prompt is now `prompts/school.md`, and docs, code and wizard text follow. The worked test's archived replies keep the old word, as they're verbatim.
 
-## [1.0.0] - 2026-12-17
+## [V1.0.00] - 2026-12-17
+
+Published under the original Git tag `v1.0.0`.
 
 - Package CVM as a Linux application with the piano-camera icon and retire the trumpet mushroom: the installable icon subset is mirrored into the package (`clangor_visualis_machina/app_icons/`, pinned to the asset masters by test) so `cvm icons install` works from an installed `cvm` without a repo checkout; the desktop entry gains GenericName/Keywords and an AppStream metainfo file is installed alongside it (`packaging/linux/` holds the same files for distro packagers, wired as setuptools data-files). The menubar/tray icon, menubar/tray icon is now piano-camera artwork (simplified 32 px master at 18/36/54 px) instead of the 2-color trumpet mushroom, and the library and Commission header badge reads CVM.
 

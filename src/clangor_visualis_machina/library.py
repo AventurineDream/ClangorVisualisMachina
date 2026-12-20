@@ -47,7 +47,7 @@ from dataclasses import dataclass, field
 from importlib.resources import files
 from pathlib import Path
 
-from clangor_visualis_machina import __version__, releases
+from clangor_visualis_machina import VERSION_LABEL, __version__, releases
 from clangor_visualis_machina.catalog import (
     ALBUMS,
     Album,
@@ -1134,7 +1134,7 @@ _HELP_KEYS = 16
 def _help_lines() -> tuple[str, ...]:
     """Return the guide as plain lines: intro, then each section's keys."""
     lines = [
-        "WATCH MUSIC · HOW TO USE THE LIBRARY",
+        f"WATCH MUSIC · HOW TO USE THE LIBRARY · {VERSION_LABEL}",
         "",
         "Enter plays the selected movement in the terminal.",
         "Use the arrow keys or the mouse to move around; nothing here needs typing.",

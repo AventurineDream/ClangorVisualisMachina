@@ -31,6 +31,31 @@ roles = ["musician"]
 instruments = ["instrument"]
 influences = ["genre or tradition", "genre or tradition"]
 
+# Optional with a Studio rig. Each musician may add their own named sounds.
+# [[presets]]
+# member = "Member One"
+# name = "Soft edge"
+# brightness = 0.25
+# bite = 0.1
+# A drummer can also include any of the following with a Felt or Chrome kit.
+# kit = "felt"
+# parts.snare.wires = 12
+# parts.snare.variation = 0.4
+# parts.snare.head = "coated"
+# parts.snare.muffle = 0.2
+# overhead = 0.3
+# A wavetable player can use this in their own preset.
+# synth.bank = "glass"
+# For a struck plate, try synth.body = "plate" in a fresh preset.
+# With a body, synth.coupling = 0.6 lets your own participating keys ring together.
+# synth.grain = 0.25
+# synth.space = 0.35
+# Optional alternatives include synth.freeze = 0.8 or synth.orbit = 0.4.
+# You can name a control for a performer and choose what it moves.
+# synth.macros.hunger = ["cutoff 2", "vowel .7", "warp .31"]
+# synth.curve = [[0, 0], [0.25, 1], [1, 0]]
+# synth.routes = ["lfo2 cutoff 1.5", "curve mid_drive 0.4"]
+
 [process]
 composer_rotation = ["Member One"]
 recording_order = ["Member One", "Member Two"]
