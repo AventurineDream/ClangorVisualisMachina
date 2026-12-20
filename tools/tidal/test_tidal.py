@@ -4,11 +4,13 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from PIL import Image
 from plates import Card, Plates
+from scorelight import Curve, controls, overlay, playhead, read_events
 from show import FrameEncoder, cells
 
 
-@pytest.mark.parametrize("name", ["water", "till", "porch"])
+@pytest.mark.parametrize("name", ["water", "till", "porch", "tram", "loom"])
 def test_hold_resize_and_repeat(name):
     """Recreate a large held picture after a narrow seek and check both glyph paths."""
     plate = Plates(Card.load(Path(__file__).with_name(name + ".toml")))
@@ -36,3 +38,56 @@ def test_control_diagnostic(tmp_path):
     card.write_text('scene="water"\nmotion=true\n')
     with pytest.raises(ValueError, match="motion"):
         Card.load(card)
+
+
+def test_easing_and_diagnostics():
+    """Check endpoint holds, exact keyframes, bounds and useful errors for live editing."""
+    points = [[1, 0.2], [1.25, 1], [2, 0.5]]
+    curve = Curve.read("fold", points, (0, 1))
+    assert [curve(t) for t in (0, 1.25, 3)] == pytest.approx([0.2, 1, 0.5])
+    assert max(curve(t) for t in np.linspace(1, 2, 90)) <= 1
+    for bad in (True, [[1, 0], [1, 1]], [[2, 0], [1, 1]], float("nan"), -0.1):
+        with pytest.raises(ValueError, match="fold"):
+            Curve.read("fold", bad, (0, 1))
+    with pytest.raises(ValueError, match="curves"):
+        controls("tram", {"tilt": 1}, [])
+
+
+def test_polygon_trail():
+    """A custom layer should leave a tapering trail without requiring preceding frames."""
+    triangle = {
+        "shape": "polygon",
+        "ink": 1,
+        "x": [[0, 0], [1, 300]],
+        "y": 20,
+        "size": 9,
+        "points": [[-1, -1], [1, 0], [-1, 1]],
+        "trail": 4,
+    }
+    _, layers = controls("loom", {}, [triangle])
+    img = Image.new("RGB", (320, 40))
+    overlay(img, 1, [(0, 0, 0), (255, 0, 0)], layers, {})
+    assert 0 < img.getpixel((245, 20))[0] < img.getpixel((300, 20))[0] == 255
+    with pytest.raises(ValueError, match="points"):
+        controls("loom", {}, [dict(triangle, points=[[0, 1]])])
+
+
+@pytest.mark.parametrize("name", ["tram", "loom"])
+def test_member_controls_and_hold(name, tmp_path):
+    """An isolated pitch or velocity edit should move the picture with fixed audio bands."""
+    plate = Plates(Card.load(Path(__file__).with_name(name + ".toml")))
+    cues = tmp_path / "cues.json"
+    cues.write_text('{"Ticket": [[6.0, 1, 70, 0.8], [6.1, 0.7, 60, 0.1]]}')
+    events = read_events(cues)
+    assert playhead(events, 6.2)["Ticket"][1] == 70
+    assert playhead(events, 7.3)["Ticket"][0] == 0
+
+    def frame(key, velocity, mode="full"):
+        return plate.paint(6.2, [0, 0, 0], 640, 180, mode, {"Ticket": (velocity, key)}).tobytes()
+
+    assert frame(52, 1) != frame(70, 1)
+    assert frame(70, 1) != frame(70, 0.1)
+    assert frame(52, 1, "still") == frame(70, 0.1, "still")
+    cues.write_text('{"Ticket": [[6.0, 1, 70, -1]]}')
+    with pytest.raises(ValueError, match="Ticket"):
+        read_events(cues)

@@ -31,3 +31,40 @@ uv run --frozen python tools/tidal/show.py tools/tidal/porch.toml ../nightjar/Le
 The porch keeps a copy of the six columns from the instrument's tools/nightjar/flight.toml. It maps the same flight path to position, scale and bank. For legibility the wings perform one visible cycle per sixteen acoustic strokes. Bass brightens the lamp and moves the flowers, mids flicker in the eyespots and treble moves the sparks. Leave motion at 1 for a landing on the tap at 21.12 s. If you edit the flight, update FLIGHT in porch.py too. The card works with other local tracks, holding the landing pose beyond the original flight.
 
 For video, pipe `--raw 320 90` as 320×180 RGB24 at 24 frames per second and add the rendered WAV. The review movie uses nearest-neighbor enlargement to 1280×720 and short visual fades. The live terminal and its output dimensions are independent of the movie.
+
+## Last Tram • Route 7 and Shuttle
+
+One 22-second Blackthorn performance, two Astra studies. Route 7 follows Lantern on a rainy river crossing. Shuttle weaves three moving ribbons around a bead. Both take the same audio and the same optional note list. These are standalone visual experiments for #105, with the existing demo player clock.
+
+From the visuals checkout, use a fresh sibling worktree and output folder for the pinned instrument source. If needed, fetch the instruments branch first.
+
+```sh
+git fetch origin v2/astra-instruments
+git worktree add --detach ../instruments ea7bd3cb87e6f495598c1a4c1c0d531585e816dc
+visual="$PWD"
+(cd ../instruments && uv run --frozen python tools/blackthorn/play.py ../blackthorn &&
+  uv run --frozen python "$visual/tools/tidal/cues.py" tools/blackthorn/crossing.toml ../blackthorn/notes.json)
+uv run --frozen python tools/tidal/show.py tools/tidal/tram.toml ../blackthorn/Last-Tram.wav --seconds 22 --events ../blackthorn/notes.json
+uv run --frozen python tools/tidal/show.py tools/tidal/loom.toml ../blackthorn/Last-Tram.wav --seconds 22 --events ../blackthorn/notes.json
+```
+
+For a quick edit, copy a card, replace the entire `rain` curve with `rain = 0` or try `lobe = 5` on the loom. Press `r` during playback to reread that card. An incomplete edit leaves the previous picture running. To check a pose without starting audio, append `--frame 15 --png ../pose.png` with a fresh output name. For a movie use `--raw 640 180` for RGB24 at 640×360 and 24 fps. The review videos double each pixel and fade out over the final eight frame intervals.
+
+- Each curve takes a scalar or 2–96 increasing `[second, value]` pairs. Curves ease smoothly and hold their endpoints. Coordinates are pixels on a 640×360 stage with y increasing downwards. Time begins at the start of the selected excerpt. Keep motion at 1 to follow the music as written. See `PARAMS` in scorelight.py for limits.
+- `[roles]` connects a scene to score members. Ticket's pitch and velocity move Lantern and the weave. Rail moves the suspension and the size of the braid. Glass lights windows and stars. Seat drives sparks and rings. The optional cue file maps members to lists of `[absolute second, gate seconds, sounding MIDI, velocity from 0 to 1]`. It uses the strongest current note per member with a short tail. These are score cues, independent of the mixed audio's three spectral bands. Omit `--events` for audio alone.
+- Add up to 24 `[[mark]]` overlays, drawn in order on any scene. Choose a star, disc, ring, leaf, line or polygon and an ink index from 0 to 5. Use curves for x, y and size, plus angle in degrees for leaves, lines and polygons. Lines and polygons take local points scaled by size. A trail repeats up to 16 earlier positions. Set drive to low, mid, air or a member name to enlarge the mark on accents.
+
+Append this paper dart to a copy of either card. It crosses the glass during the opening phrase.
+
+```toml
+[[mark]]
+shape = "polygon"
+ink = 3
+points = [[1,0],[-1,-0.65],[-0.5,0],[-1,0.65]]
+x = [[0,-20],[3,320],[5,670]]
+y = [[0,125],[3,30],[5,135]]
+angle = [[0,-25],[3,0],[5,31]]
+size = 7
+trail = 5
+drive = "mid"
+```

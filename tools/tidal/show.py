@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 from plates import Card, Plates
 from scipy.ndimage import gaussian_filter1d
+from scorelight import playhead, read_events
 
 from clangor_visualis_machina.native import Ffplay
 from clangor_visualis_machina.viz.encode import SYNC_BEGIN, SYNC_END, FrameEncoder
@@ -72,6 +73,12 @@ def cells(img, mono=False):
     return Cells("half", False, np.ones(fg.shape[:2], dtype=np.uint16), fg, bg)
 
 
+def picture(args, scene, levels, index, w, h):
+    """Use the same time base for frame preview, terminal and movie."""
+    at = index / FPS
+    return scene.paint(at, levels[index], w, h, args.motion, playhead(args.events, args.start + at))
+
+
 def play(args, scene, levels):
     """Track ffplay elapsed time, skipping late pictures without queuing them."""
     fd = sys.stdin.fileno()
@@ -97,7 +104,7 @@ def play(args, scene, levels):
             if index != last or (w, h) != old:
                 before = time.perf_counter()
                 w, h = max(1, w), max(1, h)
-                img = scene.paint(index / FPS, levels[index], w, h, args.motion)
+                img = picture(args, scene, levels, index, w, h)
                 frame = encoder.encode(cells(img, args.mono))
                 sys.stdout.buffer.write(SYNC_BEGIN + frame + SYNC_END)
                 sys.stdout.flush()
@@ -114,8 +121,17 @@ def play(args, scene, levels):
                 last = index
                 old = (w, h)
             delay = max(0, (index + 1) / FPS - player.position())
-            if select.select([fd], [], [], delay)[0] and os.read(fd, 1) in (b"q", b"\x1b"):
-                break
+            if select.select([fd], [], [], delay)[0]:
+                key = os.read(fd, 1)
+                if key in (b"q", b"\x1b"):
+                    break
+                if key == b"r":
+                    try:
+                        fresh = Plates(Card.load(args.card))
+                    except (OSError, ValueError):
+                        continue
+                    scene = fresh
+                    last = -1
     finally:
         player.close()
         termios.tcsetattr(fd, termios.TCSADRAIN, original)
@@ -136,16 +152,35 @@ def main():
     parser.add_argument("--motion", choices=("full", "reduced", "still"), default="full")
     parser.add_argument("--mono", action="store_true")
     parser.add_argument("--log", type=Path)
+    parser.add_argument("--events", type=Path, help="optional member cues from cues.py")
+    parser.add_argument(
+        "--frame", type=float, help="write one frame at this local second with --png"
+    )
+    parser.add_argument("--png", type=Path)
     args = parser.parse_args()
+    args.events = read_events(args.events)
     if not (0 <= args.start < 86400 and 0.25 <= args.seconds <= 90):
         parser.error("use a nonnegative offset and 0.25 to 90 seconds")
     scene = Plates(Card.load(args.card))
     levels = analysis(args.audio, args.start, args.seconds)
+    if args.frame is not None or args.png:
+        if (
+            args.frame is None
+            or not args.png
+            or args.raw
+            or args.mono
+            or not 0 <= args.frame < len(levels) / FPS
+        ):
+            parser.error("give --png and --frame within the excerpt, without --raw or --mono")
+        image = picture(args, scene, levels, int(args.frame * FPS), 640, 180)
+        with args.png.open("xb") as f:
+            image.save(f, format="PNG")
+        return
     if args.raw:
         if sys.stdout.isatty() or not all(1 <= n <= 1024 for n in args.raw) or args.mono:
             parser.error("pipe raw RGB at 1 to 1024 cells per axis to a file or encoder")
-        for i, sample in enumerate(levels):
-            frame = scene.paint(i / FPS, sample, *args.raw, args.motion)
+        for i in range(len(levels)):
+            frame = picture(args, scene, levels, i, *args.raw)
             sys.stdout.buffer.write(frame.tobytes())
     else:
         play(args, scene, levels)

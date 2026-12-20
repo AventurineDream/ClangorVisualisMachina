@@ -188,7 +188,6 @@ class Garden:
 
     def moth(self, d, t, mid):
         """Project paired wings about the thorax with a slower trailing hindwing."""
-        night, plum, gold, silk, jade, red = self.ink
         sec = min(t, 22)
         dx, y, z, _, effort = path(sec)
         x = 320 + 118 * dx
@@ -196,6 +195,13 @@ class Garden:
         size = 0.83 / (z + 0.25)
         bank = 0.21 * path(sec, 1)[0] + 0.08 * sin(t * 3) * effort
         beat = 2 * pi * cycles(sec)[3] / 16
+
+        self.hinges(self.ink, d, t, mid, x, y, size, bank, effort, beat)
+
+    @staticmethod
+    def hinges(ink, d, t, mid, x, y, size, bank, effort, beat):
+        """Draw Lantern at a supplied hinge phase, bank angle and world position."""
+        night, plum, gold, silk, jade, red = ink
 
         # Wrapped wing angle is slowed for readable 24 fps projection.
         def body(u, v):

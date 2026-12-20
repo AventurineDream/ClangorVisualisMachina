@@ -2,7 +2,7 @@
 
 import math
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import cos, pi, sin
 
 import numpy as np
@@ -18,20 +18,40 @@ class Card:
     seed: int
     motion: float
     response: float
+    curves: dict = field(default_factory=dict)
+    mark: tuple = ()
+    roles: dict = field(default_factory=dict)
 
     @classmethod
     def load(cls, path):
         """Read one short card before the player starts."""
         with path.open("rb") as f:
             p = tomllib.load(f)
-        if p.get("scene") not in ("water", "till", "porch"):
-            raise ValueError("scene needs water, till or porch")
+        from scorelight import controls
+
+        if p.get("scene") not in ("water", "till", "porch", "tram", "loom"):
+            raise ValueError("scene needs water, till, porch, tram or loom")
+        if set(p) - {"scene", "ink", "seed", "response", "motion", "curves", "mark", "roles"}:
+            raise ValueError("unknown scene field, check your card")
+        roles = p.get("roles", {})
+        if (
+            not isinstance(roles, dict)
+            or set(roles) - {"bass", "lead", "kit", "chord"}
+            or not all(isinstance(v, str) and v for v in roles.values())
+        ):
+            raise ValueError("roles needs member names for bass, lead, kit or chord")
+        p["curves"], marks = controls(p["scene"], p.get("curves", {}), p.get("mark", []))
+        p["mark"] = tuple(marks)
         for name in ("motion", "response"):
             if type(p.get(name)) not in (float, int) or not 0 <= p[name] <= 1:
                 raise ValueError(f"{name} needs a number from 0 to 1")
         if type(p.get("seed")) is not int or p["seed"] < 0:
             raise ValueError("choose a nonnegative integer seed")
-        if len(p.get("ink", [])) != 6:
+        if (
+            not isinstance(p.get("ink"), list)
+            or len(p["ink"]) != 6
+            or not all(isinstance(i, str) for i in p["ink"])
+        ):
             raise ValueError("choose six RGB inks")
         p["ink"] = tuple(ImageColor.getrgb(i) for i in p["ink"])
         if any(len(i) != 3 for i in p["ink"]):
@@ -83,18 +103,46 @@ class Plates:
 
             self.garden = Garden(self.ink, self.stars)
 
-    def paint(self, seconds, levels, columns, rows, motion="full"):
+        if card.scene in ("tram", "loom"):
+            if card.scene == "tram":
+                from tram import Night
+
+                self.stage = Night(card, self.stars)
+            else:
+                from loom import Loom
+
+                self.stage = Loom(card, self.stars)
+
+    def paint(self, seconds, levels, columns, rows, motion="full", notes=None):
         """Return one RGB sample per half cell with aspect-preserving framing."""
         img = self.base.copy()
         speed = {"full": 1, "reduced": 0.24, "still": 0}[motion]
         t = seconds * self.card.motion * speed
         low, mid, air = [float(x) * self.card.response * speed for x in levels]
-        if self.card.scene == "porch":
+        cues = {
+            k: (float(v) * self.card.response * speed, key)
+            for k, (v, key) in (notes or {}).items()
+            if speed
+        }
+        if self.card.scene in ("tram", "loom"):
+            parts = {k: cues.get(name, (0, 60)) for k, name in self.card.roles.items()}
+            img = self.stage.draw(t, low, mid, air, parts)
+        elif self.card.scene == "porch":
             img = self.garden.draw(t, low, mid, air)
         elif self.card.scene == "water":
             self.water(img, t, low, mid, air)
         else:
             self.till(img, t, low, mid, air)
+        if self.card.mark:
+            from scorelight import overlay
+
+            overlay(
+                img,
+                t,
+                self.ink,
+                self.card.mark,
+                {"low": low, "mid": mid, "air": air, **{k: v for k, (v, _) in cues.items()}},
+            )
         # Preserve proportions with edge extension on unusually wide terminals.
         target = max(1, columns), max(2, 2 * rows)
         ratio = target[0] / target[1]
