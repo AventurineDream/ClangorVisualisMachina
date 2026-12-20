@@ -393,3 +393,81 @@ def test_tmux_score_window_keeps_both_views_readable(monkeypatch, size, verb) ->
     message = tui._tmux_window("cvm score view --follow feed.json")
     assert calls[-1].startswith(verb) and "-d" in calls[-1].split()
     assert "focus stays here" in message
+
+
+# ------------------------------------------------------------------------------- import edge cases
+
+
+def _xml(*measures: str) -> bytes:
+    """A one-part MusicXML document from measure bodies (divisions 1, 4/4 in measure 1)."""
+    body = "".join(
+        f'<measure number="{number}">{content}</measure>'
+        for number, content in enumerate(measures, start=1)
+    )
+    return (
+        '<?xml version="1.0"?><score-partwise version="4.0"><part-list>'
+        '<score-part id="P1"><part-name>Lead (Someone)</part-name></score-part></part-list>'
+        f'<part id="P1">{body}</part></score-partwise>'
+    ).encode()
+
+
+def _note(step: str, duration: int, *, chord: bool = False, cue: bool = False) -> str:
+    return (
+        f"<note>{'<cue/>' if cue else ''}{'<chord/>' if chord else ''}"
+        f"<pitch><step>{step}</step><octave>4</octave></pitch>"
+        f"<duration>{duration}</duration><voice>1</voice></note>"
+    )
+
+
+START = (
+    "<attributes><divisions>1</divisions>"
+    "<time><beats>4</beats><beat-type>4</beat-type></time></attributes>"
+)
+
+
+def _onsets(imported: musicxml.Imported) -> list[tuple[float, int]]:
+    return [(n.onset, n.sounding) for n in imported.parts[0].notes]
+
+
+def test_import_chord_heads_of_unequal_length_keep_the_measure() -> None:
+    """A half note with a quarter-note chord head still fills two beats of the bar."""
+    imported = musicxml.read_bytes(
+        _xml(START + _note("C", 2) + _note("E", 1, chord=True) + _note("D", 2), _note("F", 4))
+    )
+    assert _onsets(imported) == [(0.0, 60), (0.0, 64), (2.0, 62), (4.0, 65)]
+
+
+def test_import_cue_notes_keep_their_time() -> None:
+    """A cue note's pitch is skipped but the note after it still starts after it."""
+    imported = musicxml.read_bytes(_xml(START + _note("C", 1, cue=True) + _note("D", 3)))
+    assert _onsets(imported) == [(1.0, 62)]
+    assert imported.grace_skipped == 1
+
+
+def test_import_applies_each_notes_own_transposition() -> None:
+    """A transposition change mid-score affects only the notes after it."""
+    transpose = "<attributes><transpose><chromatic>{}</chromatic></transpose></attributes>"
+    imported = musicxml.read_bytes(
+        _xml(
+            START + transpose.format(-2) + _note("C", 4),
+            transpose.format(0) + _note("C", 4),
+        )
+    )
+    assert _onsets(imported) == [(0.0, 58), (4.0, 60)]
+    assert imported.parts[0].chromatic == -2  # the part's opening transposition
+
+
+def test_import_unrolls_nested_repeats() -> None:
+    """An outer repeat around bars 1-4 and an inner one around bars 2-3 both play twice."""
+    forward = '<barline location="left"><repeat direction="forward"/></barline>'
+    backward = '<barline location="right"><repeat direction="backward"/></barline>'
+    imported = musicxml.read_bytes(
+        _xml(
+            START + forward + _note("C", 4),
+            forward + _note("D", 4),
+            _note("E", 4) + backward,
+            _note("F", 4) + backward,
+        )
+    )
+    played = [n.measure for n in imported.parts[0].notes]
+    assert played == [1, 2, 3, 2, 3, 4, 1, 2, 3, 2, 3, 4]

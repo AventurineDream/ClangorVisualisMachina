@@ -350,7 +350,9 @@ def compare(score: ScoreMap, imported: Imported, route: str, file: str | None = 
         Loss("unsupported", text) for text in imported.unsupported
     ]
     if imported.grace_skipped:
-        report.losses.append(Loss("grace notes", "skipped on import", imported.grace_skipped))
+        report.losses.append(
+            Loss("grace and cue notes", "skipped on import", imported.grace_skipped)
+        )
     return report
 
 

@@ -8,8 +8,10 @@ guitar as a notation staff plus a six-line TAB staff carrying string and fret, c
 per-note velocity as ``dynamics`` and the performance's offset from the grid as ``attack``.
 
 Import reads what MuseScore writes (renamed part ids, its own divisions, backups, ties, chords,
-grace notes, repeats and endings) into `Imported`, expanding repeats into playback order. It
-refuses documents that declare entities. `roundtrip.py` compares the two sides.
+grace and cue notes, nested repeats and endings, transposition and octave-clef changes) into
+`Imported`, expanding repeats into playback order. Grace and cue pitches are skipped and
+counted; cue notes keep their time. It refuses documents that declare entities.
+`roundtrip.py` compares the two sides.
 """
 
 from __future__ import annotations
@@ -723,16 +725,13 @@ def _structure(part_el: ET.Element) -> list[dict]:
         }
         position = 0
         longest = 0
-        last_duration = 0
         for child in measure:
             tag = child.tag
             if tag == "note":
-                duration = int(float(child.findtext("duration") or 0))
-                if child.find("chord") is not None:
-                    position -= last_duration
-                if child.find("grace") is None:
-                    position += duration
-                    last_duration = duration
+                # Chord heads sound with the note before them and grace notes take no time;
+                # every other note (cue notes included) moves the cursor by its duration.
+                if child.find("chord") is None and child.find("grace") is None:
+                    position += int(float(child.findtext("duration") or 0))
                 longest = max(longest, position)
             elif tag == "backup":
                 position -= int(float(child.findtext("duration") or 0))
@@ -823,37 +822,49 @@ def _harmony_symbol(harmony: ET.Element) -> str:
 def _playback_order(structure: list[dict]) -> list[int]:
     """Unroll repeats and numbered endings into the order measures are played.
 
-    A forward repeat starts a new repeated section (with no forward repeat, the section starts
-    at the beginning or after the previous backward repeat). A measure inside an ending plays
-    only on the passes its numbers name; a backward repeat jumps back until it has played
-    ``times`` passes.
+    Each forward repeat opens a repeat level (a frame of start measure and pass number), so
+    repeats nest; a backward repeat with no forward repeat open repeats from the beginning or
+    from just after the previous finished repeat. A measure inside an ending plays only on the
+    passes its numbers name; a backward repeat jumps back until its level has played ``times``
+    passes. A level whose backward repeat sits in a first ending that its last pass skips
+    finishes where the endings end.
     """
     order: list[int] = []
+    frames: list[list[int]] = []  # [start index, pass] per open forward repeat, innermost last
+    implicit = [0, 1]  # the level with no forward repeat
+    closing: list[int] | None = None
+
+    def finish(frame: list[int], after: int) -> None:
+        if frame is implicit:
+            implicit[:] = [after, 1]
+            return
+        frames.remove(frame)
+        if not frames:
+            implicit[:] = [after, 1]
+
     index = 0
-    start = 0
-    current = 1
-    passes: dict[int, int] = {}
     guard = 0
     while index < len(structure) and guard < 100000:
         guard += 1
         info = structure[index]
-        if info["forward"] and index != start:
-            start = index
-            current = 1
-        if info["endings"] and current not in info["endings"]:
+        if closing is not None and not info["endings"]:
+            finish(closing, index)
+            closing = None
+        if info["forward"] and not (frames and frames[-1][0] == index):
+            frames.append([index, 1])
+        frame = frames[-1] if frames else implicit
+        if info["endings"] and frame[1] not in info["endings"]:
+            if info["backward"]:
+                closing = frame
             index += 1
             continue
         order.append(index)
         if info["backward"]:
-            done = passes.get(index, 1)
-            if done < info["times"]:
-                passes[index] = done + 1
-                current = done + 1
-                index = start
+            if frame[1] < info["times"]:
+                frame[1] += 1
+                index = frame[0]
                 continue
-            passes.pop(index, None)
-            current = 1
-            start = index + 1
+            finish(frame, index + 1)
         index += 1
     return order
 
@@ -874,7 +885,10 @@ def _read_part(
     fifths: int | None = None
     mode: str | None = None
     clef_name: str | None = None
-    clef_octave = 0
+    # Octave clefs per staff and the transposition in force, as the document reaches each
+    # note; every note keeps its own, so a mid-score change never rewrites earlier notes.
+    clef_octaves: dict[int, int] = {}
+    opening: tuple[int, int] | None = None
     tuning: list[tuple[int, int]] = []
     tab_staves: set[int] = set()
     unpitched_seen = False
@@ -893,8 +907,10 @@ def _read_part(
                     fifths = int(key.findtext("fifths") or 0)
                     mode = key.findtext("mode")
                 for clef in child.findall("clef"):
-                    if clef.get("number", "1") == "1" and (clef.findtext("sign") or "") != "TAB":
-                        clef_octave = int(clef.findtext("clef-octave-change") or 0)
+                    if (clef.findtext("sign") or "") != "TAB":
+                        clef_octaves[int(clef.get("number", "1"))] = int(
+                            clef.findtext("clef-octave-change") or 0
+                        )
                     if clef_name is None and clef.get("number", "1") == "1":
                         clef_name = "{}{}{}".format(
                             clef.findtext("sign") or "",
@@ -928,7 +944,7 @@ def _read_part(
             elif child.tag == "forward":
                 position += int(float(child.findtext("duration") or 0))
             elif child.tag == "note":
-                if child.find("grace") is not None or child.find("cue") is not None:
+                if child.find("grace") is not None:
                     grace += 1
                     continue
                 duration = int(float(child.findtext("duration") or 0))
@@ -938,10 +954,18 @@ def _read_part(
                     onset = position
                     position += duration
                 last_onset = onset
+                if child.find("cue") is not None:
+                    # A cue shows another part's line: its pitches are skipped, its time kept.
+                    grace += 1
+                    continue
                 if child.find("rest") is not None:
                     continue
                 staff = int(child.findtext("staff") or 1)
+                if opening is None:
+                    opening = (chromatic, clef_octaves.get(1, 0))
                 record = {
+                    "chromatic": chromatic,
+                    "clef_octave": clef_octaves.get(staff, 0),
                     "onset": onset / divisions,
                     "duration": duration / divisions,
                     "voice": child.findtext("voice") or "1",
@@ -993,6 +1017,8 @@ def _read_part(
                     record["string"], record["fret"] = int(string), int(fret)
                 notes.append(record)
         per_measure.append(notes)
+    if opening is None:
+        opening = (chromatic, clef_octaves.get(1, 0))
     ordered_tuning = None
     if tuning:
         by_line = dict(tuning)
@@ -1005,12 +1031,12 @@ def _read_part(
         member=member_match.group(1) if member_match else None,
         instrument=instrument,
         unpitched=unpitched_seen,
-        chromatic=chromatic,
+        chromatic=opening[0],
         tuning=ordered_tuning,
         fifths=fifths,
         mode=mode,
         clef=clef_name,
-        clef_octave=clef_octave,
+        clef_octave=opening[1],
     )
     flat: list[dict] = []
     for position, index in enumerate(order):
@@ -1023,13 +1049,14 @@ def _read_part(
             flat.append(item)
     merged = _merge_ties(flat)
     if tab_staves:
-        merged = _pair_tab(merged, tab_staves, ordered_tuning, chromatic)
+        merged = _pair_tab(merged, tab_staves, ordered_tuning)
     for record in merged:
         pitch = record["written"]
-        sounding = None if pitch is None else pitch.midi + chromatic
+        sounding = None if pitch is None else pitch.midi + record["chromatic"]
         # Written means "as read against a plain clef", the map's convention: an octave clef's
         # octave moves the written pitch, not the sounding one.
-        written = None if pitch is None else replace(pitch, octave=pitch.octave - clef_octave)
+        octave_shift = record["clef_octave"]
+        written = None if pitch is None else replace(pitch, octave=pitch.octave - octave_shift)
         part.notes.append(
             ImportedNote(
                 onset=round(record["onset"], 6),
@@ -1086,14 +1113,14 @@ def _merge_ties(records: list[dict]) -> list[dict]:
 
 
 def _pair_tab(
-    records: list[dict], tab_staves: set[int], tuning: tuple[int, ...] | None, chromatic: int
+    records: list[dict], tab_staves: set[int], tuning: tuple[int, ...] | None
 ) -> list[dict]:
     """Move string and fret from TAB-staff notes onto the matching notation-staff notes.
 
     A TAB note pairs with the notation note at the same onset that sounds the same pitch
-    (open string plus fret, against written pitch plus transposition). Writers disagree about
-    which pitch a TAB staff spells (CVM writes written pitch, MuseScore 3 sounding pitch), so
-    the fret, not the spelled pitch, decides.
+    (open string plus fret, against written pitch plus that note's transposition). Writers
+    disagree about which pitch a TAB staff spells (CVM writes written pitch, MuseScore 3
+    sounding pitch), so the fret, not the spelled pitch, decides.
     """
     tab = [r for r in records if r["staff"] in tab_staves]
     notation = [r for r in records if r["staff"] not in tab_staves]
@@ -1113,7 +1140,7 @@ def _pair_tab(
         if record["string"] is not None or record["written"] is None:
             continue
         candidates = waiting.get(round(record["onset"], 6), [])
-        target = record["written"].midi + chromatic
+        target = record["written"].midi + record["chromatic"]
         match = next((c for c in candidates if sounds(c) == target), None)
         if match is None:
             match = next(

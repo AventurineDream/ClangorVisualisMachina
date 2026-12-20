@@ -34,10 +34,12 @@ window, and a second round-trip route.
 
 ## Import
 
-The importer refuses entity declarations and unpacks `.mxl`. It unrolls repeats, endings and
-`times`, merges ties, reads chords, `backup`/`forward` and grace notes (skipped, and counted). It
-pairs TAB with notation by string and fret against the staff tuning, and computes written pitch
-from octave clefs. Parts are matched to the track by CVM part id first, then by part name. A part
+The importer refuses entity declarations and unpacks `.mxl`. It unrolls repeats (nested ones
+included), endings and `times`, merges ties, reads chords (a chord head never moves the measure
+cursor, whatever its length) and `backup`/`forward`. Grace and cue notes are skipped and counted;
+cue notes still take their time in the measure. It pairs TAB with notation by string and fret
+against the staff tuning, and computes written pitch from the transposition and octave clef in
+force at each note, so mid-part changes are honoured. Parts are matched to the track by CVM part id first, then by part name. A part
 that matches no credited member is skipped and reported, never credited to anyone.
 
 ## Round-trip results, B-03/A-04/02 (3964 notes)
