@@ -1,6 +1,7 @@
 """Parallax, four phase-locked sources on a continuous two-axis pad."""
 
 import numpy as np
+from scipy.ndimage import uniform_filter1d
 
 from .arrangement import bounded
 from .performance import pitch_path, values, velocity_path
@@ -21,6 +22,7 @@ RANGES = dict(
     x=(0, 1, 0.5),
     y=(0, 1, 0.5),
     spread=(0, 1, 0.56),
+    under=(0, 1, 0),
     attack=(0.002, 5, 0.075),
     decay=(0.005, 5, 0.44),
     sustain=(0, 1, 0.76),
@@ -122,11 +124,26 @@ def voice(note, rate):
         * min(0.09, 0.00023 * hz[0])
         * np.sin(2 * np.pi * (0.23 * t + note.midi * 0.618))
     )
-    stereo = np.empty((len(t), 2))
-    for start in range(0, len(t), 16384):
-        s = slice(start, start + 16384)
-        for channel, sign in enumerate((-1, 1)):
-            stereo[s, channel] = _pad(phase[s] + sign * side[s], x[s], y[s], tables, gram)
+
+    def rank(scale, bank, correlation):
+        stereo = np.empty((len(t), 2))
+        for start in range(0, len(t), 16384):
+            s = slice(start, start + 16384)
+            for channel, sign in enumerate((-1, 1)):
+                position = scale * (phase[s] + sign * side[s])
+                stereo[s, channel] = _pad(position, x[s], y[s], bank, correlation)
+        return stereo
+
+    stereo = rank(1, tables, gram)
+    if p["under"] and hz.max() > 590:
+        # Support high keys with a quieter octave rank on the same path.
+        # The 12 ms glide on its gain also covers instantaneous key changes.
+        u = np.clip(np.log2(hz / 590) / 1.25, 0, 1)
+        gain = uniform_filter1d(u * u * (3 - 2 * u), max(1, round(rate * 0.012)), mode="nearest")
+        gain *= 0.68 * p["under"]
+        low, low_gram = _tables(p["corners"], hz.max() / 2, rate)
+        stereo += gain[:, None] * rank(0.5, low, low_gram)
+        stereo /= np.sqrt(1 + gain[:, None] ** 2)
     amp = 0.215 * velocity_path(note, t) ** 1.15 * _env(t, note.gate, p, "")
     amp[-1] = 0
     return _stage(note, stereo * amp[:, None], rate)

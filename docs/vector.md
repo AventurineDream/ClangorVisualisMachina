@@ -26,3 +26,7 @@ grid.y = [[0,0],[1,0],[2,1],[3,1],[4,0.5],[5,0],[6,0.5],[7,1],[7.5,0]]
 Shape the envelope with `synth.attack`, `decay`, `sustain` and `release` (defaults 0.075 s, 0.44 s, 0.76 level, 0.65 s). Set `synth.spread = 0` for mono or use `play.width` and `play.pan` in [0, 1]. For continuous pitch changes use equal-size chords and `legato = true`. Keep each held or connected line within 32 seconds, allowing extra score time for tails.
 
 Try a matched pair with `uv run cvm audition docs/examples/vector.toml --member Kite --play x=0.5 --play y=0.5 --output pair`.
+
+## Optional high support
+
+Try [Signal Kites](examples/upper.toml). The lead carries a second, quieter copy one octave below, on the same four-corner path. Set `synth.under = 0` for the original or raise it toward 1. The copy fades in above 590 Hz and reaches full strength at about 1.4 kHz. It adds an audible octave, so leave it off for a single-pitch test. Existing scores default to 0. For the same notes against the lower chords, run `uv run cvm mix docs/examples/upper.toml --output high`.

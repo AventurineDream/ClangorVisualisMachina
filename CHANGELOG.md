@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add a quieter lower octave to high Parallax lines with `synth.under`.
+
 - Move between four sounds on one held chord with [Parallax](docs/vector.md),
   using smooth X/Y curves or tempo-linked steps.
 

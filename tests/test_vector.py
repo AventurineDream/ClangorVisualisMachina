@@ -158,3 +158,26 @@ def test_high_key_keeps_a_mono_fundamental():
     a = voice(n, 44100)
     np.testing.assert_array_equal(a[:, 0], a[:, 1])
     assert min(np.std(window) for window in np.array_split(a[4410:33075, 0], 12)) > 0.04
+
+
+def test_optional_under_rank_keeps_low_keys_and_adds_the_lower_octave():
+    def note(midi, under):
+        return voice(
+            Note(
+                "Kite",
+                "vector",
+                0,
+                0.7,
+                midi,
+                synth={"under": under, "spread": 0, "sustain": 1, "corners": [[1]] * 4},
+            ),
+            44100,
+        )
+
+    np.testing.assert_array_equal(note(69, 0), note(69, 1))
+    high = note(93, 1)[4410:26460, 0]
+    amps = abs(np.fft.rfft(high))
+    assert np.argmax(amps) == 880
+    assert 0.66 < amps[440] / amps[880] < 0.70
+    with pytest.raises(ValueError, match="under"):
+        note(93, 1.2)
