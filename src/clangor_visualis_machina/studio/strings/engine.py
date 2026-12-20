@@ -21,14 +21,18 @@ def _ports(body, rate):
     return np.exp((2j * np.pi * hz - loss) / rate), np.sqrt(2 * loss * gain / 0.012) * 0.24
 
 
-def _bow_response(modes, fundamental, position):
+def _bow_response(modes, fundamental, position, effort):
     """Approximate the rounded slip corner and the bridge's upper resonance."""
     # Near the bridge, more of the upper partials survive. Retain a narrower
     # band of hair texture above the rolloff. These are listening estimates.
     hz = modes * fundamental
     knee = (730 + 510 * math.sqrt(fundamental / 440)) * (0.19 / max(0.055, position)) ** 0.38
+    # A quieter stroke loses edge before the fundamental. This is a voicing
+    # estimate. The coupled bridge still loads the existing modal solver.
+    knee *= 0.57 + 0.57 * effort
     rolloff = 1 / np.sqrt(1 + (hz / knee) ** 3.5)
-    return rolloff + 0.32 * np.exp(-0.5 * ((hz - 3410) / 930) ** 2)
+    hill = np.exp(-0.5 * ((hz - 3410) / 930) ** 2)
+    return (0.76 + 0.31 * effort) * (rolloff + (0.05 + 0.22 * effort**2) * hill)
 
 
 def _bank(take, rate):
@@ -106,6 +110,7 @@ def render(take, rate: int, *, timing_ms=0, chair=0) -> np.ndarray:
     displacement = state.imag
     velocity = state.real
     strength = 0.012 * setup.coupling * take.body.mobility
+    stroke = {}
     for first, last in pairwise(boundaries):
         for e in ends[first]:
             name = e.string.name
@@ -115,6 +120,12 @@ def render(take, rate: int, *, timing_ms=0, chair=0) -> np.ndarray:
             _, r, b = _modes(lengths[name], setup, rate)
             rotation[slot] = bridge[slot] = 0
             rotation[slot][: len(r)] = r
+            # Retain the last radiation shape during free decay. An abrupt
+            # return to a flat transfer can expose harmonics at lift-off.
+            if name in stroke and not e.connects:
+                power, point = stroke.pop(name)
+                current = lengths[name]
+                b = b * _bow_response(np.arange(1, len(b) + 1), current.hz, point, power)
             bridge[slot][: len(r)] = b
         damping.update(damp[first])
         for e in starts[first]:
@@ -158,7 +169,16 @@ def render(take, rate: int, *, timing_ms=0, chair=0) -> np.ndarray:
                 surface[start:end] += m.texture(k, end - start, rate)
                 shape, point = spatial(length, modes, m, u)
                 if e.contact.gesture == "bow":
-                    bridge[used] *= _bow_response(modes, length.hz, point)
+                    impedance = math.sqrt(length.kg_per_m * length.tension_n)
+                    effort = 0.68 * abs(m.speed[k]) / 0.19 + 0.32 * m.force[k] / (0.46 * impedance)
+                    target = min(1.22, effort)
+                    prior_effort = stroke[name][0] if name in stroke and (k or e.linked) else 0.0
+                    effort = prior_effort + (target - prior_effort) * (
+                        -math.expm1((start - end) / (rate * 0.018))
+                    )
+                    response = _bow_response(modes, length.hz, point, effort)
+                    stroke[name] = (effort, point)
+                    bridge[used] *= response
                     # The initial catch deflects the lowest free mode before slip.
                     # Suppress higher-mode capture without prescribing its period.
                     rotation[used][1:] *= math.exp(-19 / rate)

@@ -84,3 +84,21 @@ def test_chamber_first_violins_change_fingers_without_restarting_the_bow():
     for a, b in pairwise(strokes):
         if b.gesture.technique == "legato":
             assert b.linked and a.connects and a.contact.direction == b.contact.direction
+
+
+def test_slow_and_fast_strokes_change_color_at_equal_energy(tmp_path):
+    """Track the upper band separately from the increase in volume."""
+
+    def edge(speed):
+        path = tmp_path / "edge.toml"
+        path.write_text(
+            'preset="violin"\nseed=1905\nduration=1.25\n[[notes]]\n'
+            'midi=69\nvoice="D"\nvelocity=0.62\nduration=1.0\n'
+            f"bow_speed=[[0,{speed}]]\n"
+        )
+        a = load_take(path).render(32000)[9600:22400]
+        power = np.abs(np.fft.rfft(a * np.hanning(len(a)))) ** 2
+        assert np.argmax(power) == 176
+        return power[800:].sum() / power.sum()
+
+    assert edge(1.3) > 1.6 * edge(0.7)
