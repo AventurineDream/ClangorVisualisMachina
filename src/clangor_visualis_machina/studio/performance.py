@@ -172,8 +172,8 @@ def _phrase(row, clock, gestures, resolve, calls, seed):
         if velocities[i] is not None:
             attrs["velocity"] = velocities[i]
         n = resolve(attrs, connected=legato)
-        if n.instrument not in ("wavetable", "subtractive"):
-            raise ValueError("phrases require a wavetable member or subtractive player")
+        if n.instrument not in ("wavetable", "subtractive", "vector"):
+            raise ValueError("phrases require a wavetable, subtractive or vector member")
         return n
 
     if legato:

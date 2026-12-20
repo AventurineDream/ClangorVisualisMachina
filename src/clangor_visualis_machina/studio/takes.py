@@ -17,7 +17,7 @@ class VoiceCache:
 
     def render(self, note, rng, phrase, tempo, synth):
         """Render one voice or reuse an exact performance with the same patch."""
-        if note.instrument not in ("wavetable", "subtractive") or self.limit <= 0:
+        if note.instrument not in ("wavetable", "subtractive", "vector") or self.limit <= 0:
             return synth(note, rng, phrase, tempo=tempo)
         # The patch uses its own deterministic seeds. Only the legacy shared
         # noise draw depends on event order. Never cache coupled returns.

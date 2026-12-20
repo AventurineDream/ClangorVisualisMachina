@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Move between four sounds on one held chord with [Parallax](docs/vector.md),
+  using smooth X/Y curves or tempo-linked steps.
+
 - Play the Perihelion subtractive voice with six starting sounds, six shared
   gestures, member macros, editable phrases and matched auditions. Inspect
   controls with `cvm preset design`. Search with `cvm preset find`, read a

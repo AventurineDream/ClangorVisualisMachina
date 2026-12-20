@@ -132,6 +132,7 @@ def parse_synth(settings: list[str], *, partial: bool = False) -> dict:
         if key in (
             "macros",
             "harmonics",
+            "corners",
             "cosines",
             "modes",
             "routes",
@@ -222,8 +223,10 @@ def synth_edits(args, rig=None, member=None) -> dict:
 def edit_synth(base: dict | None, edits: dict, instrument="wavetable") -> dict:
     """Replace both halves of an imported table when switching sources."""
     result = dict(base or {})
-    if instrument == "subtractive":
-        from .subtractive import validate
+    if instrument in ("subtractive", "vector"):
+        from . import subtractive, vector
+
+        validate = vector.validate if instrument == "vector" else subtractive.validate
 
         result.update(edits)
         validate(result)

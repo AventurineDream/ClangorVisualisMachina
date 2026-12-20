@@ -1,0 +1,13 @@
+title = "Parallax • compass check"
+duration = 6
+tempo = 120
+
+[[phrases]]
+member = "Kite"
+instrument = "vector"
+synth.corners = ["ember", "pipe", "ice", "wire"]
+pitches = [[50, 57, 64, 65]]
+beats = 8
+velocity = 0.44
+play.x = [0, 1, 1, 0, 0.5, 1, 0.5, 0, 0]
+play.y = [0, 0, 1, 1, 0.5, 0, 0.5, 1, 0]
