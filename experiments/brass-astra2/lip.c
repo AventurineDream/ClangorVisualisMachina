@@ -1,6 +1,6 @@
 /* CVM #113. Reduced lip oscillator coupled to a lossy round-trip delay.
  * A positive reflection approximates the nearly harmonic upper bore slots.
- * Eight contiguous control rows at 44100 Hz, two internal steps per sample. */
+ * Ten contiguous control rows at 44100 Hz, two internal steps per sample. */
 #include <math.h>
 #include "tract.h"
 
@@ -19,6 +19,7 @@ void trumpet(int count, double rate, const double *controls, double *out,
     const double *lip = air + count, *noise = lip + count;
     const double *edge = noise + count;
     const double *relax = edge + count, *loss = relax + count;
+    const double *interrupt = loss + count, *cough = interrupt + count;
     double wind = 0, low = 0;
     double prior = 0, older = 0, filtered = 0, edge_wave = 0;
     const double fs = 2 * rate;
@@ -51,6 +52,7 @@ void trumpet(int count, double rate, const double *controls, double *out,
                 /* Voicing enters at the folds. Smaller oral areas transform
                  * a given volume velocity into larger pressure fluctuations. */
                 double singing = 0.42*area[6]*p*(sin(voice_phase)+0.24*sin(2*voice_phase));
+                singing += 0.95*sqrt(p)*cough[i];
                 double reflection = oral_return(&tract, fs*length_mm/1372000., area, singing);
                 double coupling = sqrt(420/(90+area[3]));
                 upstream = 0.48*tanh(2.7*coupling*reflection);
@@ -76,7 +78,9 @@ void trumpet(int count, double rate, const double *controls, double *out,
              * residual airflow. A band-limited jet still excites the bore. */
             wind += 0.115*(noise[i]-wind);
             low += 0.025*(wind-low);
-            jet += 0.122*relax[i]*sqrt(p)*(1-0.83*loss[i])*(wind-low);
+            jet += 0.122*relax[i]*(1-interrupt[i])*sqrt(p)*(1-0.83*loss[i])*(wind-low);
+            /* An unsealed lip passes more of the glottal pulse into the cup. */
+            jet += 0.56*interrupt[i]*sqrt(p)*upstream;
             if (rows) tract.source = 0.82*jet*sqrt(420/(90+area[3]));
             double forward = 0.54 * (1-loss[i]) * back + 0.68 * jet;
             tube[head] = forward;

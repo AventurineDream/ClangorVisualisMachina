@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import secrets
 import time
 import tomllib
 from dataclasses import dataclass, replace
@@ -12,6 +13,7 @@ import tenor
 import trumpet
 from backing import rhythm
 from bank import BODIES, location, names, read_body, save_body
+from habits import HABITS, resolve
 from play import inspect, match, prepare, save
 from player import Gesture, Load, bounded, profile
 from trumpet import RATE, ROOT
@@ -41,6 +43,10 @@ class Line:
     fill: float = 0.82
     inhale_sound: float = 0
     rate: int = RATE
+    motion: float = 0
+    habit: str | None = None
+    cough: float = 0
+    cough_seed: int | None = None
 
     @property
     def frames(self):
@@ -66,6 +72,18 @@ def read_line(path):
     seed = data.pop("seed", 113)
     if type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("use an unsigned 32-bit seed")
+    motion = data.pop("motion", 0)
+    bounded("motion", motion, 0, 1)
+    habit = data.pop("habit", None)
+    if habit is not None and (not motion or not isinstance(habit, str) or not habit):
+        raise ValueError("give a habit name with motion above zero")
+    cough = data.pop("cough", 0)
+    bounded("cough", cough, 0, 1)
+    cough_seed = data.pop("cough_seed", None)
+    if cough_seed is not None and (
+        not cough or type(cough_seed) is not int or not 0 <= cough_seed < 2**32
+    ):
+        raise ValueError("use an unsigned 32-bit cough_seed with cough above zero")
     feel = data.pop("feel", "soft attack, steady breath, taper off")
     if not isinstance(feel, str):
         raise ValueError("use a string for feel")
@@ -78,7 +96,7 @@ def read_line(path):
         raise ValueError("try 'soft attack, steady breath, taper off'")
     rows = data.pop("notes", None)
     if data or not isinstance(rows, list) or not rows:
-        raise ValueError("choose tempo, seed, fill, inhale_sound, feel and a nonempty notes array")
+        raise ValueError("check line settings and supply a nonempty notes array")
     notes = []
     scale = 60 * RATE / tempo
     for i, row in enumerate(rows, 1):
@@ -106,10 +124,19 @@ def read_line(path):
             notes.append(Note(start, end, midi, v, stroke, breath, join, release, Gesture(**row)))
         except (KeyError, TypeError, ValueError) as err:
             raise ValueError(f"note {i}: {err}. Check at, beats, midi and the wind card.") from err
-    return Line(tuple(notes), seed, fill, intake)
+    return Line(
+        tuple(notes),
+        seed,
+        fill,
+        intake,
+        motion=motion,
+        habit=habit,
+        cough=cough,
+        cough_seed=cough_seed,
+    )
 
 
-def perform_line(line, name, horn, folder=BODIES, setup=ROOT / "setups.toml"):
+def perform_line(line, name, horn, folder=BODIES, setup=ROOT / "setups.toml", habits=HABITS):
     """Reopen a body for every take. Keep all instrument choices out of the bank."""
     body = read_body(name, folder)
     setups = tomllib.loads(Path(setup).read_text())
@@ -131,8 +158,9 @@ def perform_line(line, name, horn, folder=BODIES, setup=ROOT / "setups.toml"):
         horn=horn,
         setup=hardware.copy(),
     )
+    motion = resolve(line, body, name, habits, report)
     if horn == "tenor":
-        x = tenor.render(line, body, report=report, **hardware)
+        x = tenor.render(line, body, report=report, motion=motion, **hardware)
     elif horn == "trumpet":
         notes = []
         for n in line.notes:
@@ -154,11 +182,16 @@ def perform_line(line, name, horn, folder=BODIES, setup=ROOT / "setups.toml"):
         x = trumpet.render(
             score,
             report=report,
+            motion=motion,
             inhale_sound=line.inhale_sound,
             load=Load(hardware["pressure_kpa"], hardware["area_mm2"]),
         )
     else:
         raise ValueError("choose trumpet or tenor")
+    if line.cough and not report["reflex"]["rate_hz"]:
+        report["warnings"].append("Cough inactive. Requires speculative obstruction above 0.50.")
+    if line.motion and not (motion.jaw.any() or motion.support.any()):
+        report["warnings"].append("Motion inactive. Check habit depth and phrase length.")
     return x, report
 
 
@@ -200,17 +233,38 @@ def record(out, takes, label, score, render):
     return x
 
 
-def replay(out, score_path, folder, body=None, horn=None, setup=ROOT / "setups.toml"):
+def replay(
+    out,
+    score_path,
+    folder,
+    body=None,
+    horn=None,
+    setup=ROOT / "setups.toml",
+    habits=HABITS,
+    roll_cough=False,
+):
     """Make a single requested take or the full two-by-two comparison and release pair."""
     out = prepare(out)
     line = read_line(score_path)
+    if roll_cough and not line.cough:
+        raise ValueError("set cough above zero before using --roll-cough")
+    seed = secrets.randbits(32) if roll_cough else line.cough_seed
+    if roll_cough:
+        print(f"Replay without --roll-cough using cough_seed = {seed}")
     line_hash = hashlib.sha256(Path(score_path).read_bytes()).hexdigest()
     takes = {}
     for instrument in [horn] if horn else ["trumpet", "tenor"]:
         for name in [body] if body else ["rowan", "mica"]:
 
             def play(who=name, which=instrument):
-                return perform_line(read_line(score_path), who, which, folder, setup)
+                return perform_line(
+                    replace(read_line(score_path), cough_seed=seed),
+                    who,
+                    which,
+                    folder,
+                    setup,
+                    habits,
+                )
 
             label = f"{instrument}-{name}"
             record(out, takes, label, line, play)
@@ -250,6 +304,10 @@ if __name__ == "__main__":
     parser.add_argument("--line", type=Path, default=ROOT / "line.toml")
     parser.add_argument("--setup", type=Path, default=ROOT / "setups.toml")
     parser.add_argument("--bank", type=Path, default=BODIES)
+    parser.add_argument("--habits", type=Path, default=HABITS)
+    parser.add_argument(
+        "--roll-cough", action="store_true", help="choose and print a new cough_seed"
+    )
     parser.add_argument("--body")
     parser.add_argument("--horn", choices=["trumpet", "tenor"])
     action = parser.add_mutually_exclusive_group()
@@ -262,6 +320,15 @@ if __name__ == "__main__":
         name, path = args.save
         print(save_body(name, profile(tomllib.loads(Path(path).read_text())), args.bank))
     elif args.out:
-        replay(args.out, args.line, args.bank, args.body, args.horn, args.setup)
+        replay(
+            args.out,
+            args.line,
+            args.bank,
+            args.body,
+            args.horn,
+            args.setup,
+            args.habits,
+            args.roll_cough,
+        )
     else:
         parser.error("supply a fresh output directory, --list or --save")

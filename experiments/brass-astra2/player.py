@@ -223,7 +223,7 @@ class Performance:
     exhaled_l: float
     starved_s: float
 
-    def summary(self, player, rate):
+    def summary(self, player, rate, *, coughing=False):
         """Return a compact set of playing diagnostics, including inactive modifiers."""
         warnings = []
         if self.starved_s > 0:
@@ -232,7 +232,7 @@ class Performance:
             warnings.append("No exposure history. smoke_response is inactive.")
         if player.pack_years and not player.smoke_response:
             warnings.append("Exposure recorded only. Set airway resistance independently.")
-        if not np.any(self.voice):
+        if not coughing and not np.any(self.voice):
             warnings.append("No voiced notes. Fold stress is inactive.")
         return dict(
             start_l=self.start_l,
@@ -272,7 +272,7 @@ class Performance:
         return np.interp(np.arange(count), self.frame, values)
 
 
-def perform(p, load, rate, demand, steps, *, fill=0.82):
+def perform(p, load, rate, demand, steps, *, fill=0.82, motion=None):
     """Solve a lung reservoir feeding a compliant mouth and a passive inlet load.
 
     Demand is a normalized pressure target on the audio clock. Load is the
@@ -318,6 +318,9 @@ def perform(p, load, rate, demand, steps, *, fill=0.82):
             paths[:, k] - paths[:, k - 1]
         )
     area = paths[:6]
+    targets = demand[frame]
+    if motion is not None:
+        targets = motion.drive(targets, area)
     # Bernoulli flow coefficient for air at 1.2 kg/m³, discharge coefficient 0.7.
     coeff = 0.7 * sqrt(2000 / 1.2) * 0.001
     loss = np.sum(1 / (coeff * area[:5]) ** 2, axis=0)
@@ -341,8 +344,8 @@ def perform(p, load, rate, demand, steps, *, fill=0.82):
     recovery_time = 5 * sqrt(2.94 / (p.vo2_max * p.mass_kg / 1000))
     response = 1 - exp(-1000 * dt / p.response_ms)
     storage = (p.cheek_ml_kpa + 0.5) * 0.001 / dt
-    for k, f in enumerate(frame):
-        target = demand[f] * load.pressure_kpa
+    for k, value in enumerate(targets):
+        target = value * load.pressure_kpa
         incoming = min(p.vital_l - air, refill_rate * refill[k] * dt) if target == 0 else 0.0
         intake[k] = incoming / dt
         inhaled += incoming

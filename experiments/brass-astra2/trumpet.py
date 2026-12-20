@@ -229,7 +229,7 @@ def controls(score):
     frames = score.frames
     # Lip aim in Hz, bore round trip in frames, pressure, aperture bias, jet noise, edge.
     # Lip disengagement and extra reflection loss during the release.
-    lanes = np.zeros((8, frames))
+    lanes = np.zeros((10, frames))
     lanes[4] = rng.normal(0, 1, frames)
     jitter = np.interp(
         np.arange(frames), np.arange(0, frames, 640), rng.normal(0, 1, len(range(0, frames, 640)))
@@ -372,13 +372,13 @@ def solver():
 TRUMPET_LOAD = Load(9.0, 4.5)
 
 
-def breathe(score, lanes, load=TRUMPET_LOAD):
+def breathe(score, lanes, load=TRUMPET_LOAD, motion=None):
     """Drive the player from resolved trumpet gestures, independently of pitch."""
     steps = [Step(e.start, e.end, e.gesture) for e in score.notes]
-    return perform(score.player, load, RATE, lanes[2], steps, fill=score.fill)
+    return perform(score.player, load, RATE, lanes[2], steps, fill=score.fill, motion=motion)
 
 
-def render(score, *, report=None, load=TRUMPET_LOAD, inhale_sound=0):
+def render(score, *, report=None, load=TRUMPET_LOAD, inhale_sound=0, motion=None):
     """Return dry mono, preserving dynamics and the pressure release."""
     lanes = controls(score)
     sound = np.zeros(2 * score.frames)
@@ -389,7 +389,13 @@ def render(score, *, report=None, load=TRUMPET_LOAD, inhale_sound=0):
     if score.player:
         p = score.player
         controls_gate = lanes[2].copy()
-        air = breathe(score, lanes, load)
+        air = breathe(score, lanes, load, motion)
+        if motion is not None:
+            # Bend lip aim against a fixed valve slot. Release the buzz when coughing.
+            jaw, lanes[8], lanes[9] = motion.couple(air)
+            lanes[0] *= 2 ** ((0.90 * jaw - 46 * lanes[8]) / 1200)
+            lanes[3] += 0.005 * jaw
+            lanes[6] = np.maximum(lanes[6], lanes[8])
         # Interpolate the mean driving pressure. The tract wave travels
         # separately at twice the audio rate inside the horn.
         lanes[2] = np.clip(air.sample(air.pressure, score.frames) / load.pressure_kpa, 0, 1)
@@ -402,7 +408,7 @@ def render(score, *, report=None, load=TRUMPET_LOAD, inhale_sound=0):
         fold_hz = p.voice_hz
         mass_scale = (8 / p.lip_mm) ** 0.5
         if report is not None:
-            report.update(air.summary(p, RATE))
+            report.update(air.summary(p, RATE, coughing=bool(motion and motion.events)))
     solver()(score.frames, RATE, lanes, sound, face, len(face), hop, length, mass_scale, fold_hz)
     sound = signal.resample_poly(sound, 1, 2)
     hz = lanes[0]

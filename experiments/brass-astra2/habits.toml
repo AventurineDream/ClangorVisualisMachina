@@ -1,0 +1,25 @@
+# Learned coordination, independent of the body bank and horn setup.
+# Support depth is fractional. Bend is in cents at the reference response.
+[rowan]
+support_hz = 5.15
+support_depth = 0.110
+jaw_hz = 5.15
+bend = 5.0
+lag = 0.17
+swell = 0.028
+
+[mica]
+support_hz = 0.78
+support_depth = 0.105
+jaw_hz = 3.85
+bend = 17.0
+lag = 0.34
+swell = 0.052
+
+[ember]
+support_hz = 4.35
+support_depth = 0.055
+jaw_hz = 4.35
+bend = 8.5
+lag = 0.25
+swell = 0.06

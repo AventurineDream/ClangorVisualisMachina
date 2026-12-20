@@ -192,7 +192,7 @@ instrument's full pressure scale (0.1–25 kPa) and effective mean inlet area
 5. Fold length affects glottal area. When deliberately voicing, the model uses
    the ideal string relation f = √(stress / density) / (2 length) with tissue
    density 1040 kg/m³. The glottal waveform is synthetic. Fold stress is
-   inactive without voicing.
+   inactive without voicing or a simulated cough. See [HABITS.md](HABITS.md).
 6. VO₂ max and mass give a reported oxygen ceiling in L/min. Smoking history
    yields pack-years at 20 cigarettes per pack. Years since quitting are
    recorded. Both artistic mappings above default to zero on a new player.

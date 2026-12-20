@@ -8,6 +8,7 @@ void tenor(int count, double rate, const double *controls, const double *face,
            double reed_hz, double closure, double *out) {
     const double tau = 6.283185307179586, fs = 2*rate;
     const double *pressure = controls + count, *noise = pressure + count;
+    const double *interrupt=noise+count, *cough=interrupt+count;
     double delay[2048] = {0};
     int head = 0;
     Tract tract = {0};
@@ -30,12 +31,13 @@ void tenor(int count, double rate, const double *controls, const double *face,
             voice_phase+=tau*fold_hz/fs;
             if (voice_phase>tau) voice_phase-=tau;
             double singing=.4*area[6]*p*(sin(voice_phase)+.24*sin(2*voice_phase));
+            singing+=.95*sqrt(p)*cough[i];
             double upstream=oral_return(&tract,fs*length_mm/1372000.,area,singing);
             phase+=tau*controls[i]/fs;
             if (phase>tau) phase-=tau;
             /* A guided first cone mode provides the pressure swing. Opening
              * against that mode uses a damped cane spring under the lower lip. */
-            envelope+=(sqrt(fmax(0,p-.06))-envelope)*(.0026*sqrt(8/lip_mm));
+            envelope+=(sqrt(fmax(0,p-.06))*(1-interrupt[i])-envelope)*(.0026*sqrt(8/lip_mm));
             double mode=envelope*sqrt(p)*(1.12*sin(phase)+.19*sin(2*phase+.8));
             double dp=p+.39*tanh(2*upstream)-mode-.24*reflected;
             speed+=omega*(dp/closure-reed-(.38+.043*lip_mm)*speed);
@@ -44,6 +46,8 @@ void tenor(int count, double rate, const double *controls, const double *face,
             double stream=gap*copysign(sqrt(fabs(dp)),dp)*p/(p+.035);
             mean+=.003*(stream-mean);
             double jet=(stream-mean)*(.35+1.05*p)+.018*sqrt(p)*noise[i];
+            /* As the jaw slackens the tract can drive the cone directly. */
+            jet+=.32*interrupt[i]*sqrt(p)*upstream;
             tract.source=.62*jet;
             double wave=.58*reflected+.64*jet;
             delay[head]=wave;

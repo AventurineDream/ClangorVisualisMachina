@@ -1,0 +1,9 @@
+# Same D4, support and noise seed as long-tone.toml. Try with --body ember.
+title = "An interruption"
+tempo = 96
+seed = 127
+motion = 1
+cough = 1
+cough_seed = 17  # Try 1 for a clean take or 3 for a single pulse.
+feel = "soft attack, steady breath, taper off"
+notes = [{at=0, beats=8, midi=62, velocity=0.66}]

@@ -51,7 +51,7 @@ def ease(t):
     return u * u * (3 - 2 * u)
 
 
-def render(line, body, *, pressure_kpa, area_mm2, reed_hz, closure_kpa, report):
+def render(line, body, *, pressure_kpa, area_mm2, reed_hz, closure_kpa, report, motion=None):
     """Resolve a single-reed phrase on the supplied player's respiratory clock."""
     bounded("reed_hz", reed_hz, 1200, 3600)
     bounded("closure_kpa", closure_kpa, 4, 15)
@@ -87,15 +87,20 @@ def render(line, body, *, pressure_kpa, area_mm2, reed_hz, closure_kpa, report):
     idx = np.maximum.accumulate(np.where(hz > 0, np.arange(line.frames), 0))
     hz[0] = hz[line.notes[0].start]
     hz = hz[idx]
-    air = perform(body, load, rate, demand, steps, fill=line.fill)
-    report.update(air.summary(body, rate))
+    air = perform(body, load, rate, demand, steps, fill=line.fill, motion=motion)
+    interrupt = source = np.zeros(line.frames)
+    if motion is not None:
+        # Lower lip bends the guided cone mode and changes the reed operating point.
+        jaw, interrupt, source = motion.couple(air)
+        hz *= 2 ** ((1.18 * jaw - 55 * interrupt) / 1200)
+    report.update(air.summary(body, rate, coughing=bool(motion and motion.events)))
     p = np.clip(air.sample(air.pressure, line.frames) / pressure_kpa, 0, 1) * ease(demand / 0.04)
     face = np.ascontiguousarray(np.vstack((air.areas, air.voice)).T)
     sound = np.empty(2 * line.frames)
     reed()(
         line.frames,
         rate,
-        np.vstack((hz, p, noise)),
+        np.vstack((hz, p, noise, interrupt, source)),
         face,
         int(air.frame[1]),
         body.tract_mm,

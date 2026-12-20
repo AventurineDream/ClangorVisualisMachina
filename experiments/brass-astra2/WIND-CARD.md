@@ -32,3 +32,21 @@ notes = [
   `fatigue_response` run from 0 (off) to 1. In the line, `inhale_sound=0.65`
   lets you hear a catch breath when there's room for one.
 - To start another player use `python winds.py --list` and see [WIND.md](WIND.md).
+
+## Play the middle of a note
+
+Use `--line long-tone.toml` or `--line after-hours.toml`. Set `motion=1` to
+hear the player's habit, `0.4` for a hint or `0` for the earlier sound.
+Rowan pulses the air. Mica leans on the jaw. Keep the same body and add
+`habit="mica"` to borrow Mica's movement. Omit the override at zero.
+
+For a possible cough, try the fictional high-exposure player.
+
+```sh
+python winds.py /tmp/take-2 --body ember --horn trumpet --line interruption.toml --roll-cough
+```
+
+The player can get through cleanly. For recall remove `--roll-cough` and
+save the printed `cough_seed` in the line. Try 1, 3 and 17 for clean, single
+and double on this score. Remove both cough fields for a guaranteed clean take.
+See [the listening test](HABITS.md) for replay, controls and limitations.
