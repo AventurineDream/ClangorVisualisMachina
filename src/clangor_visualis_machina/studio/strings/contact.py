@@ -111,6 +111,14 @@ class Motion:
         elif not e.gesture.speed_m_s:
             velocity *= 0.52 + 0.56 * np.sin(np.pi * u**0.72)
             velocity *= 1 + 0.13 * wander
+        if c.noise and c.speed_m_s is None and not e.gesture.speed_m_s:
+            # Reuse sparse samples of the seeded wander so this motion never
+            # shifts the next note's random stream. Taper at both ends to
+            # preserve the authored speeds across changes of finger.
+            anchors = np.arange(0, count, max(1, round(0.18 * rate)))
+            drift = np.interp(t, t[anchors], np.tanh(wander[anchors] / c.noise))
+            taper = np.minimum(1, np.minimum(t, gate - t) / 0.115)
+            velocity *= 1 + 0.24 * c.noise * drift * taper
         normal = (
             c.force_n
             if c.force_n is not None

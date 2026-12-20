@@ -102,3 +102,19 @@ def test_slow_and_fast_strokes_change_color_at_equal_energy(tmp_path):
         return power[800:].sum() / power.sum()
 
     assert edge(1.3) > 1.6 * edge(0.7)
+
+
+def test_long_bow_moves_between_attacks_without_randomizing_recall(tmp_path):
+    path = tmp_path / "long.toml"
+    path.write_text(
+        'preset="violin"\nseed=627\nduration=2.6\n[[notes]]\n'
+        'midi=69\nvoice="D"\nvelocity=0.58\nduration=2.42\n'
+        "contact={noise=0.59}\nbow_speed=[[0,0.96]]\nposition=[[0,0.19]]\n"
+    )
+    take = load_take(path)
+    stroke = take.render(16000)
+    np.testing.assert_array_equal(stroke, take.render(16000))
+    # Measure the moving level over 150 ms to suppress individual slip cycles.
+    windows = stroke[4800:33600].reshape(-1, 2400)
+    levels = 10 * np.log10(np.mean(windows**2, axis=1))
+    assert 1.2 < np.ptp(levels) < 8

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Vary bowed partials with contact position and add slow, seeded speed variation to relative strokes. Use zero contact noise to remove drift or specify absolute bow speed to bypass it.
+
 - Smooth bowed-string brightness with speed and load across a slur. Preserve the last bridge response on lift.
 
 - Shape each bowed note with speed, weight, vibrato and lift controls. In a split section the bows can carry a slur while the plucked strings articulate every note. Try [At the Weir III](docs/strings.md#at-the-weir).
