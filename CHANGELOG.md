@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Ease the steady air noise down by 1.5 dB after each Nightjar sax attack.
+
 - Play [Nightjar](docs/nightjar.md), three saxes with breath, bends and tonguing.
   Try the new Lantern duet and edit its flight or the horn parts.
 

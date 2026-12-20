@@ -166,3 +166,22 @@ grid.breath=[[0,0.3],[0.7,0.9]]
     a = render()
     assert np.std(a) > 0.01
     np.testing.assert_array_equal(a, render())
+
+
+@pytest.mark.parametrize("model", sax.HORNS)
+def test_steady_reed_trim_preserves_onset(monkeypatch, model):
+    """Compare the printed noise bed against full and muted reference renders."""
+    rate = 24000
+    n = note(model, air=0.55)
+    trimmed = sax.voice(n, rate)
+    monkeypatch.setattr(sax, "STEADY_AIR", 1.0)
+    original = sax.voice(n, rate)
+    monkeypatch.setattr(sax, "STEADY_AIR", 0.0)
+    reference = sax.voice(n, rate)
+    # All three default attacks exceed 25 ms. Keep the initial articulation.
+    np.testing.assert_array_equal(original[:600], trimmed[:600])
+    bed = original[6000:18000] - reference[6000:18000]
+    assert np.std(bed) > 0.001
+    np.testing.assert_allclose(
+        trimmed[6000:18000] - reference[6000:18000], bed * 10 ** (-1.5 / 20), atol=1e-12
+    )

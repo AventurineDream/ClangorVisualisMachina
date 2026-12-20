@@ -35,6 +35,7 @@ DEFAULT = dict(
 )
 KNOBS = tuple(DEFAULT)
 RELEASE = 0.16
+STEADY_AIR = 10 ** (-1.5 / 20)
 
 
 def validate(p):
@@ -226,8 +227,11 @@ def voice(note, rate):
         + 2.24 * band(h.bell * 0.77, h.bell * 1.12)
     )
     chiff = _ease(t / 0.004) * np.exp(-t / 0.024)
+    # Leave the attack intact. Ease only the steady air bed down by
+    # 1.5 dB over the next 50 ms, keeping tongue, key and release accents.
+    air_trim = 1 + (STEADY_AIR - 1) * _ease((t - attack) / 0.05)
     wind = (
-        (0.013 + 0.15 * air) * h.air * (1.35 - pressure)
+        air_trim * (0.013 + 0.15 * air) * h.air * (1.35 - pressure)
         + (0.052 + 0.12 * tongue) * chiff
         + 0.054 * end
         + 0.057 * key_noise
