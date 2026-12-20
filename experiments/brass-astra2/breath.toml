@@ -1,0 +1,16 @@
+body = "rowan"
+# One pressure demand, two phrases. Only the long rest admits a catch breath.
+title = "Borrowed air"
+seed = 119
+fill = 0.15
+tempo = 96
+notes = [
+  {at=0, beats=2, midi=60, velocity=0.62, vowel="ah"},
+  {at=2, beats=1, midi=65, velocity=0.74, join=true, vowel="oh"},
+  {at=3, beats=1, midi=67, velocity=0.76, join=true, vowel="ee"},
+  {at=4, beats=3, midi=65, velocity=0.80, join=true, vowel="oo", ending="air", release_ms=125},
+  {at=8, beats=0.5, midi=63, velocity=0.6, vowel="ah", inhale=1},
+  {at=8.5, beats=0.5, midi=65, velocity=0.73, vowel="ee"},
+  {at=9, beats=2, midi=67, velocity=0.74, join=true, vowel="oh", voice=0.38},
+  {at=11, beats=2.5, midi=60, velocity=0.59, join=true, vowel="ah", ending="air", release_ms=140},
+]

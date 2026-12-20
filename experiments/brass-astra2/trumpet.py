@@ -9,6 +9,8 @@ from functools import cache
 from pathlib import Path
 
 import numpy as np
+from bank import read_body
+from player import Gesture, Load, Player, Step, perform
 from scipy import signal
 
 ROOT = Path(__file__).resolve().parent
@@ -78,6 +80,8 @@ class Event:
     breath_edge: float
     bell_round: float
     attack_focus: float
+    ending: str
+    gesture: Gesture
 
 
 def event(
@@ -97,6 +101,11 @@ def event(
     breath_edge=0.75,
     bell_round=0,
     attack_focus=0,
+    ending="original",
+    vowel="oh",
+    throat=0.75,
+    voice=0,
+    inhale=1,
 ):
     """Resolve a single editable score row."""
     check("at", at, 0, 512)
@@ -110,6 +119,8 @@ def event(
     check("breath_edge", breath_edge, 0, 1)
     check("bell_round", bell_round, 0, 1)
     check("attack_focus", attack_focus, 0, 1)
+    if ending not in ("original", "air", "stop"):
+        raise ValueError("ending must be original, air or stop")
     check("tongue", tongue, 0, 1)
     check("vibrato", vibrato, 0, 1)
     check("release_ms", release_ms, 10, 260)
@@ -131,6 +142,8 @@ def event(
         breath_edge,
         bell_round,
         attack_focus,
+        ending,
+        Gesture(vowel, throat, voice, inhale),
     )
 
 
@@ -142,6 +155,8 @@ class Score:
     tempo: float
     seed: int
     notes: tuple
+    player: Player | None = None
+    fill: float = 0.82
 
     @property
     def frames(self):
@@ -158,9 +173,14 @@ def load(path):
         raise ValueError("title must be text")
     tempo = data.pop("tempo", 100)
     seed = data.pop("seed", 113)
+    player = read_body(data.pop("body")) if "body" in data else None
+    if player is None and "fill" in data:
+        raise ValueError("fill needs a saved body")
+    fill = data.pop("fill", 0.82)
+    check("fill", fill, 0, 1)
     rows = data.pop("notes", None)
     if data:
-        raise ValueError(f"unexpected {list(data)}: choose title, tempo, seed, notes")
+        raise ValueError(f"unexpected {list(data)}: choose title, tempo, seed, notes, body, fill")
     if type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("use an unsigned 32-bit seed")
     check("tempo", tempo, 30, 240)
@@ -169,6 +189,12 @@ def load(path):
     events = []
     for index, row in enumerate(rows, 1):
         try:
+            if (
+                player is None
+                and isinstance(row, dict)
+                and row.keys() & {"vowel", "throat", "voice", "inhale"}
+            ):
+                raise ValueError("choose a saved body such as rowan to enable face gestures")
             e = event(60 / tempo, **row)
             if e.join and (not events or e.start != events[-1].end):
                 raise ValueError("join needs a preceding gate ending here")
@@ -179,7 +205,7 @@ def load(path):
             events.append(e)
         except (ValueError, TypeError) as err:
             raise ValueError(f"{path} note {index}: {err}") from err
-    return Score(title, tempo, seed, tuple(events))
+    return Score(title, tempo, seed, tuple(events), player, fill)
 
 
 def ease(x):
@@ -202,7 +228,8 @@ def controls(score):
     rng = np.random.default_rng(score.seed)
     frames = score.frames
     # Lip aim in Hz, bore round trip in frames, pressure, aperture bias, jet noise, edge.
-    lanes = np.zeros((6, frames))
+    # Lip disengagement and extra reflection loss during the release.
+    lanes = np.zeros((8, frames))
     lanes[4] = rng.normal(0, 1, frames)
     jitter = np.interp(
         np.arange(frames), np.arange(0, frames, 640), rng.normal(0, 1, len(range(0, frames, 640)))
@@ -253,6 +280,17 @@ def controls(score):
         if not connected:
             release = min(duration * 0.38, e.release_ms / 1000)
             off = ease((duration - t) / release)
+            if e.ending != "original":
+                # Keep the scored end and ramp length. Air remains after the buzz
+                # stops. A tongue closure instead interrupts the jet early.
+                u_off = np.clip(1 - (duration - t) / release, 0, 1)
+                close = e.ending == "stop"
+                relax = ease((u_off - (0.05 if close else 0.24)) / (0.36 if close else 0.63))
+                lanes[6, sl] = relax
+                lanes[7, sl] = (0.68 if close else 0.13) * relax
+                if close:
+                    off = 1 - ease((u_off - 0.03) / 0.53)
+                cents += 14 * (1 - off)
             pressure *= off
             cents -= 16 * (1 - off)
         freq = pitch * 2 ** (cents / 1200)
@@ -280,11 +318,17 @@ def controls(score):
         else:
             lanes[0, : e.start] = pitch
             lanes[1, : e.end] = tube
+        # Carry losses through the gap, never through a join or the next attack.
+        if prev and gap and lanes[7, last - 1]:
+            lanes[7, last : e.start] = lanes[7, last - 1] * ease(
+                (e.start - np.arange(last, e.start)) / (0.01 * RATE)
+            )
         lanes[0, sl] = freq
         lanes[2, sl] = np.clip(pressure, 0, 1)
         lanes[3, sl] = lip
         last = e.end
     lanes[:2, last:] = lanes[:2, last - 1, None]
+    lanes[7, last:] = lanes[7, last - 1]
     return lanes
 
 
@@ -309,16 +353,57 @@ def solver():
         )
         play = ctypes.CDLL(str(lib)).trumpet
     array = np.ctypeslib.ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")
-    play.argtypes = [ctypes.c_int, ctypes.c_double, array, array]
+    play.argtypes = [
+        ctypes.c_int,
+        ctypes.c_double,
+        array,
+        array,
+        array,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_double,
+        ctypes.c_double,
+        ctypes.c_double,
+    ]
     play.restype = None
     return play
 
 
-def render(score):
+TRUMPET_LOAD = Load(9.0, 4.5)
+
+
+def breathe(score, lanes, load=TRUMPET_LOAD):
+    """Drive the player from resolved trumpet gestures, independently of pitch."""
+    steps = [Step(e.start, e.end, e.gesture) for e in score.notes]
+    return perform(score.player, load, RATE, lanes[2], steps, fill=score.fill)
+
+
+def render(score, *, report=None, load=TRUMPET_LOAD):
     """Return dry mono, preserving dynamics and the pressure release."""
     lanes = controls(score)
     sound = np.zeros(2 * score.frames)
-    solver()(score.frames, RATE, lanes, sound)
+    face = np.empty((0, 7))
+    hop = 1
+    length = fold_hz = 0.0
+    mass_scale = 1.0
+    if score.player:
+        p = score.player
+        controls_gate = lanes[2].copy()
+        air = breathe(score, lanes, load)
+        # Interpolate the mean driving pressure. The tract wave travels
+        # separately at twice the audio rate inside the horn.
+        lanes[2] = np.clip(air.sample(air.pressure, score.frames) / load.pressure_kpa, 0, 1)
+        # A tongue closure cuts the coupling to the horn even when
+        # compressed cheek air continues to drain.
+        lanes[2] *= ease(lanes[2] / 0.002) * ease(controls_gate / 0.04)
+        face = np.ascontiguousarray(np.vstack((air.areas, air.voice)).T)
+        hop = int(air.frame[1])
+        length = p.tract_mm
+        fold_hz = p.voice_hz
+        mass_scale = (8 / p.lip_mm) ** 0.5
+        if report is not None:
+            report.update(air.summary(p, RATE))
+    solver()(score.frames, RATE, lanes, sound, face, len(face), hop, length, mass_scale, fold_hz)
     sound = signal.resample_poly(sound, 1, 2)
     hz = lanes[0]
     gain = signal.lfilter(

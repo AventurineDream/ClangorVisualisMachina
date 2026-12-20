@@ -1,5 +1,7 @@
 # Lantern at the Bend · trumpet study #113
 
+For named players, the two-horn study and release comparison see [WIND-CARD.md](WIND-CARD.md) and [WIND.md](WIND.md).
+
 Second Astra for CVM V2 #98. Standalone listening draft on `v2/astra2-brass`,
 based on `origin/v2/integration` at `d5d582331c1221b0d9b251b8f82918176f84ffe8`.
 Primary Astra owns the final listening pass and Studio integration.

@@ -95,8 +95,8 @@ def inspect(score, x):
             dict(
                 midi=e.midi,
                 velocity=e.velocity,
-                valves=e.valves,
-                partial=e.partial,
+                valves=getattr(e, "valves", None),
+                partial=getattr(e, "partial", None),
                 joined=e.join,
                 start_frame=e.start,
                 end_frame=e.end,
@@ -165,7 +165,8 @@ def play(out, custom=None):
         name = path.stem
         score = load(path)
         start = time.perf_counter()
-        x = render(score)
+        details = {}
+        x = render(score, report=details)
         elapsed = time.perf_counter() - start
         if not np.array_equal(x, render(load(path))):
             raise RuntimeError(f"recall failed for {name}")
@@ -177,6 +178,10 @@ def play(out, custom=None):
             **inspect(score, x),
             raw=save(out / "raw", name, x),
         )
+        if details:
+            takes[name]["player"] = details
+            for message in details["warnings"]:
+                print(name, message)
         if not custom and name == "lantern":
             bed = rhythm(score)
             if not np.array_equal(bed, rhythm(load(path))):

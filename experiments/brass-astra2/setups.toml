@@ -1,0 +1,11 @@
+# Each horn owns its load and setup. Pressures are full-scale drive in kPa.
+[trumpet]
+pressure_kpa=9.0
+area_mm2=4.5
+bell_round=0.45
+
+[tenor]
+pressure_kpa=5.2
+area_mm2=9.0
+reed_hz=2180
+closure_kpa=7.4
