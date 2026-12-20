@@ -1,0 +1,37 @@
+title="The Brass Hinge"
+tempo=104
+seed=94
+tail=2
+notes=[
+  {at=0,    voice="E", fret=5, beats=1.04, velocity=0.9, articulation="staccato"},
+  {at=0.75, voice="E", fret=5, velocity=0.59, play="mute"},
+  {at=1.25, voice="E", fret=5, play="ghost"},
+  {at=1.5,  voice="E", fret=3, beats=0.76, velocity=0.74, play="pick", articulation="staccato"},
+  {at=2,    voice="E", fret=5, beats=1.34, velocity=0.86, articulation="staccato"},
+  {at=2.75, voice="D", fret=5, play="mute"},
+  {at=3.5,  voice="D", fret=7, velocity=0.7, play="pick", articulation="staccato"},
+
+  {at=4,    voice="E", fret=5, beats=0.8, velocity=0.64, play="slap", articulation="staccato"},
+  {at=4.5,  voice="E", fret=5, play="ghost"},
+  {at=4.75, voice="D", fret=7, velocity=0.65, play="pick", articulation="staccato"},
+  {at=5.5,  voice="A", fret=3, beats=0.88, articulation="staccato"},
+  {at=6,    voice="A", fret=5, beats=0.62, play="mute"},
+  {at=6.75, voice="A", fret=6, velocity=0.55, beats=0.24, articulation="staccato"},
+  {at=7,    voice="A", fret=7, beats=1.4, velocity=0.84, articulation="staccato"},
+
+  {at=8,    voice="E", fret=5, beats=1.04, velocity=0.92, articulation="staccato"},
+  {at=8.75, voice="E", fret=5, velocity=0.63, play="mute"},
+  {at=9.25, voice="E", fret=5, play="ghost"},
+  {at=9.5,  voice="E", fret=3, beats=0.76, play="pick", articulation="staccato"},
+  {at=10,   voice="E", fret=0, beats=1.34, velocity=0.88, articulation="staccato"},
+  {at=10.75,voice="E", fret=3, velocity=0.68, play="mute"},
+  {at=11.5, voice="D", fret=7, play="pick", articulation="staccato"},
+
+  {at=12,   voice="G", fret=5, beats=0.84, play="slap", velocity=0.56, articulation="staccato"},
+  {at=12.5, voice="G", fret=5, play="ghost"},
+  {at=12.75,voice="D", fret=7, play="mute"},
+  {at=13.5, voice="D", fret=5, articulation="staccato"},
+  {at=14,   voice="A", fret=7, velocity=0.73, play="pick", articulation="staccato"},
+  {at=14.5, voice="A", fret=3, velocity=0.66, play="mute"},
+  {at=15,   midi=33, beats=1, velocity=0.86},
+]
