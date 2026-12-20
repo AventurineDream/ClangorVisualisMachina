@@ -1,4 +1,6 @@
-# Bass controls · isolated adapter v0.2
+# Bass controls · isolated adapter v0.3
+
+[Contact response, impact and controlled auditions](REVIEW.md) · [Playable card](CARD.md)
 
 Keep the [v0.1 physical contract](README.md#contract-v01). The additions below live in the bass
 lane. Vincent and their Astra's #88 solver remains unchanged. No V2 Studio keys are reserved here.

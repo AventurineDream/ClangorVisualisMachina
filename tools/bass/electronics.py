@@ -6,6 +6,7 @@ import numpy as np
 from clangor_visualis_machina.studio.strings.performance import Take
 from clangor_visualis_machina.studio.strings.setup import bounded
 from hands import points
+from impact import impacts
 from scipy import signal
 
 # Neutral positions. Blend is enabled only for an explicitly selected pickup pair.
@@ -64,6 +65,10 @@ class BassTake(Take):
 
     def render(self, rate=44100):
         """Use the same seeded motion for both pickup paths when blending."""
+
+        def sensed(take):
+            return impacts(take, rate, Take.render(take, rate))
+
         controls = self.controls or {}
         if "blend" in controls and len(controls["blend"][0]) == 1:
             mix = controls["blend"][1][0]
@@ -71,20 +76,20 @@ class BassTake(Take):
                 replace(p, volume=p.volume * w)
                 for p, w in zip(self.pickups, (1 - mix, mix), strict=True)
             )
-            x = Take.render(replace(self, pickups=pair), rate)
+            x = sensed(replace(self, pickups=pair))
         elif "blend" in controls:
 
             def solo(index):
                 sensors = tuple(
                     p if i == index else replace(p, volume=0) for i, p in enumerate(self.pickups)
                 )
-                return Take.render(replace(self, pickups=sensors), rate)
+                return sensed(replace(self, pickups=sensors))
 
             x = solo(0)
             fade = np.interp(np.arange(len(x)) / rate, *controls["blend"])
             x = x * (1 - fade) + solo(1) * fade
         else:
-            x = Take.render(self, rate)
+            x = sensed(self)
         if not controls:
             return x
 

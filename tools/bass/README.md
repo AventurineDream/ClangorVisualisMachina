@@ -1,6 +1,6 @@
 # The Brass Hinge · fretted electric bass · #94
 
-[Playable card](CARD.md) · [New presets and controls](CONTROLS.md) · [Four-bar score](hinge.toml) · [Player preset](voice.toml)
+[Contact review and replay](REVIEW.md) · [Playable card](CARD.md) · [New presets and controls](CONTROLS.md) · [Four-bar score](hinge.toml) · [Player preset](voice.toml)
 
 Second Astra's isolated bass study uses Vincent and their Astra's original physical
 strings, contact, bridge, pickup and performance implementation from [#88](https://github.com/AventurineDream/ClangorVisualisMachina/pull/88),
@@ -68,7 +68,10 @@ coil centers within the sounding portion. Shortened strings can pass a pickup.
 The body modes and pickup balance are editable voicing estimates, without calibration
 to a particular physical instrument.
 
-## Listening and evidence
+## Original listening and evidence
+
+The following levels document the first handoff. Current comparison gains,
+fixed gates and naming are described in [REVIEW.md](REVIEW.md).
 
 The 104 BPM score repeats a low A figure, leaves gaps for the snare, shifts up the
 A string, drops to open E and answers on high C. The last A rings over the backbeat.

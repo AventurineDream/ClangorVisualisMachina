@@ -60,6 +60,16 @@ class StoppedNote(Note):
         return self.duration * self.stop
 
 
+@dataclass(frozen=True, slots=True)
+class BassGesture(Gesture):
+    """Keep the requested hand and control diagnostics alongside the shared gesture."""
+
+    play: str = "fingerstyle"
+    impact: float = 0
+    blade: bool = False
+    inactive: tuple[str, ...] = ()
+
+
 def read(path):
     """Read a card or score without overlaying changes onto other members."""
     with Path(path).open("rb") as file:
@@ -111,13 +121,15 @@ def _event(
     noise=None,
     bend=None,
     vibrato_cents=0,
-    vibrato_hz=5,
-    delay_ms=250,
+    vibrato_hz=None,
+    delay_ms=None,
     offset_ms=0,
     slide_from=None,
-    slide_ms=120,
+    slide_ms=None,
     stop=None,
     release_ms=None,
+    impact=None,
+    original=False,
 ):
     bounded("at (beats)", at, 0, 3600 / beat)
     bounded("beats", beats, 0.005 / beat, 3600 / beat)
@@ -139,6 +151,31 @@ def _event(
     if play not in STYLES:
         raise ValueError(f"choose play from {', '.join(STYLES)}")
     touch, technique, default = STYLES[play]
+    inactive = []
+
+    def warn(key, reason):
+        inactive.append(f"{key}: {reason}")
+
+    if play == "pick":
+        for key, value in (("callus", callus), ("finger", finger), ("nail", nail)):
+            if value is not None:
+                warn(key, "pick uses hardness instead of finger controls")
+    elif hardness is not None:
+        warn("hardness", "only active for pick, use callus for fingers")
+    if not original:
+        if play == "pick":
+            touch = replace(touch, width_mm=0.65, attack_ms=0.26)
+        elif play == "fingerstyle":
+            touch = replace(touch, width_mm=5.5, attack_ms=2.65)
+    if impact is not None:
+        bounded("impact", impact, 0, 1)
+        if play not in ("slap", "pop"):
+            warn("impact", "only active for slap and pop")
+    elif not original:
+        impact = 0.78
+    if play not in ("slap", "pop"):
+        impact = 0
+
     if link is not None:
         if link not in ("hammer", "pull", "legato") or play != "fingerstyle" or not voice:
             raise ValueError("use hammer, pull or legato with fingerstyle and a named voice")
@@ -167,9 +204,32 @@ def _event(
         else:
             raw[key] = v
     raw = {k: v for k, v in raw.items() if v is not None}
+    for key in sorted(raw.keys() & edits.keys()):
+        warn(key, f"overridden by contact.{key}")
+    if (
+        play == "pick"
+        and hardness is not None
+        and {"width_mm", "noise", "attack_ms"} <= (raw | edits).keys()
+    ):
+        warn("hardness", "all derived pick parameters overridden")
+    if (
+        play != "pick"
+        and callus is not None
+        and {"width_mm", "noise", "attack_ms"} <= (raw | edits).keys()
+    ):
+        warn("callus", "all derived pad parameters overridden")
     touch = shape(
         touch, play, finger=finger, callus=callus, nail=nail, hardness=hardness, **(raw | edits)
     )
+    if slide_ms is not None and slide_from is None:
+        warn("slide_ms", "supply slide_from to enable a slide")
+    if vibrato_hz is not None and not vibrato_cents:
+        warn("vibrato_hz", "set vibrato_cents above zero")
+    if delay_ms is not None and not vibrato_cents:
+        warn("delay_ms", "set vibrato_cents above zero")
+    slide_ms = 120 if slide_ms is None else slide_ms
+    vibrato_hz = 5 if vibrato_hz is None else vibrato_hz
+    delay_ms = 250 if delay_ms is None else delay_ms
     bounded("midi", midi, 0, 127)
     bounded("vibrato_cents", vibrato_cents, 0, 200)
     bounded("delay_ms", delay_ms, 0, 30000)
@@ -210,13 +270,23 @@ def _event(
         glide_seconds=slide_ms / 1000,
         **extra,
     )
+    if vibrato_cents and (delay_ms >= note.gate * 1000 or not vibrato_hz):
+        warn("vibrato_cents", "vibrato needs a positive rate and a delay shorter than the gate")
     if release_ms is not None:
         bounded("release_ms", release_ms, 1, 3000)
         if "mute" in curves:
             raise ValueError("choose release_ms or a mute curve")
         begin = max(0, 1 - release_ms / (1000 * note.gate))
         curves["mute"] = ((begin, touch.mute), (1, 1))
-    return note, Gesture(touch, technique, **curves)
+    return note, BassGesture(
+        touch,
+        technique,
+        **curves,
+        play=play,
+        impact=impact or 0,
+        blade=not original and play == "pick" and touch.pick in ("pick", "metal"),
+        inactive=tuple(inactive),
+    )
 
 
 def phrase(
@@ -236,11 +306,15 @@ def phrase(
     grid=None,
     knobs=None,
     sweep=None,
+    response="refined",
+    lock_gates=False,
 ):
     """Compile rows to a continuous dry take, keeping all defaults per player."""
     bounded("tempo", tempo, 20, 400)
     bounded("tail seconds", tail, 0.25, 30)
     beat = 60 / tempo
+    if response not in ("refined", "original"):
+        raise ValueError("choose response refined or original")
     if card is None:
         if preset not in RIGS:
             raise ValueError(f"choose preset from {', '.join(RIGS)}")
@@ -271,10 +345,23 @@ def phrase(
             if cycle:
                 row = {"touch": cycle[(i - 1) % len(cycle)]} | row
             row = resolve(row, player, touches or {}, sampled)
-            if style is not None and row.get("play") != "ghost":
-                row["play"] = style
             changes = {k: row.pop(k) for k in KNOBS if k in row}
-            note, gesture = _event(rig, beat, member, **row)
+            change = style is not None and row.get("play") != "ghost"
+            if lock_gates and (
+                row.get("link") or "slide_from" in row or row.get("play") == "harmonic"
+            ):
+                change = False
+            original = response == "original"
+            if change and lock_gates:
+                note, _ = _event(rig, beat, member, original=original, **row)
+                # Keep the actual written Note including damping, release ramp and timing.
+                row["play"] = style
+                row.setdefault("articulation", note.articulation)
+                _, gesture = _event(rig, beat, member, original=original, **row)
+            else:
+                if change:
+                    row["play"] = style
+                note, gesture = _event(rig, beat, member, original=original, **row)
             for k, v in changes.items():
                 moves.setdefault(k, []).append((note.onset, v))
             pairs.append((note, gesture))

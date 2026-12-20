@@ -14,6 +14,7 @@ FINGERS = {
 }
 # Lower and upper bounds for attack controls, also used by the beat grid.
 ATTACK = {
+    "impact": (0, 1),
     "callus": (0, 1),
     "nail": (0, 1),
     "hardness": (0, 1),

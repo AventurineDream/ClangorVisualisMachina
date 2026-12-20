@@ -231,3 +231,153 @@ def test_control_errors(settings, error):
     """Reject ambiguous and unbounded inputs before rendering audio."""
     with pytest.raises(ValueError, match=error):
         phrase([dict(at=0, midi=36)], **settings)
+
+
+def test_locked_comparison():
+    """A mix of short stops, ordinary mutes and ghost taps keeps the original clock."""
+    from play import inspect_take, variants
+
+    rows = [
+        dict(at=0, midi=33, play="mute"),
+        dict(at=1, midi=36, play="ghost"),
+        dict(at=2, midi=37, stop=0.91, release_ms=50),
+        dict(at=3, midi=38),
+        dict(at=4, midi=39, articulation="staccato"),
+    ]
+    takes = variants(dict(notes=rows), None, ["pick", "mute", "slap", "pop"])
+    for take in takes.values():
+        assert take.score == takes["solo"].score
+        assert take.gestures[1] == takes["solo"].gestures[1]
+        assert take.score.notes[1].gate == pytest.approx(0.095 * 0.65)
+        assert take.gestures[2].mute[0][0] == takes["solo"].gestures[2].mute[0][0]
+        assert take.gestures[2].mute[0][1] == take.gestures[2].contact.mute
+        assert inspect_take(take, 44100)["notes"][0]["stop_frame"] == round(0.3 * 0.65 * 44100)
+    assert takes["mute"].gestures[3].contact.mute == 0.65
+
+
+def test_inactive_controls():
+    """An inapplicable explicit input gets an explanation and leaves the audio alone."""
+    from play import inspect_take
+
+    for play, field in (("pick", "callus"), ("fingerstyle", "hardness"), ("ghost", "impact")):
+        row = dict(at=0, midi=36, play=play)
+        take = phrase([dict(row, **{field: 1})], tail=0.25)
+        info = inspect_take(take, 16000)["notes"][0]
+        assert any(s.startswith(field + ":") for s in info["inactive"])
+        assert np.array_equal(render(take, 16000), render(phrase([row], tail=0.25), 16000))
+
+
+@pytest.mark.parametrize("play", ["slap", "pop"])
+def test_impact_reversible(play):
+    """A repeated hard attack varies. No impact remains in the pitched decay."""
+    rows = [
+        dict(at=i, voice="E", fret=5, velocity=v, play=play, noise=0, stop=0.85, beats=1)
+        for i, v in enumerate([0.35, 0.6, 0.85, 0.85])
+    ]
+
+    def stem(**opts):
+        return render(phrase(rows, tempo=150, tail=0.25, **opts), 16000)
+
+    off = stem(hand={"impact": 0})
+    assert np.array_equal(off, stem(response="original"))
+    on = stem()
+    assert np.array_equal(on, stem())
+    samples = round(0.045 * 16000)
+    delta = (on - off)[: 4 * 6400].reshape(4, 6400)
+    assert not delta[:, samples:].any()
+    assert not np.array_equal(delta[2], delta[3])
+    assert np.all(np.diff(np.std(delta[:3], axis=1)) > 0)
+    assert np.std(on[2 * 6400 + samples : 2 * 6400 + 4000]) > 1e-5
+
+
+def test_hand_contrast():
+    """Check attack band separation, fundamental retention and explicit controls."""
+    from scipy.signal import butter, sosfilt
+
+    rate = 16000
+    notes = [
+        dict(at=i, voice=s, fret=f, velocity=v, beats=1, stop=0.91)
+        for i, (s, f, v) in enumerate(
+            [("E", 5, 0.45), ("E", 5, 0.85), ("D", 7, 0.45), ("D", 7, 0.85)]
+        )
+    ]
+
+    def bands(style, response):
+        take = phrase(
+            notes,
+            tempo=150,
+            tail=0.25,
+            style=style,
+            response=response,
+            hand={"position": 0.17, "noise": 0.12},
+        )
+        x = render(take, rate)
+
+        def band(lo, hi, first, end):
+            y = sosfilt(butter(3, [lo, hi], fs=rate, btype="bandpass", output="sos"), x)
+            return np.std(y[: 4 * 6400].reshape(4, 6400)[:, first:end], axis=1)
+
+        return band(30, 145, 1600, 4800), band(500, 3000, 0, 640)
+
+    low_finger, high_finger = bands("fingerstyle", "refined")
+    low_pick, high_pick = bands("pick", "refined")
+    assert np.all(high_pick / low_pick > high_finger / low_finger)
+    for style, low in [("fingerstyle", low_finger), ("pick", low_pick)]:
+        old, _ = bands(style, "original")
+        assert np.max(abs(20 * np.log10(low / old))) < 1
+
+
+def test_short_score_and_kit(tmp_path):
+    """A short supplied score gets the same kit, including the cropped drum release."""
+    from play import compare
+    from scipy.io import wavfile
+
+    compare(tmp_path, None, dict(notes=[dict(at=0, midi=33, beats=0.1)], tail=0.25), ["pick"])
+
+    def load(name):
+        return wavfile.read(tmp_path / f"{name}.wav")[1]
+
+    for suffix in ("", "-dry"):
+        for solo, mix in [("solo", "mix"), ("pick", "pick-mix")]:
+            diff = load(mix + suffix) - load(solo + suffix)
+            assert np.allclose(diff, load("drums" + suffix), atol=1e-7)
+
+
+def test_hinge_recall():
+    """Keep Hinge on the original response, including unchanged ghost timing."""
+    take = phrase(**read(GROOVE))
+    assert not any(g.impact or g.blade for g in take.gestures)
+    assert all(
+        n.gate == pytest.approx(0.06175)
+        for n, g in zip(take.score.notes, take.gestures, strict=True)
+        if g.play == "ghost"
+    )
+    refined = phrase(**(read(GROOVE) | {"response": "refined"}))
+    assert refined.score == take.score
+    assert any(g.impact for g in refined.gestures)
+    assert any(g.blade for g in refined.gestures)
+
+
+def test_pickup_automation_includes_impact():
+    """Impact cannot bypass muted pickups or a moving blend."""
+    row = [dict(at=0, midi=33, play="slap")]
+
+    def stem(blend):
+        return render(
+            phrase(
+                row,
+                tempo=120,
+                preset="wire",
+                tail=0.25,
+                knobs={"middle": 0.5},
+                sweep={"blend": blend},
+            ),
+            16000,
+        )
+
+    first = stem([[0, 0]])
+    second = stem([[0, 1]])
+    curve = stem([[0, 0], [0.08, 1]])
+    t = np.minimum(1, np.arange(len(curve)) / 640)
+    assert np.allclose(curve, first * (1 - t) + second * t, rtol=1e-10, atol=1e-14)
+    assert not render(phrase(row, tail=0.25, knobs={"volume": 0}), 16000).any()
