@@ -14,6 +14,8 @@ BOUNDS = {
     "airway_kpa_per_lps": (0.04, 2.5),
     "mass_kg": (35, 160),
     "vo2_max": (12, 95),
+    "smoke_response": (0, 1),
+    "fatigue_response": (0, 1),
     "years": (0, 90),
     "cigarettes_day": (0, 100),
     "years_since": (0, 90),
@@ -46,7 +48,7 @@ def bounded(name, value, low, high):
 
 @dataclass(frozen=True)
 class Player:
-    """Air supply and face geometry. Exposure and aerobic capacity are descriptive."""
+    """Air supply and face geometry with two opt-in speculative response curves."""
 
     vital_l: float = 4.5
     inhale_lps: float = 2.4
@@ -55,6 +57,8 @@ class Player:
     airway_kpa_per_lps: float = 0.18
     mass_kg: float = 70
     vo2_max: float = 42
+    smoke_response: float = 0
+    fatigue_response: float = 0
     smoking: str = "never"
     years: float = 0
     cigarettes_day: float = 0
@@ -97,6 +101,22 @@ class Player:
     def pack_years(self):
         """Exposure index, assuming 20 cigarettes per pack."""
         return self.years * self.cigarettes_day / 20
+
+    @property
+    def obstruction(self):
+        """Fictional response to cumulative exposure plus a reversible recent component."""
+        if not self.smoke_response or self.smoking == "never":
+            return 0.0
+        cumulative = self.pack_years / (self.pack_years + 15)
+        recent = self.cigarettes_day / (self.cigarettes_day + 10)
+        if self.smoking == "former":
+            recent *= exp(-self.years_since / 2)
+        return self.smoke_response * (0.68 * cumulative + 0.32 * recent)
+
+    @property
+    def work_scale(self):
+        """Artist calibration in watts, not a measured respiratory efficiency."""
+        return self.vo2_max * self.mass_kg / 1000 * 20000 / 60 * 0.002
 
     @property
     def voice_hz(self):
@@ -194,6 +214,8 @@ class Performance:
     flow: np.ndarray
     air: np.ndarray
     effort: np.ndarray
+    strain: np.ndarray
+    intake: np.ndarray
     areas: np.ndarray
     voice: np.ndarray
     start_l: float
@@ -206,7 +228,9 @@ class Performance:
         warnings = []
         if self.starved_s > 0:
             warnings.append("Low air. Leave a longer rest or shorten this line.")
-        if player.pack_years:
+        if player.smoke_response and not player.pack_years:
+            warnings.append("No exposure history. smoke_response is inactive.")
+        if player.pack_years and not player.smoke_response:
             warnings.append("Exposure recorded only. Set airway resistance independently.")
         if not np.any(self.voice):
             warnings.append("No voiced notes. Fold stress is inactive.")
@@ -222,11 +246,20 @@ class Performance:
             peak_expiratory_w=float(max(self.effort)),
             oxygen_ceiling_l_min=player.mass_kg * player.vo2_max / 1000,
             pack_years=player.pack_years,
+            speculative=dict(
+                smoke_response=player.smoke_response,
+                fatigue_response=player.fatigue_response,
+                obstruction=player.obstruction,
+                work_scale_w=player.work_scale,
+                peak_strain=float(max(self.strain)),
+                peak_inhale_lps=float(max(self.intake)),
+            ),
             voiced_hz=player.voice_hz if np.any(self.voice) else None,
             warnings=warnings,
             history=[
                 dict(
                     seconds=round(float(self.frame[i] / rate), 3),
+                    strain=round(float(self.strain[i]), 4),
                     remaining_l=round(float(self.air[i]), 3),
                     mouth_kpa=round(float(self.pressure[i]), 3),
                 )
@@ -267,7 +300,13 @@ def perform(p, load, rate, demand, steps, *, fill=0.82):
         g = step.gesture
         if step.start - last >= 0.12 * rate and last:
             # A brief pause for opening and closing the mouth during a catch breath.
-            refill[a + round(0.035 / dt) : b - round(0.025 / dt)] = g.inhale
+            opening = a + round(0.035 / dt)
+            closing = b - round(0.025 / dt)
+            # Ease into the draw and relax toward the next attack. The
+            # peak remains the player's ceiling even on a long rest.
+            phase = (np.arange(closing - opening) + 0.5) / (closing - opening)
+            window = np.minimum(phase / 0.18, (1 - phase) / 0.32)
+            refill[opening:closing] = g.inhale * np.sin(0.5 * np.pi * np.minimum(1, window)) ** 2
         paths[:, a:c] = np.r_[geometry(p, g), g.voice][:, None]
         last = step.end
     if last == 0:
@@ -289,12 +328,23 @@ def perform(p, load, rate, demand, steps, *, fill=0.82):
     pressure, volume, stream, effort = np.zeros((4, len(frame)))
     air = fill * p.vital_l
     command = mouth = inhaled = exhaled = starved = 0.0
-    resistance = p.airway_kpa_per_lps
+    # The two artistic mappings are independent and off at zero. A narrower
+    # effective passage increases the quadratic pressure loss and also limits
+    # refill. No additional pitch, noise, or output-gain effect is applied.
+    obstruction = p.obstruction
+    resistance = p.airway_kpa_per_lps * (1 + 6 * obstruction)
+    loss += 18 * obstruction**2
+    refill_rate = p.inhale_lps * (1 - 0.82 * obstruction)
+    strain, intake = np.zeros((2, len(frame)))
+    debt = 0.0
+    budget = p.work_scale
+    recovery_time = 5 * sqrt(2.94 / (p.vo2_max * p.mass_kg / 1000))
     response = 1 - exp(-1000 * dt / p.response_ms)
     storage = (p.cheek_ml_kpa + 0.5) * 0.001 / dt
     for k, f in enumerate(frame):
         target = demand[f] * load.pressure_kpa
-        incoming = min(p.vital_l - air, p.inhale_lps * refill[k] * dt) if target == 0 else 0.0
+        incoming = min(p.vital_l - air, refill_rate * refill[k] * dt) if target == 0 else 0.0
+        intake[k] = incoming / dt
         inhaled += incoming
         air += incoming
         fraction = air / p.vital_l
@@ -306,7 +356,10 @@ def perform(p, load, rate, demand, steps, *, fill=0.82):
         command = min(target, command)
         # Vent stored cheek air away from the horn when the mouth opens in rests.
         exit_area = outlet[k] if target else coeff * 55
+        # Stored effort affects pressure delivery before the horn. Independent
+        # low-air reserve still limits the supply even after a full recovery.
         drive = min(command, ceiling) * min(1.0, fraction / 0.12)
+        drive *= 1 - 0.64 * debt
         if target > 0.1 and fraction < 0.12:
             starved += dt
         # Backward Euler with bisection on mouth pressure. A closed supply
@@ -327,6 +380,11 @@ def perform(p, load, rate, demand, steps, *, fill=0.82):
         air -= dt * q
         exhaled += dt * q
         work = max(0.0, drive - recoil) * q
+        if p.fatigue_response:
+            build = p.fatigue_response * (work / budget) ** 1.4 / 3
+            recovery = (1 if target == 0 else 0.35) / recovery_time
+            debt = (debt + dt * build) / (1 + dt * (build + recovery))
+            strain[k] = debt
         pressure[k], volume[k], stream[k], effort[k] = mouth, air, q, work
     return Performance(
         frame,
@@ -334,6 +392,8 @@ def perform(p, load, rate, demand, steps, *, fill=0.82):
         stream,
         volume,
         effort,
+        strain,
+        intake,
         area,
         paths[6],
         fill * p.vital_l,
@@ -341,3 +401,22 @@ def perform(p, load, rate, demand, steps, *, fill=0.82):
         exhaled,
         starved,
     )
+
+
+def inhalation(air, rate, count, seed, amount):
+    """Off-axis intake sound from actual refill flow, on its own deterministic stream."""
+    from scipy import signal
+
+    bounded("inhale_sound", amount, 0, 1)
+    q = air.sample(air.intake, count)
+    # Smooth the edges of a catch breath before applying a turbulence law.
+    width = 2 * round(0.022 * rate) + 1
+    window = np.hanning(width)
+    q = signal.fftconvolve(q, window / window.sum(), mode="same")
+    q = np.maximum(0, q - 1e-10)
+    rng = np.random.default_rng([seed, 118, 1])
+    noise = signal.sosfilt(
+        signal.butter(2, [450, 3300], fs=rate, btype="bandpass", output="sos"),
+        rng.standard_normal(count),
+    )
+    return 0.008 * amount * (q / 2.2) ** 1.5 * noise

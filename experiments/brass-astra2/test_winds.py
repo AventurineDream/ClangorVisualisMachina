@@ -155,3 +155,40 @@ def test_bad_performance(tmp_path):
         path.write_text("notes=[{at=0,beats=1,midi=55," + extra + "}]")
         with pytest.raises(ValueError, match="note 1"):
             read_line(path)
+
+
+def test_speculative_modes():
+    """Isolate exposure, inspiratory flow, and fitness-dependent pressure sag."""
+    from player import inhalation
+
+    p = read_body("ember")
+    assert p.pack_years == 25
+    assert replace(p, years=10).obstruction < p.obstruction
+    assert replace(p, cigarettes_day=10).obstruction < p.obstruction
+    assert replace(p, smoking="former", years_since=4).obstruction < p.obstruction
+    rate = 12000
+    demand = np.full(rate * 5, 0.88)
+    demand[rate * 3 : 4 * rate] = 0
+    steps = [Step(0, 3 * rate, Gesture()), Step(rate * 4, rate * 5, Gesture())]
+
+    def simulate(body):
+        return perform(body, Load(9, 4.5), rate, demand, steps, fill=0.55)
+
+    off = simulate(replace(p, smoke_response=0, fatigue_response=0))
+    smoke = simulate(replace(p, fatigue_response=0))
+    tired = simulate(replace(p, smoke_response=0))
+    rested = simulate(replace(p, smoke_response=0, vo2_max=70))
+    assert smoke.inhaled_l < off.inhaled_l
+    assert smoke.pressure[800] < off.pressure[800]
+    assert tired.strain[2800] > rested.strain[2800] > 0
+    assert tired.pressure[2800] < rested.pressure[2800]
+    assert tired.strain[3900] < tired.strain[3000]
+    assert off.strain.max() == 0
+    hiss = inhalation(smoke, rate, len(demand), 123, 0.8)
+    assert np.array_equal(hiss, inhalation(smoke, rate, len(demand), 123, 0.8))
+    assert max(abs(hiss[: 3 * rate])) == 0
+    assert max(abs(hiss[3 * rate : 4 * rate])) > 0.001
+    assert max(abs(hiss[4 * rate :])) == 0
+    assert not np.any(inhalation(smoke, rate, len(demand), 123, 0))
+    with pytest.raises(ValueError):
+        replace(p, smoke_response=1.01)

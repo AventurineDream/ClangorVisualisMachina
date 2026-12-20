@@ -86,6 +86,50 @@ body and performance settings, invalid versions and nonfinite controls fail.
 Without `--bank` the CLI uses the local bodies folder. Keep personal presets
 outside Git. A new take starts with fresh respiratory state.
 
+## Second Breath · optional speculative effects
+
+[Ember](bodies/ember.toml) is a fictional stress test. To replay just this
+comparison from the repo root, choose a fresh listening directory.
+
+```sh
+uv run --no-project --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 python experiments/brass-astra2/reserve.py ../second-breath
+```
+
+Listen to `off`, `smoke`, `effort` and `both` on the same horn. All four
+keep Ember's history, dimensions, [line](reserve.toml), fill and seed
+fixed. The comparison copies the body to temporary files for the control
+conditions. The two-effect take reopens the saved body. A normal
+`winds.py` render also honors both controls on either horn.
+
+- `smoke_response` sets how strongly the instrument responds to history.
+  Zero leaves the history descriptive. At full response the modeled
+  obstruction index is 68% cumulative exposure and 32% recent exposure.
+  The two terms are pack-years / (pack-years + 15) and daily cigarettes /
+  (daily cigarettes + 10). For former smokers, recent exposure decays
+  exponentially with a two-year time constant. For index s, the linear
+  resistance multiplier is 1 + 6s, the added quadratic loss coefficient is
+  18s² kPa/(L/s)² and the refill rate multiplier is 1 − 0.82s.
+- `fatigue_response` uses estimated expiratory work rate and VO₂ max.
+  The model converts oxygen capacity to an energy scale using 20 kJ/L
+  and assigns 0.2% to a fictional sustainable blowing budget. Strain grows
+  with (work rate / budget)^1.4 times the response amount, divided by 3 s,
+  with less growth near maximum strain. Recovery takes 5 s at 2.94 L/min
+  and varies with the inverse square root of oxygen capacity. Recovery
+  runs at 35% speed while playing. At maximum strain the player delivers
+  36% of requested pressure. Less pressure can also conserve air.
+- `inhale_sound` is a score control, 0–1, default 0. It adds a seeded
+  filtered breath in the rests, following refill flow to the power 1.5.
+  No refill means silence. Compare the short rest with the longer one.
+  The noise stream is independent of the two horn excitations.
+
+These are deliberately exaggerated artistic curves. Their constants are
+design choices without population calibration. They cannot estimate
+someone's health, voice, musical ability or recovery from a smoking history.
+For a measured profile, disable both responses and set the mechanical
+controls directly to avoid counting the same restriction twice. The JSON
+reports obstruction, peak refill rate, peak strain and a strain history.
+A low-air warning is expected in the demanding stress test.
+
 ## Performance and hardware
 
 Use `--line` to change the phrase and `--setup` for an alternate setup file.
@@ -104,7 +148,8 @@ at least 75 ms within 120 s. Trumpet accepts sounding MIDI 52–82 and tenor
 44–72. Seed is an unsigned 32-bit integer. `fill` sets starting usable air
 as a fraction of capacity (0–1, default 0.82). On a note after a rest of at
 least 120 ms, `inhale` sets how much of the refill rate to use, 0–1, default
-1. We allow 35 ms to open and 25 ms to close. There is no refill during
+1. We allow 35 ms to open and 25 ms to close.
+Refill rises over the first 18% and falls over the final 32% of the available time. There is no refill during
 a held note. `throat` sets opening (0–1, default 0.75). `voice` sets deliberate
 fold excitation (0–1, default 0). The vowel defaults to oh.
 
@@ -150,8 +195,7 @@ instrument's full pressure scale (0.1–25 kPa) and effective mean inlet area
    inactive without voicing.
 6. VO₂ max and mass give a reported oxygen ceiling in L/min. Smoking history
    yields pack-years at 20 cigarettes per pack. Years since quitting are
-   recorded. None of these fields imposes a sound, diagnosis, endurance or
-   lung impairment. Set actual air volume, pressure and resistance directly.
+   recorded. Both artistic mappings above default to zero on a new player.
    The work estimate in watts is expiratory muscle pressure times supply flow.
 
 ## Body reference
@@ -171,6 +215,7 @@ Authoring limits only. [player.py](player.py) holds exact defaults and checks.
 | tongue_front, tongue_shape | 0 back to 1 forward, arched / flat / pointed |
 | lip_mm, lip_width_mm, lip_gap_mm | thickness 3–16 mm, active width 6–24 mm, resting gap 0.1–1.5 mm |
 | vo2_max, mass_kg | 12–95 mL/kg/min, 35–160 kg |
+| smoke_response, fatigue_response | independent artistic effects 0–1, default 0 |
 | smoking, years, cigarettes_day, years_since | never / current / former, 0–90 years, 0–100 per day, 0–90 years since quitting |
 
 ## Proposed handoff for agreement

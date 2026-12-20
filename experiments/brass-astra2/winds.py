@@ -39,6 +39,7 @@ class Line:
     notes: tuple
     seed: int
     fill: float = 0.82
+    inhale_sound: float = 0
     rate: int = RATE
 
     @property
@@ -56,6 +57,8 @@ def read_line(path):
     """Read the common, deliberately small performance vocabulary."""
     data = tomllib.loads(Path(path).read_text())
     data.pop("title", None)
+    intake = data.pop("inhale_sound", 0)
+    bounded("inhale_sound", intake, 0, 1)
     fill = data.pop("fill", 0.82)
     bounded("fill", fill, 0, 1)
     tempo = data.pop("tempo", 100)
@@ -75,7 +78,7 @@ def read_line(path):
         raise ValueError("try 'soft attack, steady breath, taper off'")
     rows = data.pop("notes", None)
     if data or not isinstance(rows, list) or not rows:
-        raise ValueError("choose tempo, seed, fill, feel and a nonempty notes array")
+        raise ValueError("choose tempo, seed, fill, inhale_sound, feel and a nonempty notes array")
     notes = []
     scale = 60 * RATE / tempo
     for i, row in enumerate(rows, 1):
@@ -103,7 +106,7 @@ def read_line(path):
             notes.append(Note(start, end, midi, v, stroke, breath, join, release, Gesture(**row)))
         except (KeyError, TypeError, ValueError) as err:
             raise ValueError(f"note {i}: {err}. Check at, beats, midi and the wind card.") from err
-    return Line(tuple(notes), seed, fill)
+    return Line(tuple(notes), seed, fill, intake)
 
 
 def perform_line(line, name, horn, folder=BODIES, setup=ROOT / "setups.toml"):
@@ -149,7 +152,10 @@ def perform_line(line, name, horn, folder=BODIES, setup=ROOT / "setups.toml"):
             notes.append(replace(e, gesture=n.gesture))
         score = trumpet.Score("Wind line", 60, line.seed, tuple(notes), body, line.fill)
         x = trumpet.render(
-            score, report=report, load=Load(hardware["pressure_kpa"], hardware["area_mm2"])
+            score,
+            report=report,
+            inhale_sound=line.inhale_sound,
+            load=Load(hardware["pressure_kpa"], hardware["area_mm2"]),
         )
     else:
         raise ValueError("choose trumpet or tenor")

@@ -7,7 +7,7 @@ from functools import cache
 from pathlib import Path
 
 import numpy as np
-from player import Load, Step, bounded, perform
+from player import Load, Step, bounded, inhalation, perform
 from scipy import signal
 
 
@@ -107,6 +107,8 @@ def render(line, body, *, pressure_kpa, area_mm2, reed_hz, closure_kpa, report):
     )
     x = signal.resample_poly(sound, 1, 2)
     x += 0.42 * signal.lfilter(*signal.iirpeak(870, 1.4, fs=rate), x)
+    if line.inhale_sound:
+        x += inhalation(air, rate, line.frames, line.seed, line.inhale_sound)
     if not np.all(np.isfinite(x)):
         raise ValueError("non-finite reed response")
     return x

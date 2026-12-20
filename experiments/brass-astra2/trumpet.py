@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 from bank import read_body
-from player import Gesture, Load, Player, Step, perform
+from player import Gesture, Load, Player, Step, inhalation, perform
 from scipy import signal
 
 ROOT = Path(__file__).resolve().parent
@@ -378,7 +378,7 @@ def breathe(score, lanes, load=TRUMPET_LOAD):
     return perform(score.player, load, RATE, lanes[2], steps, fill=score.fill)
 
 
-def render(score, *, report=None, load=TRUMPET_LOAD):
+def render(score, *, report=None, load=TRUMPET_LOAD, inhale_sound=0):
     """Return dry mono, preserving dynamics and the pressure release."""
     lanes = controls(score)
     sound = np.zeros(2 * score.frames)
@@ -431,6 +431,8 @@ def render(score, *, report=None, load=TRUMPET_LOAD):
             ends = ease(np.minimum(t, len(t) - 1 - t) / (0.012 * RATE))
             strength = 0.67 * e.bell_round * ease((e.midi - 70) / 4)
             sound[gate] += strength * ends * (softer[gate] - sound[gate])
+    if score.player and inhale_sound:
+        sound += inhalation(air, RATE, score.frames, score.seed, inhale_sound)
     if not np.all(np.isfinite(sound)):
         raise ValueError("non-finite trumpet output")
     return sound

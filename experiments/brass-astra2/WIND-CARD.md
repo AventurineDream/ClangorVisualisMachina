@@ -27,4 +27,8 @@ notes = [
 - Try `vowel="ah"`, `"oh"`, `"oo"` or `"ee"`. Add `voice=0.3` for a voiced reed or lip buzz.
 - Hear `matched/` for comparison, `raw/` for actual dynamics. Check `report.json`
   for low air. Switch only `--horn` to play the same line on the other instrument.
+- Try `--body ember --line reserve.toml` for a fictional player with airflow
+  restriction and effort turned up. In the body, `smoke_response` and
+  `fatigue_response` run from 0 (off) to 1. In the line, `inhale_sound=0.65`
+  lets you hear a catch breath when there's room for one.
 - To start another player use `python winds.py --list` and see [WIND.md](WIND.md).
