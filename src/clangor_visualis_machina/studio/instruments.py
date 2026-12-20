@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import signal
 
-from . import subtractive, vector
+from . import additive, subtractive, vector
 from .drums import RATE, perform
 from .score import Note
 from .wavetable import voice as wavetable_voice
@@ -220,6 +220,8 @@ def synthesize(
     noise = rng.standard_normal(noise_frames(note))
     if note.instrument == "wavetable":
         return wavetable_voice(note, RATE, tempo)
+    if note.instrument == "additive":
+        return additive.voice(note, RATE)
     if note.instrument == "vector":
         return vector.voice(note, RATE)
     if note.instrument == "subtractive":

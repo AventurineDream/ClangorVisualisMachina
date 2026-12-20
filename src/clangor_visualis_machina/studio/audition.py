@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 
-from . import subtractive, vector
+from . import additive, subtractive, vector
 from .drums import length
 from .instruments import RATE
 from .mix import TARGET_LUFS, _measure, mix
@@ -99,6 +99,8 @@ def demo() -> PerformanceScore:
 def _release(n: Note, tempo: float) -> float:
     """Include long synth releases in the bounded audition lead-in."""
     p = n.synth or {}
+    if n.instrument == "additive":
+        return additive.settings(p)["release"]
     if n.instrument == "vector":
         return vector.settings(p)["release"]
     if n.instrument == "subtractive":
@@ -117,7 +119,7 @@ def _synth_lead(score):
         (
             max(4, _release(n, score.tempo))
             for n in score.notes
-            if n.instrument in ("wavetable", "subtractive", "vector")
+            if n.instrument in ("wavetable", "subtractive", "vector", "additive")
         ),
         default=0,
     )
@@ -477,10 +479,13 @@ def command(argv: list[str]) -> int:
                 raise ValueError("compare one synth sound at a time")
             label, base = next(iter(preset_scores.items()), ("score", score))
             if not any(
-                n.member == member and n.instrument in ("wavetable", "subtractive", "vector")
+                n.member == member
+                and n.instrument in ("wavetable", "subtractive", "vector", "additive")
                 for n in base.notes
             ):
-                raise ValueError("select a wavetable, subtractive or vector member for synth edits")
+                raise ValueError(
+                    "select a wavetable, subtractive, vector or additive member for synth edits"
+                )
             preset_scores[label] = base
             updated = tuple(
                 replace(
@@ -488,7 +493,8 @@ def command(argv: list[str]) -> int:
                     synth=edit_synth(n.synth, edits, n.instrument) if edits else n.synth,
                     play=((n.play or {}) | played_macros) or None,
                 )
-                if n.member == member and n.instrument in ("wavetable", "subtractive", "vector")
+                if n.member == member
+                and n.instrument in ("wavetable", "subtractive", "vector", "additive")
                 else n
                 for n in base.notes
             )

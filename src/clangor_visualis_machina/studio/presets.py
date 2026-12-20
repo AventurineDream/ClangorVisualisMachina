@@ -10,7 +10,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-from . import subtractive, vector
+from . import additive, subtractive, vector
 from .parts import edit_parts, parse_parts
 from .score import KITS, Note
 from .wavetable import edit_synth, synth_edits, synth_options
@@ -237,6 +237,8 @@ def command(argv: list[str]) -> int:
                             macros=list(
                                 subtractive.knobs(params.get("synth", {}))
                                 if rig.members[m].instrument == "subtractive"
+                                else additive.KNOBS
+                                if rig.members[m].instrument == "additive"
                                 else vector.KNOBS
                                 if rig.members[m].instrument == "vector"
                                 else params.get("synth", {}).get("macros", {})

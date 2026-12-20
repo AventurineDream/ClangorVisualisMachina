@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ..playalong.keys import parse_key
-from . import subtractive, vector
+from . import additive, subtractive, vector
 from .arrangement import Clock, drums
 from .parts import BY_KEY, validate_parts
 from .performance import Line, check_play, expand
@@ -25,6 +25,7 @@ INSTRUMENTS = frozenset(
         "wavetable",
         "subtractive",
         "vector",
+        "additive",
         "tine-keys",
         "harp",
         "electric-bass",
@@ -155,30 +156,35 @@ class Note:
             raise ValueError(f"invalid drum kit {self.kit!r} for {self.instrument}")
         if self.instrument != "drums" and (self.close_mic != 1 or self.overhead != 0):
             raise ValueError("only drums have close and overhead microphones")
-        if self.instrument in ("subtractive", "vector") and self.duration > 32:
+        if self.instrument in ("subtractive", "vector", "additive") and self.duration > 32:
             raise ValueError(f"split a {self.instrument} note longer than 32 seconds")
         if self.synth is not None:
-            if self.instrument not in ("wavetable", "subtractive", "vector"):
+            if self.instrument not in ("wavetable", "subtractive", "vector", "additive"):
                 raise ValueError(
-                    "synth settings require a wavetable, subtractive or vector instrument"
+                    "synth settings require a wavetable, subtractive, vector or additive instrument"
                 )
             {
                 "subtractive": subtractive.validate,
                 "vector": vector.validate,
+                "additive": additive.validate,
                 "wavetable": validate_synth,
             }[self.instrument](self.synth)
         if self.play is not None:
-            if self.instrument not in ("wavetable", "subtractive", "vector"):
-                raise ValueError("only a wavetable, subtractive or vector note can play macros")
+            if self.instrument not in ("wavetable", "subtractive", "vector", "additive"):
+                raise ValueError(
+                    "only a wavetable, subtractive, vector or additive note can play macros"
+                )
             patch = self.synth or {}
             if self.instrument == "subtractive":
                 patch = {"macros": subtractive.knobs(patch)}
+            elif self.instrument == "additive":
+                patch = {"macros": additive.KNOBS}
             elif self.instrument == "vector":
                 patch = {"macros": vector.KNOBS}
             check_play(self.play, patch)
         if self.line is not None and (
             not isinstance(self.line, Line)
-            or self.instrument not in ("wavetable", "subtractive", "vector")
+            or self.instrument not in ("wavetable", "subtractive", "vector", "additive")
         ):
             raise ValueError("use [[phrases]] for connected lines")
         if self.parts is not None:

@@ -223,10 +223,14 @@ def synth_edits(args, rig=None, member=None) -> dict:
 def edit_synth(base: dict | None, edits: dict, instrument="wavetable") -> dict:
     """Replace both halves of an imported table when switching sources."""
     result = dict(base or {})
-    if instrument in ("subtractive", "vector"):
-        from . import subtractive, vector
+    if instrument in ("subtractive", "vector", "additive"):
+        from . import additive, subtractive, vector
 
-        validate = vector.validate if instrument == "vector" else subtractive.validate
+        validate = {
+            "vector": vector.validate,
+            "subtractive": subtractive.validate,
+            "additive": additive.validate,
+        }[instrument]
 
         result.update(edits)
         validate(result)
