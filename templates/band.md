@@ -53,6 +53,9 @@ influences = ["genre or tradition", "genre or tradition"]
 # Optional alternatives include synth.freeze = 0.8 or synth.orbit = 0.4.
 # You can name a control for a performer and choose what it moves.
 # synth.macros.hunger = ["cutoff 2", "vowel .7", "warp .31"]
+# A subtractive player can start a separate preset with these two fields.
+# synth.model = "brass"
+# synth.macros.lift = ["cutoff 1.5", "chorus .2"]
 # synth.curve = [[0, 0], [0.25, 1], [1, 0]]
 # synth.routes = ["lfo2 cutoff 1.5", "curve mid_drive 0.4"]
 

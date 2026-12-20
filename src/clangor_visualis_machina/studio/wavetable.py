@@ -140,7 +140,16 @@ def parse_synth(settings: list[str], *, partial: bool = False) -> dict:
             "partials",
         ):
             patch[key] = json.loads(value)
-        elif key in ("bank", "second", "shape", *modal.CHOICES):
+        elif key in (
+            "bank",
+            "second",
+            "shape",
+            "model",
+            "wave_a",
+            "wave_b",
+            "filter",
+            *modal.CHOICES,
+        ):
             patch[key] = value
         else:
             patch[key] = (
@@ -210,9 +219,15 @@ def synth_edits(args, rig=None, member=None) -> dict:
     return patch
 
 
-def edit_synth(base: dict | None, edits: dict) -> dict:
+def edit_synth(base: dict | None, edits: dict, instrument="wavetable") -> dict:
     """Replace both halves of an imported table when switching sources."""
     result = dict(base or {})
+    if instrument == "subtractive":
+        from .subtractive import validate
+
+        result.update(edits)
+        validate(result)
+        return result
     if "harmonics" in edits or "bank" in edits:
         for k in ("bank", "harmonics", "cosines"):
             result.pop(k, None)

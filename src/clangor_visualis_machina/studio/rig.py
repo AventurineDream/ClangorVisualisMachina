@@ -52,10 +52,14 @@ class MemberRig:
             raise ValueError(f"{self.name}: velocity must be in (0, 1]")
         permitted = {"member", "time", "duration", "midi", "voice"} | self.controls
         spatial = note.get("play")
-        if (sound or {}).get("synth", {}).get("macros") or (
-            self.instrument == "wavetable"
-            and isinstance(spatial, dict)
-            and spatial.keys() <= {"pan", "width"}
+        if (
+            self.instrument == "subtractive"
+            or (sound or {}).get("synth", {}).get("macros")
+            or (
+                self.instrument == "wavetable"
+                and isinstance(spatial, dict)
+                and spatial.keys() <= {"pan", "width"}
+            )
         ):
             permitted.add("play")
         if forbidden := sorted(note.keys() - permitted):

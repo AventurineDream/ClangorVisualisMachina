@@ -514,7 +514,7 @@ and envelope run through the whole phrase, up to 32 seconds. The rig must
 allow both `glide_from` and `glide_seconds`. The glide starts at each new pitch
 and lasts up to the length of that step (0 to 2 seconds, default 0.06).
 Zero switches pitch instantly while preserving phase. The stage gets each
-target key and its onset. Standalone phrases need `instrument = "wavetable"`
+target key and its onset. Standalone phrases need `instrument = "wavetable"` or `instrument = "subtractive"`
 and can set `synth` directly. Ordinary `[[notes]]` still use seconds.
 
 Use `play.hunger = 0.4` or a list of 1 to 32 equally spaced values from 0 to 1
@@ -531,7 +531,7 @@ cvm audition take.toml --rig bands/rigs/B-NN-example.toml --member Bass \
   --mode solo --play 'hunger=[0.1,1,0.1,0.9,0]' --output hear-bass
 ```
 
-The override applies to each selected wavetable note. Use one connected phrase
+The override applies to each selected wavetable or subtractive note. Use one connected phrase
 to hear a single continuous sweep. Every affected preset must expose that name.
 
 ### Beat arrangements
@@ -992,3 +992,38 @@ diffusion it alternates left and right. The return rolls off below 185 Hz.
 Width changes its side signal while preserving the mono sum. Delay, echo
 and space returns run in parallel. A tail lasts at most seven seconds after
 the source and ends with a short fade. The score length can cut it short.
+
+## Perihelion
+
+The [short instrument card](perihelion.md) plays without a rig. The instrument
+ID is `subtractive`. Omitted controls inherit from `synth.model` (default
+`brass`). Explicit fields win, so `routes = []` cancels a starting route.
+The CLI returns accepted choices and numeric bounds as JSON via
+`cvm preset design`. Name a model to get just its expanded settings.
+
+- Set `wave_a` and `wave_b` to saw, triangle, sine or pulse. `mix` balances
+  A to B. `semitones` and `cents` offset B. `pulse` sets duty with complementary
+  width on B, `pwm` sets depth and `rate` sets free LFO Hz. Sync blends B
+  toward a reset on A's cycle. Cross modulates B's speed from A. Ring blends
+  in the product. Add noise and a sine sub one octave below A as desired.
+- `voices` stacks one to five pairs. `spread` is the outer detune in cents,
+  `drift` adds repeatable slow tuning error and `chorus` brings in two moving
+  taps above the low bass. Unison voices share the filter. Use lighter stacks
+  to shorten auditions. Sync and cross paths use 4× sampling, other paths 2×.
+- The fixed `highpass` and moving `cutoff` are in Hz. Filter choices are lp12,
+  lp24, hp, bp and notch. Drive soft-clips the input and the lp24 interstage.
+  `track` is octaves per octave relative to MIDI 60. `sensitivity` is octaves per
+  unit velocity around 0.65. `contour` and tempo-locked `wobble` are octaves.
+  `beats` sets the second LFO period using the score's base tempo. Tempo curves
+  time the notes and grid. The periodic LFO keeps its base clock.
+- Amp `attack`, `decay`, `release` are seconds, `sustain` is normalized.
+  Use the same names with an `f_` prefix for the filter. The amp ends the note.
+  Limit each note or connected phrase to 32 seconds before the tail.
+- Use up to 16 `routes` like `["lfo2 cutoff 1.4", "env sweep .35"]`.
+  Use up to eight additional macros with one to sixteen destinations each.
+  Cutoff depth is in octaves (±6), pitch in semitones (±24), and sweep changes B
+  by up to two octaves per unit. Other amounts are signed from −1 to 1.
+  Sum routes before clamping. The gesture names on the card are reserved.
+  Rig-based phrases use member presets. Keep glide controls in the rig to enable
+  legato. Use `cvm audition` with temporary `--play`, `--route` or `--synth`
+  edits before saving your own patch.

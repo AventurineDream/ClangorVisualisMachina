@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ..playalong.keys import parse_key
+from . import subtractive
 from .arrangement import Clock, drums
 from .parts import BY_KEY, validate_parts
 from .performance import Line, check_play, expand
@@ -22,6 +23,7 @@ INSTRUMENTS = frozenset(
     [
         "piano",
         "wavetable",
+        "subtractive",
         "tine-keys",
         "harp",
         "electric-bass",
@@ -152,16 +154,23 @@ class Note:
             raise ValueError(f"invalid drum kit {self.kit!r} for {self.instrument}")
         if self.instrument != "drums" and (self.close_mic != 1 or self.overhead != 0):
             raise ValueError("only drums have close and overhead microphones")
+        if self.instrument == "subtractive" and self.duration > 32:
+            raise ValueError("split a subtractive note longer than 32 seconds")
         if self.synth is not None:
-            if self.instrument != "wavetable":
-                raise ValueError("synth settings require the wavetable instrument")
-            validate_synth(self.synth)
+            if self.instrument not in ("wavetable", "subtractive"):
+                raise ValueError("synth settings require the wavetable instrument or subtractive")
+            (subtractive.validate if self.instrument == "subtractive" else validate_synth)(
+                self.synth
+            )
         if self.play is not None:
-            if self.instrument != "wavetable":
-                raise ValueError("only a wavetable note can play macros")
-            check_play(self.play, self.synth or {})
+            if self.instrument not in ("wavetable", "subtractive"):
+                raise ValueError("only a wavetable or subtractive note can play macros")
+            patch = self.synth or {}
+            if self.instrument == "subtractive":
+                patch = {"macros": subtractive.knobs(patch)}
+            check_play(self.play, patch)
         if self.line is not None and (
-            not isinstance(self.line, Line) or self.instrument != "wavetable"
+            not isinstance(self.line, Line) or self.instrument not in ("wavetable", "subtractive")
         ):
             raise ValueError("use [[phrases]] for connected lines")
         if self.parts is not None:

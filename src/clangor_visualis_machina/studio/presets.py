@@ -10,6 +10,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
+from . import subtractive
 from .parts import edit_parts, parse_parts
 from .score import KITS, Note
 from .wavetable import edit_synth, synth_edits, synth_options
@@ -144,6 +145,8 @@ def command(argv: list[str]) -> int:
 
     parser = argparse.ArgumentParser(prog="cvm preset", description=command.__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
+    design = actions.add_parser("design", help="inspect subtractive controls or expand one sound")
+    design.add_argument("model", nargs="?", choices=tuple(subtractive.MODELS))
     show = actions.add_parser("list", help="list names and settings as JSON")
     show.add_argument(
         "--brief",
@@ -172,11 +175,19 @@ def command(argv: list[str]) -> int:
     )
     synth_options(store)
     args = parser.parse_args(argv)
+    if args.action == "design":
+        print(json.dumps(subtractive.describe(args.model)))
+        return 0
     try:
         if args.action == "save":
             settings = {key: vars(args)[key] for key in _FIELDS if vars(args)[key] is not None}
             rig = None
-            if args.from_preset is not None or args.resample is not None:
+            if (
+                args.from_preset is not None
+                or args.resample is not None
+                or args.synth
+                or args.route
+            ):
                 path = args.band.parent / "rigs" / (args.band.stem + ".toml")
                 rig = BandRig.load(path)
             if args.from_preset is not None:
@@ -184,7 +195,11 @@ def command(argv: list[str]) -> int:
             if args.part:
                 settings["parts"] = edit_parts(settings.get("parts"), parse_parts(args.part))
             if edits := synth_edits(args, rig, args.member):
-                settings["synth"] = edit_synth(settings.get("synth"), edits)
+                settings["synth"] = edit_synth(
+                    settings.get("synth"),
+                    edits,
+                    rig.members[args.member].instrument if rig else "wavetable",
+                )
             save(args.band, args.member, args.name, settings)
             print(f"Saved {args.name!r} for {args.member} in {args.band}")
         else:
@@ -198,7 +213,13 @@ def command(argv: list[str]) -> int:
                 json.dumps(
                     [
                         dict(
-                            member=m, name=n, macros=list(params.get("synth", {}).get("macros", {}))
+                            member=m,
+                            name=n,
+                            macros=list(
+                                subtractive.knobs(params.get("synth", {}))
+                                if rig.members[m].instrument == "subtractive"
+                                else params.get("synth", {}).get("macros", {})
+                            ),
                         )
                         if args.playable
                         else _listing(m, n, params, args.brief)

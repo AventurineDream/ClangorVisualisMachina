@@ -15,7 +15,7 @@ Copy the whole lab before editing. A rig named `lab/rigs/probe.toml` reads its m
 | Place a voice | `play.pan = [0.2,0.8]` moves left to right. Center is 0.5. `play.width = 0` folds to mono, 1 preserves the stereo patch. A musician's named mapping takes precedence. |
 | Keep exact time | `[[notes]]` uses `time` and `duration` in seconds and one `midi` value. It can coexist with both beat formats. |
 
-Use straight quotes and leading zeros on decimals. A wavetable phrase accepts 128 steps with 16 simultaneous keys each. A connected line lasts up to 32 seconds. Use separate tables to leave rests. Shorthand has the same preset and rig checks as ordinary notes.
+Use straight quotes and leading zeros on decimals. A wavetable or [subtractive](perihelion.md) phrase accepts 128 steps with 16 simultaneous keys each. A connected line lasts up to 32 seconds. Use separate tables to leave rests. Shorthand has the same preset and rig checks as ordinary notes.
 
 ```sh
 cvm audition lab/tide.toml --rig lab/rigs/probe.toml --member Keys --mode mix --seconds 6 --output listen

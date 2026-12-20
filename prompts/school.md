@@ -163,6 +163,9 @@ with `parts.snare.wires = 12`, for example. Optional `close_mic` and `overhead`
 levels run from 0 to 1. Use `cvm preset save --from-preset` to revise your own
 sound under a new name. See the kit builder in `docs/studio.md`.
 Leave existing sounds intact and never choose for another member.
+A `subtractive` player can start with the [short card](docs/perihelion.md).
+Try `play.open = [0,0.5,0]` on a phrase, or inspect one sound with
+`cvm preset design velvet`. Keep any gestures you like in your own preset.
 Drummers may use one articulation such as `flam`, `roll`, `sweep` or `bell` on a
 compatible note. A musician with a `wavetable` rig may play it as-is or save
 a sound with `synth.bank = "glass"`, for example. To hear motion before saving,
@@ -651,6 +654,9 @@ influences = ["genre or tradition", "genre or tradition"]
 # Optional alternatives include synth.freeze = 0.8 or synth.orbit = 0.4.
 # You can name a control for a performer and choose what it moves.
 # synth.macros.hunger = ["cutoff 2", "vowel .7", "warp .31"]
+# A subtractive player can start a separate preset with these two fields.
+# synth.model = "brass"
+# synth.macros.lift = ["cutoff 1.5", "chorus .2"]
 # synth.curve = [[0, 0], [0.25, 1], [1, 0]]
 # synth.routes = ["lfo2 cutoff 1.5", "curve mid_drive 0.4"]
 

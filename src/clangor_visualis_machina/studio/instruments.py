@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import signal
 
+from . import subtractive
 from .drums import RATE, perform
 from .score import Note
 from .wavetable import voice as wavetable_voice
@@ -215,10 +216,12 @@ def noise_frames(note: Note) -> int:
 def synthesize(
     note: Note, rng: np.random.Generator, phrase_seconds: float, *, tempo: float = 120
 ) -> np.ndarray:
-    """Render a declicked voice, optionally stereo for spatial wavetable patches."""
+    """Render a declicked voice, optionally stereo for spatial synth patches."""
     noise = rng.standard_normal(noise_frames(note))
     if note.instrument == "wavetable":
         return wavetable_voice(note, RATE, tempo)
+    if note.instrument == "subtractive":
+        return subtractive.voice(note, RATE, tempo)
     gate = note.gate
     tail = _tail(note)
     t = np.arange(len(noise)) / RATE

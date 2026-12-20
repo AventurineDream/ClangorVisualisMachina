@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 
+from . import subtractive
 from .drums import length
 from .instruments import RATE
 from .mix import TARGET_LUFS, _measure, mix
@@ -98,6 +99,8 @@ def demo() -> PerformanceScore:
 def _release(n: Note, tempo: float) -> float:
     """Include long synth releases in the bounded audition lead-in."""
     p = n.synth or {}
+    if n.instrument == "subtractive":
+        return subtractive.settings(p)["release"]
     delay = 3 * p.get("echo_beats", 0.5) * 60 / tempo if p.get("echo") else 0
     targets = active_targets(n)
     return max(
@@ -109,7 +112,11 @@ def _release(n: Note, tempo: float) -> float:
 
 def _synth_lead(score):
     return max(
-        (max(4, _release(n, score.tempo)) for n in score.notes if n.instrument == "wavetable"),
+        (
+            max(4, _release(n, score.tempo))
+            for n in score.notes
+            if n.instrument in ("wavetable", "subtractive")
+        ),
         default=0,
     )
 
@@ -419,18 +426,21 @@ def command(argv: list[str]) -> int:
         played_macros = overrides(args.play)
         if edits or played_macros:
             if args.part or kits or len(preset_scores) > 1:
-                raise ValueError("compare one wavetable sound at a time")
+                raise ValueError("compare one synth sound at a time")
             label, base = next(iter(preset_scores.items()), ("score", score))
-            if not any(n.member == member and n.instrument == "wavetable" for n in base.notes):
-                raise ValueError("select a wavetable member for synth edits")
+            if not any(
+                n.member == member and n.instrument in ("wavetable", "subtractive")
+                for n in base.notes
+            ):
+                raise ValueError("select a wavetable member or subtractive player for synth edits")
             preset_scores[label] = base
             updated = tuple(
                 replace(
                     n,
-                    synth=edit_synth(n.synth, edits) if edits else n.synth,
+                    synth=edit_synth(n.synth, edits, n.instrument) if edits else n.synth,
                     play=((n.play or {}) | played_macros) or None,
                 )
-                if n.member == member and n.instrument == "wavetable"
+                if n.member == member and n.instrument in ("wavetable", "subtractive")
                 else n
                 for n in base.notes
             )

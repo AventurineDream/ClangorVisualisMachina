@@ -301,8 +301,13 @@ use a member macro only on a preset declaring that control. The standard
 maps the same name. A rig may opt in to direct `pan` via its controls. Score gestures and
 connected lines are described in [Playing phrases](../studio.md#playing-phrases).
 
-Only a member whose primary instrument is `wavetable` may save nonempty
-`synth` settings in their preset. See [the wavetable ranges](../studio.md#wavetable).
+Members with primary instrument `wavetable` or `subtractive` may save
+`synth` settings. A subtractive musician can select a model, override individual
+controls and name up to eight additional macros. The four stock gestures
+and two spatial names are reserved. See [Perihelion](../studio.md#perihelion)
+for distinct route names and units.
+
+The following settings apply to [wavetable](../studio.md#wavetable).
 A patch MAY use a named `bank` or up to nine embedded `harmonics` frames with
 optional matching `cosines`. Import stores coefficients in the card. The score
 and rig never load a source WAV. A patch MAY include up to 16 `routes`, each

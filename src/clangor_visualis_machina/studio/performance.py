@@ -1,4 +1,4 @@
-"""Member-defined controls and beat-based wavetable lines for small Studio scores."""
+"""Member-defined controls and beat-based synth lines for small Studio scores."""
 
 from __future__ import annotations
 
@@ -170,8 +170,8 @@ def _phrase(row, clock, gestures, resolve, calls, seed):
         if velocities[i] is not None:
             attrs["velocity"] = velocities[i]
         n = resolve(attrs, connected=legato)
-        if n.instrument != "wavetable":
-            raise ValueError("phrases require a wavetable member")
+        if n.instrument not in ("wavetable", "subtractive"):
+            raise ValueError("phrases require a wavetable member or subtractive player")
         return n
 
     if legato:

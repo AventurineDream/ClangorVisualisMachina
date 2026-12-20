@@ -30,18 +30,19 @@ TARGETS = (
 )
 
 
-def routes(items: list) -> list[tuple[str, str, float]]:
+def routes(items: list, *, targets=None, sources=SOURCES) -> list[tuple[str, str, float]]:
     """Parse plain source, destination and signed depth triples."""
     if not isinstance(items, list) or len(items) > 16:
         raise ValueError("synth.routes expects a list of up to 16 routes")
     result = []
+    allowed = (*TARGETS, *texture.PARTIALS) if targets is None else targets
     for item in items:
         if not isinstance(item, str) or len(item.split()) != 3:
             raise ValueError("expected a route such as 'lfo2 cutoff 2'")
         source, target, depth = item.split()
-        if source not in SOURCES or (target not in TARGETS and target not in texture.PARTIALS):
+        if source not in sources or target not in allowed:
             raise ValueError(
-                f"unknown route {item!r}, use {', '.join(SOURCES)} to {', '.join(TARGETS)}"
+                f"unknown route {item!r}, use {', '.join(sources)} to {', '.join(allowed)}"
             )
         amount = float(depth)
         bound = {"cutoff": 6, "pitch": 24, "grain_pitch": 24, "shift_hz": 1800}.get(target, 1)
@@ -51,7 +52,7 @@ def routes(items: list) -> list[tuple[str, str, float]]:
     return result
 
 
-def bindings(p):
+def bindings(p, *, targets=None):
     """Validate public names and reuse the normal route limits for every mapping."""
     result = {}
     if "macros" not in p:
@@ -63,7 +64,10 @@ def bindings(p):
     for name, items in knobs.items():
         if not isinstance(items, list) or not items or not all(isinstance(s, str) for s in items):
             raise ValueError(f"macro {name} needs a list like ['cutoff 2', 'fm .3']")
-        result[name] = [(target, delta) for _, target, delta in routes(["amp " + s for s in items])]
+        result[name] = [
+            (target, delta)
+            for _, target, delta in routes(["amp " + s for s in items], targets=targets)
+        ]
     return result
 
 
