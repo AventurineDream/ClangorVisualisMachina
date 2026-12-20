@@ -1,4 +1,4 @@
-"""Tidal, a two-plate terminal study driven by audio seconds and seeded ink."""
+"""Tidal, a terminal study driven by audio seconds and seeded ink."""
 
 import math
 import tomllib
@@ -24,8 +24,8 @@ class Card:
         """Read one short card before the player starts."""
         with path.open("rb") as f:
             p = tomllib.load(f)
-        if p.get("scene") not in ("water", "till"):
-            raise ValueError("scene needs water or till")
+        if p.get("scene") not in ("water", "till", "porch"):
+            raise ValueError("scene needs water, till or porch")
         for name in ("motion", "response"):
             if type(p.get(name)) not in (float, int) or not 0 <= p[name] <= 1:
                 raise ValueError(f"{name} needs a number from 0 to 1")
@@ -78,13 +78,20 @@ class Plates:
             v = (1 - y / 360) ** 2 if card.scene == "water" else 0.16 + 0.53 * y / 360
             d.line((0, y, 640, y), mix(self.ink[0], self.ink[1], v))
 
+        if card.scene == "porch":
+            from porch import Garden
+
+            self.garden = Garden(self.ink, self.stars)
+
     def paint(self, seconds, levels, columns, rows, motion="full"):
         """Return one RGB sample per half cell with aspect-preserving framing."""
         img = self.base.copy()
         speed = {"full": 1, "reduced": 0.24, "still": 0}[motion]
         t = seconds * self.card.motion * speed
         low, mid, air = [float(x) * self.card.response * speed for x in levels]
-        if self.card.scene == "water":
+        if self.card.scene == "porch":
+            img = self.garden.draw(t, low, mid, air)
+        elif self.card.scene == "water":
             self.water(img, t, low, mid, air)
         else:
             self.till(img, t, low, mid, air)

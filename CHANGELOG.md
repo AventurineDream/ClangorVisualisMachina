@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Watch Lantern fly through the [porch scene](tools/tidal/README.md) to the Nightjar interlude.
+
 - Try two experimental [Tidal terminal drawings](tools/tidal/README.md) with a local song.
 
 - Commission from the portable Linux zip: it now bundles the Commission wizard's prompt, the band and visual group docs and the members' memory, so `N` and `cvm commission` work without a repo checkout.

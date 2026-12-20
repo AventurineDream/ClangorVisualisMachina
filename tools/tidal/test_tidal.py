@@ -8,7 +8,7 @@ from plates import Card, Plates
 from show import FrameEncoder, cells
 
 
-@pytest.mark.parametrize("name", ["water", "till"])
+@pytest.mark.parametrize("name", ["water", "till", "porch"])
 def test_hold_resize_and_repeat(name):
     """Recreate a large held picture after a narrow seek and check both glyph paths."""
     plate = Plates(Card.load(Path(__file__).with_name(name + ".toml")))
