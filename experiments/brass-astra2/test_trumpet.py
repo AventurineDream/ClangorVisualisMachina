@@ -1,0 +1,112 @@
+"""Acoustic and score checks for Second Astra's standalone trumpet."""
+
+from dataclasses import replace
+
+import numpy as np
+import pytest
+from play import STUDIES, inspect, play
+from scipy.io import wavfile
+from trumpet import RATE, ROOT, Score, controls, event, load, render
+
+
+@pytest.mark.parametrize("name", STUDIES)
+def test_fixture(name):
+    """Check every supplied dry gesture, including the weakest and loudest attacks."""
+    path = ROOT / f"{name}.toml"
+    score = load(path)
+    x = render(score)
+    assert np.array_equal(x, render(load(path)))
+    assert np.isfinite(x).all() and 0.01 < abs(x).max() < 0.85
+    results = inspect(score, x)
+    assert results["last_100ms_dbfs"] < -90
+    assert results["tail_above_minus60_ms"] < 100
+    for row in results["notes"]:
+        assert row["boundary_step_ratio"] < 1.2
+        if not row["joined"]:
+            assert 0 < row["attack_ms"] < 55
+        if row["end_frame"] - row["start_frame"] >= 0.36 * RATE:
+            assert abs(row["cents"]) < 6
+    if name == "attacks":
+        peaks = np.array([r["peak_dbfs"] for r in results["notes"]]).reshape(3, 3)
+        assert np.all(np.diff(peaks, axis=0) > 3)
+    if name == "tongue":
+        starts = [r["attack_ms"] for r in results["notes"]]
+        assert min(starts[:4]) > max(starts[4:8])
+
+
+@pytest.mark.parametrize("velocity", [0.05, 1])
+@pytest.mark.parametrize("lip", [0, 0.5, 1])
+def test_range(velocity, lip):
+    """Exercise 31 pitches at both velocity limits, alternating soft and hard tongue."""
+    rows = tuple(
+        event(
+            0.5,
+            at=i * 1.25,
+            beats=1,
+            midi=52 + i,
+            velocity=velocity,
+            embouchure=lip,
+            tongue=i % 2,
+            breath=0.85 if lip == 0.5 else 1,
+        )
+        for i in range(31)
+    )
+    score = Score("sweep", 120, 113, rows)
+    x = render(score)
+    assert abs(x).max() < 0.85
+    for row in inspect(score, x)["notes"]:
+        assert 0 < row["attack_ms"] < 55
+        assert row["peak_dbfs"] > -40
+        assert abs(row["cents"] - 60 * (lip - 0.5)) < (5 if lip == 0.5 else 10)
+
+
+def test_air_and_tubing():
+    """Separate valve motion from lip aim. A completely closed jet must fall silent."""
+    slur = load(ROOT / "slur.toml")
+    lanes = controls(slur)
+    assert np.ptp(lanes[1]) < 1e-9
+    assert [e.partial for e in slur.notes] == [2, 3, 4, 5, 4, 3]
+    for e in slur.notes[1:]:
+        assert lanes[2, e.start] == lanes[2, e.start - 1] > 0
+    a = Score("valve", 100, 113, (event(0.6, at=0, beats=1, midi=62, valves="12"),))
+    b = replace(a, notes=(replace(a.notes[0], valves="3"),))
+    assert np.array_equal(controls(a)[0], controls(b)[0])
+    assert not np.array_equal(controls(a)[1], controls(b)[1])
+    assert np.std(render(a) - render(b)) > 1e-4
+    silent = replace(a, notes=(event(0.6, at=0, beats=1, midi=62, breath=0),))
+    assert not np.any(render(silent))
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "midi=51",
+        "midi=83",
+        "midi=65, valves='1'",
+        "midi=65, join=true",
+        "midi=65, breath=nan",
+        "midi=65, velocity=true",
+        "midi=65, tongue=2",
+        "midi=65, embouchure=[[1,0],[0,1]]",
+        "midi=65, unknown=2",
+    ],
+)
+def test_refuse(tmp_path, bad):
+    """The error must name the bad event before sound is made."""
+    path = tmp_path / "bad.toml"
+    path.write_text("notes=[{at=0,beats=1," + bad + "}]")
+    with pytest.raises(ValueError, match="note 1"):
+        load(path)
+
+
+def test_edited_score(tmp_path):
+    """Check a private re-render and verify that matching applies only one scalar."""
+    path = tmp_path / "custom.toml"
+    path.write_text("notes=[{at=0,beats=1,midi=70,breath=[[0,0.8],[1,0.5]]}]")
+    out = tmp_path / "listen"
+    take = play(out, path)["takes"]["custom"]
+    raw = wavfile.read(out / "raw/custom.wav")[1]
+    matched = wavfile.read(out / "matched/custom.wav")[1]
+    assert np.array_equal(matched, (raw.astype(float) * 10 ** (take["gain_db"] / 20)).astype("f4"))
+    assert abs(take["matched"]["lufs"] + 22) < 0.1
+    assert take["matched"]["dbtp"] < -2

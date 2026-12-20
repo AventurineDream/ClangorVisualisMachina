@@ -1,0 +1,14 @@
+title="Valve turn"
+tempo=100
+seed=115
+notes=[
+ {at=0,beats=0.75,midi=60,velocity=0.54,valves="13"},
+ {at=0.75,beats=0.5,midi=62,velocity=0.56,valves="12",join=true},
+ {at=1.25,beats=0.25,midi=63,velocity=0.61,valves="1",join=true},
+ {at=1.5,beats=0.5,midi=64,velocity=0.64,valves="2",join=true},
+ {at=2,beats=1.25,midi=65,velocity=0.69,valves="0",join=true},
+ {at=3.5,beats=0.5,midi=63,velocity=0.67,valves="1"},
+ {at=4,beats=0.5,midi=62,velocity=0.65,valves="3",join=true},
+ {at=4.5,beats=0.5,midi=59,velocity=0.72,valves="123",join=true},
+ {at=5,beats=1.5,midi=61,velocity=0.89,valves="23",tongue=0.95,release_ms=32},
+]

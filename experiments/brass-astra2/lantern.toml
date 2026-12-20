@@ -1,0 +1,24 @@
+title="Lantern at the bend"
+seed=116
+tempo=102
+notes=[
+ {at=0.5, beats=0.36,midi=60,velocity=0.44,tongue=0.24},
+ {at=1,   beats=0.5, midi=63,velocity=0.59},
+ {at=1.5, beats=1.26,midi=67,velocity=0.76,join=true,vibrato=0.32,breath=[[0,0.8],[0.26,0.98],[1,0.57]]},
+ {at=3,   beats=0.24,midi=65,velocity=0.48,tongue=0.7},
+ {at=3.5, beats=0.5, midi=63,velocity=0.62},
+ {at=4,   beats=0.82,midi=62,velocity=0.56,join=true},
+ {at=5.25,beats=0.22,midi=60,velocity=0.39,tongue=0.18},
+ {at=5.5, beats=0.5, midi=62,velocity=0.53},
+ {at=6,   beats=0.5, midi=65,velocity=0.64,join=true},
+ {at=6.5, beats=1.1, midi=68,velocity=0.78,join=true,vibrato=0.24},
+ {at=8,   beats=0.42,midi=67,velocity=0.66,tongue=0.72},
+ {at=8.5, beats=0.26,midi=67,velocity=0.52,tongue=0.81},
+ {at=9,   beats=0.5, midi=70,velocity=0.78,tongue=0.58},
+ {at=9.5, beats=1.75,midi=74,velocity=0.87,join=true,vibrato=0.42,breath=[[0,0.95],[0.5,0.89],[1,0.56]]},
+ {at=11.5,beats=0.5, midi=72,velocity=0.67},
+ {at=12,  beats=0.5, midi=70,velocity=0.58,join=true},
+ {at=12.5,beats=0.43,midi=67,velocity=0.52,join=true},
+ {at=13.5,beats=0.5, midi=63,velocity=0.52,tongue=0.24},
+ {at=14,  beats=2,   midi=60,velocity=0.59,join=true,vibrato=0.31,embouchure=[[0,0.5],[0.75,0.5],[1,0.28]],breath=[[0,0.88],[0.5,0.79],[1,0.35]],release_ms=145},
+]

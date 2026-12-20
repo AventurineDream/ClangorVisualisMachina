@@ -1,0 +1,11 @@
+title="Open ladder"
+tempo=96
+seed=113
+notes=[
+ {at=0,beats=1.5,midi=58,velocity=0.53,valves="0",tongue=0.28},
+ {at=1.5,beats=1,midi=65,velocity=0.61,valves="0",join=true},
+ {at=2.5,beats=1,midi=70,velocity=0.72,valves="0",join=true},
+ {at=3.5,beats=1,midi=74,velocity=0.77,valves="0",join=true},
+ {at=4.5,beats=0.75,midi=70,velocity=0.68,valves="0",join=true},
+ {at=5.25,beats=1.75,midi=65,velocity=0.56,valves="0",join=true,vibrato=0.24,breath=[[0,0.9],[0.6,0.85],[1,0.51]]},
+]
