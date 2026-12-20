@@ -1,8 +1,9 @@
-"""Lantern moth, a speculative flapping-wing study with two listening scales."""
+"""Lantern moth, a speculative flapping-wing study with three listening scales."""
 
 import argparse
 import json
 import tomllib
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -19,8 +20,16 @@ MASS = 0.0016
 
 def check(data):
     """Validate all knots before allocating the two-times synthesis buffer."""
-    if not isinstance(data, dict) or set(data) - {"tempo", "duration", "seed", "flight", "notes"}:
-        raise ValueError("choose tempo, duration, seed, flight and optional notes")
+    if not isinstance(data, dict) or set(data) - {
+        "tempo",
+        "duration",
+        "seed",
+        "flight",
+        "notes",
+        "play",
+        "joins",
+    }:
+        raise ValueError("choose tempo, duration, seed, flight and optional notes, play and joins")
     if not bounded(data.get("tempo"), 40, 220) or not bounded(data.get("duration"), 1, 24):
         raise ValueError("tempo needs 40 to 220 BPM and duration needs 1 to 24 seconds")
     if type(data.get("seed")) is not int or not 0 <= data["seed"] < 2**32:
@@ -77,6 +86,92 @@ def check(data):
             )
         last = row[0] + row[1]
 
+    play = data.get("play", {})
+    if not isinstance(play, dict) or set(play) - {"bend", "glow", "pulse"}:
+        raise ValueError("play accepts bend, glow and pulse")
+    end = data["duration"] * data["tempo"] / 60
+    for key, knots in play.items():
+        if not isinstance(knots, list) or not 2 <= len(knots) <= 128:
+            raise ValueError(f"play.{key} needs 2 to 128 [beat, value] pairs")
+        last = -1
+        for i, pair in enumerate(knots):
+            if (
+                not isinstance(pair, list)
+                or len(pair) != 2
+                or not bounded(pair[0], 0, end)
+                or pair[0] - last < 0.001 - 1e-9
+                or not bounded(pair[1], 0, 1)
+            ):
+                raise ValueError(
+                    f"play.{key}[{i}] needs rising beats at least 0.001 apart and value 0-1"
+                )
+            last = pair[0]
+    joins = data.get("joins", [])
+    if not isinstance(joins, list) or len(joins) > 63:
+        raise ValueError("joins needs at most 63 [arrival beat, glide seconds] pairs")
+    if (play or joins) and not rows:
+        raise ValueError("play and joins need notes")
+    touching = {
+        r[0]: r[1] * 60 / data["tempo"]
+        for left, r in pairwise(rows)
+        if abs(left[0] + left[1] - r[0]) <= 1e-9
+    }
+    for i, pair in enumerate(joins):
+        if (
+            not isinstance(pair, list)
+            or len(pair) != 2
+            or not bounded(pair[0], 0, end)
+            or pair[0] not in touching
+            or not bounded(pair[1], 0.01, min(0.35, touching[pair[0]]))
+        ):
+            raise ValueError(
+                f"joins[{i}] needs a unique touching arrival beat and 0.01-0.35 s inside it"
+            )
+        del touching[pair[0]]
+
+
+def gesture(data, key, t):
+    """Hold the endpoints outside the written curve. The center is always neutral."""
+    knots = np.array(data["play"][key])
+    beats = np.clip(t * (data["tempo"] / 60), knots[0, 0], knots[-1, 0])
+    return 2 * PchipInterpolator(*knots.T)(beats) - 1
+
+
+def sing(data, t, rate, wing_phase, source, gate):
+    """Join selected notes on a continuous carrier, leaving other attacks and rests intact."""
+    joins = dict(data.get("joins", []))
+    rows = data["notes"]
+    gate[:] = 0
+    for i, (beat, beats, midi, vel) in enumerate(rows):
+        start = beat * 60 / data["tempo"]
+        length = beats * 60 / data["tempo"]
+        s = slice(round(start * rate), round((start + length) * rate))
+        a = t[s] - start
+        if beat in joins:
+            u = np.clip(a / joins[beat], 0, 1)
+            ease = u * u * (3 - 2 * u)
+            prev = rows[i - 1]
+            midi = prev[2] + (midi - prev[2]) * ease
+            attack = prev[3] + (vel - prev[3]) * ease
+        else:
+            attack = vel * np.clip(a / 0.014, 0, 1)
+        linked = i + 1 < len(rows) and rows[i + 1][0] in joins
+        gate[s] = attack if linked else attack * np.clip((length - a) / 0.055, 0, 1)
+        if "bend" in data.get("play", {}):
+            midi = midi + 2 * gesture(data, "bend", t[s])
+        source[s] = 440 * 2 ** ((midi - 69) / 12) * (1 + 0.003 * np.sin(wing_phase[s]))
+
+
+def glow(p, color):
+    """Trade the round fundamental for brighter harmonics at constant summed partial power."""
+    second = 1 + 0.76 * color
+    third = 0.465 * (1 + 0.95 * color)
+    fourth = 0.61 * np.maximum(0, color) ** 2
+    norm = np.sqrt((1.7**2 + 1 + 0.465**2) / (1.7**2 + second**2 + third**2 + fourth**2))
+    return norm * (
+        1.7 * np.sin(p) + second * np.sin(2 * p) + third * np.sin(3 * p) + fourth * np.sin(4 * p)
+    )
+
 
 def performance(data, scale="flight"):
     """Map a single flight into a moving stereo image with a logged readout."""
@@ -106,20 +201,18 @@ def performance(data, scale="flight"):
     if scale == "flight":
         source *= 8
     if scale == "song":
-        gate[:] = 0
-        for beat, beats, midi, vel in data["notes"]:
-            start = beat * 60 / data["tempo"]
-            length = beats * 60 / data["tempo"]
-            s = slice(round(start * rate), round((start + length) * rate))
-            a = t[s] - start
-            source[s] = 440 * 2 ** ((midi - 69) / 12) * (1 + 0.003 * np.sin(wing_phase[s]))
-            gate[s] = vel * np.clip(a / 0.014, 0, 1) * np.clip((length - a) / 0.055, 0, 1)
+        sing(data, t, rate, wing_phase, source, gate)
+    play = data.get("play", {}) if scale == "song" else {}
     p = np.cumsum(source) * (2 * np.pi / rate)
     # Differentiate the periodic force at the chosen readout speed.
     # cos²(p)(1+0.62cos(p)) contains harmonics 1, 2 and 3. Emphasize
     # the first for the tuned version. Keep the real wing-rate turbulence.
     first = 1.7 if scale == "song" else 0.465
-    loading = first * np.sin(p) + np.sin(2 * p) + 0.465 * np.sin(3 * p)
+    loading = (
+        glow(p, gesture(data, "glow", t))
+        if "glow" in play
+        else first * np.sin(p) + np.sin(2 * p) + 0.465 * np.sin(3 * p)
+    )
     level = effort * (hz / 32) ** 3 * ((0.36 + 0.74 * effort) / 1.1) ** 2
     turbulence = (0.012 * effort + v2 / 93) * (0.12 + 0.88 * np.maximum(0, np.cos(wing_phase)) ** 4)
     noise = signal.sosfilt(
@@ -142,8 +235,13 @@ def performance(data, scale="flight"):
             taps[n : n + len(u)] += (
                 np.exp(-u * 64) * np.sin(2 * np.pi * (760 + rng.uniform(-90, 90)) * u) * 0.14
             )
+    # Deepen or soften the periodic pulse independently of the wing noise.
+    depth = 0.045
+    if "pulse" in play:
+        amount = gesture(data, "pulse", t)
+        depth = depth + np.where(amount > 0, 0.15, 0.045) * amount
     pressure = (
-        loading * level * (0.25 + 0.045 * np.cos(wing_phase)) * gate
+        loading * level * (0.25 + depth * np.cos(wing_phase)) * gate
         + (air + thorax * 0.56) * (0.17 + 0.83 * gate)
         + taps
     )
