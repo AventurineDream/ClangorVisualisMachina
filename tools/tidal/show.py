@@ -145,7 +145,8 @@ def main():
     """Use a local audio file, a tiny card and optional raw RGB output."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("card", type=Path)
-    parser.add_argument("audio", type=Path)
+    parser.add_argument("audio", type=Path, nargs="?")
+    parser.add_argument("--check", action="store_true", help="validate a drawing without audio")
     parser.add_argument("--start", type=float, default=0)
     parser.add_argument("--seconds", type=float, default=16)
     parser.add_argument("--raw", nargs=2, type=int, metavar=("COLUMNS", "ROWS"))
@@ -158,11 +159,24 @@ def main():
     )
     parser.add_argument("--png", type=Path)
     args = parser.parse_args()
-    args.events = read_events(args.events)
+    try:
+        args.events = read_events(args.events)
+        scene = Plates(Card.load(args.card))
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    if args.check:
+        print(f"{args.card} OK")
+        return
     if not (0 <= args.start < 86400 and 0.25 <= args.seconds <= 90):
         parser.error("use a nonnegative offset and 0.25 to 90 seconds")
-    scene = Plates(Card.load(args.card))
-    levels = analysis(args.audio, args.start, args.seconds)
+    if args.audio is None:
+        if args.frame is None:
+            parser.error(
+                "give an audio file for playback or use --frame and --png for a silent preview"
+            )
+        levels = np.zeros((int(args.seconds * FPS), 3))
+    else:
+        levels = analysis(args.audio, args.start, args.seconds)
     if args.frame is not None or args.png:
         if (
             args.frame is None

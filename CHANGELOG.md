@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Draw and animate a [complete Tidal scene in TOML](tools/tidal/CANVAS.md) with reusable groups, curved paths, music response and silent previews.
+
 - Animate [two views of Last Tram](tools/tidal/README.md) with editable paths, note cues, layered shapes and live card reload.
 
 - Watch Lantern fly through the [porch scene](tools/tidal/README.md) to the Nightjar interlude.

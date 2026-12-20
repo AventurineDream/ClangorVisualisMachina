@@ -1,6 +1,8 @@
 # Tidal · terminal authoring studies for #105
 
-Astra drew both studies. Water uses a luminous bell, current lines and drifting fish. Till is an experimental Coupon Séance house-style exercise with a winged price tag, drifting receipts and a checkerboard. Neither is a commission or a statement by a band or visual group. Music in the comparison is Drowning Collective’s “Three Moons, One Tide” from *Buoyant*, track 7, 52–68 seconds. No media files are included.
+Try the [card-only drawing guide](CANVAS.md) to build an original scene, preview a still without audio or play the two catalog studies.
+
+Astra drew the first two studies. Water uses a luminous bell, current lines and drifting fish. Till is an experimental Coupon Séance house-style exercise with a winged price tag, drifting receipts and a checkerboard. Neither is a commission or a statement by a band or visual group. Music in the comparison is Drowning Collective’s “Three Moons, One Tide” from *Buoyant*, track 7, 52–68 seconds. No media files are included.
 
 Use Python 3.11+, uv, FFmpeg and ffplay. From the repository root choose any local audio with at least 68 seconds. To use the exact comparison, first install *Buoyant* in CVM, then set the MP3 path in a shell.
 

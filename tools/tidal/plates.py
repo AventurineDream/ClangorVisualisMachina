@@ -21,6 +21,7 @@ class Card:
     curves: dict = field(default_factory=dict)
     mark: tuple = ()
     roles: dict = field(default_factory=dict)
+    drawing: tuple = ()
 
     @classmethod
     def load(cls, path):
@@ -29,8 +30,12 @@ class Card:
             p = tomllib.load(f)
         from scorelight import controls
 
-        if p.get("scene") not in ("water", "till", "porch", "tram", "loom"):
-            raise ValueError("scene needs water, till, porch, tram or loom")
+        if p.get("scene") not in ("water", "till", "porch", "tram", "loom", "canvas"):
+            raise ValueError("scene needs water, till, porch, tram, loom or canvas")
+        is_canvas = p["scene"] == "canvas"
+        sheet = {}
+        if is_canvas:
+            sheet = {k: p.pop(k) for k in ("symbols", "layers", "paper", "grain") if k in p}
         if set(p) - {"scene", "ink", "seed", "response", "motion", "curves", "mark", "roles"}:
             raise ValueError("unknown scene field, check your card")
         roles = p.get("roles", {})
@@ -49,13 +54,17 @@ class Card:
             raise ValueError("choose a nonnegative integer seed")
         if (
             not isinstance(p.get("ink"), list)
-            or len(p["ink"]) != 6
+            or not (6 <= len(p["ink"]) <= (16 if is_canvas else 6))
             or not all(isinstance(i, str) for i in p["ink"])
         ):
-            raise ValueError("choose six RGB inks")
+            raise ValueError("choose 6 to 16 RGB inks" if is_canvas else "choose six RGB inks")
         p["ink"] = tuple(ImageColor.getrgb(i) for i in p["ink"])
-        if any(len(i) != 3 for i in p["ink"]):
+        if any(len(i) != 3 or any(not 0 <= n <= 255 for n in i) for i in p["ink"]):
             raise ValueError("use RGB without opacity")
+        if is_canvas:
+            from canvas import compile_scene
+
+            p["drawing"] = compile_scene(sheet, p["ink"])
         return cls(**p)
 
 
@@ -89,6 +98,11 @@ class Plates:
     def __init__(self, card):
         self.card = card
         self.ink = card.ink
+        if card.scene == "canvas":
+            from canvas import Canvas
+
+            self.stage = Canvas(card)
+            return
         rng = np.random.default_rng(card.seed)
         self.stars = rng.random((249, 4)).tolist()
         self.bars = rng.integers(1, 5, 90).tolist()
@@ -115,7 +129,7 @@ class Plates:
 
     def paint(self, seconds, levels, columns, rows, motion="full", notes=None):
         """Return one RGB sample per half cell with aspect-preserving framing."""
-        img = self.base.copy()
+        img = self.base.copy() if self.card.scene != "canvas" else None
         speed = {"full": 1, "reduced": 0.24, "still": 0}[motion]
         t = seconds * self.card.motion * speed
         low, mid, air = [float(x) * self.card.response * speed for x in levels]
@@ -124,7 +138,10 @@ class Plates:
             for k, (v, key) in (notes or {}).items()
             if speed
         }
-        if self.card.scene in ("tram", "loom"):
+        signals = {"low": low, "mid": mid, "air": air, **{k: v for k, (v, _) in cues.items()}}
+        if self.card.scene == "canvas":
+            img = self.stage.draw(t, signals)
+        elif self.card.scene in ("tram", "loom"):
             parts = {k: cues.get(name, (0, 60)) for k, name in self.card.roles.items()}
             img = self.stage.draw(t, low, mid, air, parts)
         elif self.card.scene == "porch":
@@ -141,7 +158,7 @@ class Plates:
                 t,
                 self.ink,
                 self.card.mark,
-                {"low": low, "mid": mid, "air": air, **{k: v for k, (v, _) in cues.items()}},
+                signals,
             )
         # Preserve proportions with edge extension on unusually wide terminals.
         target = max(1, columns), max(2, 2 * rows)
