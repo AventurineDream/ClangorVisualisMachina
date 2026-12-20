@@ -145,7 +145,14 @@ def command(argv: list[str]) -> int:
 
     parser = argparse.ArgumentParser(prog="cvm preset", description=command.__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
+    find = actions.add_parser(
+        "find", help="find up to five subtractive sounds by name or design tags"
+    )
+    find.add_argument("terms", nargs="*")
+    card = actions.add_parser("card", help="get a small playable subtractive reference")
+    card.add_argument("model", choices=tuple(subtractive.MODELS))
     design = actions.add_parser("design", help="inspect subtractive controls or expand one sound")
+    design.add_argument("--phrase", action="store_true", help="emit a playable TOML score")
     design.add_argument("model", nargs="?", choices=tuple(subtractive.MODELS))
     show = actions.add_parser("list", help="list names and settings as JSON")
     show.add_argument(
@@ -175,8 +182,20 @@ def command(argv: list[str]) -> int:
     )
     synth_options(store)
     args = parser.parse_args(argv)
+    if args.action in ("find", "card"):
+        print(
+            json.dumps(
+                subtractive.card(args.model)
+                if args.action == "card"
+                else subtractive.find(args.terms)
+            )
+        )
+        return 0
     if args.action == "design":
-        print(json.dumps(subtractive.describe(args.model)))
+        if args.phrase:
+            print(subtractive.starter(args.model or "brass"))
+        else:
+            print(json.dumps(subtractive.describe(args.model)))
         return 0
     try:
         if args.action == "save":

@@ -4,9 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- Play the Perihelion subtractive voice with six starting sounds, four shared
+- Play the Perihelion subtractive voice with six starting sounds, six shared
   gestures, member macros, editable phrases and matched auditions. Inspect
-  controls with `cvm preset design`. See [the short card](docs/perihelion.md).
+  controls with `cvm preset design`. Search with `cvm preset find`, read a
+  compact `card` and compare via `cvm audition --swap`. Keep the earlier
+  Glass and Flare voicings via `glass01` and `flare01`. Invalid gestures now
+  identify the value to edit. See [the short card](docs/perihelion.md).
 
 - Arrange drums and chords in beats, accent individual steps, vary the tempo,
   offset or humanize attacks, and answer another member's gesture on a new sound.

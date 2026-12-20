@@ -159,3 +159,79 @@ grid.growl=[[0,0.1],[0.5,0.8],[1,0.2]]
         )
         == 0
     )
+
+
+def test_find_card_starter(tmp_path, capsys):
+    assert main(["preset", "find"]) == 0
+    assert len(json.loads(capsys.readouterr().out)) == 5
+    assert main(["preset", "find", "Bell"]) == 0
+    assert json.loads(capsys.readouterr().out)[0]["model"] == "glass"
+    f = tmp_path / "take.toml"
+    for model in MODELS:
+        assert main(["preset", "card", model]) == 0
+        card = json.loads(capsys.readouterr().out)
+        assert {"sway", "spark", "pan"} <= set(card["play"])
+        assert main(card["example"].split()[1:]) == 0
+        f.write_text(capsys.readouterr().out)
+        assert PerformanceScore.load(f).notes[0].synth == card["synth"]
+
+
+def test_local_repair(tmp_path):
+    from clangor_visualis_machina.studio.subtractive import starter
+
+    f = tmp_path / "bad.toml"
+    for expr, location in [
+        ("play.sway=[0,1.2]", "play.sway[1]"),
+        ("grid.sway=[[0,0],[1,1.2]]", "grid.sway[1][1]"),
+    ]:
+        content = starter() + "\n" + expr
+        f.write_text(content)
+        with pytest.raises(ValueError) as e:
+            PerformanceScore.load(f)
+        assert location in str(e.value) and "1.2" in str(e.value)
+        assert f.read_text() == content
+
+
+def test_second_draft_controls():
+    p = {"model": "claw", "macros": {"spark": ["pulse .31"]}}
+    a = voice(line(p, {"spark": 1}), 24000)
+    np.testing.assert_array_equal(
+        a, voice(line({"model": "claw", "macros": {"mine": ["pulse .31"]}}, {"mine": 1}), 24000)
+    )
+    for key in ["sway", "spark"]:
+        b = voice(line({"model": "claw"}, {key: [0, 1, 0]}), 24000)
+        if b.ndim == 2:
+            b = b.mean(axis=1)
+        assert np.std(b - voice(line({"model": "claw"}), 24000)) > 1e-4
+    # Sub bypass only affects a patch with sub energy.
+    for sub in [0, 1]:
+        base = {"model": "claw", "sub": sub}
+        diff = voice(line(base), 24000) - voice(line(base | {"foundation": 1}), 24000)
+        assert (np.std(diff) > 1e-3) == bool(sub)
+
+    def flare(midi, model):
+        return voice(Note("Keys", "subtractive", 0, 0.4, midi, synth={"model": model}), 24000)
+
+    np.testing.assert_array_equal(flare(48, "flare"), flare(48, "flare01"))
+    assert np.std(flare(84, "flare") - flare(84, "flare01")) > 1e-3
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="requires ffmpeg")
+def test_own_phrase_swap(tmp_path):
+    from clangor_visualis_machina.studio.subtractive import starter
+
+    f = tmp_path / "own.toml"
+    content = starter("claw") + '\nsynth.cutoff=500\nsynth.macros.yip=["pulse .1"]\nplay.yip=0.4'
+    f.write_text(content)
+    out = tmp_path / "pair"
+    cmd = ["audition", str(f), "--member", "Keys", "--swap", "glass", "--output", str(out)]
+    assert main(cmd) == 0
+    row = json.loads((out / "patches.json").read_text())[0]
+    assert row["before"]["cutoff"] == 500 and "cutoff" in row["changed"]
+    assert row["after"] == {"model": "glass", "macros": {"yip": ["pulse .1"]}}
+    takes = json.loads((out / "audition.json").read_text())
+    assert len(takes) == 4
+    assert takes[0]["target_lufs"] == takes[1]["target_lufs"]
+    assert (out / takes[0]["file"]).read_bytes() != (out / takes[1]["file"]).read_bytes()
+    assert main(cmd) == 2
+    assert f.read_text() == content

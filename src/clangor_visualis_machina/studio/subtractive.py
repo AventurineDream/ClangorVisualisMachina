@@ -24,6 +24,12 @@ RANGES = dict(
     voices=(1, 5, 1),
     spread=(0, 50, 10),
     drift=(0, 1, 0.32),
+    strike=(0, 1, 0),
+    foundation=(0, 1, 0),
+    bloom=(0.025, 2.5, 0.44),
+    scatter=(0, 1, 0.5),
+    shade=(0, 1, 0),
+    wander=(0, 1, 0),
     highpass=(10, 5000, 28),
     cutoff=(25, 20000, 730),
     resonance=(0, 1, 0.26),
@@ -105,7 +111,7 @@ MODELS = {
         sustain=0.91,
         level=0.84,
     ),
-    "flare": dict(
+    "flare01": dict(
         semitones=7,
         mix=0.85,
         sync=1,
@@ -119,7 +125,7 @@ MODELS = {
         resonance=0.34,
         routes=["env sweep 0.72"],
     ),
-    "glass": dict(
+    "glass01": dict(
         wave_a="sine",
         wave_b="triangle",
         semitones=29,
@@ -142,8 +148,40 @@ MODELS = {
         level=1.12,
     ),
 }
+MODELS["flare"] = MODELS["flare01"] | dict(shade=0.76)
+MODELS["glass"] = dict(
+    wave_a="sine",
+    wave_b="sine",
+    semitones=19,
+    cents=-7,
+    mix=0.23,
+    ring=0.04,
+    filter="lp12",
+    cutoff=2130,
+    track=0.63,
+    resonance=0.15,
+    drive=0,
+    attack=0.0018,
+    decay=2.7,
+    sustain=0.2,
+    release=1.55,
+    f_attack=0.002,
+    f_decay=0.55,
+    f_sustain=0.13,
+    f_release=0.7,
+    contour=1.25,
+    strike=0.82,
+    bloom=1.83,
+    scatter=0.88,
+    chorus=0.26,
+    noise=0.002,
+    level=1.26,
+    routes=["env ring .12", "env mix .12"],
+)
 BUILTINS = {
     "open": ["cutoff 3.5"],
+    "spark": ["strike .76", "level -.12"],
+    "sway": ["wander .87", "chorus .19"],
     "heat": ["drive .54", "resonance .21", "level -.20"],
     "tide": ["cutoff -1", "pulse .34", "chorus .45", "ring .28"],
     "tear": ["cross .38", "sync .75", "sweep .64"],
@@ -161,6 +199,9 @@ TARGETS = (
     "noise",
     "sub",
     "sweep",
+    "strike",
+    "foundation",
+    "wander",
     "pitch",
     "chorus",
     "level",
@@ -193,6 +234,46 @@ def describe(model=None):
     )
 
 
+# Search words express design intent. The schema and patch data come from the engine.
+TAGS = {
+    "glass": "bell struck clear keys chime",
+    "velvet": "warm slow pad ensemble chords",
+    "claw": "growl drive sub bass pulse",
+    "flare": "sync bright lead sweep",
+    "needle": "short pulse pluck keys",
+    "brass": "twin saw warm brass chords",
+    "glass01": "legacy metallic ring keys",
+    "flare01": "legacy sync lead bright",
+}
+
+
+def find(words):
+    """Return up to five starting points. Archived sounds require a search."""
+    terms = " ".join(words).lower().split()
+    return [
+        {"model": m, "tags": tags}
+        for m, tags in TAGS.items()
+        if (terms or "legacy" not in tags) and all(w in f"{m} {tags}" for w in terms)
+    ][:5]
+
+
+def card(model):
+    """Keep the small model-facing card synchronized with the actual controls."""
+    return dict(
+        id=f"subtractive.{model}@02",
+        design_tags=TAGS[model].split(),
+        synth={"model": model},
+        play=[*list(knobs({"model": model})), "pan", "width"],
+        values=[0, 1],
+        timing="play evenly spaced, grid in beats, glide in seconds",
+        midi=[0, 127],
+        max_chord=16,
+        max_legato_seconds=32,
+        example=f"cvm preset design {model} --phrase",
+        compare=f"cvm audition line.toml --member Keys --swap {model} --output fresh",
+    )
+
+
 def validate(p):
     """Reject out-of-range controls and routes from other instruments."""
     if not isinstance(p, dict):
@@ -216,8 +297,26 @@ def validate(p):
         else:
             raise ValueError(f"unknown subtractive setting {key!r}. See cvm preset design")
     routes(p.get("routes", []), targets=TARGETS, sources=SOURCES)
-    if set(bindings(p, targets=TARGETS)) & {*BUILTINS, "pan", "width"}:
+    # Keep names that musicians could have saved before the second draft.
+    if set(bindings(p, targets=TARGETS)) & {"open", "heat", "tide", "tear", "pan", "width"}:
         raise ValueError("use a fresh name for a subtractive macro")
+
+
+def starter(model="brass"):
+    """Print a complete playable miniature for editing without a rig."""
+    if model not in MODELS:
+        raise ValueError("choose a listed model")
+    return f'''title = "Sketch"
+tempo = 100
+duration = 5
+[[phrases]]
+member = "Keys"
+instrument = "subtractive"
+synth.model = "{model}"
+pitches = [48, 55, 58, 60]
+beats = [1, 0.5, 0.5, 2]
+velocity = [0.8, 0.6, 0.72, 0.81]
+play.open = [0.0, 0.35, 0.0]'''
 
 
 def _blep(x, step):
@@ -241,6 +340,12 @@ def _pair(p, t, hz, rate, m, rng, offset):
     """Integrate B independently, interpolating its phase at each master reset."""
     a0, b0 = rng.random(2)
     drift = p["drift"] * np.sin(2 * np.pi * (0.147 * t + a0))
+    if np.any(m["wander"]):
+        # Separate oscillator errors leave slow beats inside each pitch.
+        drift += m["wander"] * (
+            1.5 * np.sin(2 * np.pi * (t * (0.19 + 0.34 * b0) + a0))
+            + 0.72 * np.sin(2 * np.pi * (t * (0.73 + 0.51 * a0) + b0))
+        )
     da = np.minimum(0.45, hz * np.exp2((offset + 3 * drift) / 1200) / rate)
     phase = np.cumsum(da) + a0
     a = _wave(p["wave_a"], phase, da, m["pulse"])
@@ -291,6 +396,55 @@ def _env(t, gate, p, prefix):
     rise = np.minimum(held / a, 1)
     decay = s + (1 - s) * np.exp(-4 * np.maximum(held - a, 0) / d)
     return rise * (2 - rise) * decay * np.clip(1 - (t - gate) / r, 0, 1) ** 2
+
+
+def _ping(hz, rate, velocity, bloom, scatter):
+    """Strike a bank of damped filters once per attack, tracking continuous bends.
+
+    Rotate into each filter's moving reference frame. Its decay is then a
+    fixed real pole and a connected line needs no state reset on key changes.
+    """
+    n = len(hz)
+    size = min(n, round(rate * 0.004))
+    time = np.arange(size) / rate
+    rng = np.random.default_rng(432)
+    hit = np.exp(-time / 0.00042) * rng.standard_normal(size)
+    hit = hit / np.linalg.norm(hit) * 0.28
+    hit[0] += 1
+    result = np.zeros(n)
+    # A close pair beats slowly. Higher, more inharmonic resonances die first.
+    for ratio, amp, life in (
+        (2 + 0.73 * scatter, 0.43, 1),
+        (2 + 0.742 * scatter, 0.31, 0.94),
+        (4 + 1.74 * scatter, 0.37, 0.64),
+        (7 + 2.17 * scatter, 0.29, 0.32),
+        (11 + 2.71 * scatter, 0.17, 0.14),
+    ):
+        stop = min(n, size + round(4 * rate * bloom * life))
+        freq = hz[:stop] * ratio
+        if freq.min() >= 0.46 * rate:
+            continue
+        theta = np.cumsum((2 * np.pi / rate) * freq)
+        attack = hit * np.exp(-1j * theta[:size])
+        pole = np.exp(-3 / (rate * bloom * life))
+        # After the short excitation, propagate just the last filter state.
+        state = signal.lfilter([1.0], [1.0, -pole], attack)
+        strength = amp * velocity**0.63
+        result[:size] += (
+            strength
+            * np.imag(state * np.exp(1j * theta[:size]))
+            * np.clip((0.46 - freq[:size] / rate) / 0.09, 0, 1)
+        )
+        theta = theta[size:] + np.angle(state[-1])
+        tail = np.exp(np.log(pole) * np.arange(1, stop - size + 1))
+        result[size:stop] += (
+            strength
+            * abs(state[-1])
+            * np.sin(theta)
+            * tail
+            * np.clip((0.46 - freq[size:] / rate) / 0.09, 0, 1)
+        )
+    return result
 
 
 def _chorus(x, t, amount, rate):
@@ -344,7 +498,20 @@ def voice(note, rate, tempo=120):
             mods[target] = mods.get(target, 0) + value * depth
     m = {
         k: np.clip(p[k] + mods.get(k, 0), 0, 1)
-        for k in ("mix", "sync", "cross", "ring", "noise", "sub", "resonance", "drive", "chorus")
+        for k in (
+            "mix",
+            "sync",
+            "cross",
+            "ring",
+            "noise",
+            "sub",
+            "resonance",
+            "drive",
+            "chorus",
+            "strike",
+            "foundation",
+            "wander",
+        )
     }
     m["sweep"] = np.clip(mods.get("sweep", 0), -1, 1)
     m["pulse"] = np.clip(p["pulse"] + mods.get("pulse", 0) + p["pwm"] * lfo, 0.045, 0.955)
@@ -367,13 +534,23 @@ def voice(note, rate, tempo=120):
     for offset in offsets:
         tone += _pair(p, t, hz, fs, m, rng, offset * p["spread"])
     tone /= count**0.62
-    tone += m["sub"] * 0.85 * np.sin(np.pi * np.cumsum(hz) / fs)
+    sub = np.sin(np.pi * np.cumsum(hz) / fs)
+    tone += m["sub"] * (1 - m["foundation"]) * 0.85 * sub
     if np.any(m["noise"]):
         tone += m["noise"] * rng.standard_normal(len(t)) * 0.48 * np.sqrt(factor)
     tone = signal.sosfilt(signal.butter(1, p["highpass"], "highpass", fs=fs, output="sos"), tone)
     drive = m["drive"]
     tone = np.tanh((0.85 + 5 * drive) * tone) / (1 + drive)
+    if np.any(m["strike"]):
+        # Bypass input drive to keep a soft attack clear even on a hot patch.
+        ping = _ping(hz, fs, note.velocity, p["bloom"], p["scatter"])
+        tone = tone * (1 - 0.46 * m["strike"]) + m["strike"] * 0.85 * ping
     motion = p["contour"] * env + p["wobble"] * slow + p["track"] * (key - 60) / 12
+    if np.any(m["wander"]):
+        phase = 2 * np.pi * (note.midi * 0.618 % 1)
+        motion += m["wander"] * (0.39 * np.sin(3.1 * t + phase) + 0.18 * np.sin(4.79 * t - phase))
+    if p["shade"]:
+        motion -= p["shade"] * np.maximum(key - 66, 0) / 12
     motion += p["sensitivity"] * (vel - 0.65) + mods.get("cutoff", 0) + 3 * (note.brightness - 0.5)
     cutoff = np.clip(p["cutoff"] * np.exp2(motion), 25, rate * 0.43)
     mode = p["filter"]
@@ -383,8 +560,15 @@ def voice(note, rate, tempo=120):
         mode = "lp12"
     tone = _filter(tone, cutoff, m["resonance"], fs, mode)
     tone = signal.resample_poly(np.tanh(tone * 1.15), 1, factor)[:n]
+    if np.any(m["foundation"]) and np.any(m["sub"]):
+        # Hold the octave centered outside the drive, moving filter and chorus.
+        clean = signal.resample_poly(sub * m["sub"] * m["foundation"], 1, factor)[:n]
+    else:
+        clean = None
     if np.any(m["chorus"]):
         tone = _chorus(tone, t[::factor], np.broadcast_to(m["chorus"], t.shape)[::factor], rate)
+    if clean is not None:
+        tone = tone + 0.66 * (clean[:, None] if tone.ndim == 2 else clean)
     accent = {"ghost": 0.34, "muted": 0.65}.get(note.articulation, 1)
     level = np.clip(p["level"] + mods.get("level", 0), 0, 2)
     gain = amp * vel**1.2 * accent * level * (0.18 + 0.15 * note.pressure)

@@ -1000,6 +1000,18 @@ ID is `subtractive`. Omitted controls inherit from `synth.model` (default
 `brass`). Explicit fields win, so `routes = []` cancels a starting route.
 The CLI returns accepted choices and numeric bounds as JSON via
 `cvm preset design`. Name a model to get just its expanded settings.
+Search design tags with `cvm preset find warm` (up to five results) or inspect
+`cvm preset card glass`. Add `--phrase` to `cvm preset design glass` for TOML.
+For scores from the first listening build, rename `glass` to `glass01` and
+`flare` to `flare01` for exact recall. Unqualified names select the new versions.
+
+- `strike` adds pitched resonances to the attack. `bloom` sets their decay scale
+  in seconds and `scatter` adjusts the partial spacing. The gate and release
+  still bound the sound. A slur carries one strike through all its pitches.
+- `wander` bends tuning and cutoff. `shade` rolls down the filter by up to
+  one octave per octave above MIDI 66. `foundation` routes a fraction of the
+  sub directly to center after the drive, filter and chorus. It needs nonzero
+  `sub`. These normalized controls default to zero outside the voiced presets.
 
 - Set `wave_a` and `wave_b` to saw, triangle, sine or pulse. `mix` balances
   A to B. `semitones` and `cents` offset B. `pulse` sets duty with complementary
@@ -1023,7 +1035,18 @@ The CLI returns accepted choices and numeric bounds as JSON via
   Use up to eight additional macros with one to sixteen destinations each.
   Cutoff depth is in octaves (±6), pitch in semitones (±24), and sweep changes B
   by up to two octaves per unit. Other amounts are signed from −1 to 1.
-  Sum routes before clamping. The gesture names on the card are reserved.
+  Sum routes before clamping. The original open, heat, tide, tear, pan and width
+  names are reserved. An artist mapping for spark or sway wins over the default.
   Rig-based phrases use member presets. Keep glide controls in the rig to enable
   legato. Use `cvm audition` with temporary `--play`, `--route` or `--synth`
   edits before saving your own patch.
+
+Use `cvm audition score.toml --member Keys --swap velvet --output comparison`
+for a fresh model in the same performance. Supply `--rig` for a band score.
+The original and swapped takes retain the same notes, gestures, custom macro
+bindings and surrounding performers. All other synth overrides are dropped
+on the swapped side. To keep overrides, use `--synth model=velvet` instead.
+Read `patches.json` for editable patch pairs, changed fields and zero-based
+note indices in the expanded score. A single gain per take matches integrated
+loudness within each view. Short or sparse excerpts may give unstable readings.
+Source files stay intact. Each render requires a new output directory.

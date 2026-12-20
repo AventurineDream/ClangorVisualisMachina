@@ -175,16 +175,17 @@ def gestures_for(event, gestures, calls, clock, beat, length):
         if key in play or not isinstance(pairs, list) or not 1 <= len(pairs) <= 128:
             raise ValueError(f"grid.{key} needs 1 to 128 [beat, value] pairs and no duplicate play")
         last = -1
-        for pair in pairs:
+        for i, pair in enumerate(pairs):
             if (
                 not isinstance(pair, list)
                 or len(pair) != 2
                 or not bounded(pair[0], 0, length)
                 or (last < 0 and pair[0] != 0)
                 or pair[0] <= last
-                or not bounded(pair[1], 0, 1)
             ):
                 raise ValueError(f"grid.{key} needs rising beats from zero and values in [0,1]")
+            if not bounded(pair[1], 0, 1):
+                raise ValueError(f"grid.{key}[{i}][1] received {pair[1]!r}, use a number in [0,1]")
             last = pair[0]
         play[key] = Steps(tuple((clock.span(beat, x), y) for x, y in pairs))
     if tag:

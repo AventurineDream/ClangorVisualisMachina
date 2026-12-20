@@ -40,10 +40,12 @@ def check_play(play, patch=None):
         if isinstance(value, Steps):
             continue
         points = value if isinstance(value, list) else [value]
-        if not 1 <= len(points) <= 32 or any(
-            type(x) not in (int, float) or not 0 <= x <= 1 for x in points
-        ):
+        if not 1 <= len(points) <= 32:
             raise ValueError(f"play.{name} expects 1 to 32 values from 0 to 1")
+        for i, x in enumerate(points):
+            if type(x) not in (int, float) or not 0 <= x <= 1:
+                path = f"play.{name}" + (f"[{i}]" if isinstance(value, list) else "")
+                raise ValueError(f"{path} received {x!r}, use a number from 0 to 1")
 
 
 def values(note, t):

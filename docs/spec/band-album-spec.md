@@ -303,8 +303,9 @@ connected lines are described in [Playing phrases](../studio.md#playing-phrases)
 
 Members with primary instrument `wavetable` or `subtractive` may save
 `synth` settings. A subtractive musician can select a model, override individual
-controls and name up to eight additional macros. The four stock gestures
-and two spatial names are reserved. See [Perihelion](../studio.md#perihelion)
+controls and name up to eight additional macros. The original `open`, `heat`,
+`tide`, `tear`, `pan` and `width` names are reserved. Member macros called
+`spark` or `sway` override the built-in strike and drift gestures. See [Perihelion](../studio.md#perihelion)
 for distinct route names and units.
 
 The following settings apply to [wavetable](../studio.md#wavetable).

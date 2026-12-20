@@ -220,6 +220,36 @@ def member_levels(buses, first, last):
     return result
 
 
+def swap_patch(score, member, model):
+    """Keep the performance and musician's gesture bindings across a model swap."""
+    rows = {}
+    updated = []
+    for index, n in enumerate(score.notes):
+        if n.member != member:
+            updated.append(n)
+            continue
+        if n.instrument != "subtractive":
+            raise ValueError("--swap needs a subtractive member")
+        before = n.synth or {}
+        after = {"model": model}
+        if "macros" in before:
+            after["macros"] = before["macros"]
+        key = json.dumps(before, sort_keys=True)
+        if key not in rows:
+            a, b = subtractive.settings(before), subtractive.settings(after)
+            rows[key] = dict(
+                before=before,
+                after=after,
+                changed=sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k)),
+                note_indices=[],
+            )
+        rows[key]["note_indices"].append(index)
+        updated.append(replace(n, synth=after))
+    if not rows:
+        raise ValueError("--swap needs a subtractive member")
+    return replace(score, notes=tuple(updated)), list(rows.values())
+
+
 def audition(
     score: PerformanceScore,
     member: str,
@@ -230,6 +260,7 @@ def audition(
     mode: str = "both",
     *,
     preset_scores: dict[str, PerformanceScore] | None = None,
+    swaps: list[dict] | None = None,
     stems: bool = False,
     levels: dict[str, float] | None = None,
 ) -> list[dict]:
@@ -357,6 +388,10 @@ def audition(
                         gain_db=round(gain, 2),
                     )
                 )
+        if swaps:
+            (stage / "patches.json").write_text(
+                json.dumps(swaps, indent=2) + "\n", encoding="utf-8"
+            )
         (stage / "audition.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         stage.rename(output)
     return report
@@ -371,6 +406,11 @@ def command(argv: list[str]) -> int:
     parser.add_argument("--rig", type=Path)
     parser.add_argument("--member", help="performer to isolate, defaults to the only drummer")
     alternatives = parser.add_mutually_exclusive_group()
+    alternatives.add_argument(
+        "--swap",
+        choices=tuple(subtractive.MODELS),
+        help="compare a fresh subtractive model while retaining gestures",
+    )
     alternatives.add_argument("--preset", action="append", help="repeat to compare member sounds")
     alternatives.add_argument("--kit", choices=KITS, action="append", help="repeat to compare kits")
     parser.add_argument(
@@ -424,6 +464,12 @@ def command(argv: list[str]) -> int:
                 )
         edits = synth_edits(args, rig, member)
         played_macros = overrides(args.play)
+        swaps = None
+        if args.swap:
+            if edits or played_macros or args.part or kits:
+                raise ValueError("audition --swap independently of other edits")
+            swapped, swaps = swap_patch(score, member, args.swap)
+            preset_scores = {"score": score, args.swap: swapped}
         if edits or played_macros:
             if args.part or kits or len(preset_scores) > 1:
                 raise ValueError("compare one synth sound at a time")
@@ -491,6 +537,7 @@ def command(argv: list[str]) -> int:
             args.output,
             args.mode,
             preset_scores=preset_scores,
+            swaps=swaps,
             stems=args.stems,
             levels={
                 k: vars(args)[k]
@@ -501,6 +548,10 @@ def command(argv: list[str]) -> int:
     except (ValueError, OSError) as error:
         print(f"cvm audition: {error}", file=sys.stderr)
         return 2
+    if args.swap and report and report[0]["seconds"] < 3:
+        print(
+            "Short passage. Loudness matching can be unreliable for sparse notes.", file=sys.stderr
+        )
     for row in report:
         label = f"  {row['preset']}" if "preset" in row else ""
         print(f"{args.output / row['file']}  {row['target_lufs']:.2f} LUFS target{label}")
