@@ -32,6 +32,7 @@ clangor_visualis_machina = [
     "demo/*.toml",
     "playalong/instruments/*.toml",
     "catalog-index.json",
+    "scores/maps/*.json.gz",
     "artwork/*.jpg",
     "menubar/*.png",
     "menubar/*.svg",

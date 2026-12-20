@@ -856,6 +856,7 @@ PLAYBACK_KEYS: tuple[tuple[str, str], ...] = (
     ("m / g", "motion on or off / picture detail"),
     ("t", "next theme"),
     ("Tab", "play along: the letters play notes"),
+    ("o", "score view, when the track has a score"),
     ("mouse", "click the timeline to jump, or a key below"),
     ("q or Esc", "back to the library"),
 )

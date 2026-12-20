@@ -68,6 +68,7 @@ from clangor_visualis_machina.library import (
 from clangor_visualis_machina.palette import Palette
 from clangor_visualis_machina.playalong.hud import rows_for
 from clangor_visualis_machina.playalong.session import PlayAlong, movement_key, preferences_path
+from clangor_visualis_machina.scores.player import TRANSPORT_ROWS, ScoreOverlay
 from clangor_visualis_machina.session import _REDUCED_FIELD_SCALE
 from clangor_visualis_machina.tty import (
     FOCUS_OFF,
@@ -1022,6 +1023,8 @@ def play_native(
     left/right switch movements; n/p and up/down remain movement aliases. m
     toggles motion, g cycles glyph tiers, f toggles a chrome-free full-screen
     stage, t asks `on_theme` for the next theme, and ? shows the controls.
+    o opens the score view over the stage for tracks with a score map (see
+    `scores.player`); audio, seeking and the transport keep running under it.
     Full-screen state persists across movements and terminal resizes; speed
     returns to 1x when the movement changes.
 
@@ -1142,6 +1145,7 @@ def play_native(
     decoder = KeyDecoder(mouse=mouse, releases=True)
     pump: KeyPump | None = None
     backlog: list[Any] = []
+    scores_view = ScoreOverlay(ascii_only=requested_tier == "ascii")
 
     def read_keys(timeout: float) -> tuple[list[Any], bool]:
         """Collect keys for up to `timeout` seconds: from the pump while it runs."""
@@ -1334,6 +1338,9 @@ def play_native(
                 )
                 stage.open(movement, features, score)
                 stage.repaint()
+                moved = scores_view.movement(playing_entry)
+                if moved is not None:
+                    toast, toast_until = moved, started + _TOAST_S
                 along.follow(
                     band=playing_entry.album.band,
                     family=album.family,
@@ -1434,7 +1441,8 @@ def play_native(
             if overlay_shown and not lively:
                 # One more frame wipes the last of the faded notes off a held picture.
                 dirty = True
-            if dirty or not held or lively:
+            # The score view covers the stage; the picture resumes when it closes.
+            if (dirty or not held or lively) and not scores_view.active:
                 if held and captured_clock is not None:
                     frame_t, frame_tau = captured_clock
                 else:
@@ -1534,12 +1542,27 @@ def play_native(
                     color_mode=color_mode,
                     ascii_only=tier == "ascii",
                 )
-            _write_output(
-                target,
-                SYNC_BEGIN + prefix + canvas + card + guide + extra + transport + SYNC_END,
-            )
+            if scores_view.active:
+                covered = full_screen and not overlay_visible
+                body = scores_view.draw(
+                    elapsed,
+                    playing=playing and speed > 0,
+                    width=width,
+                    rows=height if covered else max(1, bottom - TRANSPORT_ROWS),
+                    palette=palette,
+                    color_mode=color_mode,
+                )
+                _write_output(target, SYNC_BEGIN + body + transport + SYNC_END)
+            else:
+                _write_output(
+                    target,
+                    SYNC_BEGIN + prefix + canvas + card + guide + extra + transport + SYNC_END,
+                )
+            scores_view.publish(entries[index], elapsed, playing=playing, speed=speed)
             # Play-along keeps the strip and the listener's notes at full frame rate.
             period = 0.2 if held and not (along.active or lively) else 1.0 / 30.0
+            if scores_view.active and not along.active:
+                period = 0.1
             # Each deadline begins with this frame; slow draws drop frames, never catch up.
             timeout = max(0.0, period - (time.monotonic() - started))
             keys, readable = read_keys(timeout)
@@ -1560,10 +1583,26 @@ def play_native(
                 keys, readable = read_keys(remaining_frame)
             step = 0
             for key in keys:
+                if key == "tab" and scores_view.active:
+                    # Play-along needs the stage: Tab closes the score view, then toggles.
+                    scores_view.hide()
+                    stage.repaint()
+                    dirty = repaint = True
                 if playalong_key(key):
                     continue
                 seek_to = None
                 now = time.monotonic()
+                if scores_view.active and not isinstance(key, MouseEvent):
+                    outcome = scores_view.key(key)
+                    if outcome.kind == "close":
+                        stage.repaint()
+                        dirty = repaint = True
+                        continue
+                    if outcome.kind == "used":
+                        continue
+                    if outcome.kind == "seek" and outcome.seconds is not None:
+                        seek_to = min(duration, max(0.0, outcome.seconds))
+                        key = ""
                 if isinstance(key, MouseEvent):
                     if full_screen and key.row >= max(1, bottom - 2):
                         hover_until = now + 3
@@ -1597,6 +1636,11 @@ def play_native(
                     return "quit"
                 if key in ("?", "f1"):
                     keys_shown = True
+                elif key in ("o", "O"):
+                    message = scores_view.show(entries[index])
+                    if message is not None:
+                        toast, toast_until = message, now + _TOAST_S
+                    dirty = True
                 elif key in (" ", "k", "K"):
                     playing = not playing
                     if speed > 0:
@@ -1663,6 +1707,7 @@ def play_native(
                         note = str(error)
                     else:
                         elapsed = seek_to
+                        scores_view.seeked()
                         rewind_from, rewind_wall = seek_to, now
                         anchor_scene = anchor_clock = scene_s = seek_to
                         anchor_wall = now
@@ -1692,6 +1737,7 @@ def play_native(
                 speed = 1.0
     finally:
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        scores_view.close()
         try:
             if pump is not None:
                 pump.stop()
