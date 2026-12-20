@@ -4,6 +4,47 @@ Second Astra for CVM V2 #98. Standalone listening draft on `v2/astra2-brass`,
 based on `origin/v2/integration` at `d5d582331c1221b0d9b251b8f82918176f84ffe8`.
 Primary Astra owns the final listening pass and Studio integration.
 
+## Two listening tests against 4d59a640 · #113
+
+Run from the repo root on Linux with uv, cc and FFmpeg into a new directory.
+
+```sh
+uv run --no-project --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 python experiments/brass-astra2/auditions.py ../trumpet-tone
+```
+
+[Edit the two audition amounts](auditions.toml). Both default to zero on a
+normal score, preserving the previous listening checkpoints. The comparison
+sets one at a time to 1. For a different performance, put either control on
+individual notes and run `play.py` with `--score`. These are local controls only.
+
+| Test | Listen in matched/ | Musical question |
+| --- | --- | --- |
+| Bell | Compare `quiet-flat-base` to `quiet-flat-round`. Repeat for `strong-flat`, `quiet-moving` and `strong-moving`. | Does F5 soften while keeping the change in color at the crest? |
+| Attack | Compare `attacks-base` to `attacks-focus`. | Do the medium and strong G3 and F4 speak sooner than before? The quiet group is a control. |
+| Music | Compare `lantern-base` separately to `lantern-round` and `lantern-focus`. | Listen for the high D around 5.6 s, then the short tongued Gs just before it. |
+
+Each name has a `.wav` file and a `-mix.wav` companion. The scores are
+[hold](hold.toml), [attacks](attacks.toml) and [Lantern](lantern.toml).
+The flat F5 uses breath 0.85. Each hold restarts with seed 116, at 0.23 then
+0.90 velocity. Only the setting under test differs across each pair. Mixes
+reuse the same backing samples within each test. Shorter studies use a prefix
+of the backing with a 180 ms fade. Compare the raw files for performance
+levels. The whole-file matching step also scales the backing in each mix.
+
+- `bell_round` blends in a wider bell impulse, a centered 31-tap Gaussian
+  with 3.5-sample standard deviation. Its blend rises from zero at MIDI 70
+  to a maximum of 67% at 74, with smooth 12 ms transitions inside each gate.
+  This offline radiation experiment leaves the bore and scored breath alone.
+- `attack_focus` shortens the original pressure ramp by up to 58% on fresh
+  attacks. It fades in from velocity 0.32 to 0.55 and fades out from MIDI 65
+  to 70. Joins remain untongued. Air reaches the same steady pressure sooner.
+  The changed excitation can shift the free-running oscillator phase on
+  subsequent notes. Identical pitch and level need not mean identical samples.
+- In `report.json`, `front_minus_body_db` compares RMS over the first 60 ms
+  and 170–530 ms after onset. `band_fraction_db` measures 2.5–6 kHz power
+  relative to total power with a Hann window after trimming 120 ms from
+  both ends. `trace` follows the five-window analysis below.
+
 ## Compare the high holds · draft #114
 
 From the repository root on Linux with uv, cc and FFmpeg, use a fresh output directory.
@@ -79,6 +120,8 @@ and `seed` (unsigned 32-bit integer, default 113).
 | midi | Required integer 52–82, A4 = 440 Hz |
 | velocity | 0.05–1, default 0.62. Sets pressure scale on every step, including joins. |
 | breath | 0–1, default 0.85. Multiplies the pressure scale. Zero closes the jet. Very low pressure can give only air. |
+| bell_round | 0–1, default 0. Round the upper register above MIDI 70. |
+| attack_focus | 0–1, default 0. Shorten lower and middle starts above velocity 0.32. |
 | breath_edge | 0–1, default 0.75. Sensitivity of upper partials to a moving breath on high holds. Zero restores the original. Local experiment only. |
 | embouchure | 0–1, default 0.5. Tightening narrows the aperture and raises the lip aim by up to 33 cents from center. The bore pulls on that aim. |
 | tongue | 0–1, default 0.5. More gives a faster, noisier start. Only active on a fresh attack. |

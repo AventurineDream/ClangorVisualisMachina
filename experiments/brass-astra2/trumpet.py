@@ -76,6 +76,8 @@ class Event:
     release_ms: float
     join: bool
     breath_edge: float
+    bell_round: float
+    attack_focus: float
 
 
 def event(
@@ -93,6 +95,8 @@ def event(
     release_ms=72,
     join=False,
     breath_edge=0.75,
+    bell_round=0,
+    attack_focus=0,
 ):
     """Resolve a single editable score row."""
     check("at", at, 0, 512)
@@ -104,6 +108,8 @@ def event(
     key, partial = fingering(midi, valves)
     check("velocity", velocity, 0.05, 1)
     check("breath_edge", breath_edge, 0, 1)
+    check("bell_round", bell_round, 0, 1)
+    check("attack_focus", attack_focus, 0, 1)
     check("tongue", tongue, 0, 1)
     check("vibrato", vibrato, 0, 1)
     check("release_ms", release_ms, 10, 260)
@@ -123,6 +129,8 @@ def event(
         release_ms,
         join,
         breath_edge,
+        bell_round,
+        attack_focus,
     )
 
 
@@ -235,6 +243,11 @@ def controls(score):
             pressure *= 1 + 0.24 * e.tongue * np.exp(-(((t - 0.034) / 0.029) ** 2))
             cents += rng.uniform(-12, 9) * np.exp(-t / 0.063)
             attack = min(duration * 0.4, 0.008 + 0.039 * (1 - e.tongue) + 0.016 * (1 - e.velocity))
+            # Shorten the pressure ramp on a deliberate low or middle attack.
+            # Leave the original puff, lip target and sustained pressure alone.
+            if e.attack_focus:
+                focus = e.attack_focus * ease((e.velocity - 0.32) / 0.23) * ease((70 - e.midi) / 5)
+                attack *= 1 - 0.58 * focus
             pressure *= ease(t / attack)
             cents -= (24 + 32 * (1 - e.tongue)) * np.exp(-t / 0.027)
         if not connected:
@@ -320,6 +333,19 @@ def render(score):
         return signal.lfilter(*signal.iirpeak(f, q, fs=RATE), sound)
 
     sound = sound + 0.42 * peak(1100, 1.6) + 1.15 * peak(2010, 1.4) + 0.85 * peak(3240, 1.9)
+    if any(e.bell_round and e.midi > 70 for e in score.notes):
+        # Blend a broader bell impulse into the upper slots. Centering keeps
+        # the phase and timing of the original radiation path.
+        kernel = signal.windows.gaussian(31, std=3.5)
+        softer = np.convolve(sound, kernel / kernel.sum(), mode="same")
+        for e in score.notes:
+            if not e.bell_round or e.midi <= 70:
+                continue
+            gate = slice(e.start, e.end)
+            t = np.arange(e.end - e.start)
+            ends = ease(np.minimum(t, len(t) - 1 - t) / (0.012 * RATE))
+            strength = 0.67 * e.bell_round * ease((e.midi - 70) / 4)
+            sound[gate] += strength * ends * (softer[gate] - sound[gate])
     if not np.all(np.isfinite(sound)):
         raise ValueError("non-finite trumpet output")
     return sound

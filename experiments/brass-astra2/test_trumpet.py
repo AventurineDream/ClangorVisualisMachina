@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import numpy as np
 import pytest
+from auditions import adjust, measures
 from compare import baseline, trace
 from play import STUDIES, inspect, play
 from scipy.io import wavfile
@@ -164,3 +165,57 @@ def test_maximum_edge():
     assert inspect(s, x)["last_100ms_dbfs"] < -90
     with pytest.raises(ValueError, match="breath_edge"):
         event(0.6, at=0, beats=1, midi=77, breath_edge=1.1)
+
+
+@pytest.mark.parametrize("velocity", [0.23, 0.90])
+@pytest.mark.parametrize("moving", [True, False])
+def test_upper_radiation(velocity, moving):
+    """Keep the breath arc and pitch while reducing the high band, even on flat air."""
+    s = adjust(load(ROOT / "hold.toml"), velocity=velocity)
+    if not moving:
+        s = adjust(s, breath=((0, 0.85),))
+    a, b = render(s), render(adjust(s, bell_round=1))
+    old, new = [measures(s, x)["notes"][0] for x in (a, b)]
+    assert new["band_fraction_db"] < old["band_fraction_db"] - 2
+    assert abs(new["cents"] - old["cents"]) < 0.5
+    assert abs(new["attack_ms"] - old["attack_ms"]) <= 5
+    assert np.array_equal(a[s.notes[0].end :], b[s.notes[0].end :])
+    if moving:
+        profile = new["trace"]
+        assert profile[2]["upper_db"] - profile[0]["upper_db"] > 1
+        assert profile[2]["upper_db"] - profile[-1]["upper_db"] > 1
+
+
+def test_attack_focus():
+    """Check definition, held level and isolated control of the lower attacks."""
+    s = load(ROOT / "attacks.toml")
+    a, b = render(s), render(adjust(s, attack_focus=1))
+    old, new = [measures(s, x)["notes"] for x in (a, b)]
+    for e, ref, take in zip(s.notes, old, new, strict=True):
+        assert abs(ref["body_dbfs"] - take["body_dbfs"]) < 0.02
+        assert abs(ref["cents"] - take["cents"]) < 0.5
+        if e.velocity == 0.23:
+            assert np.array_equal(a[e.start : e.end], b[e.start : e.end])
+        elif e.midi <= 65:
+            assert take["front_minus_body_db"] - ref["front_minus_body_db"] > 1
+            assert 0 < take["attack_ms"] < ref["attack_ms"]
+        assert take["boundary_step_ratio"] < 1.2
+
+
+def test_independent_controls():
+    """Only upper gates receive rounding. Only fresh low/mid pressure ramps change."""
+    s = load(ROOT / "lantern.toml")
+    a = render(s)
+    b = render(adjust(s, bell_round=1))
+    original = controls(s)
+    focused = controls(adjust(s, attack_focus=1))
+    assert np.array_equal(original, controls(adjust(s, bell_round=1)))
+    assert np.array_equal(original[[0, 1, 3, 4, 5]], focused[[0, 1, 3, 4, 5]])
+    for e in s.notes:
+        if e.midi <= 70:
+            assert np.array_equal(a[e.start : e.end], b[e.start : e.end])
+        start = e.start if e.join or e.midi >= 70 else e.start + round(0.07 * RATE)
+        assert np.array_equal(original[2, start : e.end], focused[2, start : e.end])
+    for field in ("attack_focus", "bell_round"):
+        with pytest.raises(ValueError, match=field):
+            event(0.6, at=0, beats=1, midi=65, **{field: 1.1})
