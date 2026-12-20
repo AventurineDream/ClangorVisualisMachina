@@ -40,7 +40,10 @@ def _bow_response(modes, fundamental, position, effort):
         [0, 260, 435, 520, 760, 1160, 1920, 2540, 3200, 5400, 8000],
         [1, 1, 0.53, 0.89, 1.12, 0.56, 0.39, 0.52, 1.2, 2.95, 2.0],
     )
-    return response * color
+    # A changing contact point moves the partials that reinforce each other.
+    # Keep the ripple bounded, including when the bow lifts.
+    ripple = 1 + 0.56 * np.cos(2 * np.pi * modes * position)
+    return response * color * ripple
 
 
 def _bank(take, rate):
