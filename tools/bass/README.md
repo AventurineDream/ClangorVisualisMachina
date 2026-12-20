@@ -1,6 +1,6 @@
 # The Brass Hinge · fretted electric bass · #94
 
-[Playable card](CARD.md) · [Four-bar score](hinge.toml) · [Player preset](voice.toml)
+[Playable card](CARD.md) · [New presets and controls](CONTROLS.md) · [Four-bar score](hinge.toml) · [Player preset](voice.toml)
 
 Second Astra's isolated bass study uses Vincent and their Astra's original physical
 strings, contact, bridge, pickup and performance implementation from [#88](https://github.com/AventurineDream/ClangorVisualisMachina/pull/88),
@@ -117,5 +117,5 @@ the smoother register transition. Several controls changed together. Slap uses
 the shared stronger impulse and scrape, without separate thumb and fret collisions.
 Ghost is a damped pitched contact. The reader is a fixed-tempo audition adapter.
 Weather clock, shared preset registration, timed macros across attacks and final
-Studio bus compatibility await Astra's #90 work. Aven and an Astra must review the
-real renders before integration. No independent sign-off is implied.
+Studio bus compatibility await Astra's #90 work. Astra has reviewed the
+real renders. Aven’s review remains open before integration.

@@ -1,27 +1,26 @@
-# Fretted electric bass · #94 · v0.1
+# Play fretted bass · #94
 
-From the bass worktree with #88 fetched and dependencies installed, try
-
-```sh
-.venv/bin/python tools/bass/run.py play ../first-take --style pick
-```
-
-Open `../first-take/listen.wav`. Use a fresh folder each time. Keep `dry.wav` for level checks.
-Omit `--style` for the written part. Pass `--score /path/to/line.toml` for your own.
+From the bass worktree after [setup](README.md), set `bass=tools/bass/run.py`.
+Try `.venv/bin/python "$bass" play ../first --preset velvet` and open `../first/listen.wav`.
+Use a fresh folder. Omit the preset for the original sound. Add `--score line.toml` to play this.
 
 ```toml
+preset="wire"
 tempo=104
 notes=[
-  {at=0,    voice="E", fret=5, beats=1, velocity=0.85, articulation="staccato"},
-  {at=0.75, voice="E", fret=5, play="ghost"},
-  {at=1.5,  midi=33, play="pick", contact={position=0.17}},
-  {at=2,    midi=33, play="mute"},
-  {at=3,    voice="D", fret=7, play="slap", velocity=0.60},
+  {at=0,   midi=36, callus=0.1, angle_deg=30, stop=0.8},
+  {at=0.75,midi=36, callus=0.9, angle_deg=-20, stop=0.8},
+  {at=1.5, midi=36, play="ghost"},
+  {at=2, voice="A", fret=5, play="pick", hardness=0.8, beats=1},
+  {at=3, voice="A", fret=3, beats=1, vibrato_cents=22, release_ms=90},
 ]
+[sweep]
+blend=[[0,0],[4,1]]
 ```
 
-- Count beats from zero. Defaults are 0.5 beats, velocity 0.72 and fingerstyle.
-- Choose voice + fret 0–24 or sounding MIDI. Open E/A/D/G = 28/33/38/43.
-- Try `fingerstyle`, `pick`, `mute`, `slap` or `ghost`. The last keeps a soft short tap.
-- Normal notes ring. Use `articulation="staccato"` for a stop at 52% of the written length.
-- Copy [voice.toml](voice.toml) for tuning, gauge and pickup edits. Recall with `--card PATH`.
+- Start with hinge, velvet, anchor, copper, wire, forge or glass. Only Wire has two pickups for blend.
+- Count beats from zero. Default length 0.5 beats, velocity 0.72. Normal rings. Stop 0.8 damps at 80%.
+- Play fingerstyle, thumb, pick, mute, ghost, slap, pop or harmonic. Callus, nail, mute and hardness use 0–1.
+- Use `play --list` for JSON controls, `play --inspect --score line.toml` for resolved notes.
+- Save `play --show wire > my.toml`, edit, then recall with `play ../next --card my.toml`.
+- [All controls and examples](CONTROLS.md) · [Tour score](range.toml) · [Moving hands](gestures.toml)

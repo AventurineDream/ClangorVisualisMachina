@@ -7,7 +7,10 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from bass import CARD, STYLES, phrase, read, render
+from bass import RIGS, STYLES, phrase, read, render
+from clangor_visualis_machina.studio.strings.playing import allocate
+from electronics import KNOBS
+from hands import ATTACK, FINGERS
 from scipy.io import wavfile
 
 from clangor_visualis_machina.studio.instruments import RATE, synthesize
@@ -112,16 +115,87 @@ def compare(out, card):
     (out / "levels.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
+def inspect_take(take, rate):
+    """Explain how a score resolves before paying for a render."""
+    pairs = list(zip(take.score.notes, take.gestures, strict=True))
+    events = allocate(pairs, take.setup, take.contact, rate)
+    info = []
+    for e in events:
+        c = e.contact
+        info.append(
+            dict(
+                at_s=e.start / rate,
+                gate_s=e.note.gate,
+                voice=e.string.name,
+                fret=e.note.midi - e.string.tuning_midi,
+                midi=e.note.sounding_midi,
+                velocity=e.note.velocity,
+                technique=e.gesture.technique,
+                pick=c.pick,
+                position=e.gesture.position or c.position,
+                angle_deg=c.angle_deg,
+                attack_ms=c.attack_ms,
+                width_mm=c.width_mm,
+                mute=e.gesture.mute or c.mute,
+                pitch=e.gesture.pitch,
+                linked=e.linked,
+            )
+        )
+    return dict(duration_s=take.score.duration, notes=info, controls_seconds=take.controls)
+
+
 def main():
     """Keep demos in a new directory so successive takes remain available."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--list", action="store_true", help="list presets and bounded controls")
+    parser.add_argument(
+        "--inspect", action="store_true", help="resolve and validate without rendering"
+    )
+    parser.add_argument("--show", choices=RIGS, help="print an editable TOML card")
+
     parser.add_argument("--score", type=Path)
-    parser.add_argument("--card", type=Path, default=CARD)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--card", type=Path)
+    source.add_argument("--preset", choices=RIGS)
     parser.add_argument("--rate", type=int, default=RATE)
-    parser.add_argument("--style", choices=STYLES)
+    parser.add_argument("--style", choices=[s for s in STYLES if s != "harmonic"])
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
+    if args.list:
+        print(
+            json.dumps(
+                dict(
+                    presets={
+                        name: read(path).get(
+                            "description", "Original nickel rounds and single coil"
+                        )
+                        for name, path in RIGS.items()
+                    },
+                    play=list(STYLES),
+                    finger=list(FINGERS),
+                    grid=ATTACK,
+                    knob_defaults=KNOBS,
+                ),
+                indent=2,
+            )
+        )
+        return
+    if args.show:
+        print(RIGS[args.show].read_text(), end="")
+        return
+    if args.inspect and args.compare:
+        parser.error("inspect a single score without --compare")
+    if not args.compare:
+        data = read(args.score or GROOVE)
+        if args.preset:
+            data["preset"] = args.preset
+        take = phrase(**data, card=args.card, style=args.style)
+        if args.inspect:
+            print(json.dumps(inspect_take(take, args.rate), indent=2))
+            return
+    if args.output is None:
+        parser.error("give a new output path, or try --list or --inspect")
     root = Path(__file__).resolve().parents[2]
     if args.output.resolve().is_relative_to(root):
         parser.error("choose a new output folder outside the repository")
@@ -129,9 +203,8 @@ def main():
         parser.error("--compare uses hinge.toml at the Studio rate without a style override")
     args.output.mkdir(parents=True, exist_ok=False)
     if args.compare:
-        compare(args.output, args.card)
+        compare(args.output, args.card or RIGS[args.preset or "hinge"])
     else:
-        take = phrase(**read(args.score or GROOVE), card=args.card, style=args.style)
         x = render(take, args.rate)
         _write(args.output / "dry.wav", x, args.rate)
         level, peak = measure(x, args.rate)
@@ -141,4 +214,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, TypeError, FileNotFoundError, FileExistsError) as error:
+        raise SystemExit(f"bass: {error}") from error

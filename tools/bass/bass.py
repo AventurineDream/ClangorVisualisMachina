@@ -1,18 +1,21 @@
 """Opt-in fretted bass for #94 using Vincent and their Astra's #88 public types."""
 
 import tomllib
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
 from clangor_visualis_machina.studio.strings.body import Body, Mode
-from clangor_visualis_machina.studio.strings.performance import Gesture, Take
+from clangor_visualis_machina.studio.strings.performance import Gesture
 from clangor_visualis_machina.studio.strings.pickups import PRESETS
 from clangor_visualis_machina.studio.strings.setup import Contact, Setup, String, bounded
+from electronics import KNOBS, BassTake, automation
+from hands import attacks, points, resolve, shape
 
 from clangor_visualis_machina.studio.score import Note, PerformanceScore
 
 CARD = Path(__file__).with_name("voice.toml")
+RIGS = {"hinge": CARD, **{p.stem: p for p in sorted(CARD.with_name("rigs").glob("*.toml"))}}
 # Neck, bridge and slab resonances are voicing choices for a solid body.
 BODY = Body(
     (
@@ -30,8 +33,31 @@ STYLES = {
     "pick": (replace(TOUCH, pick="pick", position=0.14), "normal", "normal"),
     "mute": (replace(TOUCH, mute=0.65), "palm-mute", "muted"),
     "slap": (replace(TOUCH, position=0.30, attack_ms=0.56, noise=0.23), "slap", "normal"),
+    "thumb": (
+        replace(TOUCH, position=0.34, width_mm=8, attack_ms=2.7, noise=0.12),
+        "normal",
+        "normal",
+    ),
+    "pop": (
+        replace(TOUCH, pick="nail", position=0.195, width_mm=0.9, attack_ms=0.24, noise=0.46),
+        "slap",
+        "normal",
+    ),
+    "harmonic": (replace(TOUCH, position=0.16), "harmonic", "harmonic"),
     "ghost": (replace(TOUCH, mute=1, noise=0.45, attack_ms=0.6), "palm-mute", "muted"),
 }
+
+
+@dataclass(frozen=True, slots=True)
+class StoppedNote(Note):
+    """Signal a left-hand stop to #88 while retaining the written duration."""
+
+    stop: float = 1
+
+    @property
+    def gate(self):
+        """Damp at the selected fraction of the beat length."""
+        return self.duration * self.stop
 
 
 def read(path):
@@ -73,8 +99,25 @@ def _event(
     articulation=None,
     link=None,
     contact=None,
-    position=(),
-    mute=(),
+    position=None,
+    mute=None,
+    finger=None,
+    callus=None,
+    nail=None,
+    hardness=None,
+    angle_deg=None,
+    attack_ms=None,
+    width_mm=None,
+    noise=None,
+    bend=None,
+    vibrato_cents=0,
+    vibrato_hz=5,
+    delay_ms=250,
+    offset_ms=0,
+    slide_from=None,
+    slide_ms=120,
+    stop=None,
+    release_ms=None,
 ):
     bounded("at (beats)", at, 0, 3600 / beat)
     bounded("beats", beats, 0.005 / beat, 3600 / beat)
@@ -90,6 +133,9 @@ def _event(
         midi = tuning[voice] + fret
     if midi is None:
         raise ValueError("supply midi or voice and fret")
+    if play == "harmonic" and fret is None:
+        bounded("sounding midi", midi, 12, 127)
+        midi -= 12
     if play not in STYLES:
         raise ValueError(f"choose play from {', '.join(STYLES)}")
     touch, technique, default = STYLES[play]
@@ -99,18 +145,55 @@ def _event(
         technique = link
     if articulation is None:
         articulation = default
-    if articulation not in ("normal", "staccato", "muted"):
+    if play == "harmonic" and articulation != "harmonic":
+        raise ValueError("leave articulation unset for an octave harmonic")
+    if play != "harmonic" and articulation not in ("normal", "staccato", "muted"):
         raise ValueError("choose normal, staccato or muted articulation")
     if play == "ghost":
         velocity = max(0.001, velocity * 0.32)
         beats = min(beats, 0.095 / beat)
+    if contact is not None and not isinstance(contact, dict):
+        raise ValueError("use a contact table such as {pick='finger'}")
     edits = contact or {}
     if edits.keys() - {"position", "width_mm", "noise", "attack_ms", "angle_deg", "pick", "mute"}:
         raise ValueError("use pluck controls such as position, attack_ms or mute")
-    gesture = Gesture(
-        replace(touch, **edits), technique, position=tuple(position), mute=tuple(mute)
+    raw = dict(angle_deg=angle_deg, attack_ms=attack_ms, width_mm=width_mm, noise=noise)
+    curves = {}
+    for key, v in (("position", position), ("mute", mute)):
+        if isinstance(v, (list, tuple)):
+            if not v or key in edits:
+                raise ValueError(f"use one nonempty {key} curve or one constant")
+            curves[key] = tuple(v)
+        else:
+            raw[key] = v
+    raw = {k: v for k, v in raw.items() if v is not None}
+    touch = shape(
+        touch, play, finger=finger, callus=callus, nail=nail, hardness=hardness, **(raw | edits)
     )
-    note = Note(
+    bounded("midi", midi, 0, 127)
+    bounded("vibrato_cents", vibrato_cents, 0, 200)
+    bounded("delay_ms", delay_ms, 0, 30000)
+    bounded("offset_ms", offset_ms, -250, 250)
+    bounded("slide_ms", slide_ms, 1, 30000)
+    if at * beat + offset_ms / 1000 < 0:
+        raise ValueError("delay the first note or reduce its negative offset_ms")
+    if slide_from is not None:
+        if play in ("pop", "slap", "ghost"):
+            raise ValueError("use slide_from with fingerstyle, thumb, mute or pick")
+        if link or bend is not None or play == "harmonic":
+            raise ValueError("use slide_from without link, harmonic or bend")
+        technique = "slide"
+    if bend is not None:
+        points("bend", bend, (-24, 24), 1)
+        curves["pitch"] = tuple((f, midi + delta) for f, delta in bend)
+    extra = {}
+    if stop is not None:
+        bounded("stop", stop, 0.05, 1)
+        if articulation in ("staccato", "harmonic"):
+            raise ValueError("choose stop without staccato or harmonic")
+        extra["stop"] = stop
+        articulation = "muted"
+    note = (StoppedNote if extra else Note)(
         member,
         "electric-bass",
         at * beat,
@@ -119,26 +202,82 @@ def _event(
         velocity,
         voice,
         articulation=articulation,
+        vibrato_rate=vibrato_hz,
+        vibrato_depth=vibrato_cents / 100,
+        vibrato_delay=delay_ms / 1000,
+        microtiming=offset_ms / 1000,
+        glide_from=slide_from,
+        glide_seconds=slide_ms / 1000,
+        **extra,
     )
-    return note, gesture
+    if release_ms is not None:
+        bounded("release_ms", release_ms, 1, 3000)
+        if "mute" in curves:
+            raise ValueError("choose release_ms or a mute curve")
+        begin = max(0, 1 - release_ms / (1000 * note.gate))
+        curves["mute"] = ((begin, touch.mute), (1, 1))
+    return note, Gesture(touch, technique, **curves)
 
 
 def phrase(
-    notes, *, card=CARD, tempo=100, seed=94, title="Fretted bass", member="Bass", tail=2, style=None
+    notes,
+    *,
+    card=None,
+    preset="hinge",
+    tempo=100,
+    seed=94,
+    title="Fretted bass",
+    member="Bass",
+    tail=2,
+    style=None,
+    hand=None,
+    cycle=None,
+    touches=None,
+    grid=None,
+    knobs=None,
+    sweep=None,
 ):
-    """Compile beat rows to one continuous dry Take with an explicit duration hint."""
+    """Compile rows to a continuous dry take, keeping all defaults per player."""
     bounded("tempo", tempo, 20, 400)
     bounded("tail seconds", tail, 0.25, 30)
+    beat = 60 / tempo
+    if card is None:
+        if preset not in RIGS:
+            raise ValueError(f"choose preset from {', '.join(RIGS)}")
+        card = RIGS[preset]
     try:
-        rig, pickups = _build(**read(card))
+        build = read(card)
+        build.pop("description", None)
+        settings = build.pop("body", {})
+        if "modes" in settings:
+            settings["modes"] = tuple(Mode(*values) for values in settings["modes"])
+        body = replace(BODY, **settings)
+        player = build.pop("hand", {}) | (hand or {})
+        panel = build.pop("knobs", {}) | (knobs or {})
+        rig, pickups = _build(**build)
     except (TypeError, ValueError, AttributeError) as error:
         raise ValueError(f"{card}: {error}") from error
+    if cycle is not None and (
+        not isinstance(cycle, (list, tuple))
+        or not cycle
+        or any(not isinstance(n, str) or n not in (touches or {}) for n in cycle)
+    ):
+        raise ValueError("cycle needs a nonempty list of names from touches")
+    sampled = attacks(grid or {}, beat)
     pairs = []
+    moves = {}
     for i, row in enumerate(notes, 1):
         try:
+            if cycle:
+                row = {"touch": cycle[(i - 1) % len(cycle)]} | row
+            row = resolve(row, player, touches or {}, sampled)
             if style is not None and row.get("play") != "ghost":
-                row = dict(row, play=style)
-            pairs.append(_event(rig, 60 / tempo, member, **row))
+                row["play"] = style
+            changes = {k: row.pop(k) for k in KNOBS if k in row}
+            note, gesture = _event(rig, beat, member, **row)
+            for k, v in changes.items():
+                moves.setdefault(k, []).append((note.onset, v))
+            pairs.append((note, gesture))
         except (TypeError, ValueError, AttributeError) as error:
             raise ValueError(f"note {i}: {error}") from error
     if not pairs:
@@ -146,7 +285,8 @@ def phrase(
     timed, gestures = zip(*pairs, strict=True)
     duration = max(n.onset + n.duration for n in timed) + tail
     score = PerformanceScore(title, duration, timed, tempo=tempo, seed=seed)
-    return Take(score, member, rig, BODY, TOUCH, pickups, gestures)
+    controls = automation(panel, sweep or {}, moves, beat, pickups)
+    return BassTake(score, member, rig, body, TOUCH, pickups, gestures, controls=controls)
 
 
 def render(take, rate):

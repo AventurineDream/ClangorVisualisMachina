@@ -15,11 +15,12 @@ def main():
     entry, *args = sys.argv[1:] or ["play"]
     commands = {
         "play": [str(HERE / "play.py")],
+        "tour": [str(HERE / "tour.py")],
         "measure": [str(HERE / "measure.py")],
         "test": ["-m", "pytest", str(HERE / "test_bass.py")],
     }
     if entry not in commands:
-        raise SystemExit("choose play, measure or test")
+        raise SystemExit("choose play, tour, measure or test")
     with TemporaryDirectory(prefix="cvm94-") as folder:
         archive = Path(folder) / "submission.zip"
         package = "src/clangor_visualis_machina/"
