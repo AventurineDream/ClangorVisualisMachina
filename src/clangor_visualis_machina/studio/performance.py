@@ -172,12 +172,21 @@ def _phrase(row, clock, gestures, resolve, calls, seed):
         if velocities[i] is not None:
             attrs["velocity"] = velocities[i]
         n = resolve(attrs, connected=legato)
-        if n.instrument not in ("wavetable", "subtractive", "vector", "additive", "sax"):
+        if n.instrument not in (
+            "wavetable",
+            "subtractive",
+            "vector",
+            "additive",
+            "sax",
+            "blackthorn",
+        ):
             raise ValueError(
-                "phrases require a wavetable, subtractive, vector, additive or sax member"
+                "phrases require wavetable, subtractive, vector, additive, sax or blackthorn"
             )
-        if n.instrument == "sax" and len(chords[i]) != 1:
-            raise ValueError("use one pitch per sax step and separate members for a section")
+        if n.instrument in ("sax", "blackthorn") and len(chords[i]) != 1:
+            raise ValueError(
+                f"use one pitch per {n.instrument} step and separate members for a section"
+            )
         return n
 
     if legato:

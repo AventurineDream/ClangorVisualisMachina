@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Play [Blackthorn](docs/blackthorn.md) soprano and bass clarinets from Studio phrases and member presets.
+
 - Shape Lantern’s song with bends, joined notes, changing overtones and wing pulses. Play the [Porchlight Waltz](tools/moth/README.md) duet.
 
 - Ease the steady air noise down by 1.5 dB after each Nightjar sax attack.

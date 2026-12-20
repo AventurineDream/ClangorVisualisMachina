@@ -53,7 +53,7 @@ class MemberRig:
         permitted = {"member", "time", "duration", "midi", "voice"} | self.controls
         spatial = note.get("play")
         if (
-            self.instrument in ("subtractive", "vector", "additive", "sax")
+            self.instrument in ("subtractive", "vector", "additive", "sax", "blackthorn")
             or (sound or {}).get("synth", {}).get("macros")
             or (
                 self.instrument == "wavetable"

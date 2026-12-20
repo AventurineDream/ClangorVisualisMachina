@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 
-from . import additive, sax, subtractive, vector
+from . import additive, clarinet, sax, subtractive, vector
 from .drums import length
 from .instruments import RATE
 from .mix import TARGET_LUFS, _measure, mix
@@ -99,6 +99,8 @@ def demo() -> PerformanceScore:
 def _release(n: Note, tempo: float) -> float:
     """Include long synth releases in the bounded audition lead-in."""
     p = n.synth or {}
+    if n.instrument == "blackthorn":
+        return p.get("release", clarinet.RELEASE)
     if n.instrument == "sax":
         return p.get("release", sax.RELEASE)
     if n.instrument == "additive":
@@ -121,7 +123,8 @@ def _synth_lead(score):
         (
             max(4, _release(n, score.tempo))
             for n in score.notes
-            if n.instrument in ("wavetable", "subtractive", "vector", "additive", "sax")
+            if n.instrument
+            in ("wavetable", "subtractive", "vector", "additive", "sax", "blackthorn")
         ),
         default=0,
     )
@@ -482,10 +485,13 @@ def command(argv: list[str]) -> int:
             label, base = next(iter(preset_scores.items()), ("score", score))
             if not any(
                 n.member == member
-                and n.instrument in ("wavetable", "subtractive", "vector", "additive", "sax")
+                and n.instrument
+                in ("wavetable", "subtractive", "vector", "additive", "sax", "blackthorn")
                 for n in base.notes
             ):
-                raise ValueError("select a wavetable, subtractive, vector, additive or sax member")
+                raise ValueError(
+                    "select a wavetable, subtractive, vector, additive, sax or blackthorn member"
+                )
             preset_scores[label] = base
             updated = tuple(
                 replace(
@@ -494,7 +500,8 @@ def command(argv: list[str]) -> int:
                     play=((n.play or {}) | played_macros) or None,
                 )
                 if n.member == member
-                and n.instrument in ("wavetable", "subtractive", "vector", "additive", "sax")
+                and n.instrument
+                in ("wavetable", "subtractive", "vector", "additive", "sax", "blackthorn")
                 else n
                 for n in base.notes
             )
