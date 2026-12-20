@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Audition [Lantern moth](tools/moth/README.md) as a wingbeat, flyby or melodic voice.
+
 - Play [Filigree](docs/filigree.md) from editable partial banks, a pad, bell or bass.
 
 - Add a quieter lower octave to high Parallax lines with `synth.under`.
