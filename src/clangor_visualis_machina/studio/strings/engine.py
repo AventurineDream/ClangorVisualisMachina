@@ -32,7 +32,15 @@ def _bow_response(modes, fundamental, position, effort):
     knee *= 0.57 + 0.57 * effort
     rolloff = 1 / np.sqrt(1 + (hz / knee) ** 3.5)
     hill = np.exp(-0.5 * ((hz - 3410) / 930) ** 2)
-    return (0.76 + 0.31 * effort) * (rolloff + (0.05 + 0.22 * effort**2) * hill)
+    response = (0.76 + 0.31 * effort) * (rolloff + (0.05 + 0.22 * effort**2) * hill)
+    # Estimated radiation curve. Thin the concentrated low-mid and upper-mid
+    # partials without suppressing the broadband hair path or plucked notes.
+    color = np.interp(
+        hz,
+        [0, 260, 435, 520, 760, 1160, 1920, 2540, 3200, 5400, 8000],
+        [1, 1, 0.53, 0.89, 1.12, 0.56, 0.39, 0.52, 1.2, 2.95, 2.0],
+    )
+    return response * color
 
 
 def _bank(take, rate):
