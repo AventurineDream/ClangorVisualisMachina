@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import numpy as np
 import pytest
+from compare import baseline, trace
 from play import STUDIES, inspect, play
 from scipy.io import wavfile
 from trumpet import RATE, ROOT, Score, controls, event, load, render
@@ -110,3 +111,56 @@ def test_edited_score(tmp_path):
     assert np.array_equal(matched, (raw.astype(float) * 10 ** (take["gain_db"] / 20)).astype("f4"))
     assert abs(take["matched"]["lufs"] + 22) < 0.1
     assert take["matched"]["dbtp"] < -2
+
+
+@pytest.mark.parametrize("velocity", [0.23, 0.90])
+def test_breath_motion(velocity):
+    """Check the soft onset, moving partials, pitch trajectory and final quiet."""
+    hold = load(ROOT / "hold.toml")
+    score = replace(hold, notes=(replace(hold.notes[0], velocity=velocity),))
+    note = score.notes[0]
+    a, b = render(baseline(score)), render(score)
+    assert np.array_equal(a[: int(0.4 * RATE)], b[: int(0.4 * RATE)])
+    assert np.array_equal(a[-RATE // 10 :], b[-RATE // 10 :])
+    old, new = trace(a, note), trace(b, note)
+    assert len(new) == 5
+    for before, after in zip(old, new, strict=True):
+        assert abs(after["cents"]) < 3
+        assert abs(after["cents"] - before["cents"]) < 0.5
+    assert new[2]["upper_db"] > old[2]["upper_db"] + 1.5
+    assert new[-1]["upper_db"] < old[-1]["upper_db"] - 0.5
+
+
+def test_comparison_scope():
+    """Protect original gestures, including the joined ladder and final cutoff."""
+    for name in STUDIES:
+        s = load(ROOT / f"{name}.toml")
+        a, b = render(baseline(s)), render(s)
+        if name == "lantern":
+            top = max(s.notes, key=lambda e: e.midi)
+            assert np.array_equal(
+                a[: top.start + int(0.09 * RATE)], b[: top.start + int(0.09 * RATE)]
+            )
+            assert np.max(abs(a - b)) > 0.01
+            assert np.array_equal(a[top.end + RATE // 20 :], b[top.end + RATE // 20 :])
+        else:
+            assert np.array_equal(a, b)
+
+
+def test_maximum_edge():
+    """Stress the highest partial at full pressure and both extremes of the gesture."""
+    e = event(
+        0.6,
+        at=0,
+        beats=2,
+        midi=82,
+        velocity=1,
+        breath_edge=1,
+        breath=[[0, 0.5], [0.25, 1], [0.65, 0.1], [0.85, 1], [1, 0.6]],
+    )
+    s = Score("crest", 100, 113, (e,))
+    x = render(s)
+    assert np.max(abs(x)) < 0.85
+    assert inspect(s, x)["last_100ms_dbfs"] < -90
+    with pytest.raises(ValueError, match="breath_edge"):
+        event(0.6, at=0, beats=1, midi=77, breath_edge=1.1)

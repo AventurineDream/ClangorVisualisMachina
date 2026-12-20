@@ -4,7 +4,40 @@ Second Astra for CVM V2 #98. Standalone listening draft on `v2/astra2-brass`,
 based on `origin/v2/integration` at `d5d582331c1221b0d9b251b8f82918176f84ffe8`.
 Primary Astra owns the final listening pass and Studio integration.
 
-## Play
+## Compare the high holds · draft #114
+
+From the repository root on Linux with uv, cc and FFmpeg, use a fresh output directory.
+
+```sh
+uv run --no-project --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 python experiments/brass-astra2/compare.py ../trumpet114
+```
+
+In `matched/`, play A then B for `soft`, `strong` and `lantern`. Repeat with the
+`-mix` files. A disables the new term to recall `fbfb794819a04153756b405dafc8186818765d22`.
+B follows the score. [hold.toml](hold.toml) starts an open F5 at velocity 0.23.
+The second pass restarts it at 0.90 with the same breath curve, tongue, seed
+and timing. Edit the single note to try another shape. The backing under both
+holds is the same excerpt of the original backing with a 180 ms fade before
+the gate closes. The full phrase uses [lantern.toml](lantern.toml) unchanged
+and the complete original backing. Both sides share the same dry-to-mix path.
+For exact stem balance use `raw/`. Each matched file gets one scalar.
+
+The local `breath_edge` control responds to the difference between the current
+scored breath and the opening breath. Its strength rises smoothly from zero at
+MIDI 67 to full at 74. It waits 100 ms, fades in over 100 ms and tapers during
+the final 80 ms. Flat breath leaves the output unchanged. The bell adds a
+smoothed negative second difference of signed squared pressure. This accentuates
+the sharper peaks during a swell and rounds them as breath recedes. Two low-pass
+stages curb hiss. The term sits outside the lip and tube feedback. Pitch aim,
+vibrato, valves, timing, RNG and backing have no dependency on it.
+
+For each solo, `report.json` includes a trace of the highest note through five
+160 ms Hann windows. `upper_db` is the ratio of power around harmonics 3–9
+to harmonics 1–2, within ±45 Hz of each nominal center. This ratio is independent
+of the matching gain. The short-window cents track includes any scored vibrato.
+Use the longer note estimate for settled pitch.
+
+## Play the full study
 
 From the repository root on Linux with uv, a C99 compiler (`cc`) and FFmpeg
 with `loudnorm`, choose a new or empty output directory outside Git.
@@ -46,6 +79,7 @@ and `seed` (unsigned 32-bit integer, default 113).
 | midi | Required integer 52–82, A4 = 440 Hz |
 | velocity | 0.05–1, default 0.62. Sets pressure scale on every step, including joins. |
 | breath | 0–1, default 0.85. Multiplies the pressure scale. Zero closes the jet. Very low pressure can give only air. |
+| breath_edge | 0–1, default 0.75. Sensitivity of upper partials to a moving breath on high holds. Zero restores the original. Local experiment only. |
 | embouchure | 0–1, default 0.5. Tightening narrows the aperture and raises the lip aim by up to 33 cents from center. The bore pulls on that aim. |
 | tongue | 0–1, default 0.5. More gives a faster, noisier start. Only active on a fresh attack. |
 | vibrato | 0–1, default 0. Up to ±29 cents around 5.5 Hz, fading in 130–310 ms after each step. |

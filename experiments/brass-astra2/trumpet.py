@@ -75,6 +75,7 @@ class Event:
     vibrato: float
     release_ms: float
     join: bool
+    breath_edge: float
 
 
 def event(
@@ -91,6 +92,7 @@ def event(
     vibrato=0,
     release_ms=72,
     join=False,
+    breath_edge=0.75,
 ):
     """Resolve a single editable score row."""
     check("at", at, 0, 512)
@@ -101,6 +103,7 @@ def event(
         raise ValueError("use integer sounding MIDI 52-82")
     key, partial = fingering(midi, valves)
     check("velocity", velocity, 0.05, 1)
+    check("breath_edge", breath_edge, 0, 1)
     check("tongue", tongue, 0, 1)
     check("vibrato", vibrato, 0, 1)
     check("release_ms", release_ms, 10, 260)
@@ -119,6 +122,7 @@ def event(
         vibrato,
         release_ms,
         join,
+        breath_edge,
     )
 
 
@@ -189,8 +193,8 @@ def controls(score):
     """Separate moving tube length, lip aim and breath. Never reset the bore at a join."""
     rng = np.random.default_rng(score.seed)
     frames = score.frames
-    # Lip aim in Hz, bore round trip in frames, pressure, aperture bias, jet noise.
-    lanes = np.zeros((5, frames))
+    # Lip aim in Hz, bore round trip in frames, pressure, aperture bias, jet noise, edge.
+    lanes = np.zeros((6, frames))
     lanes[4] = rng.normal(0, 1, frames)
     jitter = np.interp(
         np.arange(frames), np.arange(0, frames, 640), rng.normal(0, 1, len(range(0, frames, 640)))
@@ -203,9 +207,16 @@ def controls(score):
         prev = score.notes[i - 1] if i else None
         following = score.notes[i + 1] if i + 1 < len(score.notes) else None
         connected = following and following.join
-        pressure = (0.18 + 0.82 * e.velocity) * np.interp(u, *zip(*e.breath, strict=True))
-        lip = np.interp(u, *zip(*e.embouchure, strict=True))
         duration = len(t) / RATE
+        breath = np.interp(u, *zip(*e.breath, strict=True))
+        pressure = (0.18 + 0.82 * e.velocity) * breath
+        if e.midi > 67 and e.breath_edge and len(e.breath) > 1:
+            # Reference the scored opening breath. Leave tongue and slot entry intact.
+            window = ease((t - 0.10) / 0.10) * ease((duration - t) / 0.08)
+            lanes[5, sl] = (
+                e.breath_edge * ease((e.midi - 67) / 7) * window * np.tanh(5 * (breath - breath[0]))
+            )
+        lip = np.interp(u, *zip(*e.embouchure, strict=True))
         # Brass players correct the sharp compound fingerings with slide trim.
         tube = round_trip(e.valves)
         pitch = 440 * 2 ** ((e.midi - 69) / 12)

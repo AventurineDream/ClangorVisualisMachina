@@ -1,6 +1,6 @@
 /* CVM #113. Reduced lip oscillator coupled to a lossy round-trip delay.
  * A positive reflection approximates the nearly harmonic upper bore slots.
- * Five contiguous control rows at 44100 Hz, two internal steps per sample. */
+ * Six contiguous control rows at 44100 Hz, two internal steps per sample. */
 #include <math.h>
 
 static const double tau = 6.283185307179586;
@@ -11,6 +11,8 @@ void trumpet(int count, double rate, const double *controls, double *out) {
     double phase = 0, radius = 0, back = 0, dc = 0, mouth = 0, bell = 0;
     const double *lag = controls + count, *air = lag + count;
     const double *lip = air + count, *noise = lip + count;
+    const double *edge = noise + count;
+    double prior = 0, older = 0, filtered = 0, edge_wave = 0;
     const double fs = 2 * rate;
     const double pole = exp(-tau * 3300 / fs);
     for (int i = 0; i < count; i++) {
@@ -50,6 +52,17 @@ void trumpet(int count, double rate, const double *controls, double *out) {
             mouth += 0.35 * (forward - mouth);
             bell += 0.118 * (mouth - bell);
             double radiated = mouth - bell;
+            /* A moving breath changes the sharpness of compression peaks.
+             * Take the negative second difference of signed-square pressure,
+             * rolling off jet hiss with two poles. Keep this term outside
+             * the bore feedback so it cannot pull the lip oscillator. */
+            double square = radiated*fabs(radiated);
+            double curvature = 2*prior - square - older;
+            older = prior;
+            prior = square;
+            filtered += 0.44*(curvature-filtered);
+            edge_wave += 0.44*(filtered-edge_wave);
+            radiated += 58.0*edge[i]*edge_wave/(p+0.22);
             radiated *= 1 + 5.2*p*p*fabs(radiated);
             out[2*i + k] = 0.285 * tanh(1.52*radiated);
         }

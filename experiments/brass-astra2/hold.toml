@@ -1,0 +1,7 @@
+# One unbent open F5. The comparison restarts the same event at velocity 0.90.
+title = "Across the arch"
+tempo = 102
+seed = 116
+notes = [
+  {at=0, beats=4, midi=77, valves="0", velocity=0.23, tongue=0.28, breath=[[0,0.74],[0.18,0.74],[0.49,1],[0.66,0.91],[0.90,0.56],[1,0.56]]},
+]

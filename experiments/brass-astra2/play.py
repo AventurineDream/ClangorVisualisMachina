@@ -125,14 +125,38 @@ def save(folder, name, x):
     return {"pcm_sha256": hashlib.sha256(pcm.tobytes()).hexdigest(), **meter(pcm)}
 
 
-def play(out, custom=None):
-    """Synthesize each score twice. Use one gain per take with a common peak-safe target."""
+def prepare(out):
+    """Create a fresh private output directory."""
     out = out.resolve()
     if any((p / ".git").is_file() or (p / ".git" / "HEAD").is_file() for p in [out, *out.parents]):
         raise ValueError("choose a listening directory outside Git")
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise ValueError("choose an empty listening directory")
+    return out
+
+
+def match(out, report):
+    """Apply one constant gain per file and record the input and output levels."""
+    takes = report["takes"]
+    levels = [take["raw"] for take in takes.values()]
+    target = min([-22.0] + [r["lufs"] - r["dbtp"] - 2.1 for r in levels if r["lufs"] is not None])
+    report["target_lufs"] = round(target, 2)
+    for name, take in takes.items():
+        level = take["raw"]["lufs"]
+        gain = round(target - level, 2) if level is not None else 0.0
+        _, raw = wavfile.read(out / "raw" / f"{name}.wav")
+        matched = raw.astype(float) * 10 ** (gain / 20)
+        take["gain_db"] = gain
+        take["matched"] = save(out / "matched", name, matched)
+        print(name, level, "->", take["matched"]["lufs"], "LUFS,", take["matched"]["dbtp"], "dBTP")
+    (out / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    return report
+
+
+def play(out, custom=None):
+    """Synthesize each score twice. Use one gain per take with a common peak-safe target."""
+    out = prepare(out)
     solver()
     report = {"sample_rate": RATE, "takes": {}}
     takes = report["takes"]
@@ -172,19 +196,7 @@ def play(out, custom=None):
                     **inspect(solo, sample),
                     raw=save(out / "raw", f"attack-{i + 1}", sample),
                 )
-    levels = [take["raw"] for take in takes.values()]
-    target = min([-22.0] + [r["lufs"] - r["dbtp"] - 2.1 for r in levels if r["lufs"] is not None])
-    report["target_lufs"] = round(target, 2)
-    for name, take in takes.items():
-        level = take["raw"]["lufs"]
-        gain = round(target - level, 2) if level is not None else 0.0
-        _, raw = wavfile.read(out / "raw" / f"{name}.wav")
-        matched = raw.astype(float) * 10 ** (gain / 20)
-        take["gain_db"] = gain
-        take["matched"] = save(out / "matched", name, matched)
-        print(name, level, "->", take["matched"]["lufs"], "LUFS,", take["matched"]["dbtp"], "dBTP")
-    (out / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    return report
+    return match(out, report)
 
 
 if __name__ == "__main__":

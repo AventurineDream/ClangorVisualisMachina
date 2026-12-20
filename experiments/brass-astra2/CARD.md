@@ -1,4 +1,4 @@
-# B♭ trumpet · first listening draft · #113
+# B♭ trumpet · breath study · #113
 
 Play concert pitches. Try this one-line slur in a TOML file.
 
@@ -17,6 +17,7 @@ notes = [
 - Join touching notes to move the lips or valves in one breath. Omit valves for automatic fingering.
 - Breath 0–1 scales air support. Embouchure 0–1 goes from loose to tight, centered at 0.5.
   For either, write a number or a gate curve such as `breath=[[0,0.55],[1,1]]`.
+- On high holds, try a swell from [hold.toml](hold.toml). Set `breath_edge=0` for the original response, `0.75` for the new default or `1` for the strongest change in tone. A constant breath keeps the original sound.
 - Vibrato 0–1 grows after the attack. Adjust release_ms for the exposed end.
 - Use `release_ms=32` for a clipped accent or `145` for a sigh. The fade sits inside the gate.
 - Save as `/tmp/line.toml`. With Python 3.12, NumPy, SciPy, cc and FFmpeg, run from the repo root into a new directory.
