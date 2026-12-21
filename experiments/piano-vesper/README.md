@@ -9,12 +9,14 @@ From the repo root with uv and a C++17 compiler on PATH, choose a fresh private 
 uv run python experiments/piano-vesper/replay.py --out /tmp/vesper-grand
 ```
 
-**Listen** · Start with `matched/sill-moving.wav`. The foot clears the harmony around 3 s, leaves
+**Listen** · Try `matched/clerestory.wav` first. E6 comes back over A1 at 3.67 s, then softly at 7.79 s.
+In `matched/sill-moving.wav` the foot clears the harmony around 3 s, leaves
 some bass under the rolled chord at 5.52 s and lets the dampers settle from 8.93 to 11.68 s.
 Compare dry, full, half and catch. Catch lifts the dampers 15 ms after the first E5 ends.
 Try held-single against held-coupled and the three soft/hard pairs. Use `raw/` for dynamics.
 
-**Play** · Append `--score experiments/piano-vesper/sill.toml` to render only your edits.
+**Play** · Append `--score experiments/piano-vesper/sill.toml` for the pedal study
+or substitute `clerestory.toml` for the treble check.
 Each note has onset `time` and key-down `duration` in seconds, sounding `midi` from `felt.toml`
 and `velocity` in (0, 1]. A new strike resets the hammer and replaces the scheduled release.
 Strings and board keep moving. Simultaneous repeats on one key are invalid. Times round to 48 kHz samples.

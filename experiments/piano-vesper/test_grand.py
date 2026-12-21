@@ -178,3 +178,31 @@ def test_return_then_press_again():
             track[: round(0.32 * RATE)], full[: round(0.32 * RATE)], atol=1e-12
         )
     assert rms(full[-9600:]) > 2 * rms(partial[-9600:]) > 4 * rms(short[-9600:])
+
+
+def test_treble_octave_and_touch():
+    """Listen for a clear soft E6 and a brighter, still pitch-led hard E6."""
+    octave_levels = []
+    for velocity in (0.26, 0.52, 0.85):
+        note = dict(NOTE, midi=88, duration=0.45, velocity=velocity)
+        audio, _ = render(PIANO, dict(notes=[note], tail=0.1))
+        # After the knock, compare partial peaks with room for tuning and
+        # dispersion. Measure the audible stereo mix folded to mono.
+        window = audio[round(0.015 * RATE) : round(0.175 * RATE)].mean(axis=1)
+        spectrum = np.abs(np.fft.rfft(window * np.hanning(len(window)), RATE))
+        root = max(spectrum[1304:1335])
+        octave = max(spectrum[2624:2655])
+        octave_levels.append(octave / root)
+    soft, medium, hard = octave_levels
+    assert 0 < soft < medium < hard < 0.35
+    assert hard > 1.5 * soft
+
+
+def test_clerestory_uses_the_two_upper_keys():
+    """Keep the exposed, firm and returning high E in the listening suite."""
+    score = next(score for name, score, _ in takes() if name == "clerestory")
+    strikes, _ = prepare(PIANO, score)
+    assert strikes[0][1] == PIANO["keys"].index(88)
+    assert any(PIANO["keys"][key] == 81 for _, key, _, _ in strikes)
+    high = [v for _, key, _, v in strikes if PIANO["keys"][key] == 88]
+    assert high[-1] < high[0] < max(high)

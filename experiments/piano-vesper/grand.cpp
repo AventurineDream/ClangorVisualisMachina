@@ -45,7 +45,13 @@ struct Key {
     wires = alone ? 1 : midi < 34 ? 1 : midi < 47 ? 2 : 3;
     const double impedance = std::clamp(2.32 * std::pow(220 / f, .64), .69, 9.);
     const double norm = std::sqrt(4 * f / impedance);
-    mass = .0081 * std::exp2(-.30 * reg);
+    // Above E5 taper the effective hammer mass. On these short wires
+    // the longer force pulse was favoring the octave on soft strikes.
+    const double u = std::clamp((midi - 76) / 12., 0., 1.);
+    const double treble = u * u * (3 - 2 * u);
+    mass = .0081 * std::exp2(-.30 * reg) * (1 - .36 * treble);
+    // The same felt patch spans more of a shorter speaking length.
+    const double footprint = .00023 + .006 * treble;
     stiffness = hardness * 400 * std::exp2(.98 * reg);
     release = std::clamp(19 + 4.5 * reg, 10., 37.);
     // Different damper heights and inertia make a shallow pedal change
@@ -66,7 +72,7 @@ struct Key {
       const double loss = .065 + .144 * std::pow(f / 440, .84) + .000091 * hz +
                           .000000135 * hz * hz;
       const double hammer = norm * std::sin(.5 * tau * n * strike) *
-                            std::exp(-.00023 * n * n) / wires;
+                            std::exp(-footprint * n * n) / wires;
       const double sign = n % 2 ? 1 : -1;
       const double foot = sign * std::sqrt(impedance / wires);
       const double radiation =

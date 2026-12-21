@@ -14,6 +14,7 @@ from study import RATE, ROOT, read, render
 def takes():
     """Change only hammer speed, the struck course or the damper timeline per pair."""
     book = read(ROOT / "comparisons.toml")
+    yield "clerestory", read(ROOT / "clerestory.toml"), 0
     group = book["registers"]
     for midi in group["keys"]:
         for touch in ("soft", "hard"):
