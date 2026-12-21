@@ -25,7 +25,7 @@ def takes():
     yield "held-single", held, held["notes"][0]["midi"]
     yield "held-coupled", held, 0
     phrase = read(ROOT / "sill.toml")
-    yield "sill-full", phrase, 0
+    yield "sill-moving", phrase, 0
     for name, curve in book["phrase"].items():
         yield f"sill-{name}", dict(phrase, pedal=curve), 0
 

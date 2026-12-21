@@ -174,11 +174,22 @@ def cabinet(stereo, knocks, seed):
     body /= np.sqrt(np.sum(body**2, axis=0))
     response = signal.fftconvolve(stereo, body, axes=0)[: len(stereo)]
     action = signal.fftconvolve(knocks[:, None], body, axes=0)[: len(stereo)]
-    mic = 0.66 * stereo + 0.099 * response + 50 * action
-    # Short, diffuse lid and floor paths widen the instrument. No long tail.
-    time = np.arange(round(0.98 * RATE))[:, None] / RATE
-    ir = rng.normal(size=(len(time), 2)) * np.exp(-8 * time)
-    ir = signal.lfilter([0.42], [1.0, -0.58], ir, axis=0)
-    ir[: int(RATE * 0.004)] = 0
+    # Coherent, low-frequency bridge radiation comes through both mics.
+    # A broad, short response emphasizes the lower strings as they settle.
+    source = stereo.mean(axis=1)
+    chest = np.zeros(len(source))
+    for hz, q, level in [(89, 1.45, 0.36), (156, 1.1, 0.29), (294, 0.85, 0.11)]:
+        b, a = signal.iirpeak(hz, q, fs=RATE)
+        chest += level * signal.lfilter(b, a, source)
+    mic = 0.59 * stereo + 0.048 * response + 74 * action + 0.53 * chest[:, None]
+    # Short stereo paths across the open lid, then diffuse room return.
+    direct = mic.copy()
+    for sec, level in [(0.0037, 0.105), (0.0063, 0.088), (0.0148, -0.063), (0.0225, 0.069)]:
+        delay = round(RATE * sec)
+        mic[delay:] += direct[:-delay, ::-1] * level
+    time = np.arange(round(1.6 * RATE))[:, None] / RATE
+    ir = rng.normal(size=(len(time), 2)) * np.exp(-6.15 * time)
+    ir = signal.lfilter([0.52], [1.0, -0.48], ir, axis=0)
+    ir[: int(RATE * 0.009)] = 0
     ir /= np.sqrt(np.sum(ir**2, axis=0))
-    return mic + 0.285 * signal.fftconvolve(mic, ir, axes=0)[: len(mic)]
+    return mic + 0.318 * signal.fftconvolve(mic, ir, axes=0)[: len(mic)]

@@ -27,11 +27,17 @@ struct Mode {
 struct Course {
   std::array<Mode, 3> strings;
   double coupling;
+  double damper_weight;
+  // One weakly radiating transverse mode for the course. A slow rotation
+  // against the in-phase vertical velocity shares energy without creating it.
+  Mode transverse;
+  double mix, correction, pickup;
 };
 struct Key {
   std::vector<Course> modes;
   int wires;
   double mass, stiffness, release, damp = 1, speed = 0, dent = 0, reaction = 0;
+  double clearance, return_rate, lift_rate;
   int off = 0, contact = 0;
   Key(int midi, bool alone, double spread, double hardness, double character) {
     const double f = 440 * std::exp2((midi - 69) / 12.);
@@ -40,27 +46,32 @@ struct Key {
     const double impedance = std::clamp(2.32 * std::pow(220 / f, .64), .69, 9.);
     const double norm = std::sqrt(4 * f / impedance);
     mass = .0081 * std::exp2(-.30 * reg);
-    stiffness = hardness * 315 * std::exp2(.98 * reg);
-    release = std::clamp(23 + 5 * reg, 13., 60.);
-    const double B = .000075 + .000012 * std::pow(220 / f, 1.38) +
-                     .000105 * std::pow(f / 440, 1.62);
-    const double strike = .12 + .009 * character - .008 * reg;
+    stiffness = hardness * 400 * std::exp2(.98 * reg);
+    release = std::clamp(19 + 4.5 * reg, 10., 37.);
+    // Different damper heights and inertia make a shallow pedal change
+    // clear the bass and skim the upper courses at different times.
+    clearance = .86 + .028 * reg + .012 * character;
+    return_rate = 1 - std::exp(-dt / (.016 - .002 * reg));
+    lift_rate = 1 - std::exp(-dt / (.007 - .001 * reg));
+    const double B = .000058 + .000010 * std::pow(220 / f, 1.38) +
+                     .000082 * std::pow(f / 440, 1.62);
+    const double strike = .115 + .006 * character - .008 * reg;
     const double pan = .5 - .063 * reg;
     const double beats =
-        spread * (.255 + .065 * character) * std::pow(f / 440, .38);
+        spread * (.119 + .021 * character) * std::pow(f / 440, .57);
     for (int n = 1; n <= 90; n++) {
       const double hz = f * n * std::sqrt((1 + B * n * n) / (1 + B));
       if (hz > 11500)
         break;
-      const double loss = .11 + .232 * std::pow(f / 440, .73) + .000154 * hz +
-                          .000000136 * hz * hz;
+      const double loss = .065 + .144 * std::pow(f / 440, .84) + .000091 * hz +
+                          .000000135 * hz * hz;
       const double hammer = norm * std::sin(.5 * tau * n * strike) *
                             std::exp(-.00023 * n * n) / wires;
       const double sign = n % 2 ? 1 : -1;
       const double foot = sign * std::sqrt(impedance / wires);
       const double radiation =
-          foot / std::sqrt(1 + B * n * n) * (.25 + 1.52 * hz / (hz + 1070)) *
-          std::pow(f / 220, .42) / (1 + std::pow(hz / 4100, 2.6));
+          foot / std::sqrt(1 + B * n * n) * (.396 + 1.71 * hz / (hz + 950)) *
+          std::pow(f / 220, .37) / (1 + std::pow(hz / 4100, 2.6));
       auto wire = [&](int j) {
         const double delta = wires == 1   ? 0
                              : wires == 2 ? j - .5
@@ -68,13 +79,22 @@ struct Key {
                              : j == 1     ? 0
                                           : 1.28;
         const double pitch =
-            hz * (1 + beats * delta / f) * (1 + delta * .00000048 * n * n);
+            hz * (1 + beats * delta / f) * (1 + delta * .00000018 * n * n);
         return Mode(pitch, loss * (1 + .043 * delta),
-                    hammer * (1 + .06 * delta), foot, radiation,
+                    hammer * (1 + .08 * delta),
+                    foot * (.36 + .65 * hz / (hz + 480)), radiation,
                     pan - .057 * delta);
       };
-      modes.push_back(
-          {{wire(0), wire(1), wire(2)}, (.38 + .00037 * hz) * dt / wires});
+      const double split = .050 + .00013 * hz + .013 * character;
+      Mode side(hz + split, .63 * loss, 0, 0, 0, pan);
+      const double angle = dt * (.48 + .00049 * hz);
+      modes.push_back({{wire(0), wire(1), wire(2)},
+                       (.21 + .00042 * hz) * dt / wires,
+                       .72 + .83 * hz / (hz + 550),
+                       side,
+                       std::sin(angle) / std::sqrt(wires),
+                       (std::cos(angle) - 1) / wires,
+                       .42 * radiation * std::sqrt(wires)});
     }
   }
   void strike(double velocity, int until) {
@@ -85,7 +105,7 @@ struct Key {
     contact = 0;
     off = until;
   }
-  void impact(double damp) {
+  void impact() {
     reaction = 0;
     constexpr double h = dt / 6;
     for (int j = 0; j < 6; j++) {
@@ -112,12 +132,6 @@ struct Key {
           m.v = m.hc * m.v - m.hs * old;
         }
     }
-    for (auto &course : modes)
-      for (int j = 0; j < wires; j++) {
-        auto &m = course.strings[j];
-        m.v *= m.gain * damp;
-        m.x *= m.gain * damp;
-      }
     if ((dent < -.00010 && speed < 0) || ++contact > rate * .012) {
       contact = -1;
       speed = 0;
@@ -145,7 +159,7 @@ extern "C" void play(int frames, int count, const int *midi,
                     331.,  384.,  447.,  530.,  627.,  716.,  844., 983.,
                     1154., 1408., 1731., 2095., 2590., 3170., 4020.}) {
     const double area = 1 / std::sqrt(1 + hz / 1050);
-    wood.emplace_back(hz, 16 + hz * .046, 0, -6 * area, 10 * area,
+    wood.emplace_back(hz, 9 + hz * .034, 0, -6 * area, 12 * area,
                       .5 + .24 * std::sin(hz));
   }
   int next = 0;
@@ -157,31 +171,46 @@ extern "C" void play(int frames, int count, const int *midi,
     }
     double flux = 0, left = 0, right = 0;
     for (auto &key : keys) {
-      const double closed = i < key.off ? 0 : 1 - pedal[i];
-      // A lifted key clears its felt at once. Return takes a few ms.
-      key.damp =
-          closed < key.damp ? closed : key.damp + .0048 * (closed - key.damp);
-      double r = 1. - dt * key.release * key.damp * key.damp * key.damp;
+      const double closed = std::max(0., 1 - pedal[i] / key.clearance);
+      const double target = i < key.off ? 0 : closed;
+      const double rate = target < key.damp ? key.lift_rate : key.return_rate;
+      // The key has lifted the damper by hammer contact. A change of pedal
+      // alone has inertia in both directions. Light contact darkens the tail.
+      key.damp = i < key.off ? 0 : key.damp + rate * (target - key.damp);
+      const double pressure = key.damp * key.damp;
+      const double friction =
+          dt * key.release * pressure * (.29 + .71 * key.damp);
       const bool striking = key.contact >= 0;
       if (striking) {
-        key.impact(r);
+        key.impact();
         knocks[i] += key.reaction;
       }
       for (auto &course : key.modes) {
+        const double r = 1 - friction * course.damper_weight;
         double common = 0;
         for (int j = 0; j < key.wires; j++) {
           auto &m = course.strings[j];
-          if (!striking)
+          if (striking) {
+            m.v *= m.gain * r;
+            m.x *= m.gain * r;
+          } else
             m.step(r);
           common += m.v;
           double signal = (.88 * m.x + .28 * m.v) * m.pickup;
           left += signal * m.left;
           right += signal * (1 - m.left);
         }
+        auto &side = course.transverse;
+        side.step(r);
+        const double change = course.correction * common - course.mix * side.v;
+        side.v += course.mix * common + course.correction * key.wires * side.v;
+        const double signal = (-.40 * side.x - .90 * side.v) * course.pickup;
+        left += signal * side.left;
+        right += signal * (1 - side.left);
         // Fast loss of in-phase motion leaves a slowly beating residue.
         for (int j = 0; j < key.wires; j++) {
           auto &m = course.strings[j];
-          m.v -= course.coupling * common;
+          m.v += change - course.coupling * common;
           flux += m.bridge * m.v;
         }
       }
@@ -207,9 +236,12 @@ extern "C" void play(int frames, int count, const int *midi,
     out[2 * i + 1] = right;
   }
   for (int j = 0; j < count; j++)
-    for (auto &course : keys[j].modes)
+    for (auto &course : keys[j].modes) {
+      auto &side = course.transverse;
+      residual[j] += side.x * side.x + side.v * side.v;
       for (int k = 0; k < keys[j].wires; k++) {
         auto &m = course.strings[k];
         residual[j] += m.x * m.x + m.v * m.v;
       }
+    }
 }

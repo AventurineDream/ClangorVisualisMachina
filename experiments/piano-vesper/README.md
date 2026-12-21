@@ -9,9 +9,10 @@ From the repo root with uv and a C++17 compiler on PATH, choose a fresh private 
 uv run python experiments/piano-vesper/replay.py --out /tmp/vesper-grand
 ```
 
-**Listen** · Start with `matched/sill-dry.wav`, then full, half and catch. The first E5 ends at 2.570 s.
-Catch starts lifting its damper 15 ms later, just before the repeat. Try held-single then held-coupled
-through the fourth second. Compare soft and hard at A1, A3 and E6. Use `raw/` to hear the actual dynamics.
+**Listen** · Start with `matched/sill-moving.wav`. The foot clears the harmony around 3 s, leaves
+some bass under the rolled chord at 5.52 s and lets the dampers settle from 8.93 to 11.68 s.
+Compare dry, full, half and catch. Catch lifts the dampers 15 ms after the first E5 ends.
+Try held-single against held-coupled and the three soft/hard pairs. Use `raw/` for dynamics.
 
 **Play** · Append `--score experiments/piano-vesper/sill.toml` to render only your edits.
 Each note has onset `time` and key-down `duration` in seconds, sounding `midi` from `felt.toml`
@@ -20,8 +21,8 @@ Strings and board keep moving. Simultaneous repeats on one key are invalid. Time
 
 **Pedal** · Ordered [seconds, lift] pairs. Zero before the first point, linear between points, then
 hold the last value. Zero seats the dampers, one frees them. Held keys override pedal. Damping
-varies with the cube of closure and takes a few ms to return. A late catch saves only surviving motion.
-`tail` runs from the last scheduled key-up. Edit the comparison gestures in `comparisons.toml`.
+depends on register, partial and direction of travel. A late catch saves only surviving motion.
+`tail` runs from the last scheduled key-up. Edit the foot in `sill.toml` and alternatives in `comparisons.toml`.
 
 **Scope** · 18 selected keys from A1 to E6. Offline, independent of Studio, no samples.
 `felt.toml` sets contact hardness, unison spread, bridge coupling, seed and fixed output gain.

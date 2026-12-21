@@ -122,7 +122,7 @@ def test_comparisons():
     for _, score, _ in suite:
         prepare(PIANO, score)
     phrases = [s for name, s, _ in suite if name.startswith("sill-")]
-    assert len(phrases) == 4
+    assert len(phrases) == 5
     assert all(s["notes"] == phrases[0]["notes"] for s in phrases)
     score = dict(notes=[dict(NOTE, duration=2.5)], tail=0.1)
     solo, _ = render(SMALL, score, single=57)
@@ -132,3 +132,49 @@ def test_comparisons():
         return rms(y[2 * RATE :]) / rms(y[: RATE // 3])
 
     assert abs(decay(solo) - decay(coupled)) > 0.01
+
+
+def test_bass_can_outlast_a_short_press():
+    """Protect the bottom of the chord through a long, exposed pedal hold."""
+    bass = dict(PIANO, keys=[33])
+    note = dict(NOTE, midi=33, duration=0.30, velocity=0.54)
+    score = dict(notes=[note], tail=5.8, pedal=[[0, 1], [4.4, 1], [4.65, 0]])
+    audio, energy = render(bass, score)
+
+    # Look specifically at the low A, excluding its overtones and the attack.
+    def fundamental(t):
+        start = round(t * RATE)
+        y = audio[start : start + RATE // 2].mean(axis=1)
+        spectrum = np.abs(np.fft.rfft(y * np.hanning(len(y))))
+        return max(spectrum[26:30])
+
+    assert fundamental(3.8) > 0.08 * fundamental(0.1)
+    assert fundamental(5.55) < 0.015 * fundamental(3.8)
+    assert energy[0] < 1e-8
+
+
+def test_shallow_changes_redistribute_the_chord():
+    """Half and two-thirds travel differ, and treble dampers return earlier."""
+
+    def decay(midi, lift):
+        note = dict(NOTE, midi=midi, duration=0.3, velocity=0.54)
+        audio, _ = render(dict(PIANO, keys=[midi]), dict(notes=[note], tail=1.1, pedal=[[0, lift]]))
+        return rms(audio[RATE:]) / rms(audio[: RATE // 3])
+
+    bass = [decay(33, x) for x in (0.32, 0.50, 0.66, 1)]
+    assert bass[0] < bass[1] < bass[2] < bass[3]
+    treble = decay(76, 0.5) / decay(76, 1)
+    assert bass[1] / bass[3] > treble * 2
+
+
+def test_return_then_press_again():
+    """A partial return shortens sustain even when the final pedal position agrees."""
+    down = dict(SCORE, pedal=[[0, 1]])
+    skim = dict(SCORE, pedal=[[0, 1], [0.32, 1], [0.42, 0.25], [0.56, 0.25], [0.64, 1]])
+    seated = dict(SCORE, pedal=[[0, 1], [0.32, 1], [0.42, 0], [0.56, 0], [0.64, 1]])
+    full, partial, short = [render(SMALL, score)[0] for score in (down, skim, seated)]
+    for track in (partial, short):
+        np.testing.assert_allclose(
+            track[: round(0.32 * RATE)], full[: round(0.32 * RATE)], atol=1e-12
+        )
+    assert rms(full[-9600:]) > 2 * rms(partial[-9600:]) > 4 * rms(short[-9600:])

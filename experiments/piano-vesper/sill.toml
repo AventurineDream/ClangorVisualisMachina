@@ -1,7 +1,19 @@
 # What the Sill Kept · Vesper, with Vincent · 2026
 # Seconds from first sample. Key-up is time + duration.
-tail = 4.4
-pedal = [[0.0, 0.0], [0.18, 1.0], [6.96, 1.0], [7.13, 0.0]]
+tail = 8.0
+pedal = [
+ # Start open enough to keep D2. Let the felt skim the chord under the A.
+ [0.00,0.0], [0.22,0.07], [0.37,0.90], [1.22,0.81],
+ [1.51,0.47], [1.67,0.36], [1.85,0.87], [2.67,0.96],
+ # Clear the old harmony, catch E5 and change again as A1 arrives.
+ [2.85,0.44], [3.04,0.13], [3.12,0.77], [3.21,0.73],
+ [3.32,0.04], [3.39,0.17], [3.57,0.85],
+ # Shallow changes above a low A. Carry some bass across the rolled chord.
+ [4.19,0.96], [4.50,0.69], [4.77,0.56], [5.07,0.78],
+ [5.29,0.75], [5.49,0.44], [5.59,0.53], [5.74,1.0],
+ # Hold the final chord beyond key-up, then slowly return through half travel.
+ [8.93,0.99], [9.64,0.78], [10.21,0.64], [10.83,0.46], [11.68,0.0]
+]
 notes = [
  {time=0.12, midi=38, duration=1.25, velocity=0.43},
  {time=0.51, midi=57, duration=0.59, velocity=0.40},
