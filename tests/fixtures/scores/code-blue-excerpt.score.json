@@ -1,0 +1,886 @@
+{
+ "schema": "cvm.score-map/1",
+ "track": {
+  "id": "B-03/A-04/02",
+  "band_id": "B-03",
+  "album_id": "A-04",
+  "number": 2,
+  "band": "Nurse Log",
+  "album": "Low Water Ward",
+  "title": "Code Blue at Half Speed",
+  "slug": "code-blue-at-half-speed",
+  "key": "Eb phrygian",
+  "meter": "4/4",
+  "tempo": "1/4=72",
+  "duration_s": 405.0,
+  "album_offset_s": 469.0,
+  "composers": [
+   "Hollis Chord"
+  ]
+ },
+ "provenance": {
+  "builder": "cvm-score-build/1",
+  "source_hash": "sha256:8eb0f9855092c5f0d7470f65625797958bca16ab517865737570b5de28f8bc98",
+  "sources": [
+   {
+    "role": "performance",
+    "kind": "bundled-archive",
+    "path": "src/clangor_visualis_machina/albums/nurse-log-low-water-ward.html.gz",
+    "sha256": "923e5c10faf46783c54bf66448944bfcb73254c2d2599c8b0abcae7e7df5fc97",
+    "pinned_by": "catalog-index.json B-03/A-04 bundle.sha256",
+    "field": "window.NL4_ALBUM.tracks[number=2]",
+    "rendering": "procedural synthesis of the score; no samples or human recordings"
+   },
+   {
+    "role": "composition",
+    "kind": "track-doc",
+    "path": "albums/B-03-nurse-log/A-04-low-water-ward/tracks/02-code-blue-at-half-speed.md",
+    "sha256": "e761d4e2a95f89e7e46fd0556acfe3fe52ae0a1f7fe039501d3fe6c457139eaa"
+   },
+   {
+    "role": "album",
+    "kind": "album-doc",
+    "path": "albums/B-03-nurse-log/A-04-low-water-ward/album.md",
+    "sha256": "f05d831a6e3d3752752915b2d64c050287a9f72902a8ba6c5cc4b9e9a6cc3b1a"
+   },
+   {
+    "role": "band",
+    "kind": "band-doc",
+    "path": "bands/B-03-nurse-log.md",
+    "sha256": "d4b69e7add6cf00b87a09e6826be3660a3e1777db4bac3fbbf71a941d62d881e"
+   }
+  ],
+  "authority": {
+   "timing": "performance (archive seconds); beats are the notation clock",
+   "pitch": "performance (archive sounding MIDI)",
+   "form": "composition (track doc form table)",
+   "spelling": "composition where an ABC head matches, otherwise inferred",
+   "credits": "track doc card, verbatim"
+  }
+ },
+ "credits": [
+  {
+   "member": "Hollis Chord",
+   "part": "composition",
+   "model": "meta/muse"
+  },
+  {
+   "member": "Briar Root",
+   "part": "centered sub-bass",
+   "model": "meta/muse"
+  },
+  {
+   "member": "Hollis Chord",
+   "part": "fuzz guitar",
+   "model": "meta/muse"
+  },
+  {
+   "member": "Oren Floor",
+   "part": "acoustic drum kit",
+   "model": "meta/muse"
+  },
+  {
+   "member": "Mira Fern",
+   "part": "harp",
+   "model": "meta/muse"
+  },
+  {
+   "member": "Tavi Reed",
+   "part": "tenor saxophone",
+   "model": "meta/muse"
+  },
+  {
+   "member": "Quinn Reed",
+   "part": "baritone saxophone",
+   "model": "meta/muse"
+  },
+  {
+   "member": "The Night Operator",
+   "part": "mastering",
+   "model": "meta/muse"
+  },
+  {
+   "member": "Surveyor Null",
+   "part": "visuals",
+   "model": "meta/muse"
+  },
+  {
+   "member": "Copper Measure",
+   "part": "visuals",
+   "model": "meta/muse"
+  }
+ ],
+ "time": {
+  "beat_unit": "quarter",
+  "grid": 0.25,
+  "segments": [
+   {
+    "section": "Intro",
+    "start_s": 0.0,
+    "end_s": 13.333333,
+    "start_beat": 0.0,
+    "qpm": 72.0,
+    "tempo": "1/4=72",
+    "meter": "4/4",
+    "first_bar": 1,
+    "bars": 4,
+    "texture": "acoustic drum kit and cymbals alone, mp",
+    "open_space": "—"
+   },
+   {
+    "section": "A1",
+    "start_s": 13.333333,
+    "end_s": 66.666667,
+    "start_beat": 16.0,
+    "qpm": 72.0,
+    "tempo": "1/4=72",
+    "meter": "4/4",
+    "first_bar": 5,
+    "bars": 16,
+    "texture": "full band, sticky groove head, mf",
+    "open_space": "—"
+   },
+   {
+    "section": "Surge1",
+    "start_s": 66.666667,
+    "end_s": 87.536232,
+    "start_beat": 80.0,
+    "qpm": 138.0,
+    "tempo": "1/4=138",
+    "meter": "4/4",
+    "first_bar": 21,
+    "bars": 12,
+    "texture": "full band, first blast attempt, f",
+    "open_space": "—"
+   },
+   {
+    "section": "A2",
+    "start_s": 87.536232,
+    "end_s": 140.869565,
+    "start_beat": 128.0,
+    "qpm": 72.0,
+    "tempo": "1/4=72",
+    "meter": "4/4",
+    "first_bar": 33,
+    "bars": 16,
+    "texture": "full band head return, mf",
+    "open_space": "—"
+   },
+   {
+    "section": "B",
+    "start_s": 140.869565,
+    "end_s": 194.202899,
+    "start_beat": 192.0,
+    "qpm": 72.0,
+    "tempo": "1/4=72",
+    "meter": "4/4",
+    "first_bar": 49,
+    "bars": 16,
+    "texture": "fuzz guitar feature over sub-bass pedal, mf",
+    "open_space": "Hollis Chord improvises clipped answers in bars 9–16"
+   },
+   {
+    "section": "Surge2",
+    "start_s": 194.202899,
+    "end_s": 232.602899,
+    "start_beat": 256.0,
+    "qpm": 150.0,
+    "tempo": "1/4=150",
+    "meter": "4/4",
+    "first_bar": 65,
+    "bars": 24,
+    "texture": "full band, fastest attempt, ff",
+    "open_space": "—"
+   },
+   {
+    "section": "Solo",
+    "start_s": 232.602899,
+    "end_s": 312.602899,
+    "start_beat": 352.0,
+    "qpm": 72.0,
+    "tempo": "1/4=72",
+    "meter": "4/4",
+    "first_bar": 89,
+    "bars": 24,
+    "texture": "sub-bass, kit and breath-gapped reeds, mf",
+    "open_space": "Mira Fern solos over the A changes"
+   },
+   {
+    "section": "A3",
+    "start_s": 312.602899,
+    "end_s": 365.936232,
+    "start_beat": 448.0,
+    "qpm": 72.0,
+    "tempo": "1/4=72",
+    "meter": "4/4",
+    "first_bar": 113,
+    "bars": 16,
+    "texture": "full band head return, f",
+    "open_space": "—"
+   },
+   {
+    "section": "Surge3",
+    "start_s": 365.936232,
+    "end_s": 379.849275,
+    "start_beat": 512.0,
+    "qpm": 138.0,
+    "tempo": "1/4=138",
+    "meter": "4/4",
+    "first_bar": 129,
+    "bars": 8,
+    "texture": "final surge, collapses, ff to p",
+    "open_space": "—"
+   },
+   {
+    "section": "Coda",
+    "start_s": 379.849275,
+    "end_s": 404.849275,
+    "start_beat": null,
+    "qpm": null,
+    "tempo": null,
+    "meter": null,
+    "first_bar": null,
+    "bars": null,
+    "texture": "cymbals and rain alone, pp",
+    "open_space": "the whole coda"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "id": "tavi-reed.tenor-saxophone",
+   "name": "Tenor saxophone (Tavi Reed)",
+   "member": "Tavi Reed",
+   "instrument": "tenor saxophone",
+   "model": "meta/muse",
+   "source_part": "tenor",
+   "kind": "pitched",
+   "short": "Ten",
+   "transposition": {
+    "written_offset": 14,
+    "fifths_shift": 2,
+    "text": "tenor saxophone in B♭: written a major ninth above sounding",
+    "status": "convention"
+   },
+   "clef": {
+    "sign": "G",
+    "line": 2,
+    "octave_change": 0
+   },
+   "staves": [
+    {
+     "id": "tavi-reed.tenor-saxophone/notation",
+     "kind": "pitched"
+    }
+   ],
+   "tuning": null,
+   "pieces": []
+  },
+  {
+   "id": "quinn-reed.baritone-saxophone",
+   "name": "Baritone saxophone (Quinn Reed)",
+   "member": "Quinn Reed",
+   "instrument": "baritone saxophone",
+   "model": "meta/muse",
+   "source_part": "baritone",
+   "kind": "pitched",
+   "short": "Bari",
+   "transposition": {
+    "written_offset": 21,
+    "fifths_shift": 3,
+    "text": "baritone saxophone in E♭: written an octave and a major sixth above sounding",
+    "status": "convention"
+   },
+   "clef": {
+    "sign": "G",
+    "line": 2,
+    "octave_change": 0
+   },
+   "staves": [
+    {
+     "id": "quinn-reed.baritone-saxophone/notation",
+     "kind": "pitched"
+    }
+   ],
+   "tuning": null,
+   "pieces": []
+  },
+  {
+   "id": "hollis-chord.fuzz-guitar",
+   "name": "Fuzz guitar (Hollis Chord)",
+   "member": "Hollis Chord",
+   "instrument": "fuzz guitar",
+   "model": "meta/muse",
+   "source_part": "guitar",
+   "kind": "fretted",
+   "short": "Gtr",
+   "transposition": {
+    "written_offset": 12,
+    "fifths_shift": 0,
+    "text": "guitar convention: written an octave above sounding (treble 8vb clef)",
+    "status": "convention"
+   },
+   "clef": {
+    "sign": "G",
+    "line": 2,
+    "octave_change": -1
+   },
+   "staves": [
+    {
+     "id": "hollis-chord.fuzz-guitar/notation",
+     "kind": "fretted"
+    },
+    {
+     "id": "hollis-chord.fuzz-guitar/tab",
+     "kind": "tab"
+    }
+   ],
+   "tuning": {
+    "strings": [
+     64,
+     59,
+     55,
+     50,
+     45,
+     40
+    ],
+    "name": "standard EADGBE",
+    "status": "inferred",
+    "reason": "tuning is not stated in the band or track doc"
+   },
+   "pieces": []
+  },
+  {
+   "id": "mira-fern.harp",
+   "name": "Harp (Mira Fern)",
+   "member": "Mira Fern",
+   "instrument": "harp",
+   "model": "meta/muse",
+   "source_part": "harp",
+   "kind": "pitched",
+   "short": "Hp",
+   "transposition": {
+    "written_offset": 0,
+    "fifths_shift": 0,
+    "text": "written at sounding pitch",
+    "status": "exact"
+   },
+   "clef": {
+    "sign": "G",
+    "line": 2,
+    "octave_change": 0
+   },
+   "staves": [
+    {
+     "id": "mira-fern.harp/notation",
+     "kind": "pitched"
+    }
+   ],
+   "tuning": null,
+   "pieces": []
+  },
+  {
+   "id": "briar-root.centered-sub-bass",
+   "name": "Centered sub-bass (Briar Root)",
+   "member": "Briar Root",
+   "instrument": "centered sub-bass",
+   "model": "meta/muse",
+   "source_part": "bass",
+   "kind": "pitched",
+   "short": "Sub",
+   "transposition": {
+    "written_offset": 0,
+    "fifths_shift": 0,
+    "text": "synth sub-bass: written at sounding pitch in bass clef",
+    "status": "exact"
+   },
+   "clef": {
+    "sign": "F",
+    "line": 4,
+    "octave_change": 0
+   },
+   "staves": [
+    {
+     "id": "briar-root.centered-sub-bass/notation",
+     "kind": "pitched"
+    }
+   ],
+   "tuning": null,
+   "pieces": []
+  },
+  {
+   "id": "oren-floor.acoustic-drum-kit",
+   "name": "Acoustic drum kit (Oren Floor)",
+   "member": "Oren Floor",
+   "instrument": "acoustic drum kit",
+   "model": "meta/muse",
+   "source_part": "drums",
+   "kind": "percussion",
+   "short": "Dr",
+   "transposition": {
+    "written_offset": 0,
+    "fifths_shift": 0,
+    "text": "unpitched",
+    "status": "exact"
+   },
+   "clef": {
+    "sign": "percussion",
+    "line": 2,
+    "octave_change": 0
+   },
+   "staves": [
+    {
+     "id": "oren-floor.acoustic-drum-kit/notation",
+     "kind": "percussion"
+    }
+   ],
+   "tuning": null,
+   "pieces": [
+    "crash",
+    "china",
+    "ride",
+    "hat",
+    "snare",
+    "side-stick",
+    "kick"
+   ]
+  },
+  {
+   "id": "production.rain",
+   "name": "Rain (production layer)",
+   "member": null,
+   "instrument": "rain",
+   "model": null,
+   "source_part": "rain",
+   "kind": "production",
+   "short": "Rain",
+   "transposition": {
+    "written_offset": 0,
+    "fifths_shift": 0,
+    "text": "production layer: unpitched noise on one line",
+    "status": "exact"
+   },
+   "clef": {
+    "sign": "percussion",
+    "line": 2,
+    "octave_change": 0
+   },
+   "staves": [
+    {
+     "id": "production.rain/notation",
+     "kind": "production"
+    }
+   ],
+   "tuning": null,
+   "pieces": []
+  }
+ ],
+ "notes": [
+  {"id":"tavi-reed.tenor-saxophone@0060000:66","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"A1","start_s":60.0,"end_s":60.7333,"beat":72.0,"beat_q":72.0,"dur_q":1.0,"bar":19,"bar_beat":0.0,"dev_s":0.0,"sounding":66,"written":80,"spelling":{"step":"A","alter":-1,"octave":5},"velocity":0.476,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"briar-root.centered-sub-bass@0060000:39","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":60.0,"end_s":60.2812,"beat":72.0,"beat_q":72.0,"dur_q":0.25,"bar":19,"bar_beat":0.0,"dev_s":0.0,"sounding":39,"written":39,"spelling":{"step":"E","alter":-1,"octave":2},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0060000:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"A1","start_s":60.0,"end_s":60.1875,"beat":72.0,"beat_q":72.0,"dur_q":1.0,"bar":19,"bar_beat":0.0,"dev_s":0.0,"sounding":36,"written":null,"spelling":null,"velocity":0.578,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0060000:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":60.0,"end_s":60.12,"beat":72.0,"beat_q":72.0,"dur_q":0.5,"bar":19,"bar_beat":0.0,"dev_s":0.0,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0060000:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"A1","start_s":60.0,"end_s":60.4167,"beat":72.0,"beat_q":72.0,"dur_q":0.5,"bar":19,"bar_beat":0.0,"dev_s":0.0,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"production.rain@0060000:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"A1","start_s":60.0,"end_s":66.3333,"beat":72.0,"beat_q":72.0,"dur_q":7.5,"bar":19,"bar_beat":0.0,"dev_s":0.0,"sounding":60,"written":null,"spelling":null,"velocity":0.16,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0060417:66","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"A1","start_s":60.4167,"end_s":61.0834,"beat":72.50004,"beat_q":72.5,"dur_q":0.75,"bar":19,"bar_beat":0.5,"dev_s":3.3e-05,"sounding":66,"written":66,"spelling":{"step":"G","alter":-1,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0060417:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":60.4167,"end_s":60.5367,"beat":72.50004,"beat_q":72.5,"dur_q":0.5,"bar":19,"bar_beat":0.5,"dev_s":3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0060625:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":60.625,"end_s":60.9062,"beat":72.75,"beat_q":72.75,"dur_q":0.25,"bar":19,"bar_beat":0.75,"dev_s":0.0,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0060833:61","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"A1","start_s":60.8333,"end_s":61.5666,"beat":72.99996,"beat_q":73.0,"dur_q":1.0,"bar":19,"bar_beat":1.0,"dev_s":-3.3e-05,"sounding":61,"written":75,"spelling":{"step":"E","alter":-1,"octave":5},"velocity":0.476,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"hollis-chord.fuzz-guitar@0060833:51","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"clipped-fuzz-answer","section":"A1","start_s":60.8333,"end_s":61.75,"beat":72.99996,"beat_q":73.0,"dur_q":1.0,"bar":19,"bar_beat":1.0,"dev_s":-3.3e-05,"sounding":51,"written":63,"spelling":{"step":"E","alter":-1,"octave":4},"velocity":0.374,"string":4,"fret":1,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"inferred","fret":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0060833:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"A1","start_s":60.8333,"end_s":61.0,"beat":72.99996,"beat_q":73.0,"dur_q":0.5,"bar":19,"bar_beat":1.0,"dev_s":-3.3e-05,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0060833:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":60.8333,"end_s":60.9533,"beat":72.99996,"beat_q":73.0,"dur_q":0.5,"bar":19,"bar_beat":1.0,"dev_s":-3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0060833:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"A1","start_s":60.8333,"end_s":61.25,"beat":72.99996,"beat_q":73.0,"dur_q":0.5,"bar":19,"bar_beat":1.0,"dev_s":-3.3e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0061042:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":61.0417,"end_s":61.3229,"beat":73.25004,"beat_q":73.25,"dur_q":0.25,"bar":19,"bar_beat":1.25,"dev_s":3.3e-05,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"mira-fern.harp@0061250:73","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"A1","start_s":61.25,"end_s":61.9167,"beat":73.5,"beat_q":73.5,"dur_q":0.75,"bar":19,"bar_beat":1.5,"dev_s":0.0,"sounding":73,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0061250:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":61.25,"end_s":61.37,"beat":73.5,"beat_q":73.5,"dur_q":0.5,"bar":19,"bar_beat":1.5,"dev_s":0.0,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0061667:63","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"A1","start_s":61.6667,"end_s":62.4,"beat":74.00004,"beat_q":74.0,"dur_q":1.0,"bar":19,"bar_beat":2.0,"dev_s":3.3e-05,"sounding":63,"written":77,"spelling":{"step":"F","alter":0,"octave":5},"velocity":0.476,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"briar-root.centered-sub-bass@0061667:39","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":61.6667,"end_s":61.9479,"beat":74.00004,"beat_q":74.0,"dur_q":0.25,"bar":19,"bar_beat":2.0,"dev_s":3.3e-05,"sounding":39,"written":39,"spelling":{"step":"E","alter":-1,"octave":2},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0061667:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":61.6667,"end_s":61.7867,"beat":74.00004,"beat_q":74.0,"dur_q":0.5,"bar":19,"bar_beat":2.0,"dev_s":3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0061667:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"A1","start_s":61.6667,"end_s":62.0834,"beat":74.00004,"beat_q":74.0,"dur_q":0.5,"bar":19,"bar_beat":2.0,"dev_s":3.3e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0062083:66","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"A1","start_s":62.0833,"end_s":62.75,"beat":74.49996,"beat_q":74.5,"dur_q":0.75,"bar":19,"bar_beat":2.5,"dev_s":-3.3e-05,"sounding":66,"written":66,"spelling":{"step":"G","alter":-1,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0062083:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"A1","start_s":62.0833,"end_s":62.2708,"beat":74.49996,"beat_q":74.5,"dur_q":1.0,"bar":19,"bar_beat":2.5,"dev_s":-3.3e-05,"sounding":36,"written":null,"spelling":null,"velocity":0.442,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0062083:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":62.0833,"end_s":62.2033,"beat":74.49996,"beat_q":74.5,"dur_q":0.5,"bar":19,"bar_beat":2.5,"dev_s":-3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0062292:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":62.2917,"end_s":62.5729,"beat":74.75004,"beat_q":74.75,"dur_q":0.25,"bar":19,"bar_beat":2.75,"dev_s":3.3e-05,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0062500:61","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"A1","start_s":62.5,"end_s":63.2333,"beat":75.0,"beat_q":75.0,"dur_q":1.0,"bar":19,"bar_beat":3.0,"dev_s":0.0,"sounding":61,"written":75,"spelling":{"step":"E","alter":-1,"octave":5},"velocity":0.476,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"oren-floor.acoustic-drum-kit@0062500:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"A1","start_s":62.5,"end_s":62.6667,"beat":75.0,"beat_q":75.0,"dur_q":0.5,"bar":19,"bar_beat":3.0,"dev_s":0.0,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0062500:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":62.5,"end_s":62.62,"beat":75.0,"beat_q":75.0,"dur_q":0.5,"bar":19,"bar_beat":3.0,"dev_s":0.0,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0062500:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"A1","start_s":62.5,"end_s":62.9167,"beat":75.0,"beat_q":75.0,"dur_q":0.5,"bar":19,"bar_beat":3.0,"dev_s":0.0,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0062708:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":62.7083,"end_s":62.9895,"beat":75.24996,"beat_q":75.25,"dur_q":0.25,"bar":19,"bar_beat":3.25,"dev_s":-3.3e-05,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0062917:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":62.9167,"end_s":63.0367,"beat":75.50004,"beat_q":75.5,"dur_q":0.25,"bar":19,"bar_beat":3.5,"dev_s":3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0063125:37","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"A1","start_s":63.125,"end_s":63.2917,"beat":75.75,"beat_q":75.75,"dur_q":0.25,"bar":19,"bar_beat":3.75,"dev_s":0.0,"sounding":37,"written":null,"spelling":null,"velocity":0.289,"string":null,"fret":null,"piece":"side-stick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0063333:63","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"A1","start_s":63.3333,"end_s":66.2666,"beat":75.99996,"beat_q":76.0,"dur_q":3.5,"bar":20,"bar_beat":0.0,"dev_s":-3.3e-05,"sounding":63,"written":77,"spelling":{"step":"F","alter":0,"octave":5},"velocity":0.476,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"briar-root.centered-sub-bass@0063333:39","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":63.3333,"end_s":63.6145,"beat":75.99996,"beat_q":76.0,"dur_q":0.25,"bar":20,"bar_beat":0.0,"dev_s":-3.3e-05,"sounding":39,"written":39,"spelling":{"step":"E","alter":-1,"octave":2},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0063333:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"A1","start_s":63.3333,"end_s":63.5208,"beat":75.99996,"beat_q":76.0,"dur_q":1.0,"bar":20,"bar_beat":0.0,"dev_s":-3.3e-05,"sounding":36,"written":null,"spelling":null,"velocity":0.578,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0063333:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":63.3333,"end_s":63.4533,"beat":75.99996,"beat_q":76.0,"dur_q":0.5,"bar":20,"bar_beat":0.0,"dev_s":-3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0063333:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"A1","start_s":63.3333,"end_s":63.75,"beat":75.99996,"beat_q":76.0,"dur_q":0.5,"bar":20,"bar_beat":0.0,"dev_s":-3.3e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0063750:66","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"A1","start_s":63.75,"end_s":64.4167,"beat":76.5,"beat_q":76.5,"dur_q":0.75,"bar":20,"bar_beat":0.5,"dev_s":0.0,"sounding":66,"written":66,"spelling":{"step":"G","alter":-1,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0063750:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":63.75,"end_s":63.87,"beat":76.5,"beat_q":76.5,"dur_q":0.5,"bar":20,"bar_beat":0.5,"dev_s":0.0,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0063958:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":63.9583,"end_s":64.2396,"beat":76.74996,"beat_q":76.75,"dur_q":0.25,"bar":20,"bar_beat":0.75,"dev_s":-3.3e-05,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0064167:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"A1","start_s":64.1667,"end_s":64.3334,"beat":77.00004,"beat_q":77.0,"dur_q":0.5,"bar":20,"bar_beat":1.0,"dev_s":3.3e-05,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0064167:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":64.1667,"end_s":64.2867,"beat":77.00004,"beat_q":77.0,"dur_q":0.5,"bar":20,"bar_beat":1.0,"dev_s":3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0064167:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"A1","start_s":64.1667,"end_s":64.5834,"beat":77.00004,"beat_q":77.0,"dur_q":0.5,"bar":20,"bar_beat":1.0,"dev_s":3.3e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0064375:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":64.375,"end_s":64.6562,"beat":77.25,"beat_q":77.25,"dur_q":0.25,"bar":20,"bar_beat":1.25,"dev_s":0.0,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"mira-fern.harp@0064583:73","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"A1","start_s":64.5833,"end_s":65.25,"beat":77.49996,"beat_q":77.5,"dur_q":0.75,"bar":20,"bar_beat":1.5,"dev_s":-3.3e-05,"sounding":73,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0064583:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":64.5833,"end_s":64.7033,"beat":77.49996,"beat_q":77.5,"dur_q":0.5,"bar":20,"bar_beat":1.5,"dev_s":-3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"quinn-reed.baritone-saxophone@0065000:49","part":"quinn-reed.baritone-saxophone","staff":"quinn-reed.baritone-saxophone/notation","role":"independent-low-reed","section":"A1","start_s":65.0,"end_s":66.2667,"beat":78.0,"beat_q":78.0,"dur_q":1.5,"bar":20,"bar_beat":2.0,"dev_s":0.0,"sounding":49,"written":70,"spelling":{"step":"B","alter":-1,"octave":4},"velocity":0.374,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0065000:39","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":65.0,"end_s":65.2812,"beat":78.0,"beat_q":78.0,"dur_q":0.25,"bar":20,"bar_beat":2.0,"dev_s":0.0,"sounding":39,"written":39,"spelling":{"step":"E","alter":-1,"octave":2},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0065000:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":65.0,"end_s":65.12,"beat":78.0,"beat_q":78.0,"dur_q":0.5,"bar":20,"bar_beat":2.0,"dev_s":0.0,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0065000:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"A1","start_s":65.0,"end_s":65.4167,"beat":78.0,"beat_q":78.0,"dur_q":0.5,"bar":20,"bar_beat":2.0,"dev_s":0.0,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0065417:66","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"A1","start_s":65.4167,"end_s":66.0834,"beat":78.50004,"beat_q":78.5,"dur_q":0.75,"bar":20,"bar_beat":2.5,"dev_s":3.3e-05,"sounding":66,"written":66,"spelling":{"step":"G","alter":-1,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0065417:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"A1","start_s":65.4167,"end_s":65.6042,"beat":78.50004,"beat_q":78.5,"dur_q":1.0,"bar":20,"bar_beat":2.5,"dev_s":3.3e-05,"sounding":36,"written":null,"spelling":null,"velocity":0.442,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0065417:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":65.4167,"end_s":65.5367,"beat":78.50004,"beat_q":78.5,"dur_q":0.5,"bar":20,"bar_beat":2.5,"dev_s":3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0065625:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":65.625,"end_s":65.9062,"beat":78.75,"beat_q":78.75,"dur_q":0.25,"bar":20,"bar_beat":2.75,"dev_s":0.0,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0065833:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"A1","start_s":65.8333,"end_s":66.0,"beat":78.99996,"beat_q":79.0,"dur_q":0.5,"bar":20,"bar_beat":3.0,"dev_s":-3.3e-05,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0065833:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":65.8333,"end_s":65.9533,"beat":78.99996,"beat_q":79.0,"dur_q":0.5,"bar":20,"bar_beat":3.0,"dev_s":-3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0065833:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"A1","start_s":65.8333,"end_s":66.25,"beat":78.99996,"beat_q":79.0,"dur_q":0.5,"bar":20,"bar_beat":3.0,"dev_s":-3.3e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0066042:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"A1","start_s":66.0417,"end_s":66.3229,"beat":79.25004,"beat_q":79.25,"dur_q":0.25,"bar":20,"bar_beat":3.25,"dev_s":3.3e-05,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0066250:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"A1","start_s":66.25,"end_s":66.37,"beat":79.5,"beat_q":79.5,"dur_q":0.25,"bar":20,"bar_beat":3.5,"dev_s":0.0,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0066458:37","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"A1","start_s":66.4583,"end_s":66.625,"beat":79.74996,"beat_q":79.75,"dur_q":0.25,"bar":20,"bar_beat":3.75,"dev_s":-3.3e-05,"sounding":37,"written":null,"spelling":null,"velocity":0.289,"string":null,"fret":null,"piece":"side-stick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0066667:63","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"Surge1","start_s":66.6667,"end_s":67.0493,"beat":80.000077,"beat_q":80.0,"dur_q":1.0,"bar":21,"bar_beat":0.0,"dev_s":3.3e-05,"sounding":63,"written":77,"spelling":{"step":"F","alter":0,"octave":5},"velocity":0.56,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"briar-root.centered-sub-bass@0066667:39","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":66.6667,"end_s":66.8134,"beat":80.000077,"beat_q":80.0,"dur_q":0.25,"bar":21,"bar_beat":0.0,"dev_s":3.3e-05,"sounding":39,"written":39,"spelling":{"step":"E","alter":-1,"octave":2},"velocity":0.64,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0066667:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"Surge1","start_s":66.6667,"end_s":66.7645,"beat":80.000077,"beat_q":80.0,"dur_q":1.0,"bar":21,"bar_beat":0.0,"dev_s":3.3e-05,"sounding":36,"written":null,"spelling":null,"velocity":0.68,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0066667:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":66.6667,"end_s":66.7428,"beat":80.000077,"beat_q":80.0,"dur_q":0.5,"bar":21,"bar_beat":0.0,"dev_s":3.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0066667:49","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"crash","section":"Surge1","start_s":66.6667,"end_s":68.2667,"beat":80.000077,"beat_q":80.0,"dur_q":0.5,"bar":21,"bar_beat":0.0,"dev_s":3.3e-05,"sounding":49,"written":null,"spelling":null,"velocity":0.9,"string":null,"fret":null,"piece":"crash","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0066667:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Surge1","start_s":66.6667,"end_s":66.8841,"beat":80.000077,"beat_q":80.0,"dur_q":0.5,"bar":21,"bar_beat":0.0,"dev_s":3.3e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.38,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"production.rain@0066667:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"Surge1","start_s":66.6667,"end_s":69.971,"beat":80.000077,"beat_q":80.0,"dur_q":7.5,"bar":21,"bar_beat":0.0,"dev_s":3.3e-05,"sounding":60,"written":null,"spelling":null,"velocity":0.16,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0066884:66","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"Surge1","start_s":66.8841,"end_s":67.2319,"beat":80.500097,"beat_q":80.5,"dur_q":0.75,"bar":21,"bar_beat":0.5,"dev_s":4.2e-05,"sounding":66,"written":66,"spelling":{"step":"G","alter":-1,"octave":4},"velocity":0.46,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0066884:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":66.8841,"end_s":66.9602,"beat":80.500097,"beat_q":80.5,"dur_q":0.5,"bar":21,"bar_beat":0.5,"dev_s":4.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0066993:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":66.9928,"end_s":67.1395,"beat":80.750107,"beat_q":80.75,"dur_q":0.25,"bar":21,"bar_beat":0.75,"dev_s":4.6e-05,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.48,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0067101:66","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"Surge1","start_s":67.1014,"end_s":67.484,"beat":80.999887,"beat_q":81.0,"dur_q":1.0,"bar":21,"bar_beat":1.0,"dev_s":-4.9e-05,"sounding":66,"written":80,"spelling":{"step":"A","alter":-1,"octave":5},"velocity":0.56,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"hollis-chord.fuzz-guitar@0067101:51","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"clipped-fuzz-answer","section":"Surge1","start_s":67.1014,"end_s":67.5797,"beat":80.999887,"beat_q":81.0,"dur_q":1.0,"bar":21,"bar_beat":1.0,"dev_s":-4.9e-05,"sounding":51,"written":63,"spelling":{"step":"E","alter":-1,"octave":4},"velocity":0.44,"string":4,"fret":1,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"inferred","fret":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067101:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"Surge1","start_s":67.1014,"end_s":67.1884,"beat":80.999887,"beat_q":81.0,"dur_q":0.5,"bar":21,"bar_beat":1.0,"dev_s":-4.9e-05,"sounding":38,"written":null,"spelling":null,"velocity":0.6,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067101:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":67.1014,"end_s":67.1775,"beat":80.999887,"beat_q":81.0,"dur_q":0.5,"bar":21,"bar_beat":1.0,"dev_s":-4.9e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067101:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Surge1","start_s":67.1014,"end_s":67.3188,"beat":80.999887,"beat_q":81.0,"dur_q":0.5,"bar":21,"bar_beat":1.0,"dev_s":-4.9e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.38,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0067210:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":67.2101,"end_s":67.3568,"beat":81.249897,"beat_q":81.25,"dur_q":0.25,"bar":21,"bar_beat":1.25,"dev_s":-4.5e-05,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.48,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"mira-fern.harp@0067319:73","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"Surge1","start_s":67.3188,"end_s":67.6666,"beat":81.499907,"beat_q":81.5,"dur_q":0.75,"bar":21,"bar_beat":1.5,"dev_s":-4.1e-05,"sounding":73,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.46,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067319:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":67.3188,"end_s":67.3949,"beat":81.499907,"beat_q":81.5,"dur_q":0.5,"bar":21,"bar_beat":1.5,"dev_s":-4.1e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0067536:70","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"Surge1","start_s":67.5362,"end_s":67.9188,"beat":81.999927,"beat_q":82.0,"dur_q":1.0,"bar":21,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":70,"written":84,"spelling":{"step":"C","alter":0,"octave":6},"velocity":0.56,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"briar-root.centered-sub-bass@0067536:39","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":67.5362,"end_s":67.6829,"beat":81.999927,"beat_q":82.0,"dur_q":0.25,"bar":21,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":39,"written":39,"spelling":{"step":"E","alter":-1,"octave":2},"velocity":0.64,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067536:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":67.5362,"end_s":67.6123,"beat":81.999927,"beat_q":82.0,"dur_q":0.5,"bar":21,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067536:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Surge1","start_s":67.5362,"end_s":67.7536,"beat":81.999927,"beat_q":82.0,"dur_q":0.5,"bar":21,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.38,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0067754:66","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"Surge1","start_s":67.7536,"end_s":68.1014,"beat":82.499947,"beat_q":82.5,"dur_q":0.75,"bar":21,"bar_beat":2.5,"dev_s":-2.3e-05,"sounding":66,"written":66,"spelling":{"step":"G","alter":-1,"octave":4},"velocity":0.46,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067754:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"Surge1","start_s":67.7536,"end_s":67.8514,"beat":82.499947,"beat_q":82.5,"dur_q":1.0,"bar":21,"bar_beat":2.5,"dev_s":-2.3e-05,"sounding":36,"written":null,"spelling":null,"velocity":0.52,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067754:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":67.7536,"end_s":67.8297,"beat":82.499947,"beat_q":82.5,"dur_q":0.5,"bar":21,"bar_beat":2.5,"dev_s":-2.3e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0067862:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":67.8623,"end_s":68.009,"beat":82.749957,"beat_q":82.75,"dur_q":0.25,"bar":21,"bar_beat":2.75,"dev_s":-1.9e-05,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.48,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0067971:68","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"Surge1","start_s":67.971,"end_s":68.3536,"beat":82.999967,"beat_q":83.0,"dur_q":1.0,"bar":21,"bar_beat":3.0,"dev_s":-1.4e-05,"sounding":68,"written":82,"spelling":{"step":"B","alter":-1,"octave":5},"velocity":0.56,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067971:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"Surge1","start_s":67.971,"end_s":68.058,"beat":82.999967,"beat_q":83.0,"dur_q":0.5,"bar":21,"bar_beat":3.0,"dev_s":-1.4e-05,"sounding":38,"written":null,"spelling":null,"velocity":0.6,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067971:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":67.971,"end_s":68.0471,"beat":82.999967,"beat_q":83.0,"dur_q":0.5,"bar":21,"bar_beat":3.0,"dev_s":-1.4e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0067971:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Surge1","start_s":67.971,"end_s":68.1884,"beat":82.999967,"beat_q":83.0,"dur_q":0.5,"bar":21,"bar_beat":3.0,"dev_s":-1.4e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.38,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0068080:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":68.0797,"end_s":68.2264,"beat":83.249977,"beat_q":83.25,"dur_q":0.25,"bar":21,"bar_beat":3.25,"dev_s":-1e-05,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.48,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0068188:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":68.1884,"end_s":68.2645,"beat":83.499987,"beat_q":83.5,"dur_q":0.25,"bar":21,"bar_beat":3.5,"dev_s":-6e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0068297:37","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"Surge1","start_s":68.2971,"end_s":68.3841,"beat":83.749997,"beat_q":83.75,"dur_q":0.25,"bar":21,"bar_beat":3.75,"dev_s":-1e-06,"sounding":37,"written":null,"spelling":null,"velocity":0.34,"string":null,"fret":null,"piece":"side-stick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0068406:66","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"Surge1","start_s":68.4058,"end_s":68.7884,"beat":84.000007,"beat_q":84.0,"dur_q":1.0,"bar":22,"bar_beat":0.0,"dev_s":3e-06,"sounding":66,"written":80,"spelling":{"step":"A","alter":-1,"octave":5},"velocity":0.56,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"briar-root.centered-sub-bass@0068408:39","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":68.4085,"end_s":68.5552,"beat":84.006217,"beat_q":84.0,"dur_q":0.25,"bar":22,"bar_beat":0.0,"dev_s":0.002703,"sounding":39,"written":39,"spelling":{"step":"E","alter":-1,"octave":2},"velocity":0.64,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"inferred","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0068408:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"Surge1","start_s":68.4085,"end_s":68.5063,"beat":84.006217,"beat_q":84.0,"dur_q":1.0,"bar":22,"bar_beat":0.0,"dev_s":0.002703,"sounding":36,"written":null,"spelling":null,"velocity":0.68,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0068408:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":68.4085,"end_s":68.4846,"beat":84.006217,"beat_q":84.0,"dur_q":0.5,"bar":22,"bar_beat":0.0,"dev_s":0.002703,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0068408:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Surge1","start_s":68.4085,"end_s":68.6259,"beat":84.006217,"beat_q":84.0,"dur_q":0.5,"bar":22,"bar_beat":0.0,"dev_s":0.002703,"sounding":52,"written":null,"spelling":null,"velocity":0.38,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0068623:66","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"Surge1","start_s":68.6232,"end_s":68.971,"beat":84.500027,"beat_q":84.5,"dur_q":0.75,"bar":22,"bar_beat":0.5,"dev_s":1.2e-05,"sounding":66,"written":66,"spelling":{"step":"G","alter":-1,"octave":4},"velocity":0.46,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0068626:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":68.6259,"end_s":68.702,"beat":84.506237,"beat_q":84.5,"dur_q":0.5,"bar":22,"bar_beat":0.5,"dev_s":0.002712,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0068735:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":68.7346,"end_s":68.8813,"beat":84.756247,"beat_q":84.75,"dur_q":0.25,"bar":22,"bar_beat":0.75,"dev_s":0.002716,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.48,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"inferred","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0068841:63","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"Surge1","start_s":68.8406,"end_s":69.2232,"beat":85.000047,"beat_q":85.0,"dur_q":1.0,"bar":22,"bar_beat":1.0,"dev_s":2e-05,"sounding":63,"written":77,"spelling":{"step":"F","alter":0,"octave":5},"velocity":0.56,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"oren-floor.acoustic-drum-kit@0068843:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"Surge1","start_s":68.8433,"end_s":68.9303,"beat":85.006257,"beat_q":85.0,"dur_q":0.5,"bar":22,"bar_beat":1.0,"dev_s":0.00272,"sounding":38,"written":null,"spelling":null,"velocity":0.6,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0068843:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":68.8433,"end_s":68.9194,"beat":85.006257,"beat_q":85.0,"dur_q":0.5,"bar":22,"bar_beat":1.0,"dev_s":0.00272,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0068843:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Surge1","start_s":68.8433,"end_s":69.0607,"beat":85.006257,"beat_q":85.0,"dur_q":0.5,"bar":22,"bar_beat":1.0,"dev_s":0.00272,"sounding":52,"written":null,"spelling":null,"velocity":0.38,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0068952:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":68.952,"end_s":69.0987,"beat":85.256267,"beat_q":85.25,"dur_q":0.25,"bar":22,"bar_beat":1.25,"dev_s":0.002725,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.48,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"inferred","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"mira-fern.harp@0069058:73","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"Surge1","start_s":69.058,"end_s":69.4058,"beat":85.500067,"beat_q":85.5,"dur_q":0.75,"bar":22,"bar_beat":1.5,"dev_s":2.9e-05,"sounding":73,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.46,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0069061:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":69.0607,"end_s":69.1368,"beat":85.506277,"beat_q":85.5,"dur_q":0.5,"bar":22,"bar_beat":1.5,"dev_s":0.002729,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"tavi-reed.tenor-saxophone@0069275:61","part":"tavi-reed.tenor-saxophone","staff":"tavi-reed.tenor-saxophone/notation","role":"head","section":"Surge1","start_s":69.2754,"end_s":70.0406,"beat":86.000087,"beat_q":86.0,"dur_q":1.75,"bar":22,"bar_beat":2.0,"dev_s":3.8e-05,"sounding":61,"written":75,"spelling":{"step":"E","alter":-1,"octave":5},"velocity":0.56,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source"}},
+  {"id":"quinn-reed.baritone-saxophone@0069275:49","part":"quinn-reed.baritone-saxophone","staff":"quinn-reed.baritone-saxophone/notation","role":"independent-low-reed","section":"Surge1","start_s":69.2754,"end_s":69.9363,"beat":86.000087,"beat_q":86.0,"dur_q":1.5,"bar":22,"bar_beat":2.0,"dev_s":3.8e-05,"sounding":49,"written":70,"spelling":{"step":"B","alter":-1,"octave":4},"velocity":0.44,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0069278:39","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":69.2781,"end_s":69.4248,"beat":86.006297,"beat_q":86.0,"dur_q":0.25,"bar":22,"bar_beat":2.0,"dev_s":0.002738,"sounding":39,"written":39,"spelling":{"step":"E","alter":-1,"octave":2},"velocity":0.64,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"inferred","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0069278:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":69.2781,"end_s":69.3542,"beat":86.006297,"beat_q":86.0,"dur_q":0.5,"bar":22,"bar_beat":2.0,"dev_s":0.002738,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0069278:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Surge1","start_s":69.2781,"end_s":69.4955,"beat":86.006297,"beat_q":86.0,"dur_q":0.5,"bar":22,"bar_beat":2.0,"dev_s":0.002738,"sounding":52,"written":null,"spelling":null,"velocity":0.38,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0069493:66","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"Surge1","start_s":69.4928,"end_s":69.8406,"beat":86.500107,"beat_q":86.5,"dur_q":0.75,"bar":22,"bar_beat":2.5,"dev_s":4.6e-05,"sounding":66,"written":66,"spelling":{"step":"G","alter":-1,"octave":4},"velocity":0.46,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0069496:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"Surge1","start_s":69.4955,"end_s":69.5933,"beat":86.506317,"beat_q":86.5,"dur_q":1.0,"bar":22,"bar_beat":2.5,"dev_s":0.002746,"sounding":36,"written":null,"spelling":null,"velocity":0.52,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0069496:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":69.4955,"end_s":69.5716,"beat":86.506317,"beat_q":86.5,"dur_q":0.5,"bar":22,"bar_beat":2.5,"dev_s":0.002746,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0069604:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":69.6042,"end_s":69.7509,"beat":86.756327,"beat_q":86.75,"dur_q":0.25,"bar":22,"bar_beat":2.75,"dev_s":0.002751,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.48,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"inferred","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0069713:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"Surge1","start_s":69.7129,"end_s":69.7999,"beat":87.006337,"beat_q":87.0,"dur_q":0.5,"bar":22,"bar_beat":3.0,"dev_s":0.002755,"sounding":38,"written":null,"spelling":null,"velocity":0.6,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0069713:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":69.7129,"end_s":69.789,"beat":87.006337,"beat_q":87.0,"dur_q":0.5,"bar":22,"bar_beat":3.0,"dev_s":0.002755,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0069713:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Surge1","start_s":69.7129,"end_s":69.9303,"beat":87.006337,"beat_q":87.0,"dur_q":0.5,"bar":22,"bar_beat":3.0,"dev_s":0.002755,"sounding":52,"written":null,"spelling":null,"velocity":0.38,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0069822:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"Surge1","start_s":69.8216,"end_s":69.9683,"beat":87.256347,"beat_q":87.25,"dur_q":0.25,"bar":22,"bar_beat":3.25,"dev_s":0.002759,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.48,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"inferred","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0069930:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"Surge1","start_s":69.9303,"end_s":70.0064,"beat":87.506357,"beat_q":87.5,"dur_q":0.25,"bar":22,"bar_beat":3.5,"dev_s":0.002764,"sounding":42,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0070039:37","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"Surge1","start_s":70.039,"end_s":70.126,"beat":87.756367,"beat_q":87.75,"dur_q":0.25,"bar":22,"bar_beat":3.75,"dev_s":0.002768,"sounding":37,"written":null,"spelling":null,"velocity":0.34,"string":null,"fret":null,"piece":"side-stick","articulations":[],"status":{"beat":"inferred","dur_q":"inferred"}},
+  {"id":"hollis-chord.fuzz-guitar@0160870:68","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"feature-head","section":"B","start_s":160.8696,"end_s":161.6029,"beat":216.000042,"beat_q":216.0,"dur_q":1.0,"bar":55,"bar_beat":0.0,"dev_s":3.5e-05,"sounding":68,"written":80,"spelling":{"step":"A","alter":-1,"octave":5},"velocity":0.476,"string":2,"fret":9,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source","fret":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0160870:34","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":160.8696,"end_s":161.1508,"beat":216.000042,"beat_q":216.0,"dur_q":0.25,"bar":55,"bar_beat":0.0,"dev_s":3.5e-05,"sounding":34,"written":34,"spelling":{"step":"B","alter":-1,"octave":1},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0160870:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"B","start_s":160.8696,"end_s":161.0571,"beat":216.000042,"beat_q":216.0,"dur_q":1.0,"bar":55,"bar_beat":0.0,"dev_s":3.5e-05,"sounding":36,"written":null,"spelling":null,"velocity":0.578,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0160870:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":160.8696,"end_s":160.9896,"beat":216.000042,"beat_q":216.0,"dur_q":0.5,"bar":55,"bar_beat":0.0,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0160870:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":160.8696,"end_s":161.2863,"beat":216.000042,"beat_q":216.0,"dur_q":0.5,"bar":55,"bar_beat":0.0,"dev_s":3.5e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"production.rain@0160870:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"B","start_s":160.8696,"end_s":167.2029,"beat":216.000042,"beat_q":216.0,"dur_q":7.5,"bar":55,"bar_beat":0.0,"dev_s":3.5e-05,"sounding":60,"written":null,"spelling":null,"velocity":0.16,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0161286:73","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":161.2862,"end_s":161.9529,"beat":216.499962,"beat_q":216.5,"dur_q":0.75,"bar":55,"bar_beat":0.5,"dev_s":-3.2e-05,"sounding":73,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0161286:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":161.2862,"end_s":161.4062,"beat":216.499962,"beat_q":216.5,"dur_q":0.5,"bar":55,"bar_beat":0.5,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0161495:44","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":161.4946,"end_s":161.7758,"beat":216.750042,"beat_q":216.75,"dur_q":0.25,"bar":55,"bar_beat":0.75,"dev_s":3.5e-05,"sounding":44,"written":44,"spelling":{"step":"A","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"hollis-chord.fuzz-guitar@0161703:66","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"feature-head","section":"B","start_s":161.7029,"end_s":162.4362,"beat":217.000002,"beat_q":217.0,"dur_q":1.0,"bar":55,"bar_beat":1.0,"dev_s":1e-06,"sounding":66,"written":78,"spelling":{"step":"G","alter":-1,"octave":5},"velocity":0.476,"string":2,"fret":7,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source","fret":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0161703:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":161.7029,"end_s":161.8696,"beat":217.000002,"beat_q":217.0,"dur_q":0.5,"bar":55,"bar_beat":1.0,"dev_s":1e-06,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0161703:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":161.7029,"end_s":161.8229,"beat":217.000002,"beat_q":217.0,"dur_q":0.5,"bar":55,"bar_beat":1.0,"dev_s":1e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0161703:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":161.7029,"end_s":162.1196,"beat":217.000002,"beat_q":217.0,"dur_q":0.5,"bar":55,"bar_beat":1.0,"dev_s":1e-06,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0161911:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":161.9112,"end_s":162.1924,"beat":217.249962,"beat_q":217.25,"dur_q":0.25,"bar":55,"bar_beat":1.25,"dev_s":-3.2e-05,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"mira-fern.harp@0162120:68","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":162.1196,"end_s":162.7863,"beat":217.500042,"beat_q":217.5,"dur_q":0.75,"bar":55,"bar_beat":1.5,"dev_s":3.5e-05,"sounding":68,"written":68,"spelling":{"step":"A","alter":-1,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0162120:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":162.1196,"end_s":162.2396,"beat":217.500042,"beat_q":217.5,"dur_q":0.5,"bar":55,"bar_beat":1.5,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"hollis-chord.fuzz-guitar@0162536:63","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"feature-head","section":"B","start_s":162.5362,"end_s":163.2695,"beat":217.999962,"beat_q":218.0,"dur_q":1.0,"bar":55,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":63,"written":75,"spelling":{"step":"E","alter":-1,"octave":5},"velocity":0.476,"string":3,"fret":8,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source","fret":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0162536:34","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":162.5362,"end_s":162.8174,"beat":217.999962,"beat_q":218.0,"dur_q":0.25,"bar":55,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":34,"written":34,"spelling":{"step":"B","alter":-1,"octave":1},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0162536:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":162.5362,"end_s":162.6562,"beat":217.999962,"beat_q":218.0,"dur_q":0.5,"bar":55,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0162536:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":162.5362,"end_s":162.9529,"beat":217.999962,"beat_q":218.0,"dur_q":0.5,"bar":55,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0162953:73","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":162.9529,"end_s":163.6196,"beat":218.500002,"beat_q":218.5,"dur_q":0.75,"bar":55,"bar_beat":2.5,"dev_s":1e-06,"sounding":73,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0162953:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"B","start_s":162.9529,"end_s":163.1404,"beat":218.500002,"beat_q":218.5,"dur_q":1.0,"bar":55,"bar_beat":2.5,"dev_s":1e-06,"sounding":36,"written":null,"spelling":null,"velocity":0.442,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0162953:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":162.9529,"end_s":163.0729,"beat":218.500002,"beat_q":218.5,"dur_q":0.5,"bar":55,"bar_beat":2.5,"dev_s":1e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0163161:44","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":163.1612,"end_s":163.4424,"beat":218.749962,"beat_q":218.75,"dur_q":0.25,"bar":55,"bar_beat":2.75,"dev_s":-3.2e-05,"sounding":44,"written":44,"spelling":{"step":"A","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"hollis-chord.fuzz-guitar@0163370:61","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"feature-head","section":"B","start_s":163.3696,"end_s":164.1029,"beat":219.000042,"beat_q":219.0,"dur_q":1.0,"bar":55,"bar_beat":3.0,"dev_s":3.5e-05,"sounding":61,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.476,"string":3,"fret":6,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source","fret":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0163370:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":163.3696,"end_s":163.5363,"beat":219.000042,"beat_q":219.0,"dur_q":0.5,"bar":55,"bar_beat":3.0,"dev_s":3.5e-05,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0163370:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":163.3696,"end_s":163.4896,"beat":219.000042,"beat_q":219.0,"dur_q":0.5,"bar":55,"bar_beat":3.0,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0163370:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":163.3696,"end_s":163.7863,"beat":219.000042,"beat_q":219.0,"dur_q":0.5,"bar":55,"bar_beat":3.0,"dev_s":3.5e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0163578:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":163.5779,"end_s":163.8591,"beat":219.250002,"beat_q":219.25,"dur_q":0.25,"bar":55,"bar_beat":3.25,"dev_s":1e-06,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0163786:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":163.7862,"end_s":163.9062,"beat":219.499962,"beat_q":219.5,"dur_q":0.25,"bar":55,"bar_beat":3.5,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0163995:37","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":163.9946,"end_s":164.1613,"beat":219.750042,"beat_q":219.75,"dur_q":0.25,"bar":55,"bar_beat":3.75,"dev_s":3.5e-05,"sounding":37,"written":null,"spelling":null,"velocity":0.289,"string":null,"fret":null,"piece":"side-stick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"hollis-chord.fuzz-guitar@0164203:63","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"feature-head","section":"B","start_s":164.2029,"end_s":167.1362,"beat":220.000002,"beat_q":220.0,"dur_q":3.5,"bar":56,"bar_beat":0.0,"dev_s":1e-06,"sounding":63,"written":75,"spelling":{"step":"E","alter":-1,"octave":5},"velocity":0.476,"string":2,"fret":4,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"source","fret":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0164203:34","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":164.2029,"end_s":164.4841,"beat":220.000002,"beat_q":220.0,"dur_q":0.25,"bar":56,"bar_beat":0.0,"dev_s":1e-06,"sounding":34,"written":34,"spelling":{"step":"B","alter":-1,"octave":1},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0164203:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"B","start_s":164.2029,"end_s":164.3904,"beat":220.000002,"beat_q":220.0,"dur_q":1.0,"bar":56,"bar_beat":0.0,"dev_s":1e-06,"sounding":36,"written":null,"spelling":null,"velocity":0.578,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0164203:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":164.2029,"end_s":164.3229,"beat":220.000002,"beat_q":220.0,"dur_q":0.5,"bar":56,"bar_beat":0.0,"dev_s":1e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0164203:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":164.2029,"end_s":164.6196,"beat":220.000002,"beat_q":220.0,"dur_q":0.5,"bar":56,"bar_beat":0.0,"dev_s":1e-06,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0164620:73","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":164.6196,"end_s":165.2863,"beat":220.500042,"beat_q":220.5,"dur_q":0.75,"bar":56,"bar_beat":0.5,"dev_s":3.5e-05,"sounding":73,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0164620:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":164.6196,"end_s":164.7396,"beat":220.500042,"beat_q":220.5,"dur_q":0.5,"bar":56,"bar_beat":0.5,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0164828:44","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":164.8279,"end_s":165.1091,"beat":220.750002,"beat_q":220.75,"dur_q":0.25,"bar":56,"bar_beat":0.75,"dev_s":1e-06,"sounding":44,"written":44,"spelling":{"step":"A","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0165036:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":165.0362,"end_s":165.2029,"beat":220.999962,"beat_q":221.0,"dur_q":0.5,"bar":56,"bar_beat":1.0,"dev_s":-3.2e-05,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0165036:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":165.0362,"end_s":165.1562,"beat":220.999962,"beat_q":221.0,"dur_q":0.5,"bar":56,"bar_beat":1.0,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0165036:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":165.0362,"end_s":165.4529,"beat":220.999962,"beat_q":221.0,"dur_q":0.5,"bar":56,"bar_beat":1.0,"dev_s":-3.2e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0165245:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":165.2446,"end_s":165.5258,"beat":221.250042,"beat_q":221.25,"dur_q":0.25,"bar":56,"bar_beat":1.25,"dev_s":3.5e-05,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"mira-fern.harp@0165453:68","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":165.4529,"end_s":166.1196,"beat":221.500002,"beat_q":221.5,"dur_q":0.75,"bar":56,"bar_beat":1.5,"dev_s":1e-06,"sounding":68,"written":68,"spelling":{"step":"A","alter":-1,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0165453:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":165.4529,"end_s":165.5729,"beat":221.500002,"beat_q":221.5,"dur_q":0.5,"bar":56,"bar_beat":1.5,"dev_s":1e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0165870:34","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":165.8696,"end_s":166.1508,"beat":222.000042,"beat_q":222.0,"dur_q":0.25,"bar":56,"bar_beat":2.0,"dev_s":3.5e-05,"sounding":34,"written":34,"spelling":{"step":"B","alter":-1,"octave":1},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0165870:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":165.8696,"end_s":165.9896,"beat":222.000042,"beat_q":222.0,"dur_q":0.5,"bar":56,"bar_beat":2.0,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0165870:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":165.8696,"end_s":166.2863,"beat":222.000042,"beat_q":222.0,"dur_q":0.5,"bar":56,"bar_beat":2.0,"dev_s":3.5e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0166286:73","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":166.2862,"end_s":166.9529,"beat":222.499962,"beat_q":222.5,"dur_q":0.75,"bar":56,"bar_beat":2.5,"dev_s":-3.2e-05,"sounding":73,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0166286:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"B","start_s":166.2862,"end_s":166.4737,"beat":222.499962,"beat_q":222.5,"dur_q":1.0,"bar":56,"bar_beat":2.5,"dev_s":-3.2e-05,"sounding":36,"written":null,"spelling":null,"velocity":0.442,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0166286:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":166.2862,"end_s":166.4062,"beat":222.499962,"beat_q":222.5,"dur_q":0.5,"bar":56,"bar_beat":2.5,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0166495:44","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":166.4946,"end_s":166.7758,"beat":222.750042,"beat_q":222.75,"dur_q":0.25,"bar":56,"bar_beat":2.75,"dev_s":3.5e-05,"sounding":44,"written":44,"spelling":{"step":"A","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0166703:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":166.7029,"end_s":166.8696,"beat":223.000002,"beat_q":223.0,"dur_q":0.5,"bar":56,"bar_beat":3.0,"dev_s":1e-06,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0166703:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":166.7029,"end_s":166.8229,"beat":223.000002,"beat_q":223.0,"dur_q":0.5,"bar":56,"bar_beat":3.0,"dev_s":1e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0166703:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":166.7029,"end_s":167.1196,"beat":223.000002,"beat_q":223.0,"dur_q":0.5,"bar":56,"bar_beat":3.0,"dev_s":1e-06,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0166911:37","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":166.9112,"end_s":167.1924,"beat":223.249962,"beat_q":223.25,"dur_q":0.25,"bar":56,"bar_beat":3.25,"dev_s":-3.2e-05,"sounding":37,"written":37,"spelling":{"step":"D","alter":-1,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0167120:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":167.1196,"end_s":167.2396,"beat":223.500042,"beat_q":223.5,"dur_q":0.25,"bar":56,"bar_beat":3.5,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0167328:37","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":167.3279,"end_s":167.4946,"beat":223.750002,"beat_q":223.75,"dur_q":0.25,"bar":56,"bar_beat":3.75,"dev_s":1e-06,"sounding":37,"written":null,"spelling":null,"velocity":0.289,"string":null,"fret":null,"piece":"side-stick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"hollis-chord.fuzz-guitar@0167536:61","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"feature-improv","section":"B","start_s":167.5362,"end_s":168.1612,"beat":223.999962,"beat_q":224.0,"dur_q":0.75,"bar":57,"bar_beat":0.0,"dev_s":-3.2e-05,"sounding":61,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.442,"string":2,"fret":2,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"inferred","fret":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0167536:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":167.5362,"end_s":167.8174,"beat":223.999962,"beat_q":224.0,"dur_q":0.25,"bar":57,"bar_beat":0.0,"dev_s":-3.2e-05,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0167536:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"B","start_s":167.5362,"end_s":167.7237,"beat":223.999962,"beat_q":224.0,"dur_q":1.0,"bar":57,"bar_beat":0.0,"dev_s":-3.2e-05,"sounding":36,"written":null,"spelling":null,"velocity":0.578,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0167536:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":167.5362,"end_s":167.6562,"beat":223.999962,"beat_q":224.0,"dur_q":0.5,"bar":57,"bar_beat":0.0,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0167536:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":167.5362,"end_s":167.9529,"beat":223.999962,"beat_q":224.0,"dur_q":0.5,"bar":57,"bar_beat":0.0,"dev_s":-3.2e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"production.rain@0167536:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"B","start_s":167.5362,"end_s":173.8695,"beat":223.999962,"beat_q":224.0,"dur_q":7.5,"bar":57,"bar_beat":0.0,"dev_s":-3.2e-05,"sounding":60,"written":null,"spelling":null,"velocity":0.16,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0167953:70","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":167.9529,"end_s":168.6196,"beat":224.500002,"beat_q":224.5,"dur_q":0.75,"bar":57,"bar_beat":0.5,"dev_s":1e-06,"sounding":70,"written":70,"spelling":{"step":"B","alter":-1,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0167953:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":167.9529,"end_s":168.0729,"beat":224.500002,"beat_q":224.5,"dur_q":0.5,"bar":57,"bar_beat":0.5,"dev_s":1e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0168161:41","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":168.1612,"end_s":168.4424,"beat":224.749962,"beat_q":224.75,"dur_q":0.25,"bar":57,"bar_beat":0.75,"dev_s":-3.2e-05,"sounding":41,"written":41,"spelling":{"step":"F","alter":0,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"hollis-chord.fuzz-guitar@0168370:63","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"feature-improv","section":"B","start_s":168.3696,"end_s":168.9946,"beat":225.000042,"beat_q":225.0,"dur_q":0.75,"bar":57,"bar_beat":1.0,"dev_s":3.5e-05,"sounding":63,"written":75,"spelling":{"step":"E","alter":-1,"octave":5},"velocity":0.442,"string":2,"fret":4,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"inferred","fret":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0168370:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":168.3696,"end_s":168.5363,"beat":225.000042,"beat_q":225.0,"dur_q":0.5,"bar":57,"bar_beat":1.0,"dev_s":3.5e-05,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0168370:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":168.3696,"end_s":168.4896,"beat":225.000042,"beat_q":225.0,"dur_q":0.5,"bar":57,"bar_beat":1.0,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0168370:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":168.3696,"end_s":168.7863,"beat":225.000042,"beat_q":225.0,"dur_q":0.5,"bar":57,"bar_beat":1.0,"dev_s":3.5e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0168578:34","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":168.5779,"end_s":168.8591,"beat":225.250002,"beat_q":225.25,"dur_q":0.25,"bar":57,"bar_beat":1.25,"dev_s":1e-06,"sounding":34,"written":34,"spelling":{"step":"B","alter":-1,"octave":1},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"mira-fern.harp@0168786:65","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":168.7862,"end_s":169.4529,"beat":225.499962,"beat_q":225.5,"dur_q":0.75,"bar":57,"bar_beat":1.5,"dev_s":-3.2e-05,"sounding":65,"written":65,"spelling":{"step":"F","alter":0,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0168786:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":168.7862,"end_s":168.9062,"beat":225.499962,"beat_q":225.5,"dur_q":0.5,"bar":57,"bar_beat":1.5,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0169203:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":169.2029,"end_s":169.4841,"beat":226.000002,"beat_q":226.0,"dur_q":0.25,"bar":57,"bar_beat":2.0,"dev_s":1e-06,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0169203:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":169.2029,"end_s":169.3229,"beat":226.000002,"beat_q":226.0,"dur_q":0.5,"bar":57,"bar_beat":2.0,"dev_s":1e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0169203:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":169.2029,"end_s":169.6196,"beat":226.000002,"beat_q":226.0,"dur_q":0.5,"bar":57,"bar_beat":2.0,"dev_s":1e-06,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"mira-fern.harp@0169620:70","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":169.6196,"end_s":170.2863,"beat":226.500042,"beat_q":226.5,"dur_q":0.75,"bar":57,"bar_beat":2.5,"dev_s":3.5e-05,"sounding":70,"written":70,"spelling":{"step":"B","alter":-1,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0169620:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"B","start_s":169.6196,"end_s":169.8071,"beat":226.500042,"beat_q":226.5,"dur_q":1.0,"bar":57,"bar_beat":2.5,"dev_s":3.5e-05,"sounding":36,"written":null,"spelling":null,"velocity":0.442,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0169620:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":169.6196,"end_s":169.7396,"beat":226.500042,"beat_q":226.5,"dur_q":0.5,"bar":57,"bar_beat":2.5,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0169828:41","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":169.8279,"end_s":170.1091,"beat":226.750002,"beat_q":226.75,"dur_q":0.25,"bar":57,"bar_beat":2.75,"dev_s":1e-06,"sounding":41,"written":41,"spelling":{"step":"F","alter":0,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0170036:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":170.0362,"end_s":170.2029,"beat":226.999962,"beat_q":227.0,"dur_q":0.5,"bar":57,"bar_beat":3.0,"dev_s":-3.2e-05,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0170036:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":170.0362,"end_s":170.1562,"beat":226.999962,"beat_q":227.0,"dur_q":0.5,"bar":57,"bar_beat":3.0,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0170036:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":170.0362,"end_s":170.4529,"beat":226.999962,"beat_q":227.0,"dur_q":0.5,"bar":57,"bar_beat":3.0,"dev_s":-3.2e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0170245:34","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":170.2446,"end_s":170.5258,"beat":227.250042,"beat_q":227.25,"dur_q":0.25,"bar":57,"bar_beat":3.25,"dev_s":3.5e-05,"sounding":34,"written":34,"spelling":{"step":"B","alter":-1,"octave":1},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0170453:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":170.4529,"end_s":170.5729,"beat":227.500002,"beat_q":227.5,"dur_q":0.25,"bar":57,"bar_beat":3.5,"dev_s":1e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0170661:37","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":170.6612,"end_s":170.8279,"beat":227.749962,"beat_q":227.75,"dur_q":0.25,"bar":57,"bar_beat":3.75,"dev_s":-3.2e-05,"sounding":37,"written":null,"spelling":null,"velocity":0.289,"string":null,"fret":null,"piece":"side-stick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0170870:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":170.8696,"end_s":171.1508,"beat":228.000042,"beat_q":228.0,"dur_q":0.25,"bar":58,"bar_beat":0.0,"dev_s":3.5e-05,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0170870:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"B","start_s":170.8696,"end_s":171.0571,"beat":228.000042,"beat_q":228.0,"dur_q":1.0,"bar":58,"bar_beat":0.0,"dev_s":3.5e-05,"sounding":36,"written":null,"spelling":null,"velocity":0.578,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0170870:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":170.8696,"end_s":170.9896,"beat":228.000042,"beat_q":228.0,"dur_q":0.5,"bar":58,"bar_beat":0.0,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0170870:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":170.8696,"end_s":171.2863,"beat":228.000042,"beat_q":228.0,"dur_q":0.5,"bar":58,"bar_beat":0.0,"dev_s":3.5e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"hollis-chord.fuzz-guitar@0171286:61","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"feature-improv","section":"B","start_s":171.2862,"end_s":171.9112,"beat":228.499962,"beat_q":228.5,"dur_q":0.75,"bar":58,"bar_beat":0.5,"dev_s":-3.2e-05,"sounding":61,"written":73,"spelling":{"step":"D","alter":-1,"octave":5},"velocity":0.442,"string":2,"fret":2,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"inferred","fret":"inferred"}},
+  {"id":"mira-fern.harp@0171286:70","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":171.2862,"end_s":171.9529,"beat":228.499962,"beat_q":228.5,"dur_q":0.75,"bar":58,"bar_beat":0.5,"dev_s":-3.2e-05,"sounding":70,"written":70,"spelling":{"step":"B","alter":-1,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0171286:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":171.2862,"end_s":171.4062,"beat":228.499962,"beat_q":228.5,"dur_q":0.5,"bar":58,"bar_beat":0.5,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0171495:41","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":171.4946,"end_s":171.7758,"beat":228.750042,"beat_q":228.75,"dur_q":0.25,"bar":58,"bar_beat":0.75,"dev_s":3.5e-05,"sounding":41,"written":41,"spelling":{"step":"F","alter":0,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0171703:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":171.7029,"end_s":171.8696,"beat":229.000002,"beat_q":229.0,"dur_q":0.5,"bar":58,"bar_beat":1.0,"dev_s":1e-06,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0171703:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":171.7029,"end_s":171.8229,"beat":229.000002,"beat_q":229.0,"dur_q":0.5,"bar":58,"bar_beat":1.0,"dev_s":1e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0171703:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":171.7029,"end_s":172.1196,"beat":229.000002,"beat_q":229.0,"dur_q":0.5,"bar":58,"bar_beat":1.0,"dev_s":1e-06,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0171911:34","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":171.9112,"end_s":172.1924,"beat":229.249962,"beat_q":229.25,"dur_q":0.25,"bar":58,"bar_beat":1.25,"dev_s":-3.2e-05,"sounding":34,"written":34,"spelling":{"step":"B","alter":-1,"octave":1},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"hollis-chord.fuzz-guitar@0172120:52","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"feature-improv","section":"B","start_s":172.1196,"end_s":172.7446,"beat":229.500042,"beat_q":229.5,"dur_q":0.75,"bar":58,"bar_beat":1.5,"dev_s":3.5e-05,"sounding":52,"written":64,"spelling":{"step":"F","alter":-1,"octave":4},"velocity":0.442,"string":4,"fret":2,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"inferred","fret":"inferred"}},
+  {"id":"mira-fern.harp@0172120:65","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":172.1196,"end_s":172.7863,"beat":229.500042,"beat_q":229.5,"dur_q":0.75,"bar":58,"bar_beat":1.5,"dev_s":3.5e-05,"sounding":65,"written":65,"spelling":{"step":"F","alter":0,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0172120:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":172.1196,"end_s":172.2396,"beat":229.500042,"beat_q":229.5,"dur_q":0.5,"bar":58,"bar_beat":1.5,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0172536:42","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":172.5362,"end_s":172.8174,"beat":229.999962,"beat_q":230.0,"dur_q":0.25,"bar":58,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":42,"written":42,"spelling":{"step":"G","alter":-1,"octave":2},"velocity":0.544,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0172536:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":172.5362,"end_s":172.6562,"beat":229.999962,"beat_q":230.0,"dur_q":0.5,"bar":58,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0172536:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":172.5362,"end_s":172.9529,"beat":229.999962,"beat_q":230.0,"dur_q":0.5,"bar":58,"bar_beat":2.0,"dev_s":-3.2e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"hollis-chord.fuzz-guitar@0172953:58","part":"hollis-chord.fuzz-guitar","staff":"hollis-chord.fuzz-guitar/notation","role":"feature-improv","section":"B","start_s":172.9529,"end_s":173.5779,"beat":230.500002,"beat_q":230.5,"dur_q":0.75,"bar":58,"bar_beat":2.5,"dev_s":1e-06,"sounding":58,"written":70,"spelling":{"step":"B","alter":-1,"octave":4},"velocity":0.442,"string":3,"fret":3,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","written":"convention","spelling":"inferred","fret":"inferred"}},
+  {"id":"mira-fern.harp@0172953:70","part":"mira-fern.harp","staff":"mira-fern.harp/notation","role":"offbeat-route","section":"B","start_s":172.9529,"end_s":173.6196,"beat":230.500002,"beat_q":230.5,"dur_q":0.75,"bar":58,"bar_beat":2.5,"dev_s":1e-06,"sounding":70,"written":70,"spelling":{"step":"B","alter":-1,"octave":4},"velocity":0.391,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0172953:36","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"kick","section":"B","start_s":172.9529,"end_s":173.1404,"beat":230.500002,"beat_q":230.5,"dur_q":1.0,"bar":58,"bar_beat":2.5,"dev_s":1e-06,"sounding":36,"written":null,"spelling":null,"velocity":0.442,"string":null,"fret":null,"piece":"kick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0172953:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":172.9529,"end_s":173.0729,"beat":230.500002,"beat_q":230.5,"dur_q":0.5,"bar":58,"bar_beat":2.5,"dev_s":1e-06,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0173161:41","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":173.1612,"end_s":173.4424,"beat":230.749962,"beat_q":230.75,"dur_q":0.25,"bar":58,"bar_beat":2.75,"dev_s":-3.2e-05,"sounding":41,"written":41,"spelling":{"step":"F","alter":0,"octave":2},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0173370:38","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":173.3696,"end_s":173.5363,"beat":231.000042,"beat_q":231.0,"dur_q":0.5,"bar":58,"bar_beat":3.0,"dev_s":3.5e-05,"sounding":38,"written":null,"spelling":null,"velocity":0.51,"string":null,"fret":null,"piece":"snare","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0173370:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":173.3696,"end_s":173.4896,"beat":231.000042,"beat_q":231.0,"dur_q":0.5,"bar":58,"bar_beat":3.0,"dev_s":3.5e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0173370:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"B","start_s":173.3696,"end_s":173.7863,"beat":231.000042,"beat_q":231.0,"dur_q":0.5,"bar":58,"bar_beat":3.0,"dev_s":3.5e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.323,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"briar-root.centered-sub-bass@0173578:34","part":"briar-root.centered-sub-bass","staff":"briar-root.centered-sub-bass/notation","role":"pocket-root","section":"B","start_s":173.5779,"end_s":173.8591,"beat":231.250002,"beat_q":231.25,"dur_q":0.25,"bar":58,"bar_beat":3.25,"dev_s":1e-06,"sounding":34,"written":34,"spelling":{"step":"B","alter":-1,"octave":1},"velocity":0.408,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"exact","dur_q":"inferred","spelling":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0173786:42","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"hat","section":"B","start_s":173.7862,"end_s":173.9062,"beat":231.499962,"beat_q":231.5,"dur_q":0.25,"bar":58,"bar_beat":3.5,"dev_s":-3.2e-05,"sounding":42,"written":null,"spelling":null,"velocity":0.187,"string":null,"fret":null,"piece":"hat","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0173995:37","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"snare","section":"B","start_s":173.9946,"end_s":174.1613,"beat":231.750042,"beat_q":231.75,"dur_q":0.25,"bar":58,"bar_beat":3.75,"dev_s":3.5e-05,"sounding":37,"written":null,"spelling":null,"velocity":0.289,"string":null,"fret":null,"piece":"side-stick","articulations":[],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"oren-floor.acoustic-drum-kit@0378110:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china-choke","section":"Surge3","start_s":378.1101,"end_s":378.3601,"beat":539.999897,"beat_q":540.0,"dur_q":1.0,"bar":136,"bar_beat":0.0,"dev_s":-4.5e-05,"sounding":52,"written":null,"spelling":null,"velocity":0.672,"string":null,"fret":null,"piece":"china","articulations":[{"name":"choke","status":"source"},{"name":"accent","status":"inferred"}],"status":{"beat":"exact","dur_q":"inferred"}},
+  {"id":"production.rain@0379849:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"Coda","start_s":379.8493,"end_s":383.2626,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":60,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"oren-floor.acoustic-drum-kit@0379949:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Coda","start_s":379.9493,"end_s":382.8237,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":52,"written":null,"spelling":null,"velocity":0.175,"string":null,"fret":null,"piece":"china","articulations":[{"name":"accent","status":"inferred"}],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"production.rain@0383442:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"Coda","start_s":383.4422,"end_s":386.8555,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":60,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"oren-floor.acoustic-drum-kit@0383542:51","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"ride","section":"Coda","start_s":383.5422,"end_s":386.4166,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":51,"written":null,"spelling":null,"velocity":0.16,"string":null,"fret":null,"piece":"ride","articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"production.rain@0387035:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"Coda","start_s":387.0352,"end_s":390.4485,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":60,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"oren-floor.acoustic-drum-kit@0387135:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Coda","start_s":387.1352,"end_s":390.0096,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":52,"written":null,"spelling":null,"velocity":0.145,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"production.rain@0390628:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"Coda","start_s":390.6282,"end_s":394.0415,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":60,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"oren-floor.acoustic-drum-kit@0390728:51","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"ride","section":"Coda","start_s":390.7282,"end_s":393.6026,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":51,"written":null,"spelling":null,"velocity":0.13,"string":null,"fret":null,"piece":"ride","articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"production.rain@0394221:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"Coda","start_s":394.2211,"end_s":397.6344,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":60,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"oren-floor.acoustic-drum-kit@0394321:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Coda","start_s":394.3211,"end_s":397.1955,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":52,"written":null,"spelling":null,"velocity":0.115,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"production.rain@0397814:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"Coda","start_s":397.8141,"end_s":401.2274,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":60,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"oren-floor.acoustic-drum-kit@0397914:51","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"ride","section":"Coda","start_s":397.9141,"end_s":400.7885,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":51,"written":null,"spelling":null,"velocity":0.1,"string":null,"fret":null,"piece":"ride","articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"production.rain@0401407:60","part":"production.rain","staff":"production.rain/notation","role":"original-rain","section":"Coda","start_s":401.407,"end_s":404.8203,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":60,"written":null,"spelling":null,"velocity":0.22,"string":null,"fret":null,"piece":null,"articulations":[],"status":{"beat":"missing","dur_q":"missing"}},
+  {"id":"oren-floor.acoustic-drum-kit@0401507:52","part":"oren-floor.acoustic-drum-kit","staff":"oren-floor.acoustic-drum-kit/notation","role":"china","section":"Coda","start_s":401.507,"end_s":404.3814,"beat":null,"beat_q":null,"dur_q":null,"bar":null,"bar_beat":null,"dev_s":null,"sounding":52,"written":null,"spelling":null,"velocity":0.085,"string":null,"fret":null,"piece":"china","articulations":[],"status":{"beat":"missing","dur_q":"missing"}}
+ ],
+ "lead_sheet": {
+  "melody_roles": [
+   "head",
+   "feature-head"
+  ],
+  "chords": [
+  {"bar":19,"beat":0.0,"symbol":"Ebm7","written":"Ebm7","status":"source"},
+  {"bar":20,"beat":0.0,"symbol":"Ebm7","written":"%","status":"source"},
+  {"bar":21,"beat":0.0,"symbol":"Ebm7","written":"Ebm7","status":"source"},
+  {"bar":22,"beat":0.0,"symbol":"Ebm7","written":"Ebm7","status":"source"},
+  {"bar":55,"beat":0.0,"symbol":"Bbm7","written":"Bbm7","status":"source"},
+  {"bar":56,"beat":0.0,"symbol":"Bbm7","written":"%","status":"source"},
+  {"bar":57,"beat":0.0,"symbol":"Gbmaj7","written":"Gbmaj7","status":"source"},
+  {"bar":58,"beat":0.0,"symbol":"Gbmaj7","written":"%","status":"source"},
+  {"bar":136,"beat":0.0,"symbol":"N.C.","written":"N.C.","status":"source"}
+ ],
+  "heads": [
+   {
+    "title": "Head A",
+    "key": "Eb phrygian",
+    "abc": "X:1\nT:Head A\nM:4/4\nL:1/8\nK:Eb phrygian\n_E2 _G2 _B2 _A2 | _G2 _E2 _D4 | =E2 _E2 _D2 _B2 | _A2 _B2 _E4 |\n_E2 _G2 _B2 _d2 | _B2 _A2 _G2 _A2 | _G2 _D2 _E2 _D2 | _E8 |]",
+    "status": "source",
+    "applied_to": [
+     "A1",
+     "A2",
+     "A3",
+     "Surge1",
+     "Surge2",
+     "Surge3"
+    ]
+   },
+   {
+    "title": "Head B",
+    "key": "Eb phrygian",
+    "abc": "X:2\nT:Head B\nM:4/4\nL:1/8\nK:Eb phrygian\n_G2 _B2 _d2 _B2 | _A2 _G2 _E4 | _D2 _E2 _G2 _A2 | _B2 _A2 _G4 |\n_G2 _B2 _d2 =e2 | _d2 _B2 _A2 _G2 | _A2 _G2 _E2 _D2 | _E8 |]",
+    "status": "source",
+    "applied_to": [
+     "B"
+    ]
+   }
+  ]
+ },
+ "coverage": {
+  "counts": {
+   "beat": {
+    "exact": 3030,
+    "inferred": 920,
+    "missing": 14
+   },
+   "dur_q": {
+    "inferred": 3950,
+    "missing": 14
+   },
+   "written": {
+    "convention": 448,
+    "source": 1149
+   },
+   "spelling": {
+    "inferred": 1260,
+    "source": 337
+   },
+   "fret": {
+    "inferred": 87
+   },
+   "piece": {
+    "source": 2306
+   }
+  },
+  "missing": [
+   {
+    "field": "member",
+    "scope": "production.rain",
+    "reason": "rain is a production layer with no credit in the track card"
+   },
+   {
+    "field": "beat",
+    "scope": "Coda (14 notes)",
+    "reason": "free-time section: the form gives 25 s and no meter, so there is no beat to place them on"
+   }
+  ],
+  "inferred": [
+   {
+    "field": "tuning",
+    "scope": "hollis-chord.fuzz-guitar",
+    "method": "standard EADGBE assumed; no doc states a tuning"
+   },
+   {
+    "field": "beat",
+    "scope": "Surge1 (253 notes)",
+    "method": "performance sits off the written grid by up to 30 ms; beats are quantized to sixteenths and dev_s keeps the difference"
+   },
+   {
+    "field": "beat",
+    "scope": "Surge2 (529 notes)",
+    "method": "performance sits off the written grid by up to 30 ms; beats are quantized to sixteenths and dev_s keeps the difference"
+   },
+   {
+    "field": "beat",
+    "scope": "Surge3 (138 notes)",
+    "method": "performance sits off the written grid by up to 26 ms; beats are quantized to sixteenths and dev_s keeps the difference"
+   },
+   {
+    "field": "dur_q",
+    "scope": "all metered notes",
+    "method": "sounding length rounded to sixteenths; drum hits run to the next hit"
+   },
+   {
+    "field": "spelling",
+    "scope": "notes outside matched heads",
+    "method": "line-of-fifths spelling nearest the written key"
+   },
+   {
+    "field": "fret",
+    "scope": "fretted parts",
+    "method": "dynamic programming over hand position in standard tuning"
+   },
+   {
+    "field": "articulations",
+    "scope": "ghost and accent",
+    "method": "velocity against the piece's median in its section (<0.6x, >1.3x)"
+   }
+  ],
+  "conflicts": [
+   {
+    "field": "piece",
+    "scope": "ride hits in Coda (3)",
+    "detail": "the Recording prose says 'ride bell'; the archive plays GM 51 Ride Cymbal 1 named 'ride'. The map keeps what the listener hears."
+   }
+  ]
+ },
+ "excerpt": {
+  "of": "B-03/A-04/02",
+  "source_hash": "sha256:8eb0f9855092c5f0d7470f65625797958bca16ab517865737570b5de28f8bc98",
+  "bars": [
+   [
+    19,
+    22
+   ],
+   [
+    55,
+    58
+   ],
+   [
+    136,
+    136
+   ]
+  ],
+  "free_sections": [
+   "Coda"
+  ],
+  "notes_in_full_map": 3964
+ }
+}

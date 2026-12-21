@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Read scores alongside the music (prototype, #102). `o` opens a score view over the album
+  picture, or from album details or the album page in the library, for tracks with a score map;
+  the visualizer stays the default and `o` returns to it. The view has six tabs: arrangement,
+  lead sheet, parts, guitar tab, drum tab and print. It follows the playhead, Enter plays from
+  the selected bar, and every inferred fret, accent and ghost is labelled as inferred. `W` opens
+  a score window that follows the player from another terminal, and `M` opens the score in
+  MuseScore while playback continues. `cvm score` lists, builds, checks, exports and imports
+  score maps through MusicXML, reports round-trip losses, and drafts a Studio performance score
+  from an edited MusicXML file without crediting anyone the track doc doesn't. The first map is
+  Nurse Log's "Code Blue at Half Speed"; tracks without one say so. MuseScore is optional.
+
 - Give every Studio wind a [continuous respiratory player](docs/wind-players.md), with scored strain, refill, seeded coughs and an air forecast. Add concert flute, trumpet, experimental lower brass and baritone Nightjar.
 - Commission a school from a playable sketch with a V2 instrument and scene guide, private previews and explicit verification. Use `tools/check_school_session.py` to catch mismatched score and scene names before rendering.
 

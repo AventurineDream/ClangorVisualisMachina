@@ -157,6 +157,20 @@ pops the keyboard flags and saves settings; the album never stops. Opening it cl
 controls guide, whose keys would mean notes; the status row's `tab` hint is clickable like the
 others, and in full screen the transport and its rail sit above the strip, where clicks are matched.
 
+## Score view
+
+`scores/` reads per-track score maps (`cvm.score-map/1`, [contract](scores/score-map-v1.md)),
+exchanges MusicXML with MuseScore and Studio ([exchange](scores/exchange.md)) and draws the score
+tabs ([views](scores/views.md)). It owns no playback. In the native player, `o` gives the stage's
+rows (not the transport's) to `scores.player.ScoreOverlay`. While the overlay is up the stage
+skips its frame; the loop still writes once per frame, and the transport, clock, seeking and
+cleanup stay in `native.py`. The overlay returns `pass` for player keys, `seek` with a bar's
+seconds for Enter, and `close` for `o`, Esc or Tab. In the library, `o` on album details or the
+album page runs the same view over the library terminal. `W` opens a follower window that reads
+the player's clock feed (`scores.clock`, `cvm.player-clock/1`). The feed is written only once a
+window is asked for, and removed at cleanup. Tracks without a map say so; MuseScore is optional
+throughout.
+
 ## Data flow
 
 `cli.py` parses commands. Bare `play` and `tracks` use the catalog. The visual commands load a TOML show. `omarchy.py` reads the resolved Omarchy palette read-only — applied `colors.toml` when present, otherwise the slug's user or stock `colors.toml` — plus `theme.name` and `theme.generation`. `palette.py` maps that palette into immutable semantic roles shared by built-in themes and the library frame. `field.py` samples abstract visuals, `paint.py` composes exact-size character-cell frames, and `tty.py` owns raw terminal mode and input for the visual player. The preview command and live TTY call the same composer. The library uses the same cell grid and the same key decoder.

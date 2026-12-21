@@ -36,6 +36,7 @@ clangor_visualis_machina = [
     "studio/winds/*.toml", "studio/winds/bodies/*.toml", "studio/winds/*.c", "studio/winds/*.h",
     "playalong/instruments/*.toml",
     "catalog-index.json",
+    "scores/maps/*.json.gz",
     "artwork/*.jpg",
     "menubar/*.png",
     "menubar/*.svg",

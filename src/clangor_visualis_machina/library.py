@@ -627,6 +627,8 @@ _KEY_ACTIONS = {
     "]": "track_next",
     "tab": "details",
     "\t": "details",
+    "o": "score",
+    "O": "score",
     "a": "install",
     "A": "install",
     "r": "uninstall",
@@ -884,6 +886,9 @@ def apply_library_key(
         return "stay"
     if action == "commission":
         return action
+    if action == "score":
+        # View score lives in album details and on the album page.
+        return "score" if state.show_details or state.page == "album" else "stay"
     if action == "sort":
         state.sort_mode = "album" if state.sort_mode == "band" else "band"
         return "sort"
@@ -1066,6 +1071,7 @@ _HELP_SECTIONS: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = (
             ("h / l, ← / →", "previous / next album"),
             ("[ / ]", "previous / next track"),
             ("Tab", "show the album's tracks"),
+            ("o", "view score (album details, album page)"),
             ("PgUp / PgDn", "move five rows"),
             ("Home / End", "first or last item"),
             ("Esc", "go back or clear a search"),
@@ -1091,6 +1097,7 @@ _HELP_SECTIONS: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = (
             ("f / m / g", "full screen / motion / detail"),
             ("click timeline", "jump to that point"),
             ("Tab", "play along with the band"),
+            ("o", "score view over the picture"),
             ("q or Esc", "back to the library"),
         ),
     ),
@@ -1330,6 +1337,7 @@ def _buttons(state: LibraryState) -> tuple[_Button, ...]:
             _Button("enter", "Enter", "Play", True),
             _Button("down", "↑↓", "Track"),
             _Button("right", "←→", "Album"),
+            _Button("o", "o", "Score", rank=1),
             _Button("p", "p", "Add to playlist"),
             _Button("esc", "Esc", "Back", True),
             *tail,
@@ -2728,6 +2736,25 @@ def run_library(
                                 state.note = f"Could not save library preferences: {error}"
                             else:
                                 saved_preferences = updated
+                    term.restore_mouse()
+                    dirty = True
+                    last_size = (-1, -1)
+                if action == "score" and active_catalog:
+                    from clangor_visualis_machina.scores import catalog as score_catalog
+                    from clangor_visualis_machina.scores.tui import run_embedded
+
+                    chosen = active_catalog[state.selected % len(active_catalog)]
+                    track_id = score_catalog.track_id_for(chosen.album.asset, chosen.track.number)
+                    try:
+                        if track_id is None:
+                            raise KeyError(score_catalog.NO_SCORE)
+                        run_embedded(
+                            track_id, source, target, palette, color_mode, on_theme=change_theme
+                        )
+                    except KeyError as error:
+                        state.note = str(error.args[0]) if error.args else score_catalog.NO_SCORE
+                    except (OSError, ValueError) as error:
+                        state.note = f"Score view unavailable: {error}"
                     term.restore_mouse()
                     dirty = True
                     last_size = (-1, -1)
