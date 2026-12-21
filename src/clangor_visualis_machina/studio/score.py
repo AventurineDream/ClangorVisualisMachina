@@ -42,6 +42,7 @@ INSTRUMENTS = frozenset(
         "rain",
         "room-air",
         "piano-memory",
+        "vocals",
     ]
 )
 ARTICULATIONS = frozenset(["normal", "staccato", "tenuto", "ghost", "muted", "harmonic", "slide"])
@@ -72,6 +73,9 @@ class Note:
     microtiming: float = 0
     articulation: str = "normal"
     pedal: bool = False
+    lyric: str = ""
+    voicebank: str = ""
+    formant: float = 0
 
     def __post_init__(self) -> None:
         """Reject invalid input before handing the note to the renderer."""
@@ -83,6 +87,14 @@ class Note:
             raise ValueError(f"unknown articulation: {self.articulation}")
         if not isinstance(self.voice, str) or type(self.pedal) is not bool:
             raise ValueError("note voice must be a string and pedal must be a boolean")
+        if not isinstance(self.lyric, str) or not isinstance(self.voicebank, str):
+            raise ValueError("note lyric and voicebank must be strings")
+        if self.instrument == "vocals":
+            # The lyric's phonemes are checked against the voicebank when it is sung.
+            if not self.lyric.split() or not self.voicebank:
+                raise ValueError("vocals notes need a lyric and a voicebank")
+        elif self.lyric or self.voicebank or self.formant:
+            raise ValueError("only vocals notes take a lyric, voicebank or formant")
         bounds = {
             "time": (0, 3600),
             "duration": (0.005, 3600),
@@ -100,6 +112,7 @@ class Note:
             "glide_from": (0, 127),
             "glide_seconds": (0.001, 30),
             "microtiming": (-0.25, 0.25),
+            "formant": (-6, 6),
         }
         for name, (low, high) in bounds.items():
             value = getattr(self, name)

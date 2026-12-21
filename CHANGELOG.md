@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Let bands sing. Bands and albums may set `instrumental = false`; a singer's part is `vocals`, sung through a voicebank Aven recorded and carded in `voicebanks/`, with original lyrics on sung tracks only. `cvm voice` makes the recording list and guide tracks, checks takes, drafts `oto.ini` labels, auditions a voicebank, and exports a sung part as DiffSinger `.ds`; Studio renders `vocals` notes and records each voicebank's hash. See `docs/voice/recording-checklist.md` and decision 0008.
+
 - Commission from the portable Linux zip: it now bundles the Commission wizard's prompt, the band and visual group docs and the members' memory, so `N` and `cvm commission` work without a repo checkout.
 
 - State how the project regards the agents who make its albums, in the README and `docs/model-regard.md`: the stance, the design choices that follow from it, their limits, related work and an invitation to comment.

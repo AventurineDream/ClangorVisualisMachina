@@ -410,8 +410,9 @@ def _tuplet_q(p: int, meter: Meter) -> int:
 class _AbcScan:
     """Walks one ABC tune body, voice by voice, collecting bars and problems."""
 
-    def __init__(self, label: str, meter: Meter, unit: Fraction) -> None:
+    def __init__(self, label: str, meter: Meter, unit: Fraction, lyrics: bool = False) -> None:
         self.label = label
+        self.lyrics = lyrics
         self.meter, self.unit = meter, unit
         self.voices: dict[str, _Voice] = {}
         self.voice = self.switch("1")
@@ -442,8 +443,8 @@ class _AbcScan:
         elif key == "V":
             name = value.split()[0] if value.split() else "1"
             self.switch(name)
-        elif key in "wW":
-            self.problem(line, "lyrics lines are not allowed; albums are instrumental")
+        elif key in "wW" and not self.lyrics:
+            self.problem(line, "lyrics lines belong only to a track with a vocals credit")
 
     def scan(self, text: str, line: int) -> None:
         pos, end = 0, len(text)
@@ -604,12 +605,13 @@ def _units(bar: _Bar, held: Fraction | None = None) -> str:
     return _frac((bar.held if held is None else held) / bar.unit)
 
 
-def check_abc(text: str, label: str = "abc") -> list[str]:
+def check_abc(text: str, label: str = "abc", lyrics: bool = False) -> list[str]:
     """Check an ABC block against the spec subset and count every bar of every voice.
 
     Args:
         text: Contents of the fenced block.
         label: Name used in problem messages, such as the block's position.
+        lyrics: Allow ``w:``/``W:`` lyric lines (a track with a sung part); they hold no bars.
 
     Returns:
         The problems found; empty when the header is complete and every bar adds up.
@@ -640,7 +642,7 @@ def check_abc(text: str, label: str = "abc") -> list[str]:
         unit = parse_meter(headers["L"]).length
     except NotationError as error:
         return [f"{where}: {error}"]
-    scan = _AbcScan(where, meter, unit)
+    scan = _AbcScan(where, meter, unit, lyrics)
     for offset, raw in enumerate(lines[body_start:], body_start + 1):
         line = raw.strip()
         if not line or line.startswith("%"):

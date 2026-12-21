@@ -45,6 +45,9 @@ uv sync --group dev
 - Album artist and band are the same credit. The A-01 and A-02 sources have no distinct per-track musician credits; do not invent any. Albums made under the band/album spec record per-track member credits, with models, in their track docs.
 - Bands and visual groups are docs with a TOML card in `bands/` and `visual-groups/`; albums are `albums/<B-NN-band>/<A-NN-album>/album.md` plus a `tracks/` folder. `docs/spec/band-album-spec.md` is the contract, `templates/` are the starting points, and `clangor_visualis_machina.registry` (with `clangor_visualis_machina.notation`) is the validator. Change the spec, templates, validator and `prompts/school.md` together: `tests/test_registry.py` fails when the prompt's templates drift from `templates/`.
 - Test-scope docs (`scope = "test"`) live under `docs/spec/worked-test/`, never in `albums/`.
+- Sung parts (spec §1.12, ADR 0008) use only voicebanks Aven recorded and carded in `voicebanks/`. Agents
+  never add, download, train or clone a voice. Voicebank recordings stay outside the repository; `cvm voice`
+  records, checks, labels and auditions them, and Studio sings `vocals` notes with numpy TD-PSOLA.
 - Bundled `.html.gz` archives are read-only.
 - `aav play` with no `--show` or `--scene` is the album library. `aav demo`, and `aav play --show` or `--scene`, are the abstract visual player. `preview`, `themes`, and `gallery` stay on that visual path.
 - `colors.toml` is read-only. Omarchy theme changes are discovered from its applied state; the player never edits desktop configuration.
@@ -100,19 +103,21 @@ Do not add private band content or choose a code/media license on Aven's behalf.
 - `src/clangor_visualis_machina/viz/albums/undertow.py` — six Drowning Collective A-02 scenes and eight A-03 (*Buoyant*) scenes; object score rows preserve Iris's separate `right`/`left` voices.
 - `src/clangor_visualis_machina/playalong/` — play-along mode: key map, performer, key lock, per-band instruments (`instruments/B-NN.toml`), synthesizer process, key strip and live visuals.
 - `src/clangor_visualis_machina/themes.py` — library themes: palettes, frame/rail chrome, and the `T` cycle.
+- `src/clangor_visualis_machina/voice/` — `cvm voice`: recording list and guides, take checks, draft `oto.ini` labels, the CVVC singer and DiffSinger `.ds` export.
+- `voicebanks/` — public voicebank cards (`templates/voicebank.toml`); the recordings live elsewhere.
 - `src/clangor_visualis_machina/registry.py`, `src/clangor_visualis_machina/notation.py` — the band/album doc validator (`python -m clangor_visualis_machina.registry`) and its notation checks.
 - `bands/`, `visual-groups/` — band and visual group docs.
 - `albums/` — album and track docs, one folder per band and album.
 - `memory/`, `docs/contributions/` — generated from the album docs by `src/clangor_visualis_machina/school.py`. Never edit them by hand, and keep generated files out of `albums/`: a change there starts the release workflow.
 - `docs/model-regard.md` — the stance on agents, its limits and related work.
-- `templates/` — band, visual group, album and track templates.
+- `templates/` — band, visual group, album, track and voicebank templates.
 - `prompts/school.md` — the commission prompt: repo agents render/verify then ask local preview or PR; chat-only agents return files and commands still needed.
 - `tools/check_album_submission.py` — CI gate for changed/new Studio album submissions.
 - `tools/label_album_provenance.py` — labels album PRs `custom-steered` from their cards, read as data under `pull_request_target`.
 - `.github/PULL_REQUEST_TEMPLATE/album-submission.md` — album PR checklist and preview/PR provenance.
 - `docs/spec/` — the band/album spec and its worked test.
 - `tests/` — isolated palette, layout, CLI, transport, library, input, and band/album doc tests.
-- `docs/` — architecture and decision records.
+- `docs/` — architecture and decision records; `docs/voice/` holds the voicebank recording checklist.
 - `docs/plans/` — project roadmap.
 
 ## Handoff

@@ -138,11 +138,16 @@ def test_abc_counts_each_voice_and_compares_them() -> None:
     [
         ("c2 A2 F2 A2 & F8 |]", "'&' voice overlays are not allowed"),
         ("Tc2 A2 F2 A2 |]", "'T' is not allowed in music"),
-        ("c2 A2 F2 A2 |]\nw: la la la la", "lyrics lines are not allowed"),
+        ("c2 A2 F2 A2 |]\nw: la la la la", "lyrics lines belong only to a track with a vocals"),
     ],
 )
 def test_abc_rejects_what_the_subset_leaves_out(body: str, message: str) -> None:
     assert any(message in problem for problem in abc(body))
+
+
+def test_abc_takes_lyrics_lines_on_a_sung_track() -> None:
+    body = "X:1\nT:Head\nM:4/4\nL:1/8\nK:F\nc2 A2 F2 A2 | F8 |]\nw: lan-terns un-der load"
+    assert notation.check_abc(body, lyrics=True) == []
 
 
 def test_abc_header_must_be_complete() -> None:

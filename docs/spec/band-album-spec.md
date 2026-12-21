@@ -64,8 +64,10 @@ system, and every doc records enough of the process that a reader can see whethe
   of other bands (`from` in the member's card entry, §5).
 - Bands are model-agnostic. A band doc names no models; every track lists the model that played or made
   each member's part (§8, `credits`).
-- Albums are instrumental for now (Aven, 2026-11-18): no lyrics, vocals or voicebanks. A band MUST NOT list
-  a voice as an instrument until that changes.
+- Bands are instrumental unless they sing (Aven, 2026-12-09; until then albums were instrumental only).
+  A band that sings sets `instrumental = false` and has at least one musician whose instrument is
+  `vocals`; it sings only with a voicebank (§1.12). An instrumental band MUST NOT list a voice as an
+  instrument.
 - Sounds that are not people, such as rain or room air, are production layers, not members.
 - A band MUST offer three to five play-along instruments: voices a listener can improvise with over its
   albums, chosen to fit the band's register and harmony without doubling a member (§5.1).
@@ -103,7 +105,7 @@ system, and every doc records enough of the process that a reader can see whethe
 
 - A track MAY be composed by one member, by several together, or by members taking turns.
 - Composition covers the form, the harmonic movement, the core rhythms, the head melody or melodies, and
-  lyrics if any (none for now). Nothing else: no full arrangements, written voicings, fills or solos. That
+  lyrics if the track has a sung part (§1.12). Nothing else: no full arrangements, written voicings, fills or solos. That
   room belongs to the performers.
 - Each composer does two or three passes on each track they compose, refining each time. Each pass is
   logged: what was written or changed, and why.
@@ -157,8 +159,8 @@ system, and every doc records enough of the process that a reader can see whethe
 - Every track credits each member who worked on it, with the model that did the work: composers
   (`composition`), musicians (their part), the mastering member (`mastering`) and every visual member
   (`visuals`). Model IDs are written `provider/model`, for example `anthropic/claude-opus-5-5`.
-- Music and images are original. Do not quote existing melodies, use samples of recordings, or depict real
-  people.
+- Music and images are original. Do not quote existing melodies or lyrics, use samples of recordings, or
+  depict real people.
 
 ### 1.10 The school's say
 
@@ -195,6 +197,29 @@ say here is taken as a genuine expression of preference, not pure role-play.
   different one. Test-scope albums and albums without docs (the A-01s and A-02s of B-01 to B-04) aren't
   in it.
 
+### 1.12 Vocals and voicebanks
+
+Aven opened sung parts on 2026-12-09 (decision record: `docs/decisions/0008-sung-parts.md`).
+
+- A member sings only through a **voicebank**: recordings of a real person's voice, sung against the
+  `cvm voice` guide tracks and labelled for Studio. Only Aven adds a voicebank, and each has a card in
+  `voicebanks/` (§11). Agents MUST NOT record, download, train or clone a voice, and MUST NOT imitate a
+  real singer.
+- The singing member is a fictional persona; the voicebank is the voice they sing with. Their
+  instrument is `vocals`. A band's Studio rig fixes each singer's voicebank and formant shift, so a
+  member keeps one voice across albums.
+- Lyrics are composition (§1.5): words original to the track's composers, in the voicebank's
+  language, written in the track's `### Lyrics` as one line per sung line. ABC heads MAY carry `w:`
+  lines under a sung voice. In the performance score each sung note carries one syllable in the
+  voicebank's phonemes (`docs/studio.md`).
+- A track with a sung part credits it as `part = "vocals"` with `voicebank = "VB-NN"`. A track with no
+  `vocals` credit keeps `None — instrumental.`, even on an album with sung tracks.
+- An album with a sung track sets `instrumental = false`, and its band does too. An album whose scope
+  is not `test` MAY use only a voicebank whose card sets `cc0_renders = true`, because the catalog's
+  media is CC0.
+- The recordings stay in the voicebank folder, outside the repository, unless Aven publishes them.
+  The card pins their hash, and a render records the hash it sang with.
+
 ## 2. Files and identifiers
 
 ```text
@@ -205,6 +230,8 @@ albums/B-01-coupon-seance/A-03-<album-slug>/tracks/01-<track-slug>.md
 templates/{band,visual-group,album,track}.md
 memory/B-01-coupon-seance.md                        generated (§1.11)
 docs/contributions/B-01-A-03-<album-slug>.md        generated (§1.11)
+voicebanks/VB-01-<slug>.toml
+templates/voicebank.toml
 prompts/school.md
 ```
 
@@ -214,6 +241,7 @@ prompts/school.md
 | Visual group | `V-NN` | Two or three digits, never reused. File `visual-groups/<id>-<slug>.md`. |
 | Album | `A-NN` | Numbered within its band in release order. Folder `albums/<band id>-<band slug>/<id>-<slug>/`. |
 | Track | `NN` | Two-digit position on the album. File `tracks/<NN>-<slug>.md`. |
+| Voicebank | `VB-NN` | Two or three digits, never reused; added by Aven. File `voicebanks/<id>-<slug>.toml` (§11). |
 
 A slug is the name in lowercase ASCII words joined by single hyphens (`Coupon Seance` → `coupon-seance`).
 `README.md` files in these folders are indexes, not docs, and the validator skips them.
@@ -260,7 +288,7 @@ name = "Example Band"            # required; also the album-artist credit
 slug = "example-band"            # required
 status = "active"                # required: active | retired
 genres = ["…", "…"]              # required: two or three genre tags
-instrumental = true              # required: true (albums are instrumental for now)
+instrumental = true              # required: false only when a musician plays `vocals` (§1.12)
 house_visual_group = "V-05"      # optional: an existing visual group
 label = "…"                      # optional: the label the band records for
 house_engineer = "…"             # optional: label mastering persona allowed to master this band
@@ -374,7 +402,7 @@ slug = "…"                         # required
 scope = "album"                    # required: album | EP | LP | 2LP | test (§7.1)
 status = "final"                   # required: draft | final
 date = "2026-11-21"                # required: date finished, YYYY-MM-DD
-instrumental = true                # required: true
+instrumental = true                # required: false only when a track has a `vocals` credit
 rendered = false                   # required: true once audio exists
 recording = "by-album"             # required: by-album | by-track
 round1_order = ["…"]               # required: every musician on the album, once
@@ -442,6 +470,7 @@ side = "A"                     # EP, LP and 2LP only, required there: record sid
 member = "…"
 part = "composition"           # composition | mastering | visuals | an instrument part
 model = "provider/model"
+voicebank = "VB-01"            # vocals parts only, required there: the voicebank sung with (§1.12)
 ```
 
 Every credit with an instrument part is a recording slot: a member who plays two parts has two credits.
@@ -458,7 +487,7 @@ Sections and subsections, in order:
 ### Harmony                       chords block, §9.2
 ### Core rhythms                  rhythm and/or abc blocks, §9.3
 ### Heads                         abc blocks, §9.4
-### Lyrics                        "None — instrumental."
+### Lyrics                        "None — instrumental.", or the sung words (§1.12)
 ## Recording
 ### Round 1
 #### <member> — <part>           one per recording slot, in round 1 order
@@ -563,7 +592,8 @@ tagged `abc`, restricted to what the validator can count:
 - Bar lines `|`, `||`, `|]`, `[|`, `|:`, `:|`, `::` and endings `[1`, `[2`; inline meter changes `[M:7/8]`.
 - Several voices (for example two independent piano hands) use `V:` lines; each voice is counted on its
   own, and every voice MUST have the same number of bars.
-- Not allowed: `&` overlays, `w:` lyrics, and single-letter decoration shortcuts such as `T` or `H`.
+- `w:` lyric lines only on a track with a `vocals` credit (§1.12); they hold no bars.
+- Not allowed: `&` overlays and single-letter decoration shortcuts such as `T` or `H`.
 
 Every written bar MUST add up to its meter. An opening pickup bar MAY be short if the last bar completes
 it.
@@ -585,8 +615,9 @@ uv run python -m clangor_visualis_machina.registry . path/to/x  # also docs unde
 It prints one line per problem (`path:line: message`) and exits 1 if there are any. `uv run pytest` runs it
 over every doc in the repository and checks each template against its kind, so CI enforces this spec.
 
-It checks: card fields, types and IDs; file names; section order; member counts and roles; no voice
-instruments; persona, description and concept lengths; the 220- and 160-character limits; that every
+It checks: card fields, types and IDs; file names; section order; member counts and roles; voice
+instruments only on singing bands, spelled `vocals`; sung credits, their voicebank cards and CC0 terms;
+lyrics only on sung tracks; voicebank cards (§11); persona, description and concept lengths; the 220- and 160-character limits; that every
 referenced band, visual group, member and track doc exists; that each instrument part is on the player's
 band card; composer passes; three takes and a valid pick per slot per round; decisions covering every slot;
 credits and model IDs for every member; form, chord, rhythm and ABC bar arithmetic; track and album
@@ -599,7 +630,31 @@ play-along table against its instruments file (§5.1); and each visual group's `
 It cannot check that members were played by separate agents, that the work happened in the order logged,
 or that the music is good. Those are the honor system.
 
-## 11. Sources
+## 11. Voicebank cards
+
+`voicebanks/VB-NN-<slug>.toml`, copied from `templates/voicebank.toml`. A voicebank card is TOML only:
+
+```toml
+[voicebank]
+id = "VB-01"                   # required, VB-NN; the same ID as the voicebank folder's voicebank.toml
+name = "…"                     # required
+slug = "…"                     # required; file voicebanks/<id>-<slug>.toml
+voice = "…"                    # required: the real person who sang the recordings
+consent = "…"                  # required: what they agreed to, in one sentence
+recorded = 2026-12-20          # required: the day the takes were finished
+language = "en"                # required: ISO 639 tag of what it sings
+inventory = "arpabet-en-1"     # required: its phoneme inventory
+pitches = ["A3"]               # required: its pitch layers
+sha256 = "…"                   # required: the hash `cvm voice info` prints
+cc0_renders = false            # required: true only if renders may be released under CC0
+samples_public = false         # required: whether the recordings are published
+```
+
+Whether renders may be CC0 and whether the recordings are published are the voice owner's choices; the
+card records them and the validator enforces them (§1.12). Re-labelling or re-recording changes the hash,
+so update the card when the voicebank changes.
+
+## 12. Sources
 
 Built from the vault's ClangorVisualisMachina notes (Scratchpad, Next Slice draft, Bands and Albums index,
 all treated as input), the Drive band folders (`00_About`, READMEs and the B-00 template), and the four A-02

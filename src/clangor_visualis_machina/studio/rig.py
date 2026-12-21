@@ -9,6 +9,8 @@ from pathlib import Path
 from .score import INSTRUMENTS, Note
 
 CORE = frozenset({"pan", "room_send", "microtiming", "brightness", "pressure", "bite"})
+# A singer's voicebank and formant shift are the member's sound, so a rig locks them.
+VOCAL_CORE = frozenset({"voicebank", "formant"})
 MODULATION = frozenset(
     {
         "brightness",
@@ -45,7 +47,7 @@ class MemberRig:
         velocity = note.pop("velocity", 0.7)
         if type(velocity) not in (int, float) or not 0 < velocity <= 1:
             raise ValueError(f"{self.name}: velocity must be in (0, 1]")
-        permitted = {"member", "time", "duration", "midi", "voice"} | self.controls
+        permitted = {"member", "time", "duration", "midi", "voice", "lyric"} | self.controls
         if forbidden := sorted(note.keys() - permitted):
             raise ValueError(f"{self.name}: locked parameters: {', '.join(forbidden)}")
         shaped = self.velocity_min + (self.velocity_max - self.velocity_min) * velocity
@@ -118,13 +120,15 @@ def _presets(rows: list[dict]) -> dict[str, MemberRig]:
         ):
             raise ValueError(f"{name}: alternate voices must name supported instruments")
         low, high = row.pop("velocity")
-        if name in result or not controls <= MODULATION or not row.keys() <= CORE:
+        core = CORE | VOCAL_CORE if instrument == "vocals" else CORE
+        if name in result or not controls <= MODULATION or not row.keys() <= core:
             raise ValueError(f"{name}: duplicate preset or unknown control/core parameter")
         if (
             not all(type(value) in (int, float) for value in (low, high))
             or not 0.001 <= low <= high <= 1
         ):
             raise ValueError(f"{name}: velocity bounds must be within [0.001, 1]")
-        Note(name, instrument, 0, 1, **row)
+        # A placeholder lyric lets a singer's preset pass the same note checks.
+        Note(name, instrument, 0, 1, **row, **({"lyric": "aa"} if instrument == "vocals" else {}))
         result[name] = MemberRig(name, instrument, row, controls, low, high, voices)
     return result

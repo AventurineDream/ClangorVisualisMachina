@@ -140,6 +140,7 @@ def _make_parser() -> argparse.ArgumentParser:
             "menubar",
             "shell-init",
             "render",
+            "voice",
             "commission",
         ),
         default="play",
@@ -515,6 +516,10 @@ def main(argv: list[str] | None = None) -> int:
         from clangor_visualis_machina.studio.render import command
 
         return command(args_list[1:])
+    if args_list and args_list[0] == "voice":
+        from clangor_visualis_machina.voice.cli import command as voice
+
+        return voice(args_list[1:])
     if args_list and args_list[0] == "shell-init":
         from clangor_visualis_machina.shell import shell_init
 

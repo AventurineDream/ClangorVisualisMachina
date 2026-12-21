@@ -8,12 +8,16 @@ import shutil
 import subprocess
 from collections import defaultdict
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 import numpy as np
 from scipy import ndimage, signal
 
 from .instruments import RATE, synthesize
-from .score import PerformanceScore
+from .score import Note, PerformanceScore
+
+if TYPE_CHECKING:
+    from ..voice.bank import VoicebankLibrary
 
 TARGET_LUFS = -16.0
 PEAK_LIMIT = -1.2
@@ -28,19 +32,49 @@ class Loudness:
     lra: float
 
 
-def mix(score: PerformanceScore) -> tuple[np.ndarray, dict[str, float]]:
-    """Render member buses, duck bass under the kick, and add stereo room decay."""
+def _voices(
+    score: PerformanceScore, rng: np.random.Generator, voicebanks: VoicebankLibrary | None
+) -> list[tuple[int, np.ndarray, Note]]:
+    """Render every note as (start sample, mono audio, note); sung parts go through voicebanks."""
+    phrase = 6 * score.beats_per_bar * 60 / score.tempo
+    rendered = []
+    singers: dict[tuple[str, str, str], list[Note]] = defaultdict(list)
+    for note in sorted(score.notes, key=lambda item: item.onset):
+        if note.instrument == "vocals":
+            singers[(note.member, note.voice, note.voicebank)].append(note)
+        else:
+            rendered.append((round(note.onset * RATE), synthesize(note, rng, phrase), note))
+    if singers:
+        from ..voice.bank import VoicebankLibrary
+        from ..voice.sing import sing
+
+        library = voicebanks if voicebanks is not None else VoicebankLibrary()
+        for (_, _, bank_id), notes in sorted(singers.items()):
+            rendered.extend(sing(notes, library.get(bank_id)))
+    return rendered
+
+
+def mix(
+    score: PerformanceScore, voicebanks: VoicebankLibrary | None = None
+) -> tuple[np.ndarray, dict[str, float]]:
+    """Render member buses, duck bass under the kick, and add stereo room decay.
+
+    Args:
+        score: The movement to render.
+        voicebanks: Where sung parts find their voicebanks; defaults to the user's voicebank
+            folder. Scores without vocals never touch it.
+    """
     frames = round(score.duration * RATE)
     dry = np.zeros((frames, 2))
     wet = np.zeros_like(dry)
     bass = np.zeros_like(dry)
     duck = np.ones(frames)
     rng = np.random.default_rng(score.seed)
-    phrase = 6 * score.beats_per_bar * 60 / score.tempo
     energy: dict[str, float] = defaultdict(float)
-    for note in sorted(score.notes, key=lambda item: item.onset):
-        start = round(note.onset * RATE)
-        voice = synthesize(note, rng, phrase)[: frames - start]
+    for start, voice, note in _voices(score, rng, voicebanks):
+        if start >= frames:
+            continue
+        voice = voice[: frames - start]
         stop = start + len(voice)
         is_bass = note.instrument in {"electric-bass", "sub-bass"}
         target = bass if is_bass else dry

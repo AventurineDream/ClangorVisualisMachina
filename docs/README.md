@@ -8,7 +8,10 @@
 - [Decision 0003](decisions/0003-native-album-playback.md) — Enter plays the restored code-only visuals and audio in the terminal.
 - [Decision 0004](decisions/0004-numpy-mosaic-visualizers.md) — new numpy mosaic art, audio/score pipeline, fallback and performance; supersedes 0003's faithful-port requirement.
 - [Decision 0007](decisions/0007-play-along.md) — play along with the band from the computer keyboard: keys, instruments, key lock, synthesizer process and light-capped visuals.
+- [Decision 0008](decisions/0008-sung-parts.md) — sung parts through owner-recorded voicebanks now, a neural voice later.
 - [Scene guide](visuals.md) — all 49 movement worlds, glyph controls, previews, and measurement limitations.
 - [Band and album spec](spec/band-album-spec.md) — band, visual group, album and track docs, their notation, and the validator; with a [worked test](spec/worked-test/README.md).
+- [Studio](studio.md) — performance scores, band rigs and sung parts.
+- [Voicebank recording checklist](voice/recording-checklist.md) — how to record, check and label a voicebank for sung parts.
 - [Project roadmap](plans/PROJECT-ROADMAP.md) — project direction and release scope.
 - [MIDI input spike](spikes/2026-11-21-rtmidi-omarchy.md) — RtMidi binding validation on Omarchy (ALSA and JACK loopback; no hardware tested).

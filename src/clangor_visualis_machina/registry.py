@@ -3,7 +3,8 @@
 bands/, visual-groups/ and albums/ hold the project's canonical record of who makes each album and
 how (docs/spec/band-album-spec.md). This module reads those docs (Markdown with a TOML card) and
 reports every rule the spec makes checkable: card fields, section order, member counts, text limits,
-references between docs, the 3x2 take loop, credits, and the bar arithmetic in notation.py.
+references between docs, the 3x2 take loop, credits, sung parts and their voicebank cards
+(voicebanks/), and the bar arithmetic in notation.py.
 ``python -m clangor_visualis_machina.registry`` runs it over directory roots;
 tests/test_registry.py runs it in CI, so a doc that breaks the spec fails the gate. Stdlib only
 (tomllib): checking a doc needs nothing beyond Python.
@@ -102,6 +103,9 @@ _BAND_ID = re.compile(r"^B-\d{2,3}$")
 _GROUP_ID = re.compile(r"^V-\d{2,3}$")
 _ALBUM_ID = re.compile(r"^A-\d{2}$")
 _FROM_ID = re.compile(r"^[BV]-\d{2,3}$")
+_VOICEBANK_ID = re.compile(r"^VB-\d{2,3}$")
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_LANGUAGE = re.compile(r"^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$")
 _SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _MODEL = re.compile(r"^[a-z0-9][a-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._:+-]*$")
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -132,8 +136,10 @@ _COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 _FENCE = re.compile(r"^(`{3,}|~{3,})\s*([\w+-]*)")
 _BULLET = re.compile(r"^\s{0,3}[-*]\s+(.*)$")
-# Albums are instrumental for now (spec §1.1), so no member may list a voice as an instrument.
+# Only a band with `instrumental = false` may sing, and its singers' part is spelled `vocals`
+# (spec §1.1, §1.12). Any other voice-like instrument name is reported.
 _VOICE = re.compile(r"\b(?:voice|vocals?|sing(?:er|ing)?|voicebank|rap(?:per|ping)?)\b", re.I)
+_VOCALS = "vocals"
 
 
 @dataclass(frozen=True, order=True)
@@ -195,6 +201,7 @@ class _Context:
     problems: list[Problem] = field(default_factory=list)
     bands: dict[str, _Doc] = field(default_factory=dict)
     groups: dict[str, _Doc] = field(default_factory=dict)
+    voicebanks: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def add(self, doc: _Doc, line: int, message: str) -> None:
         self.problems.append(Problem(doc.path, line, message))
@@ -406,7 +413,7 @@ _BAND_FIELDS = {
     "slug": _Field("str", pattern=_SLUG),
     "status": _Field("str", choices=("active", "retired")),
     "genres": _Field("list", count=(2, 3)),
-    "instrumental": _Field("bool", choices=(True,)),
+    "instrumental": _Field("bool"),
     "house_visual_group": _Field("str", required=False, pattern=_GROUP_ID),
     "label": _Field("str", required=False),
     "house_engineer": _Field("str", required=False),
@@ -451,7 +458,7 @@ _ALBUM_FIELDS = {
     "scope": _Field("str", choices=("album", "EP", "LP", "2LP", "test")),
     "status": _Field("str", choices=("draft", "final")),
     "date": _Field("date"),
-    "instrumental": _Field("bool", choices=(True,)),
+    "instrumental": _Field("bool"),
     "rendered": _Field("bool"),
     "recording": _Field("str", choices=("by-album", "by-track")),
     "round1_order": _Field("list", count=(2, 99)),
@@ -496,6 +503,21 @@ _CREDIT_FIELDS = {
     "member": _Field("str"),
     "part": _Field("str"),
     "model": _Field("str", pattern=_MODEL),
+    "voicebank": _Field("str", required=False, pattern=_VOICEBANK_ID),
+}
+_VOICEBANK_FIELDS = {
+    "id": _Field("str", pattern=_VOICEBANK_ID),
+    "name": _Field("str"),
+    "slug": _Field("str", pattern=_SLUG),
+    "voice": _Field("str"),
+    "consent": _Field("str"),
+    "recorded": _Field("date"),
+    "language": _Field("str", pattern=_LANGUAGE),
+    "inventory": _Field("str"),
+    "pitches": _Field("list", count=(1, 12)),
+    "sha256": _Field("str", pattern=_SHA256),
+    "cc0_renders": _Field("bool"),
+    "samples_public": _Field("bool"),
 }
 _KIND_TEXT = {
     "str": "a non-empty string",
@@ -769,16 +791,25 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
                 if not _strs(member, "instruments"):
                     ctx.add(doc, doc.card_line, f"{name} is a musician and needs `instruments`")
                 for instrument in _strs(member, "instruments"):
-                    if _VOICE.search(instrument):
+                    if not _VOICE.search(instrument):
+                        continue
+                    if band.get("instrumental") is not False:
                         ctx.add(
-                            doc, doc.card_line, f"{name}: no voice parts; albums are instrumental"
+                            doc,
+                            doc.card_line,
+                            f"{name}: no voice parts on an instrumental band (spec §1.12)",
                         )
+                    elif instrument != _VOCALS:
+                        ctx.add(doc, doc.card_line, f"{name}: a sung part is spelled `vocals`")
             elif "instruments" in member:
                 ctx.add(doc, doc.card_line, f"{name} has instruments but not the musician role")
             if "composer" in roles:
                 composers.append(name)
         if not ctx.template and (rig := _str(band, "rig")):
             _check_band_rig(ctx, doc, rig, _str(band, "id"), musicians)
+        singers = [m for m in members if _VOCALS in _strs(m, "instruments")]
+        if band.get("instrumental") is False and not singers:
+            ctx.add(doc, doc.card_line, "`instrumental = false` needs a member who plays `vocals`")
         if len(musicians) < 2:
             ctx.add(doc, doc.card_line, "a band needs at least two musicians (spec §1.1)")
         if not set(musicians) & set(composers):
@@ -1018,6 +1049,7 @@ class _TrackSummary:
     scene: str
     side: str
     motion_axis: str
+    sung: bool = False
 
 
 def _check_album_dir(album_dir: Path, ctx: _Context) -> None:
@@ -1202,6 +1234,8 @@ def _album_scope(ctx: _Context, doc: _Doc, album: dict[str, Any]) -> _AlbumScope
     _check_order(
         ctx, doc, _strs(album, "visual_round1_order"), group_members, "visual_round1_order"
     )
+    if album.get("instrumental") is False and band.get("instrumental") is not False:
+        ctx.add(doc, doc.card_line, "`instrumental = false` needs a band that sings (spec §1.12)")
     engineer = _str(band, "house_engineer")
     mastered_by = _str(album, "mastered_by")
     if mastered_by and mastered_by not in band_members and mastered_by != engineer:
@@ -1256,6 +1290,8 @@ def _check_album_against_tracks(
         missing = track.models - models
         if missing:
             ctx.add(doc, doc.card_line, f"made_with is missing {', '.join(sorted(missing))}")
+    if album.get("instrumental") is False and summaries and not any(t.sung for t in summaries):
+        ctx.add(doc, doc.card_line, "`instrumental = false` needs a track with a `vocals` credit")
     scenes = [track.scene for track in summaries if track.scene]
     for scene in sorted({scene for scene in scenes if scenes.count(scene) > 1}):
         ctx.add(doc, 0, f"scene {scene!r} is used by more than one track")
@@ -1325,6 +1361,7 @@ def _check_track(
     for index, credit in enumerate(credits, 1):
         _check_fields(ctx, doc, credit, f"[[credits]] #{index}", _CREDIT_FIELDS)
     composers = _strs(track, "composers")
+    sung = _check_sung_credits(ctx, doc, credits, scope)
     slots: list[tuple[str, str]] = []
     for credit in credits:
         member, part = _str(credit, "member"), _str(credit, "part")
@@ -1356,7 +1393,7 @@ def _check_track(
     except notation.NotationError as error:
         ctx.add(doc, doc.card_line, f"card [track]: {error}")
     _check_passes(ctx, doc, composers)
-    computed = _check_composition(ctx, doc, tempo)
+    computed = _check_composition(ctx, doc, tempo, sung)
     seconds = None
     try:
         seconds = notation.parse_clock(_str(track, "length"))
@@ -1423,7 +1460,39 @@ def _check_track(
         scene=scene,
         motion_axis=motion_axis,
         side=_str(track, "side"),
+        sung=sung,
     )
+
+
+def _check_sung_credits(
+    ctx: _Context, doc: _Doc, credits: list[dict[str, Any]], scope: _AlbumScope | None
+) -> bool:
+    """Vocals credits name a voicebank the album may use (spec §1.12); returns whether any do."""
+    sung = False
+    for credit in credits:
+        member, part, bank = _str(credit, "member"), _str(credit, "part"), _str(credit, "voicebank")
+        if part != _VOCALS:
+            if bank:
+                ctx.add(doc, doc.card_line, f"{member} — {part}: only `vocals` names a voicebank")
+            continue
+        sung = True
+        if not bank:
+            ctx.add(doc, doc.card_line, f"{member} — vocals: name the `voicebank` sung with")
+            continue
+        if ctx.template or scope is None:
+            continue
+        card = ctx.voicebanks.get(bank)
+        if card is None:
+            ctx.add(doc, doc.card_line, f"voicebank {bank} has no card in voicebanks/")
+        elif _str(scope.album, "scope") != "test" and card.get("cc0_renders") is not True:
+            ctx.add(
+                doc,
+                doc.card_line,
+                f"voicebank {bank} does not allow CC0 renders; only test albums may use it",
+            )
+    if sung and scope is not None and scope.album.get("instrumental") is not False:
+        ctx.add(doc, doc.card_line, "a sung track needs an album with `instrumental = false`")
+    return sung
 
 
 def _check_track_against_album(
@@ -1491,8 +1560,13 @@ def _check_passes(ctx: _Context, doc: _Doc, composers: list[str]) -> None:
             ctx.add(doc, section.line, f"{name} logged {logged}; composers do two or three")
 
 
-def _check_composition(ctx: _Context, doc: _Doc, tempo: notation.Tempo | None) -> Fraction | None:
-    """Check the five composition parts; returns the form's playing time when it can be read."""
+def _check_composition(
+    ctx: _Context, doc: _Doc, tempo: notation.Tempo | None, sung: bool = False
+) -> Fraction | None:
+    """Check the five composition parts; returns the form's playing time when it can be read.
+
+    Lyrics, and ``w:`` lines in the heads, belong only to a track with a ``vocals`` credit.
+    """
     section = doc.section("Composition")
     if section is None:
         return None
@@ -1532,15 +1606,19 @@ def _check_composition(ctx: _Context, doc: _Doc, tempo: notation.Tempo | None) -
         problems = (
             notation.check_rhythm(text)
             if tag == "rhythm"
-            else notation.check_abc(text, f"abc block at line {line}")
+            else notation.check_abc(text, f"abc block at line {line}", lyrics=sung)
         )
         for problem in problems:
             ctx.add(doc, line, problem)
     lyrics = section.child("Lyrics")
-    if lyrics is not None and not " ".join(t for _, t in _paragraphs(lyrics)).lower().startswith(
-        "none"
-    ):
-        ctx.add(doc, lyrics.line, "albums are instrumental: '### Lyrics' is 'None — instrumental.'")
+    if lyrics is not None:
+        words = " ".join(t for _, t in _paragraphs(lyrics))
+        if sung and (not words or words.lower().startswith("none")):
+            ctx.add(doc, lyrics.line, "a sung track writes its words in '### Lyrics'")
+        elif not sung and not words.lower().startswith("none"):
+            ctx.add(
+                doc, lyrics.line, "with no vocals credit, '### Lyrics' is 'None — instrumental.'"
+            )
     if form is None or tempo is None:
         return None
     return notation.form_seconds(form, tempo)
@@ -1753,9 +1831,34 @@ def _discover(root: Path) -> Iterator[tuple[str, Path]]:
         for path in sorted((root / folder).glob("*.md")):
             if path.name != "README.md":
                 yield kind, path
+    for path in sorted((root / "voicebanks").glob("*.toml")):
+        yield "voicebank", path
     for album_dir in sorted((root / "albums").glob("*/*")):
         if album_dir.is_dir():
             yield "album", album_dir
+
+
+def _check_voicebank(path: Path, ctx: _Context) -> None:
+    """A voicebank card (spec §11): TOML only, its fields, and a file name that matches."""
+    doc = _Doc(str(path), _Section("", 0, 0), card_line=1)
+    try:
+        card = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as error:
+        ctx.add(doc, 0, f"invalid TOML: {error}")
+        return
+    if set(card) != {"voicebank"} or not isinstance(card["voicebank"], dict):
+        ctx.add(doc, 1, "a voicebank card holds exactly one [voicebank] table")
+        return
+    bank = _check_fields(ctx, doc, card["voicebank"], "[voicebank]", _VOICEBANK_FIELDS)
+    ident, name, slug = _str(bank, "id"), _str(bank, "name"), _str(bank, "slug")
+    if name and slug and slug != slugify(name):
+        ctx.add(doc, 1, f"slug should be {slugify(name)!r} for {name!r}")
+    if ident and slug and (path.name != f"{ident}-{slug}.toml" or path.parent.name != "voicebanks"):
+        ctx.add(doc, 0, f"file should be voicebanks/{ident}-{slug}.toml")
+    if ident in ctx.voicebanks:
+        ctx.add(doc, 0, f"{ident} is defined by more than one voicebank card")
+    elif ident:
+        ctx.voicebanks[ident] = bank
 
 
 def _validate(roots: Sequence[Path]) -> tuple[list[Problem], int]:
@@ -1763,7 +1866,10 @@ def _validate(roots: Sequence[Path]) -> tuple[list[Problem], int]:
     found = [item for root in roots for item in _discover(root)]
     people: list[tuple[str, _Doc]] = []
     for kind, path in found:
-        if kind == "album":
+        if kind == "voicebank":
+            _check_voicebank(path, ctx)
+    for kind, path in found:
+        if kind in ("album", "voicebank"):
             continue
         doc = _parse(str(path), path.read_text(encoding="utf-8"), ctx)
         people.append((kind, doc))
