@@ -4,7 +4,7 @@ The ``cvm`` entry point opens the library by default.
 `tracks` prints the public catalog without a TTY. Bare `cvm` or `cvm play`
 opens the album library. `demo`, and `play` with `--show` or `--scene`, keep
 the abstract visual player. `icons` lists, picks, and installs the piano-camera
-app icon; `menubar` manages the 2-color trumpet mushroom menubar shortcut. The
+app icon; `menubar` manages the piano-camera menubar shortcut. The
 library never rewrites bundled album archives or Omarchy configuration.
 """
 
@@ -39,6 +39,7 @@ from clangor_visualis_machina.paint import FrameRequest, compose, render_ansi, r
 from clangor_visualis_machina.palette import Palette, PaletteError, builtin_palettes
 from clangor_visualis_machina.session import Session
 from clangor_visualis_machina.show import PROGRAMS, ShowError, demo_show, load_show
+from clangor_visualis_machina.themes import THEMES, find_theme
 from clangor_visualis_machina.transport import Playhead
 
 DEFAULT_COMMAND = "cvm"
@@ -73,7 +74,7 @@ def color_mode(env: dict[str, str] | None = None, *, stdout_tty: bool | None = N
 
 
 def _resolve_theme(name: str) -> tuple[Palette, str, object | None, str]:
-    """Resolve a built-in palette or live Omarchy request."""
+    """Resolve a built-in palette, a library theme, or a live Omarchy request."""
     if name.casefold() in {"omarchy", "sync", "system"}:
         try:
             resolved = load_omarchy()
@@ -83,8 +84,23 @@ def _resolve_theme(name: str) -> tuple[Palette, str, object | None, str]:
     for palette in builtin_palettes():
         if palette.name == name.casefold():
             return palette, palette.name, None, ""
-    available = ", ".join(palette.name for palette in builtin_palettes())
+    theme = find_theme(name)
+    if theme is not None:
+        return theme.palette, theme.key, None, ""
+    available = ", ".join(
+        [*(palette.name for palette in builtin_palettes()), *(item.key for item in THEMES)]
+    )
     raise PaletteError(f"unknown theme {name!r}; built-ins: {available}, omarchy")
+
+
+def _theme_name(args: argparse.Namespace) -> str:
+    """Return the requested theme: `--theme`, then `AAV_THEME`, then omarchy."""
+    return args.theme or os.environ.get("AAV_THEME") or "omarchy"
+
+
+def _theme_explicit(args: argparse.Namespace) -> bool:
+    """Report whether the listener named a theme for this launch."""
+    return bool(args.theme or os.environ.get("AAV_THEME"))
 
 
 def _make_parser() -> argparse.ArgumentParser:
@@ -100,10 +116,13 @@ def _make_parser() -> argparse.ArgumentParser:
             "Library: j/k bands, h/l albums, tab album details, enter play, "
             "a/r install/uninstall, b band page, v album page, i available, "
             "p/c playlists, / search, 1-5/* rate, x shuffle, s sort, ? help, "
-            "q quit. Album: j/l seek, k/space pause, arrows movement, f full, "
-            "m motion, g glyphs, q back. Visual: space play/pause, arrows seek, "
-            "t themes, m motion, ? help, q quit. Icons: `cvm icons` lists the piano-camera "
-            "variants; `pick` saves and installs one, `install` applies the saved choice, "
+            "t theme, q quit. Album: l faster (1x/2x/4x), j rewind (1x/2x/4x), "
+            "k/space pause, ,/. skip 10 s, arrows movement, f full, m motion, g glyphs, "
+            "t theme, tab play along, q back. Play-along: a s d f j k l ; naturals, "
+            "w e i o p sharps, 1-5 instrument, ? every key, tab leave. Visual: space "
+            "play/pause, arrows seek, t themes, m motion, ? help, q quit. Icons: `cvm icons` "
+            "lists the piano-camera variants; `pick` saves and installs one, `install` "
+            "applies the saved choice, "
             "`follow` follows the live Omarchy theme, `show` reports it."
         ),
     )
@@ -129,8 +148,12 @@ def _make_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--theme",
-        default=os.environ.get("AAV_THEME", "omarchy"),
-        help="theme name, or omarchy for live sync",
+        default=None,
+        help=(
+            "theme name (steampunk, psychedelic, botanical, plain, gaudy, dollhouse, "
+            "or a built-in), or omarchy for live sync; default: AAV_THEME, else the "
+            "theme last chosen with T, else omarchy"
+        ),
     )
     parser.add_argument(
         "--show",
@@ -196,7 +219,7 @@ def _request(session: Session, width: int, height: int, *, mode: str = "play") -
 
 def _session(args: argparse.Namespace, show) -> Session:
     """Construct an initial session without persisting any user setting."""
-    palette, theme_id, omarchy, note = _resolve_theme(args.theme)
+    palette, theme_id, omarchy, note = _resolve_theme(_theme_name(args))
     mode = "none" if args.no_color else color_mode()
     if args.no_color:
         mode = "none"
@@ -232,6 +255,9 @@ def _themes(session: Session) -> int:
         print(f"  O  omarchy     live · {current.slug} ({current.palette.name})")
     except PaletteError as error:
         print(f"  O  omarchy     unavailable ({error})")
+    print("\nLIBRARY THEMES   /   press T in the album library or while an album plays\n")
+    for theme in THEMES:
+        print(f"  ·  {theme.key.upper():<12} {theme.blurb}")
     return 0
 
 
@@ -298,20 +324,27 @@ def _open_library(args: argparse.Namespace) -> int:
         RuntimeError: Standard input or output is not a TTY.
     """
     _sync_followed_icon()
-    palette, _theme_id, _omarchy, _note = _resolve_theme(args.theme)
+    palette, _theme_id, _omarchy, _note = _resolve_theme(_theme_name(args))
     mode = "none" if args.no_color else color_mode()
     from clangor_visualis_machina.library import run_library
 
-    return run_library(
-        palette, mode, theme_label=palette.name, motion=args.motion, glyphs=args.glyphs
-    )
+    kwargs = {"theme_label": palette.name, "motion": args.motion, "glyphs": args.glyphs}
+    if _theme_explicit(args):
+        kwargs["prefer_saved_theme"] = False
+    return run_library(palette, mode, **kwargs)
 
 
 def _tracks() -> int:
     """Print the sorted public catalog without a TTY or a browser launch."""
-    from clangor_visualis_machina.catalog import format_catalog
+    from clangor_visualis_machina.catalog import (
+        catalog_entries,
+        format_catalog,
+        sort_entries,
+    )
+    from clangor_visualis_machina.releases import load_catalog
 
-    print(format_catalog())
+    albums = [release.album for release in load_catalog().values()]
+    print(format_catalog(sort_entries(albums) or catalog_entries()))
     return 0
 
 
@@ -351,7 +384,7 @@ def _icons_list() -> int:
             marker += "  ← followed (live theme)"
         print(f" {index:>2}  {name:<14} {variant_description(name)}{marker}")
     if menubar_files():
-        print("Menu bar: menubar/MenuBarIconTemplate.png (2-color trumpet mushroom)")
+        print("Menu bar: menubar/PianoCameraMenubar.png (piano-camera, default variant)")
     return 0
 
 
@@ -364,7 +397,7 @@ def _icons_pick(variant: str) -> int:
     if result.svg_path is not None:
         print(f"Scalable SVG: {result.svg_path}")
     if result.menubar_paths:
-        print(f"Menu-bar template: {len(result.menubar_paths)} sizes installed.")
+        print(f"Menubar icon: {len(result.menubar_paths)} sizes installed.")
     if not result.refreshed:
         print("Restart your launcher to pick up the new icon.")
     return 0
@@ -377,7 +410,7 @@ def _icons_install() -> int:
     if result.svg_path is not None:
         print(f"Scalable SVG: {result.svg_path}")
     if result.menubar_paths:
-        print(f"Menu-bar template: {len(result.menubar_paths)} sizes installed.")
+        print(f"Menubar icon: {len(result.menubar_paths)} sizes installed.")
     print(f"Launcher: {result.desktop_path}")
     if not result.refreshed:
         print("Restart your launcher to pick up the new icon.")
@@ -425,9 +458,9 @@ def _icons_show() -> int:
         print(f"Installed icon: {installed} (saved choice is {saved})")
     sizes = installed_menubar()
     if sizes:
-        print(f"Menu-bar template: installed ({', '.join(str(size) for size in sizes)} px)")
+        print(f"Menubar icon: installed ({', '.join(str(size) for size in sizes)} px)")
     else:
-        print("Menu-bar template: none — run `cvm icons install`")
+        print("Menubar icon: none — run `cvm icons install`")
     menubar_launcher = menubar_desktop_path()
     print(
         f"Menubar shortcut: {menubar_launcher} "
@@ -497,6 +530,15 @@ def main(argv: list[str] | None = None) -> int:
         return menubar_main(args_list[1:])
     parser = _make_parser()
     args = parser.parse_args(args_list)
+    if args.command == "commission":
+        from clangor_visualis_machina.commission import main as commission
+
+        forwarded: list[str] = []
+        if args.theme:
+            forwarded.extend(["--theme", args.theme])
+        if args.no_color:
+            forwarded.append("--no-color")
+        return commission(forwarded)
     try:
         if args.command == "tracks":
             return _tracks()

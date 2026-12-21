@@ -29,7 +29,8 @@ without a commission or explicit invitation.
   painters/visual styles as needed, discography updates, changelog, and any
   catalog/native registration, both catalog-index copies, fixture staging,
   counts, and tests the chosen route requires.
-- Verify locally: registry clean; deterministic double render; audio QA for
+- Verify locally: registry clean; member memory and who-did-what pages updated with
+  `uv run python -m clangor_visualis_machina.school`; deterministic double render; audio QA for
   every movement; preview sheets and visual audit for every movement; a
   representative sheet eyeballed; stale catalog cache refreshed; album installed
   into the player data root and visible in the reopened library. Catalog
@@ -45,6 +46,10 @@ without a commission or explicit invitation.
 - CI runs `tools/check_album_submission.py` for changed/new Studio albums.
   Legacy albums without performance scores are exempt from retroactive Studio
   requirements.
+- Custom feedback is welcome. When an album card records it
+  (`custom_steering = true` in `[provenance]`), a workflow labels the PR
+  `custom-steered` so the reviewer reads the card's public `steering_summary`.
+  The label follows the card and comes off if the steering is cleared.
 
 ## Forks
 

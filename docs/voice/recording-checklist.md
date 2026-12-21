@@ -1,6 +1,6 @@
 # Voicebank recording checklist
 
-How to record a voicebank for Studio's sung parts (spec §1.10, decision 0007). You sing 70 short lines
+How to record a voicebank for Studio's sung parts (spec §1.12, decision 0008). You sing 70 short lines
 against guide tracks: 5 held vowels and 65 strings of up to seven syllables, at one steady pitch. The
 guides add up to about 8 minutes; with warm-up, retakes and breaks, plan on 1½ to 2 hours, split over
 two sessions if your voice tires.

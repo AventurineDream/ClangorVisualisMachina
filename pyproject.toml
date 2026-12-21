@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clangor-visualis-machina"
-version = "0.1.0"
+version = "1.0.0"
 description = "Terminal album library and abstract visual player. Code MIT; bundled albums CC0."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -30,16 +30,24 @@ where = ["src"]
 [tool.setuptools.package-data]
 clangor_visualis_machina = [
     "demo/*.toml",
+    "playalong/instruments/*.toml",
     "catalog-index.json",
     "artwork/*.jpg",
     "menubar/*.png",
     "menubar/*.svg",
+    "app_icons/**/*.png",
+    "app_icons/**/*.svg",
+    "app_icons/**/*.icns",
 ]
 
 [tool.setuptools.data-files]
-"share/clangor-visualis-machina/prompts" = ["prompts/swarm.md"]
+"share/applications" = ["packaging/linux/clangor-visualis-machina.desktop"]
+"share/metainfo" = ["packaging/linux/clangor-visualis-machina.metainfo.xml"]
+"share/icons/hicolor/scalable/apps" = ["packaging/linux/clangor-visualis-machina.svg"]
+"share/clangor-visualis-machina/prompts" = ["prompts/school.md"]
 "share/clangor-visualis-machina/bands" = ["bands/*.md"]
 "share/clangor-visualis-machina/visual-groups" = ["visual-groups/*.md"]
+"share/clangor-visualis-machina/memory" = ["memory/*.md"]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8", "pyte>=0.8.2"]

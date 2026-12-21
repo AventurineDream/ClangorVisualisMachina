@@ -11,6 +11,7 @@ tempo = 104
 beats_per_bar = 4
 seed = 231
 room_seconds = 0.45
+key = "F dorian"
 
 [[notes]]
 member = "Iris"
@@ -43,6 +44,16 @@ drum hits. For sustained instruments, vibrato rate is in hertz, depth in
 semitones, and delay in seconds. Microtiming is a signed offset of up to 0.25 s.
 Articulations include staccato, tenuto, ghost, muted, harmonic, and slide.
 
+`key` copies the track doc's key, such as `"D dorian"` or `"Bb major"`, into the
+native score. Play-along's key lock reads it to decide which notes a listener's
+keys may play; a movement without one has its key estimated from the score.
+
+Hand percussion is unpitched, so its MIDI number picks a stroke: `washboard`
+taps on 69, scrapes on 73 (short) and 74 (long) and rings its cup bell on 56;
+`cajon` plays a bass tone on 36, a fingertip on 37 and a wired slap on 38;
+`brush-snare` taps on 38, accents on 40, clicks the rim on 37 and sweeps on 39
+for the note's whole gate.
+
 The command writes an MP3 and a native visualizer score JSON per movement, plus
 `audio-qa.json`. It publishes the output directory after every movement passes
 the audit. The default directory is `rendered/` inside the album. Use
@@ -67,7 +78,7 @@ doc.
 
 ## Sung parts
 
-A band that sings (spec §1.10) gives its singer `instrument = "vocals"`. Each sung note carries one
+A band that sings (spec §1.12) gives its singer `instrument = "vocals"`. Each sung note carries one
 syllable as `lyric`, written in the voicebank's phonemes: onset consonants, one vowel, coda consonants,
 space-separated. English voicebanks use lowercase ARPAbet (`docs/voice/recording-checklist.md` has the
 key), so "street" is `s t r iy t`.
@@ -107,4 +118,19 @@ with sung parts prints and records each voicebank's SHA-256 in `audio-qa.json`. 
 or a lyric whose sample has no label, stops the render with the voicebank and alias named.
 
 `cvm voice ds performance/01.toml --member Wren -o wren.ds` exports a singer's part in DiffSinger's
-`.ds` format, for a neural voice trained later (decision 0007).
+`.ds` format, for a neural voice trained later (decision 0008).
+
+## Preview rendered movements
+
+Set `scene` in the performance score to the scene key understood by the album
+painter. Preview the stage against the rendered audio before bundling it, then
+audit every movement against the visual group's style, as the album submission
+gate does:
+
+```sh
+uv run python -m clangor_visualis_machina.viz.preview <family> 1 --rendered <album-dir>/rendered --live
+uv run python -m clangor_visualis_machina.viz.preview <family> all --rendered <album-dir>/rendered --audit --style visual-groups/styles/<V-NN>.toml
+```
+
+A new visual group adds its own `visual-groups/styles/<V-NN>.toml`; any ID the
+registry accepts loads, and `resin` and `bloom` stay reserved for V-05 and V-06.

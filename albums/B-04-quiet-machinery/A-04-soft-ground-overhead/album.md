@@ -92,4 +92,4 @@ Quiet Machinery sinks into neo-soul: twelve keys, funk ostinatos, hard odd-meter
 
 ## Provenance
 
-- Made 2026-12-05 by Claude Code in Claude Code with anthropic/claude-opus-5-5, one-shot from the swarm prompt with no guided or custom steering.
+- Made 2026-12-05 by Claude Code in Claude Code with anthropic/claude-opus-5-5, one-shot from the school prompt with no guided or custom steering.

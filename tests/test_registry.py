@@ -55,6 +55,7 @@ FILLS = {
     "track": {'album = "A-NN"': 'album = "A-02"'},
 }
 PATHS = {
+    "instruments": "src/clangor_visualis_machina/playalong/instruments/B-99.toml",
     "band": "bands/B-99-fixture-band.md",
     "visual-group": "visual-groups/V-99-fixture-visuals.md",
     "album": "albums/B-99-fixture-band/A-02-album-title/album.md",
@@ -62,9 +63,32 @@ PATHS = {
 }
 
 
+# The fixture band's play-along instruments, named as the band template's table names them.
+INSTRUMENTS = """version = 1
+band = "B-99"
+name = "Fixture Band"
+""" + "".join(
+    f"""
+[[instruments]]
+name = "{name} Instrument"
+engine = "pluck"
+summary = "A plucked string for the fixture band."
+range = [36, 96]
+octave = 4
+"""
+    for name in ("First", "Second", "Third")
+)
+
+
 def write_fixture(root: Path) -> dict[str, Path]:
-    """Write the four templates, filled in, as a band, a visual group and a one-track album."""
-    files = {}
+    """Write the four templates, filled in, as a band, a visual group and a one-track album.
+
+    The band's play-along instruments file goes where the spec puts it, beside the docs.
+    """
+    instruments = root / PATHS["instruments"]
+    instruments.parent.mkdir(parents=True)
+    instruments.write_text(INSTRUMENTS, encoding="utf-8")
+    files = {"instruments": instruments}
     for kind in KINDS:
         text = (TEMPLATES / f"{kind}.md").read_text(encoding="utf-8")
         for old, new in [*FILLS[kind].items(), *COMMON.items()]:
@@ -94,8 +118,8 @@ def test_templates_meet_their_kind(kind: str) -> None:
     assert [str(problem) for problem in validate_template(kind, text)] == []
 
 
-def test_swarm_prompt_carries_every_template_verbatim() -> None:
-    prompt = (ROOT / "prompts" / "swarm.md").read_text(encoding="utf-8")
+def test_school_prompt_carries_every_template_verbatim() -> None:
+    prompt = (ROOT / "prompts" / "school.md").read_text(encoding="utf-8")
     embedded = dict(
         re.findall(r"^#### Template: ([a-z-]+)\n\n````markdown\n(.*?)\n````$", prompt, re.M | re.S)
     )
@@ -166,6 +190,76 @@ def test_spec_v2_rejects_invalid_commission_or_scene(tmp_path, kind, before, aft
             'roles = ["musician"]\ninstruments = ["drum kit"]',
             "Member Two — instrument: not one of their band-card instruments",
             id="part-not-on-band-card",
+        ),
+        pytest.param(
+            "band",
+            "| 2 | Second Instrument",
+            "| 3 | Second Instrument",
+            "play-along row 2 needs key 2",
+            id="playalong-keys-out-of-order",
+        ),
+        pytest.param(
+            "band",
+            "| 3 | Third Instrument | What it sounds like | Why it fits beside the band. |\n",
+            "",
+            "'## Play-along' needs 3 to 5 instruments",
+            id="playalong-two-instruments",
+        ),
+        pytest.param(
+            "band",
+            "| 1 | First Instrument |",
+            "| 1 | Theremin |",
+            "instruments in order: First Instrument, Second Instrument, Third Instrument",
+            id="playalong-table-disagrees-with-instruments",
+        ),
+        pytest.param(
+            "band",
+            "| Why it fits beside the band. |\n| 2",
+            "| Fits. |\n| 2",
+            "say why First Instrument fits the band in a few words",
+            id="playalong-reason-too-short",
+        ),
+        pytest.param(
+            "band",
+            "| Key | Instrument | Sound | Why it fits |",
+            "| Key | Instrument | Why it fits |",
+            "'## Play-along' needs a table: Key | Instrument | Sound | Why it fits",
+            id="playalong-wrong-header",
+        ),
+        pytest.param(
+            "instruments",
+            'name = "Fixture Band"',
+            'name = "Another Band"',
+            "must name band 'B-99' and 'Fixture Band'",
+            id="instruments-for-another-band",
+        ),
+        pytest.param(
+            "instruments",
+            'engine = "pluck"',
+            'engine = "kazoo"',
+            "play-along instruments: First Instrument: engine must be one of",
+            id="instruments-file-invalid",
+        ),
+        pytest.param(
+            "visual-group",
+            'playalong = "halo"',
+            'playalong = "orbit"',
+            "the player answers V-99's scenes with 'halo'",
+            id="group-claims-a-look-it-does-not-get",
+        ),
+        pytest.param(
+            "visual-group",
+            'playalong = "halo"',
+            'playalong = "sparkle"',
+            "`playalong` must be one of: orbit, pressure, growth, trace, trail, bloom, halo",
+            id="group-look-unknown",
+        ),
+        pytest.param(
+            "visual-group",
+            "- **Play-along:**",
+            "- **Answering:**",
+            "'## Visual language' needs a '- **Play-along:** …' bullet",
+            id="group-without-playalong-bullet",
         ),
         pytest.param(
             "album",
@@ -323,6 +417,43 @@ def test_each_broken_rule_is_reported(
     files = write_fixture(tmp_path)
     problems = problems_after(tmp_path, files[kind], old, new)
     assert any(expected in problem for problem in problems), problems
+
+
+def test_a_band_without_play_along_is_reported(tmp_path: Path) -> None:
+    files = write_fixture(tmp_path)
+    files["instruments"].unlink()
+    problems = [problem.message for problem in validate_roots([tmp_path])]
+    assert (
+        "no play-along instruments: add "
+        "src/clangor_visualis_machina/playalong/instruments/B-99.toml (spec §5.1)"
+    ) in problems, problems
+    start = files["band"].read_text(encoding="utf-8").index("## Play-along")
+    end = files["band"].read_text(encoding="utf-8").index("## Discography")
+    problems = problems_after(
+        tmp_path, files["band"], files["band"].read_text(encoding="utf-8")[start:end], ""
+    )
+    assert "missing section '## Play-along'" in problems, problems
+
+
+def test_bundled_bands_and_groups_declare_what_the_player_plays() -> None:
+    """Every band doc names its bundled instruments; every group names the look it gets."""
+    import tomllib
+
+    from clangor_visualis_machina.playalong.patches import bundled_sets
+    from clangor_visualis_machina.playalong.visuals import look_for
+
+    sets = bundled_sets()
+    for path in sorted((ROOT / "bands").glob("B-*.md")):
+        text = path.read_text(encoding="utf-8")
+        card = tomllib.loads(text.split("```toml\n", 1)[1].split("```", 1)[0])["band"]
+        section = text.split("## Play-along", 1)[1].split("## Discography", 1)[0]
+        rows = [line for line in section.splitlines() if re.match(r"^\| \d \|", line)]
+        assert [row.split("|")[2].strip() for row in rows] == list(sets[card["id"]].names)
+        assert 3 <= len(rows) <= 5
+    for path in sorted((ROOT / "visual-groups").glob("V-*.md")):
+        text = path.read_text(encoding="utf-8")
+        card = tomllib.loads(text.split("```toml\n", 1)[1].split("```", 1)[0])["visual_group"]
+        assert card["playalong"] == look_for(card["id"]) != "halo"
 
 
 def test_record_sides_flip_by_twenty_two_minutes(tmp_path: Path) -> None:

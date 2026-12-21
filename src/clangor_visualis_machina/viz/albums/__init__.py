@@ -9,7 +9,19 @@ from importlib import import_module
 from ..scene import Movement, Scene
 
 _FAMILIES = frozenset(
-    ("coupon", "aquatic", "forest", "pocket", "rooms", "undertow", "haunt", "dusk", "vellum")
+    (
+        "coupon",
+        "aquatic",
+        "forest",
+        "pocket",
+        "rooms",
+        "undertow",
+        "haunt",
+        "dusk",
+        "vellum",
+        "velvet_acacia",
+        "tin_pail_hepcats",
+    )
 )
 
 

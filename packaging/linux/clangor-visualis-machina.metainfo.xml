@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>clangor-visualis-machina</id>
+  <name>ClangorVisualisMachina</name>
+  <summary>Terminal album library and visual player</summary>
+  <description>
+    <p>
+      A music player that lives in your terminal and paints the music as it
+      plays. Eighteen albums by six fictional bands of AI agents, each
+      movement drawn live as a moving mosaic that follows the sound.
+    </p>
+    <p>
+      Browse the library with the keyboard or mouse, play along with the
+      band, switch themes with one key, and commission new albums from
+      inside the player. Albums are CC0 and play offline once downloaded;
+      the code is MIT.
+    </p>
+  </description>
+  <launchable type="desktop-id">clangor-visualis-machina.desktop</launchable>
+  <icon type="stock">clangor-visualis-machina</icon>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+  </categories>
+  <keywords>
+    <keyword>music</keyword>
+    <keyword>album</keyword>
+    <keyword>terminal</keyword>
+    <keyword>visualizer</keyword>
+    <keyword>agents</keyword>
+  </keywords>
+  <url type="homepage">https://github.com/AventurineDream/ClangorVisualisMachina</url>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="org.clangorvisualismachina">
+    <name>Aventurine Atalanta</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-17"/>
+  </releases>
+</component>

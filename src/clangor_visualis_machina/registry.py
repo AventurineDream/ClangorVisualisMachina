@@ -31,7 +31,7 @@ KINDS = ("band", "visual-group", "album", "track")
 """Doc kinds, as named in templates/ and validate_template()."""
 
 DIRECTION_LIMIT = 220
-"""Characters allowed in an album direction, a previous-album review or a swarm seed (spec §1.4)."""
+"""Characters allowed in an album direction, a previous-album review or a seed (spec §1.4)."""
 
 BLURB_LIMIT = 160
 """Characters allowed in an album's library blurb (spec §2)."""
@@ -55,7 +55,7 @@ _ALBUM_REVIEW_ITEMS = 7
 _MIN_PROSE_WORDS = 15
 
 _SECTIONS = {
-    "band": ("Members", "Description", "Sound", "Discography", "Provenance"),
+    "band": ("Members", "Description", "Sound", "Play-along", "Discography", "Provenance"),
     "visual-group": ("Members", "Description", "Visual language", "Discography", "Provenance"),
     "album": (
         "Concept",
@@ -75,6 +75,12 @@ _SECTIONS = {
         "Self-review",
     ),
 }
+# Optional sections, each placed right after the named required one. Albums made before school
+# notes existed (spec §1.10) have none, and a missing section is never filled in for them.
+_OPTIONAL_SECTIONS = {
+    "band": ("Sound", "Musical DNA"),
+    "album": ("Library blurb", "School notes"),
+}
 _COMPOSITION = ("Form", "Harmony", "Core rhythms", "Heads", "Lyrics")
 _RECORDING = ("Round 1", "Round 2", "Band decision")
 _VISUALS = ("Round 1", "Round 2", "Group decision", "Scene")
@@ -82,6 +88,13 @@ _FORM_HEADER = ("Section", "Bars", "Meter", "Texture and intensity", "Open space
 _TRACKLIST_HEADER = ("#", "Title", "Length", "Key", "Meter", "Tempo", "Composers")
 _BAND_DISCOGRAPHY = ("ID", "Title", "Year", "Length", "Tracks", "Made with")
 _GROUP_DISCOGRAPHY = ("Band", "ID", "Title", "Year", "Scenes")
+# Play-along (spec §5.1, §6): a band offers three to five instruments on keys 1..N; a visual
+# group names the look its scenes use to answer the listener's notes.
+_PLAYALONG_HEADER = ("Key", "Instrument", "Sound", "Why it fits")
+_PLAYALONG_COUNT = (3, 5)
+_PLAYALONG_REASON_WORDS = 4
+_INSTRUMENTS_DIR = "src/clangor_visualis_machina/playalong/instruments"
+_VISUALS_MODULE = "src/clangor_visualis_machina/playalong/visuals.py"
 _SCENE_TABLE = ("Source", "Visual behavior")
 _RESERVED_PARTS = ("composition", "mastering", "visuals")
 _NO_OPEN_SPACE = frozenset({"", "-", "\u2013", "\u2014", "none", "n/a"})
@@ -108,6 +121,15 @@ _BAND_CHOICE = re.compile(
     rf"^(?P<member>.+?){_DASH}(?P<part>.+?):\s*Round\s+(?P<round>\d),\s*Take\s+(?P<take>\d)\b"
 )
 _GROUP_CHOICE = re.compile(r"^(?P<member>.+?):\s*Round\s+(?P<round>\d),\s*Take\s+(?P<take>\d)\b")
+SCHOOL_NOTE = re.compile(
+    rf"^(?P<member>.+?){_DASH}(?P<kind>preference|declined|revision|comment)"
+    r"(?:\s+\(track\s+(?P<track>\d+)\))?:\s+(?P<text>\S.*)$"
+)
+"""One school note (spec §1.10): who speaks, the kind of note, an optional track, and the words."""
+
+COLLECTIVES = ("the band", "the group", "the school")
+"""Speakers for notes that members make together, or that the model makes outside any role."""
+
 _LABELED = re.compile(r"^\*\*(?P<label>[^*]+?):\*\*\s*(?P<value>.*)$")
 _CHECKBOX = re.compile(r"^\[(?P<mark>[ xX])\]\s+\S")
 _COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -115,7 +137,7 @@ _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 _FENCE = re.compile(r"^(`{3,}|~{3,})\s*([\w+-]*)")
 _BULLET = re.compile(r"^\s{0,3}[-*]\s+(.*)$")
 # Only a band with `instrumental = false` may sing, and its singers' part is spelled `vocals`
-# (spec §1.1, §1.10). Any other voice-like instrument name is reported.
+# (spec §1.1, §1.12). Any other voice-like instrument name is reported.
 _VOICE = re.compile(r"\b(?:voice|vocals?|sing(?:er|ing)?|voicebank|rap(?:per|ping)?)\b", re.I)
 _VOCALS = "vocals"
 
@@ -416,6 +438,7 @@ _GROUP_FIELDS = {
     "slug": _Field("str", pattern=_SLUG),
     "status": _Field("str", choices=("active", "retired")),
     "house_band": _Field("str", required=False, pattern=_BAND_ID),
+    "playalong": _Field("str"),
 }
 _GROUP_MEMBER_FIELDS = {
     "name": _Field("str"),
@@ -599,9 +622,10 @@ def _dicts(value: Any) -> list[dict[str, Any]]:
 def _check_sections(ctx: _Context, doc: _Doc, kind: str) -> None:
     required = _SECTIONS[kind]
     expected = required
-    if kind == "band":
-        index = required.index("Discography")
-        expected = (*required[:index], "Musical DNA", *required[index:])
+    if kind in _OPTIONAL_SECTIONS:
+        after, optional = _OPTIONAL_SECTIONS[kind]
+        index = required.index(after) + 1
+        expected = (*required[:index], optional, *required[index:])
     titles = [section.title for section in doc.sections]
     for section in doc.sections:
         if section.title not in expected:
@@ -773,7 +797,7 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
                         ctx.add(
                             doc,
                             doc.card_line,
-                            f"{name}: no voice parts on an instrumental band (spec §1.10)",
+                            f"{name}: no voice parts on an instrumental band (spec §1.12)",
                         )
                     elif instrument != _VOCALS:
                         ctx.add(doc, doc.card_line, f"{name}: a sung part is spelled `vocals`")
@@ -814,6 +838,9 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
     _check_personas(ctx, doc, names)
     _one_paragraph(ctx, doc, doc.section("Description"), "the description", _DESCRIPTION_WORDS)
     _labeled(ctx, doc, doc.section("Sound"), ("Core sound", "Keep", "Avoid"))
+    offered = _check_playalong(ctx, doc)
+    if not ctx.template and card is not None and offered:
+        _check_instruments(ctx, doc, _str(band, "id"), _str(band, "name"), offered)
     for line, cells in _discography(ctx, doc, _BAND_DISCOGRAPHY):
         album_id, _, year, length, tracks, made_with = cells
         if not _ALBUM_ID.match(album_id) or not year.isdigit() or not tracks.isdigit():
@@ -826,6 +853,69 @@ def _check_band(doc: _Doc, ctx: _Context) -> None:
             if model != "not recorded" and not _MODEL.match(model):
                 ctx.add(doc, line, f"made with {model!r}: use provider/model or 'not recorded'")
     _check_provenance(ctx, doc)
+
+
+def _check_playalong(ctx: _Context, doc: _Doc) -> list[str]:
+    """Check the play-along table (spec §5.1) and return its instrument names in key order."""
+    section = doc.section("Play-along")
+    if section is None:
+        return []
+    table = _table(section)
+    if table is None or table[0] != _PLAYALONG_HEADER:
+        wanted = " | ".join(_PLAYALONG_HEADER)
+        ctx.add(doc, section.line, f"'## Play-along' needs a table: {wanted}")
+        return []
+    low, high = _PLAYALONG_COUNT
+    if not low <= len(table[1]) <= high:
+        ctx.add(doc, section.line, f"'## Play-along' needs {low} to {high} instruments")
+    names: list[str] = []
+    for number, (line, cells) in enumerate(table[1], 1):
+        if len(cells) != len(_PLAYALONG_HEADER):
+            ctx.add(doc, line, f"play-along rows need {len(_PLAYALONG_HEADER)} cells")
+            continue
+        key, name, sound, reason = (_plain(cell) for cell in cells)
+        if key != str(number):
+            ctx.add(
+                doc, line, f"play-along row {number} needs key {number}: keys run 1 up, in order"
+            )
+        if not name or not sound or not reason:
+            ctx.add(doc, line, "play-along rows need an instrument, its sound and why it fits")
+        elif not ctx.template and _words(reason) < _PLAYALONG_REASON_WORDS:
+            ctx.add(doc, line, f"say why {name} fits the band in a few words")
+        if name.casefold() in (known.casefold() for known in names):
+            ctx.add(doc, line, f"two play-along instruments are named {name!r}")
+        names.append(name)
+    return names
+
+
+def _check_instruments(
+    ctx: _Context, doc: _Doc, band_id: str, band_name: str, names: list[str]
+) -> None:
+    """The band's instruments file exists and matches its play-along table (spec §5.1).
+
+    The file is looked for beside the docs first (``<root>/src/.../instruments/B-NN.toml`` for a
+    doc at ``<root>/bands/``), so a new band can be checked before the player is reinstalled; the
+    instruments installed with the player are the fallback.
+    """
+    from .playalong.patches import PatchError, bundled_sets, load_file
+
+    path = f"{_INSTRUMENTS_DIR}/{band_id}.toml"
+    local = Path(doc.path).resolve().parent.parent / path
+    try:
+        instruments = load_file(local) if local.is_file() else bundled_sets().get(band_id)
+    except PatchError as error:
+        ctx.add(doc, doc.card_line, f"play-along instruments: {error}")
+        return
+    if instruments is None:
+        ctx.add(doc, doc.card_line, f"no play-along instruments: add {path} (spec §5.1)")
+        return
+    if instruments.band != band_id or instruments.name != band_name:
+        ctx.add(doc, doc.card_line, f"{path} must name band {band_id!r} and {band_name!r}")
+    if list(instruments.names) != names:
+        listed = ", ".join(instruments.names)
+        section = doc.section("Play-along")
+        line = section.line if section is not None else 0
+        ctx.add(doc, line, f"'## Play-along' must list {path}'s instruments in order: {listed}")
 
 
 def _check_band_rig(
@@ -873,6 +963,7 @@ def _check_group(doc: _Doc, ctx: _Context) -> None:
             process = _check_fields(ctx, doc, process, "[process]", _GROUP_PROCESS_FIELDS)
             if "order" in process:
                 _check_order(ctx, doc, _strs(process, "order"), names, "[process] `order`")
+        _check_look(ctx, doc, group)
         if not ctx.template:
             _check_identity(ctx, doc, group, "visual-groups")
             band_id = _str(group, "house_band")
@@ -880,7 +971,12 @@ def _check_group(doc: _Doc, ctx: _Context) -> None:
                 ctx.add(doc, doc.card_line, f"house band {band_id} has no doc")
     _check_personas(ctx, doc, names)
     _one_paragraph(ctx, doc, doc.section("Description"), "the description", _DESCRIPTION_WORDS)
-    _labeled(ctx, doc, doc.section("Visual language"), ("Motifs", "Palette", "Motion", "Avoid"))
+    _labeled(
+        ctx,
+        doc,
+        doc.section("Visual language"),
+        ("Motifs", "Palette", "Motion", "Play-along", "Avoid"),
+    )
     for line, cells in _discography(ctx, doc, _GROUP_DISCOGRAPHY):
         band_id, album_id, _, year, scenes = cells
         if not (_BAND_ID.match(band_id) and _ALBUM_ID.match(album_id)):
@@ -888,6 +984,27 @@ def _check_group(doc: _Doc, ctx: _Context) -> None:
         if not year.isdigit() or not scenes.isdigit():
             ctx.add(doc, line, "discography row needs a year and a scene count")
     _check_provenance(ctx, doc)
+
+
+def _check_look(ctx: _Context, doc: _Doc, group: dict[str, Any]) -> None:
+    """`playalong` names a look the player has, and outside templates the one it uses (§6)."""
+    from .playalong.visuals import LOOKS, look_for
+
+    look = _str(group, "playalong")
+    if not look:
+        return
+    looks = (*dict.fromkeys(LOOKS.values()), "halo")
+    if look not in looks:
+        ctx.add(
+            doc, doc.card_line, f"[visual_group] `playalong` must be one of: {', '.join(looks)}"
+        )
+    elif not ctx.template and look != (used := look_for(_str(group, "id"))):
+        ctx.add(
+            doc,
+            doc.card_line,
+            f"the player answers {_str(group, 'id')}'s scenes with {used!r}: set playalong = "
+            f"{used!r}, or add the group to LOOKS in {_VISUALS_MODULE}",
+        )
 
 
 def _check_identity(ctx: _Context, doc: _Doc, table: dict[str, Any], folder: str) -> None:
@@ -999,8 +1116,10 @@ def _check_album(doc: _Doc, ctx: _Context, album_dir: Path | None) -> set[Path]:
     _check_self_review(ctx, doc, review_items)
     _check_provenance(ctx, doc)
     if ctx.template or album_dir is None or not album:
+        _check_school_notes(ctx, doc, None, 0)
         return listed
     scope = _album_scope(ctx, doc, album)
+    _check_school_notes(ctx, doc, scope, len(_strs(album, "tracks")))
     summaries: list[_TrackSummary] = []
     for number, relative in enumerate(_strs(album, "tracks"), 1):
         track_path = (album_dir / relative).resolve()
@@ -1020,6 +1139,38 @@ def _check_album(doc: _Doc, ctx: _Context, album_dir: Path | None) -> set[Path]:
     ):
         ctx.add(doc, doc.card_line, "spec v2 albums need at least two scene motion axes")
     return listed
+
+
+def _check_school_notes(ctx: _Context, doc: _Doc, scope: _AlbumScope | None, tracks: int) -> None:
+    """Check who speaks in the optional school notes, never what they say (spec §1.10)."""
+    section = doc.section("School notes")
+    if section is None:
+        return
+    notes = _bullets(section)
+    if not notes:
+        ctx.add(doc, section.line, "'## School notes' needs notes, or '- None offered.'")
+    if [text for _, text in notes] == ["None offered."]:
+        return
+    speakers = (
+        {*scope.band_members, scope.house_engineer, *scope.group_members, *COLLECTIVES}
+        if scope
+        else None
+    )
+    for line, text in notes:
+        match = SCHOOL_NOTE.match(text)
+        if match is None:
+            ctx.add(
+                doc,
+                line,
+                "expected '- <member> — <preference, declined, revision or comment>: …', "
+                "with '(track N)' after the kind when it is about one track",
+            )
+            continue
+        if speakers is not None and match.group("member") not in speakers:
+            ctx.add(doc, line, f"{match.group('member')} is not a member of this album's school")
+        number = match.group("track")
+        if scope is not None and number and not 1 <= int(number) <= tracks:
+            ctx.add(doc, line, f"the album has no track {number}")
 
 
 def _check_commission(ctx: _Context, doc: _Doc, album: dict, commission: dict) -> None:
@@ -1084,7 +1235,7 @@ def _album_scope(ctx: _Context, doc: _Doc, album: dict[str, Any]) -> _AlbumScope
         ctx, doc, _strs(album, "visual_round1_order"), group_members, "visual_round1_order"
     )
     if album.get("instrumental") is False and band.get("instrumental") is not False:
-        ctx.add(doc, doc.card_line, "`instrumental = false` needs a band that sings (spec §1.10)")
+        ctx.add(doc, doc.card_line, "`instrumental = false` needs a band that sings (spec §1.12)")
     engineer = _str(band, "house_engineer")
     mastered_by = _str(album, "mastered_by")
     if mastered_by and mastered_by not in band_members and mastered_by != engineer:
@@ -1316,7 +1467,7 @@ def _check_track(
 def _check_sung_credits(
     ctx: _Context, doc: _Doc, credits: list[dict[str, Any]], scope: _AlbumScope | None
 ) -> bool:
-    """Vocals credits name a voicebank the album may use (spec §1.10); returns whether any do."""
+    """Vocals credits name a voicebank the album may use (spec §1.12); returns whether any do."""
     sung = False
     for credit in credits:
         member, part, bank = _str(credit, "member"), _str(credit, "part"), _str(credit, "voicebank")

@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from ..playalong.keys import parse_key
+
 if TYPE_CHECKING:
     from .rig import BandRig
 
@@ -17,6 +19,7 @@ INSTRUMENTS = frozenset(
         "tine-keys",
         "harp",
         "electric-bass",
+        "upright-bass",
         "sub-bass",
         "marimba",
         "vibraphone",
@@ -25,10 +28,17 @@ INSTRUMENTS = frozenset(
         "tenor-sax",
         "baritone-sax",
         "clarinet",
+        "bass-clarinet",
         "flute",
         "drums",
         "percussion",
         "fuzz-guitar",
+        "clean-guitar",
+        "banjo",
+        "acoustic-guitar",
+        "washboard",
+        "cajon",
+        "brush-snare",
         "rain",
         "room-air",
         "piano-memory",
@@ -116,7 +126,15 @@ class Note:
     @property
     def sounding_midi(self) -> float:
         """Return the target pitch shared by the synthesizer and the score export."""
-        unpitched = {"drums", "percussion", "rain", "room-air"}
+        unpitched = {
+            "drums",
+            "percussion",
+            "rain",
+            "room-air",
+            "washboard",
+            "cajon",
+            "brush-snare",
+        }
         transposes = self.articulation == "harmonic" and self.instrument not in unpitched
         return self.midi + 12 if transposes else self.midi
 
@@ -144,6 +162,7 @@ class PerformanceScore:
     seed: int = 0
     room_seed: int | None = None
     scene: str = ""
+    key: str = ""
 
     def __post_init__(self) -> None:
         """Validate track metadata and note bounds."""
@@ -151,6 +170,8 @@ class PerformanceScore:
             raise ValueError("score title must be a nonempty string")
         if not isinstance(self.scene, str):
             raise ValueError("scene must be a string")
+        if not isinstance(self.key, str) or (self.key and parse_key(self.key) is None):
+            raise ValueError(f"key must name a tonic and mode, such as 'D dorian': {self.key!r}")
         for name, low, high in (
             ("duration", 0.25, 3600),
             ("tempo", 20, 400),

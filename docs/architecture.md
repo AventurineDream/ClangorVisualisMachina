@@ -8,20 +8,44 @@ Ten albums are bundled in this local working tree: the established eight A-01/A-
 
 `catalog.py` is the typed public catalog. Album artist and band are the same credit because the sources have no distinct per-track musician credits. `aav tracks` keeps the stable album-artist/band/title/track order; the library starts by band and `s` toggles to album-title order. Catalog records include hash-pinned cover art and a short album description. Only the four completed A-01 albums and the A-02 albums recorded in ADR 0002 belong in the catalog; `validate_catalog` checks asset and credit form.
 
+`themes.py` pairs each library theme's `Palette` with a `Chrome`: frame glyphs, a
+heading ornament, and the playback rail's glyphs and coloring. Chrome is looked up
+by palette name, so every page and the player are themed through the palette they
+already receive; other palettes keep the original look. `T` steps through the
+themes and back to the launch palette, and `library.json` remembers the choice
+unless `--theme` or `AAV_THEME` names one. Theme colors keep text at 4.5:1 (body
+7:1) and chrome at 3:1; `tests/test_themes.py` holds those floors.
+
+Every library page ends with an action bar of clickable, context-sensitive
+buttons. `compose_library` reports click targets from the layout it paints, and
+`run_library` turns SGR mouse presses (no motion tracking) into selections or
+keys; the wheel scrolls. PageUp, PageDown, and F1 (SS3) are decoded in `tty.py`.
+
 `library.py` paints a fixed-grid selector with the active palette. `NO_COLOR`, `TERM=dumb`, and `--no-color` use the no-color renderer; selection stays visible as a `>` mark. j/k and arrows move the selection. From 72 columns by 16 rows, the highlighted album's verified cover and description appear beside the list; resizing redraws the panel. Enter hands the terminal to `native.play_native` and stays in raw mode, because the audio child gets no stdin.
 
 ## Native album playback
 
 `native.py` publishes decoded MP3s and revisioned JSON score sidecars atomically.
-The archive hash invalidates changed assets; extraction revision 3 removes the
-legacy simplified event field while preserving full normalized composition data.
+The archive hash invalidates changed assets; extraction revision 3 removed the
+legacy simplified event field while preserving full normalized composition data,
+and revision 4 carries a movement's declared `key` for play-along.
 Warm plays skip HTML decompression and parsing. Coupon's movements share one mix
 and media offsets; the other albums use one file per movement. Bundled archives
 are read-only.
 
 mpv JSON IPC supplies authoritative `time-pos`. ffplay is an audio-only fallback:
-wall time approximates position, seeking is unavailable, and SIGSTOP/SIGCONT
-implement pause. Children receive no stdin and close on every playback exit,
+wall time (times the speed) approximates position, SIGSTOP/SIGCONT implement
+pause, and seek or a speed change relaunches ffplay at the current position, with
+one `atempo=2.0` stage per doubling.
+
+`j` and `l` drive a speed shuttle (`native.shuttle`): `l` cycles 1×, 2×, 4×
+forward, and `j` cycles a 1×, 2×, 4× rewind. Forward speeds set mpv's `speed`
+property. Rewind pauses the audio and runs the movement clock backwards from wall
+time; leaving it seeks the audio to the rewound position, and reaching the
+movement start resumes 1× play. Shuttle speeds move audio time `t` only: away
+from 1× the picture clock `tau` advances with wall time, so motion and flash
+behavior never exceed normal playback and a rewind is not a seek on every frame.
+Comma and period skip ten seconds. Speed resets to 1× when the movement changes. Children receive no stdin and close on every playback exit,
 including SIGTERM during startup. The library owns terminal restoration.
 
 Before starting current audio, `movement_signals` loads cached audio analysis and
@@ -92,6 +116,47 @@ family and reuses the object-row normalizer without flattening the two piano han
 `aav tracks` prints the catalog without a TTY. See [visuals](visuals.md) and
 [ADR 0004](decisions/0004-numpy-mosaic-visualizers.md).
 
+## Play-along
+
+`Tab` during native playback opens play-along (`playalong/`, [ADR 0007](decisions/0007-play-along.md)).
+`PlayAlong` in `session.py` is the one object `native.py` talks to: it follows each opened movement
+(band, scene family, palette, key, tempo), routes keys, paints the strip and owns the synthesizer
+process. Its parts are pure where they can be:
+
+- `keyboard.py` maps keys to notes and controls. `performer.py` is the state machine: held notes,
+  octave, dynamics, tone, vibrato, space, sustain, bend and key lock, with settings remembered per
+  band in `playalong.json` beside the library's preferences. Every method takes one lock.
+- `keys.py` names each movement's key: declared in the score payload (new Studio scores copy the
+  track doc's `key`), a reviewed name in `CURATED` (for archives that declare none), or an estimate
+  from the score's note time. Key lock is free, in key (out-of-key notes silent) or snap (to the nearest in-key note).
+- `patches.py` loads each band's three to five instruments from `instruments/B-NN.toml`, bounded and
+  validated; a band without a file gets `generic.toml`. The registry checks each band doc's
+  `## Play-along` table against its file (spec §5.1).
+- `engine.py` runs `synth.py` in a child Python process, so synthesis never waits on the render
+  loop's interpreter lock. Commands go down as JSON lines; raw 48 kHz stereo PCM goes to the first of
+  `pw-cat`, `pacat`, `aplay` or `ffplay`. The child stays about two 5.3 ms blocks ahead of real time,
+  drops note-ons that arrive stale, and lowers its voice cap when a block takes more than 60% of its
+  budget. Voices it steals fade over 30 ms.
+- `tty.KeyPump` reads keys on a thread while play-along is open, so a note sounds when its key
+  arrives rather than at the next frame; keys the performer declines are queued for the render loop.
+  The kitty keyboard protocol (`CSI > 15 u`, popped on every exit) supplies releases; without it,
+  releases are inferred from the end of auto-repeat with a learned repeat delay.
+- `visuals.py` draws the listener's notes as a layer composited after the stage's tone map, so it
+  never enters the held picture and a paused frame stays exact beneath it. The look follows the
+  movement's visual group (`FAMILY_GROUPS`, `LOOKS`; the group doc's `playalong` field names it).
+  Geometry moves at once; added light is capped at 0.06 for moving marks and 0.12 for glows per pixel,
+  glows rise over at least 0.25 s and fall over 1 s, and the layer adds at most 0.03 to mean
+  luminance. Reduced motion slows and dims it; still motion draws nothing.
+- `hud.py` paints the key strip (full, compact or one line by terminal size) and the `?` card.
+  `nowplaying.playback_layout(reserve=)` gives the strip its rows; in full screen it covers the
+  stage's bottom rows instead.
+
+While the layer is live the loop renders at 30 fps even when the music is paused, and it still
+writes once per frame inside the synchronized-update wrapper. Leaving play-along releases held notes,
+pops the keyboard flags and saves settings; the album never stops. Opening it closes the `?`
+controls guide, whose keys would mean notes; the status row's `tab` hint is clickable like the
+others, and in full screen the transport and its rail sit above the strip, where clicks are matched.
+
 ## Data flow
 
 `cli.py` parses commands. Bare `play` and `tracks` use the catalog. The visual commands load a TOML show. `omarchy.py` reads the resolved Omarchy palette read-only — applied `colors.toml` when present, otherwise the slug's user or stock `colors.toml` — plus `theme.name` and `theme.generation`. `palette.py` maps that palette into immutable semantic roles shared by built-in themes and the library frame. `field.py` samples abstract visuals, `paint.py` composes exact-size character-cell frames, and `tty.py` owns raw terminal mode and input for the visual player. The preview command and live TTY call the same composer. The library uses the same cell grid and the same key decoder.
@@ -109,8 +174,10 @@ The abstract demo transport is a monotonic visual clock, not an audio player. Pa
 ## Files
 
 - `catalog.py`: typed public albums, sort order, and the plain `tracks` listing.
+- `school.py`: builds `memory/` (each member's past work and notes, which the commission wizard adds to the prompt) and `docs/contributions/` (who did what on each album) from the album docs. Both stay outside `albums/`, where a change starts the release workflow.
 - `library.py`: library frame, Enter dispatch into native playback, and versioned cache materialization.
 - `native.py`: album audio and score extraction with a JSON score cache, the mpv/ffplay players, and the playback loop.
+- `playalong/`: play-along mode: key map, performer, key lock, instruments, synthesizer process, live visuals and key strip (see Play-along above).
 - `nowplaying.py`: pure byte builders for the native player's presentation: cover layout and caption, loading splash, movement title card, album accent, rail, and status runs.
 - `viz/`: numpy surfaces, drawing/effects, audio and score queries, mosaic fitting, encoding, Stage, album scenes, previews, and regional risk measurement.
 - `viz/cover.py`: hash-checked JPEG decoding, linear-light preparation, bounded mosaic rendering, and the cover accent.

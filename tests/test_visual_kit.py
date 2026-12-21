@@ -79,3 +79,29 @@ def test_style_preview_audit_in_silent_fallback(monkeypatch, capsys, group, moti
     if motion == "still":
         assert all(track["mean_motion_delta"] == 0 for track in report["tracks"])
         assert all(track["hue_spread"] == 0 for track in report["tracks"])
+
+
+def test_a_new_visual_groups_style_previews_and_audits(tmp_path, monkeypatch, capsys):
+    style = tmp_path / "V-07.toml"
+    style.write_text((STYLES / "V-01.toml").read_text().replace('"V-01"', '"V-07"'))
+
+    def source(album, movement):
+        index = int(movement) - 1
+        desc = Movement("style", index, 2, movement, "style", "Style", 0.3, (), None, None, 1)
+        return preview._Source(desc, None, Score.from_payload({}))
+
+    monkeypatch.setattr(preview, "_load", source)
+    arguments = ["fixture", "all", "--audit", "--style", str(style), "--size", "20x8"]
+    assert preview.main(arguments) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert all(track["flash"]["passed"] for track in report["tracks"])
+
+
+@pytest.mark.parametrize("ident", ["V-1", "V-0001", "B-07", "v-07"])
+def test_style_rejects_malformed_visual_group_ids(tmp_path, ident):
+    from clangor_visualis_machina.viz.styles import Style
+
+    style = tmp_path / "style.toml"
+    style.write_text((STYLES / "V-01.toml").read_text().replace('"V-01"', f'"{ident}"'))
+    with pytest.raises(ValueError, match="visual group ID"):
+        Style.load(style)

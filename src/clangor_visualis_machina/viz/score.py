@@ -240,6 +240,9 @@ def normalize_track(family: str, track: Mapping[str, Any], html: str = "") -> di
         Metadata includes palette, sections, BPM/meter, markers, and motifs.
         Forest has no explicit BPM/meter: neither is invented from its bars.
         Missing page patterns use a subdued aquatic palette or known radiance arc.
+        A ``key`` entry appears only when the source declares one: ``{"name": ...}``
+        from a key name, or ``{"root": ..., "mode": ..., "pitch_classes": [...]}``
+        from a tonic number; play-along's key lock reads it.
     """
     kinds, voices = [""], [""]
     events: dict[str, list[list[Any]]] = {}
@@ -361,7 +364,7 @@ def normalize_track(family: str, track: Mapping[str, Any], html: str = "") -> di
         source_sections = track.get("sections", ())
         if source_sections:
             meter = _meter(source_sections[0].get("meter"))
-    return {
+    payload = {
         "events": events,
         "kinds": kinds,
         "voices": voices,
@@ -373,3 +376,26 @@ def normalize_track(family: str, track: Mapping[str, Any], html: str = "") -> di
         "motifs": track.get("motifs", []),
         "duration": float(track.get("duration") or 0),
     }
+    key = _declared_key(track)
+    if key:
+        payload["key"] = key
+    return payload
+
+
+def _declared_key(track: Mapping[str, Any]) -> dict[str, Any]:
+    """Copy a movement's declared key, if any, into a JSON-safe dict."""
+    name = track.get("key")
+    if isinstance(name, str) and name.strip():
+        return {"name": name.strip()}
+    root = track.get("root")
+    if isinstance(root, (int, float)) and not isinstance(root, bool) and math.isfinite(root):
+        declared: dict[str, Any] = {"root": int(root) % 12}
+        mode = track.get("mode")
+        if isinstance(mode, str) and mode.strip():
+            declared["mode"] = mode.strip()
+            classes = track.get("allowed_pitch_classes") or ()
+            declared["pitch_classes"] = sorted(
+                {int(c) % 12 for c in classes if isinstance(c, (int, float))}
+            )
+        return declared
+    return {}

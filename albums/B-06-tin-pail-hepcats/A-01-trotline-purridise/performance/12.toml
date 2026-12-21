@@ -1,0 +1,11531 @@
+title = "Lantern Low, Line Out"
+duration = 240
+tempo = 72
+beats_per_bar = 3
+seed = 6012
+scene = "lantern-low-line-out"
+key = "C major"
+
+[[notes]]
+member = "Juniper Pell"
+time = 0.0
+duration = 2.4
+midi = 48
+velocity = 0.16465
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 0.0
+duration = 2.4
+midi = 59
+velocity = 0.16465
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 0.00046
+duration = 2.4
+midi = 64
+velocity = 0.16465
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 0.001351
+duration = 2.4
+midi = 55
+velocity = 0.16465
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 0.002585
+duration = 2.25
+midi = 55
+velocity = 0.20156
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 0.417096
+duration = 2.25
+midi = 59
+velocity = 0.20156
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 2.499638
+duration = 2.25
+midi = 50
+velocity = 0.23298
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 2.499913
+duration = 2.4
+midi = 62
+velocity = 0.19032
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 2.500501
+duration = 2.4
+midi = 41
+velocity = 0.19032
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 2.501373
+duration = 2.4
+midi = 56
+velocity = 0.19032
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 2.501863
+duration = 2.4
+midi = 60
+velocity = 0.19032
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 2.914813
+duration = 2.25
+midi = 56
+velocity = 0.23298
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 4.996567
+duration = 2.25
+midi = 55
+velocity = 0.26309
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 5.000957
+duration = 2.4
+midi = 55
+velocity = 0.21491
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 5.001458
+duration = 2.4
+midi = 48
+velocity = 0.21491
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 5.002541
+duration = 2.4
+midi = 59
+velocity = 0.21491
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 5.003784
+duration = 2.4
+midi = 64
+velocity = 0.21491
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 5.418231
+duration = 2.25
+midi = 59
+velocity = 0.26309
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 7.496838
+duration = 2.25
+midi = 50
+velocity = 0.28971
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 7.497661
+duration = 2.4
+midi = 62
+velocity = 0.23667
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 7.498324
+duration = 2.4
+midi = 65
+velocity = 0.23667
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 7.502102
+duration = 2.4
+midi = 43
+velocity = 0.23667
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 7.503541
+duration = 2.4
+midi = 59
+velocity = 0.23667
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 7.918667
+duration = 2.25
+midi = 53
+velocity = 0.28971
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 9.998613
+duration = 1.1875
+midi = 52
+velocity = 0.53227
+voice = "head"
+glide_from = 50
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 9.998771
+duration = 2.4
+midi = 67
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 10.000638
+duration = 1.125
+midi = 36
+velocity = 0.50692
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 10.002343
+duration = 2.4
+midi = 64
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 10.002469
+duration = 2.4
+midi = 59
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 10.002722
+duration = 2.4
+midi = 48
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 11.247066
+duration = 0.791667
+midi = 55
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 11.250423
+duration = 1.125
+midi = 43
+velocity = 0.40554
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 12.083926
+duration = 0.395833
+midi = 59
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 12.497206
+duration = 2.4
+midi = 67
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 12.497266
+duration = 2.4
+midi = 45
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 12.499417
+duration = 1.1875
+midi = 60
+velocity = 0.54287
+voice = "head"
+glide_from = 58
+glide_seconds = 0.09
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 12.500383
+duration = 1.125
+midi = 33
+velocity = 0.51702
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 12.502235
+duration = 2.4
+midi = 60
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 12.502748
+duration = 2.4
+midi = 64
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 13.74689
+duration = 1.125
+midi = 40
+velocity = 0.41362
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 13.752486
+duration = 1.1875
+midi = 57
+velocity = 0.54287
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 14.997714
+duration = 1.125
+midi = 29
+velocity = 0.52237
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 14.997889
+duration = 2.4
+midi = 69
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 14.998235
+duration = 2.4
+midi = 64
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 14.998576
+duration = 0.791667
+midi = 57
+velocity = 0.54849
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 15.003247
+duration = 2.4
+midi = 60
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 15.003334
+duration = 2.4
+midi = 41
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 15.831969
+duration = 0.395833
+midi = 60
+velocity = 0.54849
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 16.249835
+duration = 1.125
+midi = 36
+velocity = 0.4179
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 16.250425
+duration = 0.791667
+midi = 64
+velocity = 0.54849
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 17.082561
+duration = 0.395833
+midi = 60
+velocity = 0.54849
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 17.496876
+duration = 2.4
+midi = 43
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 17.499659
+duration = 2.4
+midi = 59
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 17.499728
+duration = 2.4
+midi = 62
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 17.500199
+duration = 1.125
+midi = 31
+velocity = 0.52046
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 17.501094
+duration = 1.1875
+midi = 62
+velocity = 0.54648
+voice = "head"
+glide_from = 60
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 17.502206
+duration = 2.4
+midi = 65
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 18.749241
+duration = 1.125
+midi = 38
+velocity = 0.41636
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 18.752623
+duration = 1.1875
+midi = 59
+velocity = 0.54648
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 19.997678
+duration = 0.791667
+midi = 55
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 19.998974
+duration = 2.4
+midi = 67
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 20.000797
+duration = 2.4
+midi = 40
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 20.001027
+duration = 2.4
+midi = 62
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 20.001241
+duration = 2.4
+midi = 59
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 20.002267
+duration = 1.125
+midi = 28
+velocity = 0.51217
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 20.829959
+duration = 0.395833
+midi = 59
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 21.248942
+duration = 1.125
+midi = 35
+velocity = 0.40974
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 21.250672
+duration = 0.791667
+midi = 62
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 22.085954
+duration = 0.395833
+midi = 59
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 22.496076
+duration = 2.4
+midi = 60
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 22.49655
+duration = 2.4
+midi = 67
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 22.500782
+duration = 2.4
+midi = 64
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 22.501016
+duration = 1.1875
+midi = 60
+velocity = 0.52649
+voice = "head"
+glide_from = 58
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 22.501359
+duration = 2.4
+midi = 45
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 22.501843
+duration = 1.125
+midi = 33
+velocity = 0.50142
+voice = "pocket"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 23.747356
+duration = 1.125
+midi = 40
+velocity = 0.40114
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 23.749632
+duration = 1.1875
+midi = 64
+velocity = 0.52649
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 24.996047
+duration = 1.125
+midi = 38
+velocity = 0.49326
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 24.99637
+duration = 2.4
+midi = 69
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 24.99976
+duration = 2.4
+midi = 60
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 25.001792
+duration = 2.4
+midi = 50
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 25.001985
+duration = 0.791667
+midi = 65
+velocity = 0.51792
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 25.002818
+duration = 2.4
+midi = 65
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 25.834997
+duration = 0.395833
+midi = 64
+velocity = 0.51792
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 26.246761
+duration = 0.791667
+midi = 62
+velocity = 0.51792
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 26.24919
+duration = 1.125
+midi = 45
+velocity = 0.39461
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 27.083589
+duration = 0.395833
+midi = 57
+velocity = 0.51792
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 27.496009
+duration = 2.375
+midi = 59
+velocity = 0.5161
+voice = "head"
+glide_from = 57
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 27.496186
+duration = 2.4
+midi = 43
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 27.497164
+duration = 2.4
+midi = 65
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 27.499126
+duration = 2.4
+midi = 59
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 27.500039
+duration = 1.125
+midi = 43
+velocity = 0.49152
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 27.502887
+duration = 2.4
+midi = 62
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 28.7522
+duration = 1.125
+midi = 50
+velocity = 0.39322
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 29.996144
+duration = 2.4
+midi = 52
+velocity = 0.27374
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 29.996843
+duration = 2.4
+midi = 36
+velocity = 0.27374
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 29.997335
+duration = 1.0
+midi = 48
+velocity = 0.37512
+
+[[notes]]
+member = "Juniper Pell"
+time = 29.998748
+duration = 1.1875
+midi = 64
+velocity = 0.49678
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 29.998936
+duration = 2.4
+midi = 59
+velocity = 0.27374
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 29.999653
+duration = 1.125
+midi = 48
+velocity = 0.50692
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 30.000244
+duration = 2.083333
+midi = 59
+velocity = 0.26613
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 30.417992
+duration = 1.0
+midi = 59
+velocity = 0.27009
+
+[[notes]]
+member = "Rook Halliday"
+time = 30.628517
+duration = 2.083333
+midi = 52
+velocity = 0.26613
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 30.83338
+duration = 1.0
+midi = 64
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 31.247061
+duration = 1.0
+midi = 67
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 31.247985
+duration = 1.0
+midi = 48
+velocity = 0.37512
+
+[[notes]]
+member = "Juniper Pell"
+time = 31.252659
+duration = 0.791667
+midi = 67
+velocity = 0.49678
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 31.253504
+duration = 1.125
+midi = 43
+velocity = 0.40554
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 31.666198
+duration = 1.0
+midi = 59
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 31.67045
+duration = 1.0
+midi = 64
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 32.08003
+duration = 1.0
+midi = 64
+velocity = 0.27009
+
+[[notes]]
+member = "Juniper Pell"
+time = 32.084128
+duration = 0.395833
+midi = 71
+velocity = 0.49678
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 32.085749
+duration = 1.0
+midi = 59
+velocity = 0.27009
+
+[[notes]]
+member = "Juniper Pell"
+time = 32.496362
+duration = 2.4
+midi = 60
+velocity = 0.27919
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 32.497593
+duration = 1.0
+midi = 45
+velocity = 0.3826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 32.49829
+duration = 1.0
+midi = 67
+velocity = 0.27009
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 32.500672
+duration = 1.125
+midi = 45
+velocity = 0.51702
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 32.500917
+duration = 1.1875
+midi = 72
+velocity = 0.50668
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 32.501166
+duration = 2.4
+midi = 55
+velocity = 0.27919
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 32.501232
+duration = 2.4
+midi = 45
+velocity = 0.27919
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 32.913152
+duration = 1.0
+midi = 55
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 32.914777
+duration = 1.0
+midi = 64
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 33.336268
+duration = 1.0
+midi = 59
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 33.336763
+duration = 1.0
+midi = 60
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 33.747402
+duration = 1.0
+midi = 64
+velocity = 0.27547
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 33.751195
+duration = 1.125
+midi = 40
+velocity = 0.41362
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 33.751508
+duration = 1.0
+midi = 45
+velocity = 0.3826
+
+[[notes]]
+member = "Juniper Pell"
+time = 33.753768
+duration = 1.1875
+midi = 69
+velocity = 0.50668
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 34.166201
+duration = 1.0
+midi = 55
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 34.167873
+duration = 1.0
+midi = 60
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 34.582199
+duration = 1.0
+midi = 55
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 34.585428
+duration = 1.0
+midi = 60
+velocity = 0.27547
+
+[[notes]]
+member = "Juniper Pell"
+time = 34.998827
+duration = 2.4
+midi = 57
+velocity = 0.28208
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 34.999208
+duration = 1.0
+midi = 41
+velocity = 0.38656
+
+[[notes]]
+member = "Rook Halliday"
+time = 34.999238
+duration = 2.083333
+midi = 60
+velocity = 0.27425
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 34.99931
+duration = 2.4
+midi = 41
+velocity = 0.28208
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 35.00013
+duration = 1.125
+midi = 41
+velocity = 0.52237
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 35.000794
+duration = 2.4
+midi = 52
+velocity = 0.28208
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 35.001614
+duration = 1.0
+midi = 64
+velocity = 0.27547
+
+[[notes]]
+member = "Juniper Pell"
+time = 35.001846
+duration = 0.791667
+midi = 69
+velocity = 0.51192
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 35.41496
+duration = 1.0
+midi = 60
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 35.419939
+duration = 1.0
+midi = 52
+velocity = 0.27832
+
+[[notes]]
+member = "Rook Halliday"
+time = 35.62202
+duration = 2.083333
+midi = 52
+velocity = 0.27425
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 35.832555
+duration = 0.395833
+midi = 72
+velocity = 0.51192
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 35.83428
+duration = 1.0
+midi = 55
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 35.837062
+duration = 1.0
+midi = 57
+velocity = 0.27832
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 36.247696
+duration = 1.125
+midi = 48
+velocity = 0.4179
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 36.24798
+duration = 1.0
+midi = 41
+velocity = 0.38656
+
+[[notes]]
+member = "Juniper Pell"
+time = 36.249735
+duration = 0.791667
+midi = 76
+velocity = 0.51192
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 36.250595
+duration = 1.0
+midi = 60
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 36.666303
+duration = 1.0
+midi = 57
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 36.666382
+duration = 1.0
+midi = 52
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 37.080169
+duration = 1.0
+midi = 52
+velocity = 0.27832
+
+[[notes]]
+member = "Juniper Pell"
+time = 37.080883
+duration = 0.395833
+midi = 72
+velocity = 0.51192
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 37.082884
+duration = 1.0
+midi = 57
+velocity = 0.27832
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 37.496718
+duration = 1.125
+midi = 43
+velocity = 0.52046
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 37.497239
+duration = 2.4
+midi = 43
+velocity = 0.28105
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 37.498867
+duration = 1.1875
+midi = 74
+velocity = 0.51005
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 37.499451
+duration = 2.4
+midi = 59
+velocity = 0.28105
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 37.499865
+duration = 2.4
+midi = 53
+velocity = 0.28105
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 37.503014
+duration = 1.0
+midi = 43
+velocity = 0.38514
+
+[[notes]]
+member = "Marlo Fennick"
+time = 37.503746
+duration = 1.0
+midi = 60
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 37.91394
+duration = 1.0
+midi = 53
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 37.915046
+duration = 1.0
+midi = 57
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 38.331068
+duration = 1.0
+midi = 52
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 38.33128
+duration = 1.0
+midi = 59
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 38.74927
+duration = 1.0
+midi = 43
+velocity = 0.38514
+
+[[notes]]
+member = "Juniper Pell"
+time = 38.75017
+duration = 1.1875
+midi = 71
+velocity = 0.51005
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 38.752756
+duration = 1.125
+midi = 50
+velocity = 0.41636
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 38.753564
+duration = 1.0
+midi = 62
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 39.16507
+duration = 1.0
+midi = 53
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 39.167716
+duration = 1.0
+midi = 59
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 39.584038
+duration = 1.0
+midi = 59
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 39.584564
+duration = 1.0
+midi = 53
+velocity = 0.2773
+
+[[notes]]
+member = "Juniper Pell"
+time = 39.996861
+duration = 2.4
+midi = 62
+velocity = 0.27657
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 39.998395
+duration = 2.4
+midi = 55
+velocity = 0.27657
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 39.998886
+duration = 1.0
+midi = 62
+velocity = 0.2773
+
+[[notes]]
+member = "Juniper Pell"
+time = 40.000275
+duration = 0.791667
+midi = 67
+velocity = 0.50193
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 40.000852
+duration = 1.125
+midi = 40
+velocity = 0.51217
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 40.000896
+duration = 2.083333
+midi = 59
+velocity = 0.26889
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 40.002697
+duration = 1.0
+midi = 40
+velocity = 0.37901
+
+[[notes]]
+member = "Juniper Pell"
+time = 40.003638
+duration = 2.4
+midi = 40
+velocity = 0.27657
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 40.416114
+duration = 1.0
+midi = 59
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 40.417255
+duration = 1.0
+midi = 50
+velocity = 0.27289
+
+[[notes]]
+member = "Rook Halliday"
+time = 40.624477
+duration = 2.083333
+midi = 50
+velocity = 0.26889
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 40.829675
+duration = 1.0
+midi = 53
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 40.833851
+duration = 1.0
+midi = 55
+velocity = 0.27289
+
+[[notes]]
+member = "Juniper Pell"
+time = 40.834247
+duration = 0.395833
+midi = 71
+velocity = 0.50193
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 41.249586
+duration = 1.0
+midi = 40
+velocity = 0.37901
+
+[[notes]]
+member = "Marlo Fennick"
+time = 41.249949
+duration = 1.0
+midi = 59
+velocity = 0.27289
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 41.251797
+duration = 1.125
+midi = 47
+velocity = 0.40974
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 41.252745
+duration = 0.791667
+midi = 74
+velocity = 0.50193
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 41.668437
+duration = 1.0
+midi = 55
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 41.670572
+duration = 1.0
+midi = 50
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 42.079651
+duration = 1.0
+midi = 55
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 42.080642
+duration = 1.0
+midi = 50
+velocity = 0.27289
+
+[[notes]]
+member = "Juniper Pell"
+time = 42.086585
+duration = 0.395833
+midi = 71
+velocity = 0.50193
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 42.497611
+duration = 2.4
+midi = 45
+velocity = 0.27077
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 42.498244
+duration = 1.0
+midi = 45
+velocity = 0.37105
+
+[[notes]]
+member = "Marlo Fennick"
+time = 42.499447
+duration = 1.0
+midi = 59
+velocity = 0.27289
+
+[[notes]]
+member = "Juniper Pell"
+time = 42.499921
+duration = 1.1875
+midi = 72
+velocity = 0.49139
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 42.501898
+duration = 1.125
+midi = 45
+velocity = 0.50142
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 42.503156
+duration = 2.4
+midi = 55
+velocity = 0.27077
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 42.503535
+duration = 2.4
+midi = 60
+velocity = 0.27077
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 42.918969
+duration = 1.0
+midi = 55
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 42.920271
+duration = 1.0
+midi = 55
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 43.330374
+duration = 1.0
+midi = 60
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 43.334482
+duration = 1.0
+midi = 50
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 43.748678
+duration = 1.0
+midi = 45
+velocity = 0.37105
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 43.751476
+duration = 1.125
+midi = 40
+velocity = 0.40114
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 43.752647
+duration = 1.1875
+midi = 76
+velocity = 0.49139
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 43.753646
+duration = 1.0
+midi = 64
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 44.165254
+duration = 1.0
+midi = 55
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 44.165393
+duration = 1.0
+midi = 60
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 44.579715
+duration = 1.0
+midi = 60
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 44.580104
+duration = 1.0
+midi = 55
+velocity = 0.26716
+
+[[notes]]
+member = "Juniper Pell"
+time = 44.996953
+duration = 2.4
+midi = 53
+velocity = 0.26636
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 44.997699
+duration = 1.0
+midi = 50
+velocity = 0.36501
+
+[[notes]]
+member = "Juniper Pell"
+time = 44.998905
+duration = 2.4
+midi = 60
+velocity = 0.26636
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 44.999142
+duration = 2.4
+midi = 38
+velocity = 0.26636
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 44.999868
+duration = 1.0
+midi = 64
+velocity = 0.26716
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 45.000242
+duration = 1.125
+midi = 50
+velocity = 0.49326
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 45.003005
+duration = 0.791667
+midi = 77
+velocity = 0.48339
+voice = "head"
+
+[[notes]]
+member = "Rook Halliday"
+time = 45.003873
+duration = 2.083333
+midi = 60
+velocity = 0.25896
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 45.41614
+duration = 1.0
+midi = 60
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 45.416725
+duration = 1.0
+midi = 60
+velocity = 0.26716
+
+[[notes]]
+member = "Rook Halliday"
+time = 45.623876
+duration = 2.083333
+midi = 53
+velocity = 0.25896
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 45.831475
+duration = 1.0
+midi = 55
+velocity = 0.26716
+
+[[notes]]
+member = "Juniper Pell"
+time = 45.834345
+duration = 0.395833
+midi = 76
+velocity = 0.48339
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 45.836815
+duration = 1.0
+midi = 65
+velocity = 0.26281
+
+[[notes]]
+member = "Juniper Pell"
+time = 46.247989
+duration = 0.791667
+midi = 74
+velocity = 0.48339
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 46.248508
+duration = 1.125
+midi = 45
+velocity = 0.39461
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 46.250249
+duration = 1.0
+midi = 50
+velocity = 0.36501
+
+[[notes]]
+member = "Marlo Fennick"
+time = 46.253407
+duration = 1.0
+midi = 69
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 46.667016
+duration = 1.0
+midi = 65
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 46.66924
+duration = 1.0
+midi = 60
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 47.080441
+duration = 1.0
+midi = 60
+velocity = 0.26281
+
+[[notes]]
+member = "Juniper Pell"
+time = 47.083607
+duration = 0.395833
+midi = 69
+velocity = 0.48339
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 47.085319
+duration = 1.0
+midi = 65
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 47.496043
+duration = 1.0
+midi = 69
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 47.496158
+duration = 1.0
+midi = 43
+velocity = 0.36372
+
+[[notes]]
+member = "Juniper Pell"
+time = 47.497636
+duration = 2.4
+midi = 43
+velocity = 0.26542
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 47.499713
+duration = 2.375
+midi = 71
+velocity = 0.48169
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 47.500574
+duration = 1.125
+midi = 43
+velocity = 0.49152
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 47.50096
+duration = 2.4
+midi = 53
+velocity = 0.26542
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 47.502419
+duration = 2.4
+midi = 59
+velocity = 0.26542
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 47.914471
+duration = 1.0
+midi = 53
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 47.920213
+duration = 1.0
+midi = 65
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 48.333167
+duration = 1.0
+midi = 59
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 48.336255
+duration = 1.0
+midi = 60
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 48.746607
+duration = 1.0
+midi = 43
+velocity = 0.36372
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 48.749365
+duration = 1.125
+midi = 50
+velocity = 0.39322
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 48.751745
+duration = 1.0
+midi = 62
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 49.165907
+duration = 1.0
+midi = 59
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 49.169368
+duration = 1.0
+midi = 53
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 49.581591
+duration = 1.0
+midi = 53
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 49.583578
+duration = 1.0
+midi = 59
+velocity = 0.26188
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 49.996271
+duration = 1.125
+midi = 41
+velocity = 0.50692
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 49.996524
+duration = 2.4
+midi = 64
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 49.997286
+duration = 2.083333
+midi = 60
+velocity = 0.26613
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 49.997872
+duration = 1.0
+midi = 62
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 50.001502
+duration = 0.791667
+midi = 57
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 50.001623
+duration = 2.4
+midi = 41
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 50.001872
+duration = 2.4
+midi = 60
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 50.003808
+duration = 2.4
+midi = 57
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 50.420015
+duration = 1.0
+midi = 59
+velocity = 0.26188
+
+[[notes]]
+member = "Rook Halliday"
+time = 50.625689
+duration = 2.083333
+midi = 52
+velocity = 0.26613
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 50.832243
+duration = 1.0
+midi = 53
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 50.837073
+duration = 0.395833
+midi = 60
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 51.246279
+duration = 1.125
+midi = 48
+velocity = 0.40554
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 51.246457
+duration = 0.791667
+midi = 65
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 52.083427
+duration = 0.395833
+midi = 64
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 52.496829
+duration = 2.4
+midi = 62
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 52.498516
+duration = 2.4
+midi = 60
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 52.498813
+duration = 1.125
+midi = 41
+velocity = 0.51702
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 52.499158
+duration = 0.791667
+midi = 56
+velocity = 0.54287
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 52.500668
+duration = 2.4
+midi = 56
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 52.502584
+duration = 2.4
+midi = 41
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 53.336698
+duration = 0.395833
+midi = 60
+velocity = 0.54287
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 53.747574
+duration = 1.125
+midi = 48
+velocity = 0.41362
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 53.750894
+duration = 0.791667
+midi = 65
+velocity = 0.54287
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 54.585516
+duration = 0.395833
+midi = 62
+velocity = 0.54287
+voice = "head"
+
+[[notes]]
+member = "Rook Halliday"
+time = 54.99662
+duration = 2.083333
+midi = 59
+velocity = 0.27425
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 54.997242
+duration = 2.4
+midi = 64
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 54.999922
+duration = 1.1875
+midi = 67
+velocity = 0.54849
+voice = "head"
+glide_from = 65
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 55.000676
+duration = 2.4
+midi = 55
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 55.000842
+duration = 2.4
+midi = 48
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 55.001382
+duration = 1.125
+midi = 36
+velocity = 0.52237
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 55.003809
+duration = 2.4
+midi = 59
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 55.626568
+duration = 2.083333
+midi = 52
+velocity = 0.27425
+articulation = "harmonic"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 56.248143
+duration = 1.125
+midi = 43
+velocity = 0.4179
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 56.253416
+duration = 1.1875
+midi = 64
+velocity = 0.54849
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 57.498133
+duration = 2.4
+midi = 64
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 57.49858
+duration = 2.4
+midi = 45
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 57.499062
+duration = 2.4
+midi = 55
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 57.500823
+duration = 0.791667
+midi = 60
+velocity = 0.54648
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 57.501657
+duration = 1.125
+midi = 33
+velocity = 0.52046
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 57.503551
+duration = 2.4
+midi = 60
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 58.332289
+duration = 0.395833
+midi = 59
+velocity = 0.54648
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 58.746207
+duration = 1.1875
+midi = 57
+velocity = 0.54648
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 58.746888
+duration = 1.125
+midi = 40
+velocity = 0.41636
+voice = "pocket"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 59.996801
+duration = 1.125
+midi = 38
+velocity = 0.51217
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 59.99761
+duration = 2.4
+midi = 57
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 59.998406
+duration = 2.4
+midi = 50
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 59.998861
+duration = 0.791667
+midi = 53
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Rook Halliday"
+time = 60.001346
+duration = 2.083333
+midi = 60
+velocity = 0.26889
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 60.00224
+duration = 2.4
+midi = 65
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 60.002495
+duration = 2.4
+midi = 60
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 60.624867
+duration = 2.083333
+midi = 53
+velocity = 0.26889
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 60.836607
+duration = 0.395833
+midi = 57
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 61.247452
+duration = 0.791667
+midi = 60
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 61.251704
+duration = 1.125
+midi = 45
+velocity = 0.40974
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 62.082395
+duration = 0.395833
+midi = 57
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 62.49612
+duration = 0.791667
+midi = 59
+velocity = 0.52649
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 62.496233
+duration = 2.4
+midi = 43
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 62.498656
+duration = 2.4
+midi = 65
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 62.501269
+duration = 2.4
+midi = 59
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 62.501514
+duration = 2.4
+midi = 62
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 62.503751
+duration = 1.125
+midi = 43
+velocity = 0.50142
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 63.330249
+duration = 0.395833
+midi = 62
+velocity = 0.52649
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 63.751711
+duration = 1.125
+midi = 50
+velocity = 0.40114
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 63.753879
+duration = 0.791667
+midi = 65
+velocity = 0.52649
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 64.583729
+duration = 0.395833
+midi = 62
+velocity = 0.52649
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 64.996068
+duration = 2.4
+midi = 64
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 64.996863
+duration = 2.4
+midi = 67
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 65.001584
+duration = 2.4
+midi = 48
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 65.00258
+duration = 2.375
+midi = 64
+velocity = 0.51792
+voice = "head"
+glide_from = 62
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 65.003255
+duration = 2.4
+midi = 59
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 65.003818
+duration = 2.083333
+midi = 59
+velocity = 0.25896
+articulation = "harmonic"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 65.003844
+duration = 1.125
+midi = 48
+velocity = 0.49326
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 65.62885
+duration = 2.083333
+midi = 52
+velocity = 0.25896
+articulation = "harmonic"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 66.246249
+duration = 1.125
+midi = 43
+velocity = 0.39461
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 67.497942
+duration = 2.4
+midi = 64
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 67.498228
+duration = 2.4
+midi = 59
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 67.500269
+duration = 2.4
+midi = 67
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 67.500414
+duration = 2.4
+midi = 48
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 67.503322
+duration = 1.125
+midi = 48
+velocity = 0.49152
+voice = "pocket"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 68.753101
+duration = 1.125
+midi = 43
+velocity = 0.39322
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 69.996631
+duration = 2.4
+midi = 64
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 69.99713
+duration = 2.4
+midi = 67
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 69.997134
+duration = 1.25
+midi = 52
+velocity = 0.48158
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 70.000568
+duration = 1.125
+midi = 48
+velocity = 0.50692
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 70.001084
+duration = 2.4
+midi = 48
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 70.001751
+duration = 2.4
+midi = 59
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 70.003126
+duration = 1.0
+midi = 48
+velocity = 0.37512
+
+[[notes]]
+member = "Marlo Fennick"
+time = 70.413017
+duration = 1.0
+midi = 59
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 70.836039
+duration = 1.0
+midi = 64
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 71.246509
+duration = 1.0
+midi = 48
+velocity = 0.37512
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 71.246626
+duration = 1.125
+midi = 43
+velocity = 0.40554
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 71.248361
+duration = 1.0
+midi = 67
+velocity = 0.27009
+
+[[notes]]
+member = "Rook Halliday"
+time = 71.249657
+duration = 0.833333
+midi = 55
+velocity = 0.48158
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 71.669116
+duration = 1.0
+midi = 59
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 71.670164
+duration = 1.0
+midi = 64
+velocity = 0.27009
+
+[[notes]]
+member = "Rook Halliday"
+time = 72.079568
+duration = 0.416667
+midi = 59
+velocity = 0.48158
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 72.080563
+duration = 1.0
+midi = 59
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 72.081403
+duration = 1.0
+midi = 64
+velocity = 0.27009
+
+[[notes]]
+member = "Juniper Pell"
+time = 72.496278
+duration = 2.4
+midi = 64
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 72.497698
+duration = 2.4
+midi = 67
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 72.49796
+duration = 1.125
+midi = 45
+velocity = 0.51702
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 72.498231
+duration = 2.4
+midi = 60
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 72.499356
+duration = 1.25
+midi = 60
+velocity = 0.49117
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 72.499551
+duration = 1.0
+midi = 45
+velocity = 0.3826
+
+[[notes]]
+member = "Juniper Pell"
+time = 72.501209
+duration = 2.4
+midi = 45
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 72.502259
+duration = 1.0
+midi = 67
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 72.914062
+duration = 1.0
+midi = 55
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 72.915518
+duration = 1.0
+midi = 64
+velocity = 0.27009
+
+[[notes]]
+member = "Marlo Fennick"
+time = 73.329334
+duration = 1.0
+midi = 60
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 73.333507
+duration = 1.0
+midi = 59
+velocity = 0.27009
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 73.746773
+duration = 1.125
+midi = 40
+velocity = 0.41362
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 73.747834
+duration = 1.0
+midi = 64
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 73.75229
+duration = 1.0
+midi = 45
+velocity = 0.3826
+
+[[notes]]
+member = "Rook Halliday"
+time = 73.753715
+duration = 1.25
+midi = 57
+velocity = 0.49117
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 74.16312
+duration = 1.0
+midi = 60
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 74.168399
+duration = 1.0
+midi = 55
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 74.583759
+duration = 1.0
+midi = 55
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 74.585714
+duration = 1.0
+midi = 60
+velocity = 0.27547
+
+[[notes]]
+member = "Juniper Pell"
+time = 74.996058
+duration = 2.4
+midi = 60
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 74.996417
+duration = 0.833333
+midi = 57
+velocity = 0.49625
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 74.997782
+duration = 1.0
+midi = 64
+velocity = 0.27547
+
+[[notes]]
+member = "Marlo Fennick"
+time = 74.997966
+duration = 1.0
+midi = 41
+velocity = 0.38656
+
+[[notes]]
+member = "Juniper Pell"
+time = 74.999256
+duration = 2.4
+midi = 64
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 75.001887
+duration = 2.4
+midi = 69
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 75.001899
+duration = 2.4
+midi = 41
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 75.003341
+duration = 1.125
+midi = 41
+velocity = 0.52237
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 75.413661
+duration = 1.0
+midi = 52
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 75.414739
+duration = 1.0
+midi = 60
+velocity = 0.27547
+
+[[notes]]
+member = "Rook Halliday"
+time = 75.832809
+duration = 0.416667
+midi = 60
+velocity = 0.49625
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 75.833694
+duration = 1.0
+midi = 57
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 75.837137
+duration = 1.0
+midi = 55
+velocity = 0.27547
+
+[[notes]]
+member = "Rook Halliday"
+time = 76.247546
+duration = 0.833333
+midi = 52
+velocity = 0.49625
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 76.248791
+duration = 1.0
+midi = 60
+velocity = 0.27832
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 76.25
+duration = 1.125
+midi = 48
+velocity = 0.4179
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 76.251936
+duration = 1.0
+midi = 41
+velocity = 0.38656
+
+[[notes]]
+member = "Marlo Fennick"
+time = 76.667123
+duration = 1.0
+midi = 57
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 76.667943
+duration = 1.0
+midi = 52
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 77.081188
+duration = 1.0
+midi = 52
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 77.084774
+duration = 1.0
+midi = 57
+velocity = 0.27832
+
+[[notes]]
+member = "Rook Halliday"
+time = 77.086717
+duration = 0.416667
+midi = 60
+velocity = 0.49625
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 77.496241
+duration = 2.4
+midi = 62
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 77.498659
+duration = 2.4
+midi = 65
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 77.499115
+duration = 2.4
+midi = 59
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 77.499486
+duration = 1.125
+midi = 43
+velocity = 0.52046
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 77.501389
+duration = 1.25
+midi = 50
+velocity = 0.49443
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 77.501516
+duration = 1.0
+midi = 60
+velocity = 0.27832
+
+[[notes]]
+member = "Juniper Pell"
+time = 77.501875
+duration = 2.4
+midi = 43
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 77.503615
+duration = 1.0
+midi = 43
+velocity = 0.38514
+
+[[notes]]
+member = "Marlo Fennick"
+time = 77.917276
+duration = 1.0
+midi = 53
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 77.919363
+duration = 1.0
+midi = 57
+velocity = 0.27832
+
+[[notes]]
+member = "Marlo Fennick"
+time = 78.333432
+duration = 1.0
+midi = 59
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 78.334041
+duration = 1.0
+midi = 52
+velocity = 0.27832
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 78.7482
+duration = 1.125
+midi = 50
+velocity = 0.41636
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 78.748593
+duration = 1.0
+midi = 62
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 78.749221
+duration = 1.0
+midi = 43
+velocity = 0.38514
+
+[[notes]]
+member = "Rook Halliday"
+time = 78.749425
+duration = 1.25
+midi = 59
+velocity = 0.49443
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 79.16353
+duration = 1.0
+midi = 53
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 79.169537
+duration = 1.0
+midi = 59
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 79.580915
+duration = 1.0
+midi = 59
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 79.584998
+duration = 1.0
+midi = 53
+velocity = 0.2773
+
+[[notes]]
+member = "Juniper Pell"
+time = 79.996184
+duration = 2.4
+midi = 62
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 79.9969
+duration = 1.0
+midi = 40
+velocity = 0.37901
+
+[[notes]]
+member = "Marlo Fennick"
+time = 79.997035
+duration = 1.0
+midi = 62
+velocity = 0.2773
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 79.998485
+duration = 1.125
+midi = 40
+velocity = 0.51217
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 79.998506
+duration = 2.4
+midi = 67
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 80.000951
+duration = 0.833333
+midi = 55
+velocity = 0.48657
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 80.001705
+duration = 2.4
+midi = 59
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 80.002141
+duration = 2.4
+midi = 40
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 80.416777
+duration = 1.0
+midi = 50
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 80.41736
+duration = 1.0
+midi = 59
+velocity = 0.2773
+
+[[notes]]
+member = "Marlo Fennick"
+time = 80.830316
+duration = 1.0
+midi = 53
+velocity = 0.2773
+
+[[notes]]
+member = "Rook Halliday"
+time = 80.83092
+duration = 0.416667
+midi = 59
+velocity = 0.48657
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 80.836572
+duration = 1.0
+midi = 55
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 81.246378
+duration = 1.0
+midi = 59
+velocity = 0.27289
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 81.251886
+duration = 1.125
+midi = 47
+velocity = 0.40974
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 81.252406
+duration = 0.833333
+midi = 50
+velocity = 0.48657
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 81.253166
+duration = 1.0
+midi = 40
+velocity = 0.37901
+
+[[notes]]
+member = "Marlo Fennick"
+time = 81.66422
+duration = 1.0
+midi = 55
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 81.669334
+duration = 1.0
+midi = 50
+velocity = 0.27289
+
+[[notes]]
+member = "Rook Halliday"
+time = 82.079338
+duration = 0.416667
+midi = 59
+velocity = 0.48657
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 82.083473
+duration = 1.0
+midi = 50
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 82.086889
+duration = 1.0
+midi = 55
+velocity = 0.27289
+
+[[notes]]
+member = "Rook Halliday"
+time = 82.497143
+duration = 1.25
+midi = 60
+velocity = 0.47635
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 82.497343
+duration = 2.4
+midi = 64
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 82.497375
+duration = 1.125
+midi = 45
+velocity = 0.50142
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 82.497838
+duration = 2.4
+midi = 60
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 82.49812
+duration = 1.0
+midi = 59
+velocity = 0.27289
+
+[[notes]]
+member = "Juniper Pell"
+time = 82.498443
+duration = 2.4
+midi = 67
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 82.500059
+duration = 2.4
+midi = 45
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 82.502078
+duration = 1.0
+midi = 45
+velocity = 0.37105
+
+[[notes]]
+member = "Marlo Fennick"
+time = 82.913356
+duration = 1.0
+midi = 55
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 82.915244
+duration = 1.0
+midi = 55
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 83.330685
+duration = 1.0
+midi = 50
+velocity = 0.27289
+
+[[notes]]
+member = "Marlo Fennick"
+time = 83.332517
+duration = 1.0
+midi = 60
+velocity = 0.26716
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 83.746898
+duration = 1.125
+midi = 40
+velocity = 0.40114
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 83.749202
+duration = 1.0
+midi = 45
+velocity = 0.37105
+
+[[notes]]
+member = "Rook Halliday"
+time = 83.749425
+duration = 1.25
+midi = 52
+velocity = 0.47635
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 83.751663
+duration = 1.0
+midi = 64
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 84.164836
+duration = 1.0
+midi = 60
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 84.166931
+duration = 1.0
+midi = 55
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 84.58068
+duration = 1.0
+midi = 55
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 84.586737
+duration = 1.0
+midi = 60
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 84.997357
+duration = 1.0
+midi = 64
+velocity = 0.26716
+
+[[notes]]
+member = "Juniper Pell"
+time = 84.99917
+duration = 2.4
+midi = 69
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 84.999423
+duration = 0.833333
+midi = 53
+velocity = 0.46859
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 84.999636
+duration = 1.125
+midi = 50
+velocity = 0.49326
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 84.999841
+duration = 2.4
+midi = 60
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 85.001313
+duration = 2.4
+midi = 50
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 85.001511
+duration = 2.4
+midi = 65
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 85.001838
+duration = 1.0
+midi = 50
+velocity = 0.36501
+
+[[notes]]
+member = "Marlo Fennick"
+time = 85.417671
+duration = 1.0
+midi = 60
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 85.420094
+duration = 1.0
+midi = 60
+velocity = 0.26716
+
+[[notes]]
+member = "Marlo Fennick"
+time = 85.832512
+duration = 1.0
+midi = 55
+velocity = 0.26716
+
+[[notes]]
+member = "Rook Halliday"
+time = 85.833848
+duration = 0.416667
+midi = 52
+velocity = 0.46859
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 85.83627
+duration = 1.0
+midi = 65
+velocity = 0.26281
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 86.247764
+duration = 1.125
+midi = 45
+velocity = 0.39461
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 86.248538
+duration = 1.0
+midi = 69
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 86.249753
+duration = 1.0
+midi = 50
+velocity = 0.36501
+
+[[notes]]
+member = "Rook Halliday"
+time = 86.253509
+duration = 0.833333
+midi = 50
+velocity = 0.46859
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 86.663938
+duration = 1.0
+midi = 65
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 86.670493
+duration = 1.0
+midi = 60
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 87.079506
+duration = 1.0
+midi = 60
+velocity = 0.26281
+
+[[notes]]
+member = "Rook Halliday"
+time = 87.081203
+duration = 0.416667
+midi = 57
+velocity = 0.46859
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 87.086862
+duration = 1.0
+midi = 65
+velocity = 0.26281
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 87.496495
+duration = 1.125
+midi = 43
+velocity = 0.49152
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 87.497998
+duration = 2.5
+midi = 59
+velocity = 0.46694
+voice = "head"
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 87.499408
+duration = 2.4
+midi = 65
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 87.500741
+duration = 1.0
+midi = 43
+velocity = 0.36372
+
+[[notes]]
+member = "Juniper Pell"
+time = 87.503157
+duration = 2.4
+midi = 43
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 87.503814
+duration = 2.4
+midi = 59
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 87.503878
+duration = 2.4
+midi = 62
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 87.503949
+duration = 1.0
+midi = 69
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 87.913422
+duration = 1.0
+midi = 65
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 87.916872
+duration = 1.0
+midi = 53
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 88.336276
+duration = 1.0
+midi = 59
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 88.337173
+duration = 1.0
+midi = 60
+velocity = 0.26281
+
+[[notes]]
+member = "Marlo Fennick"
+time = 88.748851
+duration = 1.0
+midi = 43
+velocity = 0.36372
+
+[[notes]]
+member = "Marlo Fennick"
+time = 88.751506
+duration = 1.0
+midi = 62
+velocity = 0.26188
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 88.753079
+duration = 1.125
+midi = 50
+velocity = 0.39322
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 89.164227
+duration = 1.0
+midi = 53
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 89.168176
+duration = 1.0
+midi = 59
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 89.580339
+duration = 1.0
+midi = 59
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 89.582894
+duration = 1.0
+midi = 53
+velocity = 0.26188
+
+[[notes]]
+member = "Juniper Pell"
+time = 89.998626
+duration = 2.4
+midi = 52
+velocity = 0.22471
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 89.999516
+duration = 1.125
+midi = 48
+velocity = 0.45396
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 89.999694
+duration = 1.0
+midi = 62
+velocity = 0.26188
+
+[[notes]]
+member = "Juniper Pell"
+time = 90.001235
+duration = 2.4
+midi = 59
+velocity = 0.22471
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 90.003663
+duration = 1.0
+midi = 48
+velocity = 0.33593
+
+[[notes]]
+member = "Juniper Pell"
+time = 90.003936
+duration = 2.4
+midi = 36
+velocity = 0.22471
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 90.417971
+duration = 1.0
+midi = 59
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 90.420259
+duration = 1.0
+midi = 59
+velocity = 0.26188
+
+[[notes]]
+member = "Marlo Fennick"
+time = 90.834512
+duration = 1.0
+midi = 64
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 90.836709
+duration = 1.0
+midi = 53
+velocity = 0.26188
+
+[[notes]]
+member = "Juniper Pell"
+time = 91.247158
+duration = 1.15
+midi = 80
+velocity = 0.3722
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 91.247225
+duration = 1.0
+midi = 67
+velocity = 0.24187
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 91.247786
+duration = 1.125
+midi = 43
+velocity = 0.36317
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 91.250376
+duration = 1.0
+midi = 48
+velocity = 0.33593
+
+[[notes]]
+member = "Marlo Fennick"
+time = 91.668662
+duration = 1.0
+midi = 64
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 91.670504
+duration = 1.0
+midi = 59
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 92.084912
+duration = 1.0
+midi = 64
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 92.086271
+duration = 1.0
+midi = 59
+velocity = 0.24187
+
+[[notes]]
+member = "Juniper Pell"
+time = 92.496128
+duration = 2.4
+midi = 55
+velocity = 0.22919
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 92.496261
+duration = 2.4
+midi = 60
+velocity = 0.22919
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 92.500485
+duration = 1.125
+midi = 45
+velocity = 0.463
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 92.500643
+duration = 1.0
+midi = 67
+velocity = 0.24187
+
+[[notes]]
+member = "Juniper Pell"
+time = 92.501537
+duration = 2.4
+midi = 45
+velocity = 0.22919
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 92.502583
+duration = 1.15
+midi = 84
+velocity = 0.41251
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 92.503656
+duration = 1.0
+midi = 45
+velocity = 0.34262
+
+[[notes]]
+member = "Marlo Fennick"
+time = 92.914599
+duration = 1.0
+midi = 55
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 92.91981
+duration = 1.0
+midi = 64
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 93.334798
+duration = 1.0
+midi = 59
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 93.336197
+duration = 1.0
+midi = 60
+velocity = 0.24669
+
+[[notes]]
+member = "Juniper Pell"
+time = 93.748695
+duration = 0.766667
+midi = 83
+velocity = 0.34893
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 93.749808
+duration = 1.0
+midi = 64
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 93.750061
+duration = 1.0
+midi = 45
+velocity = 0.34262
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 93.752494
+duration = 1.125
+midi = 40
+velocity = 0.3704
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 94.16739
+duration = 1.0
+midi = 55
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 94.170378
+duration = 1.0
+midi = 60
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 94.581905
+duration = 1.0
+midi = 55
+velocity = 0.24669
+
+[[notes]]
+member = "Juniper Pell"
+time = 94.582478
+duration = 0.383333
+midi = 84
+velocity = 0.37161
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 94.582516
+duration = 1.0
+midi = 60
+velocity = 0.24669
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 94.996439
+duration = 1.125
+midi = 41
+velocity = 0.4678
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 94.99724
+duration = 1.0
+midi = 41
+velocity = 0.34617
+
+[[notes]]
+member = "Marlo Fennick"
+time = 94.997406
+duration = 1.0
+midi = 64
+velocity = 0.24669
+
+[[notes]]
+member = "Juniper Pell"
+time = 94.999327
+duration = 2.4
+midi = 41
+velocity = 0.23156
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 94.999925
+duration = 2.4
+midi = 57
+velocity = 0.23156
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 94.999938
+duration = 2.4
+midi = 52
+velocity = 0.23156
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 95.415671
+duration = 0.383333
+midi = 81
+velocity = 0.37135
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 95.417165
+duration = 1.0
+midi = 60
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 95.419857
+duration = 1.0
+midi = 52
+velocity = 0.24924
+
+[[notes]]
+member = "Juniper Pell"
+time = 95.83041
+duration = 0.383333
+midi = 79
+velocity = 0.37134
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 95.831034
+duration = 1.0
+midi = 55
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 95.834547
+duration = 1.0
+midi = 57
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 96.246104
+duration = 1.0
+midi = 41
+velocity = 0.34617
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 96.247721
+duration = 1.125
+midi = 48
+velocity = 0.37424
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 96.253201
+duration = 1.0
+midi = 60
+velocity = 0.24924
+
+[[notes]]
+member = "Juniper Pell"
+time = 96.253599
+duration = 1.15
+midi = 78
+velocity = 0.36612
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 96.664002
+duration = 1.0
+midi = 57
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 96.667371
+duration = 1.0
+midi = 52
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 97.079398
+duration = 1.0
+midi = 57
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 97.082152
+duration = 1.0
+midi = 52
+velocity = 0.24924
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 97.497328
+duration = 1.125
+midi = 43
+velocity = 0.46608
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 97.497526
+duration = 1.0
+midi = 43
+velocity = 0.3449
+
+[[notes]]
+member = "Juniper Pell"
+time = 97.498647
+duration = 1.15
+midi = 77
+velocity = 0.42277
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 97.499911
+duration = 2.4
+midi = 59
+velocity = 0.23071
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 97.501304
+duration = 1.0
+midi = 60
+velocity = 0.24924
+
+[[notes]]
+member = "Juniper Pell"
+time = 97.50247
+duration = 2.4
+midi = 53
+velocity = 0.23071
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 97.50395
+duration = 2.4
+midi = 43
+velocity = 0.23071
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 97.917073
+duration = 1.0
+midi = 53
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 97.920258
+duration = 1.0
+midi = 57
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 98.330729
+duration = 1.0
+midi = 59
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 98.336411
+duration = 1.0
+midi = 52
+velocity = 0.24924
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 98.749564
+duration = 1.125
+midi = 50
+velocity = 0.37286
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 98.750845
+duration = 1.65
+midi = 76
+velocity = 0.38143
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 98.750978
+duration = 1.0
+midi = 62
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 98.751646
+duration = 1.0
+midi = 43
+velocity = 0.3449
+
+[[notes]]
+member = "Marlo Fennick"
+time = 99.166746
+duration = 1.0
+midi = 53
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 99.170344
+duration = 1.0
+midi = 59
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 99.579475
+duration = 1.0
+midi = 59
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 99.580572
+duration = 1.0
+midi = 53
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 99.996605
+duration = 1.0
+midi = 62
+velocity = 0.24833
+
+[[notes]]
+member = "Juniper Pell"
+time = 99.997594
+duration = 2.4
+midi = 62
+velocity = 0.22704
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 99.997887
+duration = 2.4
+midi = 55
+velocity = 0.22704
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 100.001168
+duration = 1.125
+midi = 40
+velocity = 0.45866
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 100.001831
+duration = 1.0
+midi = 40
+velocity = 0.33941
+
+[[notes]]
+member = "Juniper Pell"
+time = 100.003186
+duration = 2.4
+midi = 40
+velocity = 0.22704
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 100.418651
+duration = 1.0
+midi = 50
+velocity = 0.24438
+
+[[notes]]
+member = "Marlo Fennick"
+time = 100.419082
+duration = 1.0
+midi = 59
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 100.833091
+duration = 1.0
+midi = 53
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 100.836526
+duration = 1.0
+midi = 55
+velocity = 0.24438
+
+[[notes]]
+member = "Juniper Pell"
+time = 101.248643
+duration = 0.383333
+midi = 74
+velocity = 0.35939
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 101.248754
+duration = 1.0
+midi = 40
+velocity = 0.33941
+
+[[notes]]
+member = "Marlo Fennick"
+time = 101.250695
+duration = 1.0
+midi = 59
+velocity = 0.24438
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 101.252189
+duration = 1.125
+midi = 47
+velocity = 0.36693
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 101.666101
+duration = 1.0
+midi = 55
+velocity = 0.24438
+
+[[notes]]
+member = "Juniper Pell"
+time = 101.667553
+duration = 0.383333
+midi = 71
+velocity = 0.35321
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 101.667771
+duration = 1.0
+midi = 50
+velocity = 0.24438
+
+[[notes]]
+member = "Marlo Fennick"
+time = 102.080976
+duration = 1.0
+midi = 55
+velocity = 0.24438
+
+[[notes]]
+member = "Marlo Fennick"
+time = 102.081975
+duration = 1.0
+midi = 50
+velocity = 0.24438
+
+[[notes]]
+member = "Juniper Pell"
+time = 102.082895
+duration = 0.383333
+midi = 69
+velocity = 0.37154
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 102.497903
+duration = 2.4
+midi = 45
+velocity = 0.22227
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 102.498052
+duration = 1.0
+midi = 45
+velocity = 0.33229
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 102.502456
+duration = 1.125
+midi = 45
+velocity = 0.44904
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 102.502508
+duration = 1.0
+midi = 59
+velocity = 0.24438
+
+[[notes]]
+member = "Juniper Pell"
+time = 102.502634
+duration = 2.4
+midi = 60
+velocity = 0.22227
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 102.502934
+duration = 2.4
+midi = 55
+velocity = 0.22227
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 102.91491
+duration = 1.0
+midi = 55
+velocity = 0.24438
+
+[[notes]]
+member = "Juniper Pell"
+time = 102.917732
+duration = 0.383333
+midi = 67
+velocity = 0.35106
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 102.920144
+duration = 1.0
+midi = 55
+velocity = 0.23925
+
+[[notes]]
+member = "Juniper Pell"
+time = 103.329759
+duration = 0.383333
+midi = 66
+velocity = 0.35942
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 103.330748
+duration = 1.0
+midi = 50
+velocity = 0.24438
+
+[[notes]]
+member = "Marlo Fennick"
+time = 103.333099
+duration = 1.0
+midi = 60
+velocity = 0.23925
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 103.747652
+duration = 1.125
+midi = 40
+velocity = 0.35923
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 103.749035
+duration = 1.0
+midi = 45
+velocity = 0.33229
+
+[[notes]]
+member = "Marlo Fennick"
+time = 103.75023
+duration = 1.0
+midi = 64
+velocity = 0.23925
+
+[[notes]]
+member = "Juniper Pell"
+time = 103.753725
+duration = 0.766667
+midi = 64
+velocity = 0.36932
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 104.166377
+duration = 1.0
+midi = 55
+velocity = 0.23925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 104.168012
+duration = 1.0
+midi = 60
+velocity = 0.23925
+
+[[notes]]
+member = "Juniper Pell"
+time = 104.584308
+duration = 0.383333
+midi = 66
+velocity = 0.34039
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 104.584876
+duration = 1.0
+midi = 55
+velocity = 0.23925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 104.585884
+duration = 1.0
+midi = 60
+velocity = 0.23925
+
+[[notes]]
+member = "Juniper Pell"
+time = 104.997723
+duration = 2.4
+midi = 38
+velocity = 0.21865
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 104.998979
+duration = 1.125
+midi = 50
+velocity = 0.44172
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 104.999093
+duration = 2.4
+midi = 60
+velocity = 0.21865
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 105.000647
+duration = 1.0
+midi = 50
+velocity = 0.32688
+
+[[notes]]
+member = "Marlo Fennick"
+time = 105.000786
+duration = 1.0
+midi = 64
+velocity = 0.23925
+
+[[notes]]
+member = "Juniper Pell"
+time = 105.002265
+duration = 2.4
+midi = 53
+velocity = 0.21865
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 105.41778
+duration = 1.0
+midi = 60
+velocity = 0.23925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 105.418997
+duration = 1.0
+midi = 60
+velocity = 0.23535
+
+[[notes]]
+member = "Juniper Pell"
+time = 105.420444
+duration = 0.383333
+midi = 67
+velocity = 0.34488
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 105.834993
+duration = 0.383333
+midi = 69
+velocity = 0.36232
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 105.835207
+duration = 1.0
+midi = 55
+velocity = 0.23925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 105.836773
+duration = 1.0
+midi = 65
+velocity = 0.23535
+
+[[notes]]
+member = "Juniper Pell"
+time = 106.248502
+duration = 1.15
+midi = 71
+velocity = 0.35769
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 106.2512
+duration = 1.0
+midi = 69
+velocity = 0.23535
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 106.251467
+duration = 1.125
+midi = 45
+velocity = 0.35338
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 106.251724
+duration = 1.0
+midi = 50
+velocity = 0.32688
+
+[[notes]]
+member = "Marlo Fennick"
+time = 106.667302
+duration = 1.0
+midi = 60
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 106.668204
+duration = 1.0
+midi = 65
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 107.080131
+duration = 1.0
+midi = 60
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 107.085831
+duration = 1.0
+midi = 65
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 107.499247
+duration = 1.0
+midi = 69
+velocity = 0.23535
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 107.500227
+duration = 1.125
+midi = 43
+velocity = 0.44017
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 107.501307
+duration = 1.0
+midi = 43
+velocity = 0.32572
+
+[[notes]]
+member = "Juniper Pell"
+time = 107.501649
+duration = 2.4
+midi = 43
+velocity = 0.21788
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 107.502372
+duration = 0.766667
+midi = 74
+velocity = 0.38661
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 107.502464
+duration = 2.4
+midi = 59
+velocity = 0.21788
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 107.503795
+duration = 2.4
+midi = 53
+velocity = 0.21788
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 107.914033
+duration = 1.0
+midi = 53
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 107.9189
+duration = 1.0
+midi = 65
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 108.331117
+duration = 1.0
+midi = 59
+velocity = 0.23452
+
+[[notes]]
+member = "Juniper Pell"
+time = 108.331132
+duration = 0.383333
+midi = 77
+velocity = 0.34222
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 108.33729
+duration = 1.0
+midi = 60
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 108.746413
+duration = 1.0
+midi = 43
+velocity = 0.32572
+
+[[notes]]
+member = "Juniper Pell"
+time = 108.748163
+duration = 0.383333
+midi = 76
+velocity = 0.3445
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 108.751077
+duration = 1.0
+midi = 62
+velocity = 0.23452
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 108.75126
+duration = 1.125
+midi = 50
+velocity = 0.35213
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 109.163954
+duration = 1.0
+midi = 53
+velocity = 0.23452
+
+[[notes]]
+member = "Juniper Pell"
+time = 109.164093
+duration = 0.383333
+midi = 72
+velocity = 0.32916
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 109.169123
+duration = 1.0
+midi = 59
+velocity = 0.23452
+
+[[notes]]
+member = "Juniper Pell"
+time = 109.579649
+duration = 0.883333
+midi = 71
+velocity = 0.35978
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 109.580594
+duration = 1.0
+midi = 59
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 109.581977
+duration = 1.0
+midi = 53
+velocity = 0.23452
+
+[[notes]]
+member = "Juniper Pell"
+time = 109.996893
+duration = 2.4
+midi = 52
+velocity = 0.22032
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 109.997263
+duration = 1.0
+midi = 62
+velocity = 0.23452
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 109.999357
+duration = 1.125
+midi = 41
+velocity = 0.4451
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 109.999546
+duration = 1.0
+midi = 41
+velocity = 0.32937
+
+[[notes]]
+member = "Juniper Pell"
+time = 110.00064
+duration = 2.4
+midi = 41
+velocity = 0.22032
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 110.001004
+duration = 2.4
+midi = 57
+velocity = 0.22032
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 110.413598
+duration = 1.0
+midi = 59
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 110.417135
+duration = 1.0
+midi = 52
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 110.831699
+duration = 1.0
+midi = 57
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 110.833052
+duration = 1.0
+midi = 53
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 111.246907
+duration = 1.0
+midi = 60
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 111.247966
+duration = 1.0
+midi = 41
+velocity = 0.32937
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 111.249643
+duration = 1.125
+midi = 48
+velocity = 0.35608
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 111.250496
+duration = 0.383333
+midi = 72
+velocity = 0.35804
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 111.663644
+duration = 0.383333
+midi = 76
+velocity = 0.34432
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 111.666562
+duration = 1.0
+midi = 52
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 111.668895
+duration = 1.0
+midi = 57
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 112.080678
+duration = 1.0
+midi = 52
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 112.080988
+duration = 1.0
+midi = 57
+velocity = 0.23715
+
+[[notes]]
+member = "Juniper Pell"
+time = 112.083509
+duration = 0.383333
+midi = 77
+velocity = 0.35299
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 112.497897
+duration = 2.4
+midi = 56
+velocity = 0.22483
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 112.498283
+duration = 1.15
+midi = 74
+velocity = 0.42947
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 112.499431
+duration = 1.0
+midi = 41
+velocity = 0.33611
+
+[[notes]]
+member = "Juniper Pell"
+time = 112.49964
+duration = 2.4
+midi = 50
+velocity = 0.22483
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 112.500294
+duration = 2.4
+midi = 41
+velocity = 0.22483
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 112.501361
+duration = 1.125
+midi = 41
+velocity = 0.4542
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 112.502759
+duration = 1.0
+midi = 60
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 112.91435
+duration = 1.0
+midi = 57
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 112.916135
+duration = 1.0
+midi = 56
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 113.331391
+duration = 1.0
+midi = 52
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 113.332307
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Juniper Pell"
+time = 113.747366
+duration = 1.15
+midi = 71
+velocity = 0.33772
+voice = "solo"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 113.748671
+duration = 1.125
+midi = 48
+velocity = 0.36336
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 113.749641
+duration = 1.0
+midi = 41
+velocity = 0.33611
+
+[[notes]]
+member = "Marlo Fennick"
+time = 113.752154
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 114.168832
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 114.169209
+duration = 1.0
+midi = 56
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 114.582419
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 114.586667
+duration = 1.0
+midi = 56
+velocity = 0.242
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 114.996744
+duration = 1.125
+midi = 36
+velocity = 0.46318
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 114.998252
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Juniper Pell"
+time = 114.998432
+duration = 2.4
+midi = 36
+velocity = 0.22928
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 115.000456
+duration = 1.0
+midi = 48
+velocity = 0.34276
+
+[[notes]]
+member = "Juniper Pell"
+time = 115.000628
+duration = 2.4
+midi = 59
+velocity = 0.22928
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 115.003849
+duration = 2.4
+midi = 52
+velocity = 0.22928
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 115.41642
+duration = 1.0
+midi = 59
+velocity = 0.24678
+
+[[notes]]
+member = "Juniper Pell"
+time = 115.416799
+duration = 0.383333
+midi = 72
+velocity = 0.36075
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 115.418127
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 115.830596
+duration = 1.0
+midi = 56
+velocity = 0.242
+
+[[notes]]
+member = "Juniper Pell"
+time = 115.833527
+duration = 0.383333
+midi = 74
+velocity = 0.37609
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 115.835465
+duration = 1.0
+midi = 64
+velocity = 0.24678
+
+[[notes]]
+member = "Marlo Fennick"
+time = 116.24602
+duration = 1.0
+midi = 67
+velocity = 0.24678
+
+[[notes]]
+member = "Juniper Pell"
+time = 116.24657
+duration = 0.766667
+midi = 76
+velocity = 0.36799
+voice = "solo"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 116.247224
+duration = 1.125
+midi = 43
+velocity = 0.37055
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 116.250325
+duration = 1.0
+midi = 48
+velocity = 0.34276
+
+[[notes]]
+member = "Marlo Fennick"
+time = 116.66618
+duration = 1.0
+midi = 64
+velocity = 0.24678
+
+[[notes]]
+member = "Marlo Fennick"
+time = 116.667863
+duration = 1.0
+midi = 59
+velocity = 0.24678
+
+[[notes]]
+member = "Juniper Pell"
+time = 117.081284
+duration = 0.383333
+midi = 79
+velocity = 0.37248
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 117.081752
+duration = 1.0
+midi = 59
+velocity = 0.24678
+
+[[notes]]
+member = "Marlo Fennick"
+time = 117.086685
+duration = 1.0
+midi = 64
+velocity = 0.24678
+
+[[notes]]
+member = "Juniper Pell"
+time = 117.496418
+duration = 2.4
+midi = 60
+velocity = 0.23158
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 117.500149
+duration = 2.4
+midi = 45
+velocity = 0.23158
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 117.501305
+duration = 2.4
+midi = 55
+velocity = 0.23158
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 117.501574
+duration = 1.0
+midi = 67
+velocity = 0.24678
+
+[[notes]]
+member = "Marlo Fennick"
+time = 117.502608
+duration = 1.0
+midi = 45
+velocity = 0.3462
+
+[[notes]]
+member = "Juniper Pell"
+time = 117.503233
+duration = 0.766667
+midi = 81
+velocity = 0.45872
+voice = "solo"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 117.503334
+duration = 1.125
+midi = 33
+velocity = 0.46783
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 117.917386
+duration = 1.0
+midi = 64
+velocity = 0.24678
+
+[[notes]]
+member = "Marlo Fennick"
+time = 117.920665
+duration = 1.0
+midi = 55
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 118.334338
+duration = 1.0
+midi = 59
+velocity = 0.24678
+
+[[notes]]
+member = "Marlo Fennick"
+time = 118.336513
+duration = 1.0
+midi = 60
+velocity = 0.24926
+
+[[notes]]
+member = "Juniper Pell"
+time = 118.337085
+duration = 0.383333
+midi = 83
+velocity = 0.36443
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 118.749245
+duration = 1.0
+midi = 45
+velocity = 0.3462
+
+[[notes]]
+member = "Juniper Pell"
+time = 118.749744
+duration = 1.65
+midi = 86
+velocity = 0.38766
+voice = "solo"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 118.749815
+duration = 1.125
+midi = 40
+velocity = 0.37427
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 118.751856
+duration = 1.0
+midi = 64
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 119.168881
+duration = 1.0
+midi = 60
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 119.170376
+duration = 1.0
+midi = 55
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 119.579959
+duration = 1.0
+midi = 60
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 119.583757
+duration = 1.0
+midi = 55
+velocity = 0.24926
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 119.996581
+duration = 1.125
+midi = 38
+velocity = 0.46596
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 119.998174
+duration = 2.4
+midi = 53
+velocity = 0.23065
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 119.999588
+duration = 2.4
+midi = 38
+velocity = 0.23065
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 120.000219
+duration = 1.0
+midi = 50
+velocity = 0.34481
+
+[[notes]]
+member = "Marlo Fennick"
+time = 120.000307
+duration = 1.0
+midi = 64
+velocity = 0.24926
+
+[[notes]]
+member = "Juniper Pell"
+time = 120.001638
+duration = 2.4
+midi = 60
+velocity = 0.23065
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 120.414066
+duration = 1.0
+midi = 60
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 120.420596
+duration = 1.0
+midi = 60
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 120.832742
+duration = 1.0
+midi = 55
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 120.835371
+duration = 1.0
+midi = 65
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 121.248756
+duration = 1.0
+midi = 50
+velocity = 0.34481
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 121.249044
+duration = 1.125
+midi = 45
+velocity = 0.37277
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 121.251294
+duration = 1.0
+midi = 69
+velocity = 0.24826
+
+[[notes]]
+member = "Juniper Pell"
+time = 121.254
+duration = 1.15
+midi = 84
+velocity = 0.35187
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 121.664672
+duration = 1.0
+midi = 65
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 121.67058
+duration = 1.0
+midi = 60
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 122.083788
+duration = 1.0
+midi = 65
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 122.085868
+duration = 1.0
+midi = 60
+velocity = 0.24826
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 122.496812
+duration = 1.125
+midi = 43
+velocity = 0.45844
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 122.497977
+duration = 2.4
+midi = 53
+velocity = 0.22693
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 122.498085
+duration = 1.0
+midi = 43
+velocity = 0.33925
+
+[[notes]]
+member = "Juniper Pell"
+time = 122.499878
+duration = 0.766667
+midi = 83
+velocity = 0.44308
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 122.500199
+duration = 1.0
+midi = 69
+velocity = 0.24826
+
+[[notes]]
+member = "Juniper Pell"
+time = 122.503367
+duration = 2.4
+midi = 59
+velocity = 0.22693
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 122.50345
+duration = 2.4
+midi = 43
+velocity = 0.22693
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 122.914651
+duration = 1.0
+midi = 53
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 122.917319
+duration = 1.0
+midi = 65
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 123.3311
+duration = 1.0
+midi = 59
+velocity = 0.24426
+
+[[notes]]
+member = "Juniper Pell"
+time = 123.332554
+duration = 0.383333
+midi = 81
+velocity = 0.3419
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 123.333376
+duration = 1.0
+midi = 60
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 123.746134
+duration = 1.0
+midi = 62
+velocity = 0.24426
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 123.750502
+duration = 1.125
+midi = 50
+velocity = 0.36675
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 123.751316
+duration = 1.65
+midi = 77
+velocity = 0.35334
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 123.753131
+duration = 1.0
+midi = 43
+velocity = 0.33925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 124.16507
+duration = 1.0
+midi = 53
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 124.169942
+duration = 1.0
+midi = 59
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 124.582121
+duration = 1.0
+midi = 59
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 124.583547
+duration = 1.0
+midi = 53
+velocity = 0.24426
+
+[[notes]]
+member = "Juniper Pell"
+time = 124.996825
+duration = 2.4
+midi = 36
+velocity = 0.22216
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 124.997941
+duration = 2.4
+midi = 52
+velocity = 0.22216
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 125.000748
+duration = 1.0
+midi = 62
+velocity = 0.24426
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 125.002137
+duration = 1.125
+midi = 48
+velocity = 0.44881
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 125.002817
+duration = 1.0
+midi = 48
+velocity = 0.33212
+
+[[notes]]
+member = "Juniper Pell"
+time = 125.003811
+duration = 2.4
+midi = 59
+velocity = 0.22216
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 125.414579
+duration = 1.0
+midi = 59
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 125.418314
+duration = 1.0
+midi = 59
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 125.830442
+duration = 1.0
+midi = 64
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 125.832893
+duration = 1.0
+midi = 53
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 126.247675
+duration = 1.0
+midi = 67
+velocity = 0.23913
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 126.247704
+duration = 1.125
+midi = 43
+velocity = 0.35905
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 126.251103
+duration = 1.0
+midi = 48
+velocity = 0.33212
+
+[[notes]]
+member = "Juniper Pell"
+time = 126.251295
+duration = 0.383333
+midi = 79
+velocity = 0.33538
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 126.666551
+duration = 0.383333
+midi = 81
+velocity = 0.36916
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 126.668996
+duration = 1.0
+midi = 64
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 126.669754
+duration = 1.0
+midi = 59
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 127.079868
+duration = 1.0
+midi = 64
+velocity = 0.23913
+
+[[notes]]
+member = "Juniper Pell"
+time = 127.081393
+duration = 0.383333
+midi = 83
+velocity = 0.34802
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 127.085643
+duration = 1.0
+midi = 59
+velocity = 0.23913
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 127.496428
+duration = 1.125
+midi = 48
+velocity = 0.44161
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 127.497996
+duration = 2.4
+midi = 52
+velocity = 0.2186
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 127.498511
+duration = 1.0
+midi = 67
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 127.500531
+duration = 1.0
+midi = 48
+velocity = 0.32679
+
+[[notes]]
+member = "Juniper Pell"
+time = 127.501762
+duration = 2.4
+midi = 36
+velocity = 0.2186
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 127.502084
+duration = 1.533333
+midi = 84
+velocity = 0.43404
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 127.502181
+duration = 2.4
+midi = 59
+velocity = 0.2186
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 127.916305
+duration = 1.0
+midi = 59
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 127.917799
+duration = 1.0
+midi = 64
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 128.334876
+duration = 1.0
+midi = 59
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 128.335472
+duration = 1.0
+midi = 64
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 128.746382
+duration = 1.0
+midi = 67
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 128.748897
+duration = 1.0
+midi = 48
+velocity = 0.32679
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 128.753923
+duration = 1.125
+midi = 43
+velocity = 0.35329
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 129.166544
+duration = 0.383333
+midi = 83
+velocity = 0.3364
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 129.167431
+duration = 1.0
+midi = 64
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 129.16974
+duration = 1.0
+midi = 59
+velocity = 0.23529
+
+[[notes]]
+member = "Juniper Pell"
+time = 129.580481
+duration = 0.383333
+midi = 81
+velocity = 0.32771
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 129.580978
+duration = 1.0
+midi = 59
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 129.585459
+duration = 1.0
+midi = 64
+velocity = 0.23529
+
+[[notes]]
+member = "Rook Halliday"
+time = 129.996436
+duration = 2.083333
+midi = 59
+velocity = 0.23833
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 129.99655
+duration = 2.4
+midi = 67
+velocity = 0.21954
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 129.99796
+duration = 1.0
+midi = 67
+velocity = 0.23529
+
+[[notes]]
+member = "Juniper Pell"
+time = 129.999287
+duration = 2.4
+midi = 64
+velocity = 0.21954
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 129.999329
+duration = 2.4
+midi = 59
+velocity = 0.21954
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 129.999346
+duration = 1.0
+midi = 48
+velocity = 0.33593
+
+[[notes]]
+member = "Juniper Pell"
+time = 130.002648
+duration = 2.4
+midi = 48
+velocity = 0.21954
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 130.414584
+duration = 1.0
+midi = 64
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 130.414802
+duration = 1.0
+midi = 59
+velocity = 0.24187
+
+[[notes]]
+member = "Rook Halliday"
+time = 130.626412
+duration = 2.083333
+midi = 52
+velocity = 0.23833
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 130.830866
+duration = 1.0
+midi = 64
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 130.835484
+duration = 1.0
+midi = 59
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 131.248202
+duration = 1.0
+midi = 48
+velocity = 0.33593
+
+[[notes]]
+member = "Marlo Fennick"
+time = 131.248307
+duration = 1.0
+midi = 67
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 131.667908
+duration = 1.0
+midi = 64
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 131.670216
+duration = 1.0
+midi = 59
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 132.079533
+duration = 1.0
+midi = 64
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 132.081625
+duration = 1.0
+midi = 59
+velocity = 0.24187
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 132.496246
+duration = 0.766667
+midi = 52
+velocity = 0.46832
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 132.49639
+duration = 1.0
+midi = 45
+velocity = 0.34262
+
+[[notes]]
+member = "Juniper Pell"
+time = 132.49749
+duration = 2.4
+midi = 60
+velocity = 0.22391
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 132.498311
+duration = 2.4
+midi = 45
+velocity = 0.22391
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 132.503035
+duration = 2.4
+midi = 67
+velocity = 0.22391
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 132.503919
+duration = 2.4
+midi = 64
+velocity = 0.22391
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 132.503953
+duration = 1.0
+midi = 67
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 132.915674
+duration = 1.0
+midi = 55
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 132.919108
+duration = 1.0
+midi = 64
+velocity = 0.24187
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 133.331521
+duration = 0.383333
+midi = 54
+velocity = 0.39204
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 133.331981
+duration = 1.0
+midi = 59
+velocity = 0.24187
+
+[[notes]]
+member = "Marlo Fennick"
+time = 133.333805
+duration = 1.0
+midi = 60
+velocity = 0.24669
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 133.746196
+duration = 0.383333
+midi = 50
+velocity = 0.41136
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 133.746246
+duration = 1.0
+midi = 45
+velocity = 0.34262
+
+[[notes]]
+member = "Marlo Fennick"
+time = 133.751831
+duration = 1.0
+midi = 64
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 134.163487
+duration = 1.0
+midi = 60
+velocity = 0.24669
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 134.166875
+duration = 0.383333
+midi = 48
+velocity = 0.38742
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 134.167465
+duration = 1.0
+midi = 55
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 134.581717
+duration = 1.0
+midi = 60
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 134.58319
+duration = 1.0
+midi = 55
+velocity = 0.24669
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 134.586441
+duration = 0.383333
+midi = 47
+velocity = 0.37912
+voice = "solo"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 134.996117
+duration = 1.15
+midi = 45
+velocity = 0.50513
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 134.999349
+duration = 1.0
+midi = 41
+velocity = 0.34617
+
+[[notes]]
+member = "Juniper Pell"
+time = 134.999586
+duration = 2.4
+midi = 64
+velocity = 0.22623
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 135.000235
+duration = 2.4
+midi = 69
+velocity = 0.22623
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 135.001606
+duration = 2.4
+midi = 41
+velocity = 0.22623
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 135.001884
+duration = 1.0
+midi = 64
+velocity = 0.24669
+
+[[notes]]
+member = "Juniper Pell"
+time = 135.001995
+duration = 2.4
+midi = 60
+velocity = 0.22623
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 135.002939
+duration = 2.083333
+midi = 60
+velocity = 0.24559
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 135.415969
+duration = 1.0
+midi = 60
+velocity = 0.24669
+
+[[notes]]
+member = "Marlo Fennick"
+time = 135.417656
+duration = 1.0
+midi = 52
+velocity = 0.24924
+
+[[notes]]
+member = "Rook Halliday"
+time = 135.624225
+duration = 2.083333
+midi = 52
+velocity = 0.24559
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 135.831776
+duration = 1.0
+midi = 57
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 135.837281
+duration = 1.0
+midi = 55
+velocity = 0.24669
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 136.248039
+duration = 0.766667
+midi = 43
+velocity = 0.38059
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 136.248599
+duration = 1.0
+midi = 60
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 136.249654
+duration = 1.0
+midi = 41
+velocity = 0.34617
+
+[[notes]]
+member = "Marlo Fennick"
+time = 136.665072
+duration = 1.0
+midi = 52
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 136.666112
+duration = 1.0
+midi = 57
+velocity = 0.24924
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 137.08085
+duration = 0.383333
+midi = 41
+velocity = 0.42465
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 137.08129
+duration = 1.0
+midi = 57
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 137.083295
+duration = 1.0
+midi = 52
+velocity = 0.24924
+
+[[notes]]
+member = "Juniper Pell"
+time = 137.496597
+duration = 2.4
+midi = 59
+velocity = 0.2254
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 137.497338
+duration = 1.0
+midi = 43
+velocity = 0.3449
+
+[[notes]]
+member = "Juniper Pell"
+time = 137.497741
+duration = 2.4
+midi = 62
+velocity = 0.2254
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 137.499921
+duration = 2.4
+midi = 65
+velocity = 0.2254
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 137.500994
+duration = 2.4
+midi = 43
+velocity = 0.2254
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 137.501809
+duration = 0.766667
+midi = 38
+velocity = 0.48037
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 137.502545
+duration = 1.0
+midi = 60
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 137.913321
+duration = 1.0
+midi = 53
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 137.914733
+duration = 1.0
+midi = 57
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 138.331084
+duration = 1.0
+midi = 52
+velocity = 0.24924
+
+[[notes]]
+member = "Marlo Fennick"
+time = 138.332357
+duration = 1.0
+midi = 59
+velocity = 0.24833
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 138.335286
+duration = 0.766667
+midi = 40
+velocity = 0.384
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 138.748284
+duration = 1.0
+midi = 43
+velocity = 0.3449
+
+[[notes]]
+member = "Marlo Fennick"
+time = 138.749342
+duration = 1.0
+midi = 62
+velocity = 0.24833
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 139.164345
+duration = 0.383333
+midi = 41
+velocity = 0.41165
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 139.16878
+duration = 1.0
+midi = 59
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 139.168914
+duration = 1.0
+midi = 53
+velocity = 0.24833
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 139.582377
+duration = 0.883333
+midi = 43
+velocity = 0.40072
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 139.583438
+duration = 1.0
+midi = 59
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 139.586559
+duration = 1.0
+midi = 53
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 139.997625
+duration = 1.0
+midi = 40
+velocity = 0.33941
+
+[[notes]]
+member = "Juniper Pell"
+time = 139.998328
+duration = 2.4
+midi = 62
+velocity = 0.22181
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 139.99885
+duration = 2.4
+midi = 67
+velocity = 0.22181
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 139.999391
+duration = 2.083333
+midi = 59
+velocity = 0.2408
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 139.999674
+duration = 2.4
+midi = 40
+velocity = 0.22181
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 140.00014
+duration = 2.4
+midi = 59
+velocity = 0.22181
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 140.000806
+duration = 1.0
+midi = 62
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 140.416185
+duration = 1.0
+midi = 50
+velocity = 0.24438
+
+[[notes]]
+member = "Marlo Fennick"
+time = 140.419131
+duration = 1.0
+midi = 59
+velocity = 0.24833
+
+[[notes]]
+member = "Rook Halliday"
+time = 140.623302
+duration = 2.083333
+midi = 50
+velocity = 0.2408
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 140.834386
+duration = 1.0
+midi = 53
+velocity = 0.24833
+
+[[notes]]
+member = "Marlo Fennick"
+time = 140.835661
+duration = 1.0
+midi = 55
+velocity = 0.24438
+
+[[notes]]
+member = "Marlo Fennick"
+time = 141.248501
+duration = 1.0
+midi = 40
+velocity = 0.33941
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 141.249219
+duration = 0.766667
+midi = 42
+velocity = 0.41825
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 141.253208
+duration = 1.0
+midi = 59
+velocity = 0.24438
+
+[[notes]]
+member = "Marlo Fennick"
+time = 141.667672
+duration = 1.0
+midi = 50
+velocity = 0.24438
+
+[[notes]]
+member = "Marlo Fennick"
+time = 141.669832
+duration = 1.0
+midi = 55
+velocity = 0.24438
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 142.083063
+duration = 0.383333
+midi = 46
+velocity = 0.41232
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 142.084105
+duration = 1.0
+midi = 50
+velocity = 0.24438
+
+[[notes]]
+member = "Marlo Fennick"
+time = 142.084549
+duration = 1.0
+midi = 55
+velocity = 0.24438
+
+[[notes]]
+member = "Juniper Pell"
+time = 142.497589
+duration = 2.4
+midi = 60
+velocity = 0.21715
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 142.498876
+duration = 1.0
+midi = 59
+velocity = 0.24438
+
+[[notes]]
+member = "Juniper Pell"
+time = 142.498945
+duration = 2.4
+midi = 45
+velocity = 0.21715
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 142.499609
+duration = 2.4
+midi = 64
+velocity = 0.21715
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 142.499715
+duration = 1.0
+midi = 45
+velocity = 0.33229
+
+[[notes]]
+member = "Juniper Pell"
+time = 142.503002
+duration = 2.4
+midi = 67
+velocity = 0.21715
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 142.913551
+duration = 1.0
+midi = 55
+velocity = 0.24438
+
+[[notes]]
+member = "Marlo Fennick"
+time = 142.915914
+duration = 1.0
+midi = 55
+velocity = 0.23925
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 142.91613
+duration = 0.383333
+midi = 45
+velocity = 0.36577
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 143.330055
+duration = 1.0
+midi = 60
+velocity = 0.23925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 143.330866
+duration = 1.0
+midi = 50
+velocity = 0.24438
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 143.334468
+duration = 0.383333
+midi = 43
+velocity = 0.39465
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 143.747331
+duration = 1.0
+midi = 64
+velocity = 0.23925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 143.750605
+duration = 1.0
+midi = 45
+velocity = 0.33229
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 143.750668
+duration = 0.766667
+midi = 42
+velocity = 0.38836
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 144.165701
+duration = 1.0
+midi = 60
+velocity = 0.23925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 144.167108
+duration = 1.0
+midi = 55
+velocity = 0.23925
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 144.580859
+duration = 0.883333
+midi = 39
+velocity = 0.38075
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 144.582518
+duration = 1.0
+midi = 60
+velocity = 0.23925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 144.585296
+duration = 1.0
+midi = 55
+velocity = 0.23925
+
+[[notes]]
+member = "Rook Halliday"
+time = 144.997373
+duration = 2.083333
+midi = 60
+velocity = 0.2319
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 144.99786
+duration = 1.0
+midi = 50
+velocity = 0.32688
+
+[[notes]]
+member = "Juniper Pell"
+time = 144.998106
+duration = 2.4
+midi = 69
+velocity = 0.21362
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 144.998161
+duration = 1.0
+midi = 64
+velocity = 0.23925
+
+[[notes]]
+member = "Juniper Pell"
+time = 144.999782
+duration = 2.4
+midi = 50
+velocity = 0.21362
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 145.000703
+duration = 2.4
+midi = 60
+velocity = 0.21362
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 145.003148
+duration = 2.4
+midi = 65
+velocity = 0.21362
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 145.417083
+duration = 1.0
+midi = 60
+velocity = 0.23925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 145.418854
+duration = 1.0
+midi = 60
+velocity = 0.23535
+
+[[notes]]
+member = "Rook Halliday"
+time = 145.625876
+duration = 2.083333
+midi = 53
+velocity = 0.2319
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 145.830256
+duration = 1.0
+midi = 55
+velocity = 0.23925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 145.835598
+duration = 1.0
+midi = 65
+velocity = 0.23535
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 146.248644
+duration = 0.383333
+midi = 40
+velocity = 0.35983
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 146.250155
+duration = 1.0
+midi = 69
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 146.250545
+duration = 1.0
+midi = 50
+velocity = 0.32688
+
+[[notes]]
+member = "Marlo Fennick"
+time = 146.665483
+duration = 1.0
+midi = 65
+velocity = 0.23535
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 146.669992
+duration = 0.383333
+midi = 41
+velocity = 0.39766
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 146.6706
+duration = 1.0
+midi = 60
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 147.082063
+duration = 1.0
+midi = 60
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 147.083306
+duration = 1.0
+midi = 65
+velocity = 0.23535
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 147.08479
+duration = 0.383333
+midi = 44
+velocity = 0.3726
+voice = "solo"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 147.49698
+duration = 1.15
+midi = 43
+velocity = 0.45117
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 147.497892
+duration = 2.4
+midi = 62
+velocity = 0.21286
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 147.498494
+duration = 2.4
+midi = 43
+velocity = 0.21286
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 147.499214
+duration = 1.0
+midi = 69
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 147.500276
+duration = 1.0
+midi = 43
+velocity = 0.32572
+
+[[notes]]
+member = "Juniper Pell"
+time = 147.50078
+duration = 2.4
+midi = 59
+velocity = 0.21286
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 147.503113
+duration = 2.4
+midi = 65
+velocity = 0.21286
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 147.9174
+duration = 1.0
+midi = 65
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 147.920298
+duration = 1.0
+midi = 53
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 148.335344
+duration = 1.0
+midi = 60
+velocity = 0.23535
+
+[[notes]]
+member = "Marlo Fennick"
+time = 148.336338
+duration = 1.0
+midi = 59
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 148.747714
+duration = 1.0
+midi = 43
+velocity = 0.32572
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 148.748107
+duration = 1.65
+midi = 45
+velocity = 0.36383
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 148.748535
+duration = 1.0
+midi = 62
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 149.165663
+duration = 1.0
+midi = 59
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 149.166949
+duration = 1.0
+midi = 53
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 149.579489
+duration = 1.0
+midi = 59
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 149.580842
+duration = 1.0
+midi = 53
+velocity = 0.23452
+
+[[notes]]
+member = "Juniper Pell"
+time = 149.996469
+duration = 2.4
+midi = 41
+velocity = 0.21525
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 149.996961
+duration = 2.4
+midi = 64
+velocity = 0.21525
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 149.99733
+duration = 1.0
+midi = 41
+velocity = 0.32937
+
+[[notes]]
+member = "Juniper Pell"
+time = 149.997652
+duration = 2.4
+midi = 57
+velocity = 0.21525
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 150.001645
+duration = 2.083333
+midi = 60
+velocity = 0.23368
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 150.003432
+duration = 1.0
+midi = 62
+velocity = 0.23452
+
+[[notes]]
+member = "Juniper Pell"
+time = 150.003573
+duration = 2.4
+midi = 60
+velocity = 0.21525
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 150.412708
+duration = 1.0
+midi = 59
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 150.414942
+duration = 1.0
+midi = 52
+velocity = 0.23715
+
+[[notes]]
+member = "Rook Halliday"
+time = 150.625823
+duration = 2.083333
+midi = 52
+velocity = 0.23368
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 150.834618
+duration = 1.0
+midi = 53
+velocity = 0.23452
+
+[[notes]]
+member = "Marlo Fennick"
+time = 150.834966
+duration = 1.0
+midi = 57
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 151.247758
+duration = 1.0
+midi = 60
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 151.248148
+duration = 1.0
+midi = 41
+velocity = 0.32937
+
+[[notes]]
+member = "Marlo Fennick"
+time = 151.66688
+duration = 1.0
+midi = 57
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 151.669095
+duration = 1.0
+midi = 52
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 152.082986
+duration = 1.0
+midi = 57
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 152.085706
+duration = 1.0
+midi = 52
+velocity = 0.23715
+
+[[notes]]
+member = "Juniper Pell"
+time = 152.49667
+duration = 2.4
+midi = 60
+velocity = 0.21965
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 152.497036
+duration = 2.4
+midi = 62
+velocity = 0.21965
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 152.497757
+duration = 1.0
+midi = 60
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 152.497951
+duration = 1.0
+midi = 41
+velocity = 0.33611
+
+[[notes]]
+member = "Juniper Pell"
+time = 152.50258
+duration = 2.4
+midi = 41
+velocity = 0.21965
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 152.5032
+duration = 0.766667
+midi = 48
+velocity = 0.4655
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 152.503506
+duration = 2.4
+midi = 56
+velocity = 0.21965
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 152.91391
+duration = 1.0
+midi = 56
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 152.918538
+duration = 1.0
+midi = 57
+velocity = 0.23715
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 153.333737
+duration = 0.383333
+midi = 44
+velocity = 0.36953
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 153.335402
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 153.336864
+duration = 1.0
+midi = 52
+velocity = 0.23715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 153.747603
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 153.748797
+duration = 0.766667
+midi = 43
+velocity = 0.3851
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 153.75168
+duration = 1.0
+midi = 41
+velocity = 0.33611
+
+[[notes]]
+member = "Marlo Fennick"
+time = 154.164759
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 154.167399
+duration = 1.0
+midi = 56
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 154.583328
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 154.584321
+duration = 0.383333
+midi = 41
+velocity = 0.39586
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 154.586921
+duration = 1.0
+midi = 56
+velocity = 0.242
+
+[[notes]]
+member = "Juniper Pell"
+time = 154.996479
+duration = 2.4
+midi = 48
+velocity = 0.224
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 154.997223
+duration = 1.0
+midi = 48
+velocity = 0.34276
+
+[[notes]]
+member = "Juniper Pell"
+time = 154.997548
+duration = 2.4
+midi = 55
+velocity = 0.224
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 154.997695
+duration = 2.083333
+midi = 59
+velocity = 0.24317
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 154.997883
+duration = 2.4
+midi = 64
+velocity = 0.224
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 155.001742
+duration = 2.4
+midi = 59
+velocity = 0.224
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 155.002473
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 155.003791
+duration = 0.766667
+midi = 40
+velocity = 0.45141
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 155.414384
+duration = 1.0
+midi = 60
+velocity = 0.242
+
+[[notes]]
+member = "Marlo Fennick"
+time = 155.419381
+duration = 1.0
+midi = 59
+velocity = 0.24678
+
+[[notes]]
+member = "Rook Halliday"
+time = 155.623309
+duration = 2.083333
+midi = 52
+velocity = 0.24317
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 155.829493
+duration = 1.0
+midi = 64
+velocity = 0.24678
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 155.833211
+duration = 0.383333
+midi = 43
+velocity = 0.41636
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 155.834653
+duration = 1.0
+midi = 56
+velocity = 0.242
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 156.246115
+duration = 0.766667
+midi = 45
+velocity = 0.39174
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 156.249344
+duration = 1.0
+midi = 67
+velocity = 0.24678
+
+[[notes]]
+member = "Marlo Fennick"
+time = 156.249657
+duration = 1.0
+midi = 48
+velocity = 0.34276
+
+[[notes]]
+member = "Marlo Fennick"
+time = 156.662804
+duration = 1.0
+midi = 59
+velocity = 0.24678
+
+[[notes]]
+member = "Marlo Fennick"
+time = 156.666097
+duration = 1.0
+midi = 64
+velocity = 0.24678
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 157.079858
+duration = 0.383333
+midi = 46
+velocity = 0.37912
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 157.080401
+duration = 1.0
+midi = 64
+velocity = 0.24678
+
+[[notes]]
+member = "Marlo Fennick"
+time = 157.083014
+duration = 1.0
+midi = 59
+velocity = 0.24678
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 157.496491
+duration = 1.15
+midi = 43
+velocity = 0.47515
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 157.496512
+duration = 1.0
+midi = 45
+velocity = 0.3462
+
+[[notes]]
+member = "Juniper Pell"
+time = 157.499057
+duration = 2.4
+midi = 60
+velocity = 0.22624
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 157.499109
+duration = 2.4
+midi = 45
+velocity = 0.22624
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 157.500525
+duration = 1.0
+midi = 67
+velocity = 0.24678
+
+[[notes]]
+member = "Juniper Pell"
+time = 157.502907
+duration = 2.4
+midi = 64
+velocity = 0.22624
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 157.503468
+duration = 2.4
+midi = 55
+velocity = 0.22624
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 157.920355
+duration = 1.0
+midi = 55
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 157.920358
+duration = 1.0
+midi = 64
+velocity = 0.24678
+
+[[notes]]
+member = "Marlo Fennick"
+time = 158.330759
+duration = 1.0
+midi = 60
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 158.331069
+duration = 1.0
+midi = 59
+velocity = 0.24678
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 158.747462
+duration = 1.65
+midi = 42
+velocity = 0.40345
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 158.748217
+duration = 1.0
+midi = 64
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 158.753114
+duration = 1.0
+midi = 45
+velocity = 0.3462
+
+[[notes]]
+member = "Marlo Fennick"
+time = 159.163793
+duration = 1.0
+midi = 60
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 159.170618
+duration = 1.0
+midi = 55
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 159.582939
+duration = 1.0
+midi = 55
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 159.584583
+duration = 1.0
+midi = 60
+velocity = 0.24926
+
+[[notes]]
+member = "Juniper Pell"
+time = 159.996265
+duration = 2.4
+midi = 57
+velocity = 0.22534
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 159.997181
+duration = 2.4
+midi = 50
+velocity = 0.22534
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 159.998773
+duration = 1.0
+midi = 50
+velocity = 0.34481
+
+[[notes]]
+member = "Marlo Fennick"
+time = 160.000477
+duration = 1.0
+midi = 64
+velocity = 0.24926
+
+[[notes]]
+member = "Juniper Pell"
+time = 160.001044
+duration = 2.4
+midi = 60
+velocity = 0.22534
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 160.001078
+duration = 2.083333
+midi = 60
+velocity = 0.24463
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 160.002107
+duration = 2.4
+midi = 65
+velocity = 0.22534
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 160.41378
+duration = 1.0
+midi = 60
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 160.41692
+duration = 1.0
+midi = 60
+velocity = 0.24926
+
+[[notes]]
+member = "Rook Halliday"
+time = 160.621476
+duration = 2.083333
+midi = 53
+velocity = 0.24463
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 160.831572
+duration = 1.0
+midi = 55
+velocity = 0.24926
+
+[[notes]]
+member = "Marlo Fennick"
+time = 160.832183
+duration = 1.0
+midi = 65
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 161.24781
+duration = 1.0
+midi = 69
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 161.250483
+duration = 1.0
+midi = 50
+velocity = 0.34481
+
+[[notes]]
+member = "Marlo Fennick"
+time = 161.667602
+duration = 1.0
+midi = 60
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 161.669538
+duration = 1.0
+midi = 65
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 162.081212
+duration = 1.0
+midi = 60
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 162.087247
+duration = 1.0
+midi = 65
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 162.498357
+duration = 1.0
+midi = 43
+velocity = 0.33925
+
+[[notes]]
+member = "Juniper Pell"
+time = 162.499504
+duration = 2.4
+midi = 65
+velocity = 0.2217
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 162.500645
+duration = 1.0
+midi = 69
+velocity = 0.24826
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 162.501014
+duration = 0.766667
+midi = 41
+velocity = 0.47864
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 162.502174
+duration = 2.4
+midi = 43
+velocity = 0.2217
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 162.502438
+duration = 2.4
+midi = 59
+velocity = 0.2217
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 162.502681
+duration = 2.4
+midi = 62
+velocity = 0.2217
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 162.914332
+duration = 1.0
+midi = 53
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 162.914929
+duration = 1.0
+midi = 65
+velocity = 0.24826
+
+[[notes]]
+member = "Marlo Fennick"
+time = 163.330111
+duration = 1.0
+midi = 59
+velocity = 0.24426
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 163.331659
+duration = 0.383333
+midi = 40
+velocity = 0.41779
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 163.334579
+duration = 1.0
+midi = 60
+velocity = 0.24826
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 163.749099
+duration = 0.766667
+midi = 41
+velocity = 0.41329
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 163.749584
+duration = 1.0
+midi = 62
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 163.751598
+duration = 1.0
+midi = 43
+velocity = 0.33925
+
+[[notes]]
+member = "Marlo Fennick"
+time = 164.162677
+duration = 1.0
+midi = 59
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 164.169407
+duration = 1.0
+midi = 53
+velocity = 0.24426
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 164.583346
+duration = 0.883333
+midi = 43
+velocity = 0.39694
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 164.584262
+duration = 1.0
+midi = 59
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 164.586452
+duration = 1.0
+midi = 53
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 164.997368
+duration = 1.0
+midi = 62
+velocity = 0.24426
+
+[[notes]]
+member = "Juniper Pell"
+time = 164.998226
+duration = 2.4
+midi = 48
+velocity = 0.21705
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 164.998261
+duration = 2.083333
+midi = 59
+velocity = 0.23563
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 164.998456
+duration = 2.4
+midi = 67
+velocity = 0.21705
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 164.999534
+duration = 2.4
+midi = 64
+velocity = 0.21705
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 165.001358
+duration = 2.4
+midi = 59
+velocity = 0.21705
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 165.002377
+duration = 1.0
+midi = 48
+velocity = 0.33212
+
+[[notes]]
+member = "Marlo Fennick"
+time = 165.417337
+duration = 1.0
+midi = 59
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 165.418102
+duration = 1.0
+midi = 59
+velocity = 0.23913
+
+[[notes]]
+member = "Rook Halliday"
+time = 165.625611
+duration = 2.083333
+midi = 52
+velocity = 0.23563
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 165.835244
+duration = 1.0
+midi = 53
+velocity = 0.24426
+
+[[notes]]
+member = "Marlo Fennick"
+time = 165.836917
+duration = 1.0
+midi = 64
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 166.247393
+duration = 1.0
+midi = 67
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 166.250529
+duration = 1.0
+midi = 48
+velocity = 0.33212
+
+[[notes]]
+member = "Marlo Fennick"
+time = 166.663887
+duration = 1.0
+midi = 59
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 166.668093
+duration = 1.0
+midi = 64
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 167.083404
+duration = 1.0
+midi = 59
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 167.083759
+duration = 1.0
+midi = 64
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 167.496146
+duration = 1.0
+midi = 67
+velocity = 0.23913
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 167.496759
+duration = 0.766667
+midi = 47
+velocity = 0.43862
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 167.496957
+duration = 1.0
+midi = 48
+velocity = 0.32679
+
+[[notes]]
+member = "Juniper Pell"
+time = 167.496981
+duration = 2.4
+midi = 67
+velocity = 0.21356
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 167.497324
+duration = 2.4
+midi = 59
+velocity = 0.21356
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 167.501915
+duration = 2.4
+midi = 64
+velocity = 0.21356
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 167.50317
+duration = 2.4
+midi = 48
+velocity = 0.21356
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 167.919037
+duration = 1.0
+midi = 64
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 167.920082
+duration = 1.0
+midi = 59
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 168.332898
+duration = 1.0
+midi = 59
+velocity = 0.23913
+
+[[notes]]
+member = "Marlo Fennick"
+time = 168.333123
+duration = 1.0
+midi = 64
+velocity = 0.23529
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 168.336002
+duration = 0.383333
+midi = 48
+velocity = 0.39691
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 168.747834
+duration = 1.0
+midi = 48
+velocity = 0.32679
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 168.749686
+duration = 0.383333
+midi = 50
+velocity = 0.40263
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 168.75157
+duration = 1.0
+midi = 67
+velocity = 0.23529
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 169.164779
+duration = 0.383333
+midi = 52
+velocity = 0.37565
+voice = "solo"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 169.165718
+duration = 1.0
+midi = 59
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 169.165902
+duration = 1.0
+midi = 64
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 169.582321
+duration = 1.0
+midi = 64
+velocity = 0.23529
+
+[[notes]]
+member = "Marlo Fennick"
+time = 169.583687
+duration = 1.0
+midi = 59
+velocity = 0.23529
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 169.585559
+duration = 0.883333
+midi = 55
+velocity = 0.37799
+voice = "solo"
+
+[[notes]]
+member = "Juniper Pell"
+time = 169.997272
+duration = 2.4
+midi = 59
+velocity = 0.27374
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 169.997497
+duration = 1.0
+midi = 67
+velocity = 0.23529
+
+[[notes]]
+member = "Rook Halliday"
+time = 169.99905
+duration = 2.083333
+midi = 59
+velocity = 0.26613
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 169.999507
+duration = 2.4
+midi = 36
+velocity = 0.27374
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 170.000355
+duration = 1.1875
+midi = 52
+velocity = 0.53227
+voice = "head"
+glide_from = 50
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 170.001233
+duration = 2.4
+midi = 52
+velocity = 0.27374
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 170.001632
+duration = 1.1875
+midi = 64
+velocity = 0.49678
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 170.002701
+duration = 1.125
+midi = 48
+velocity = 0.50692
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 170.415679
+duration = 1.0
+midi = 64
+velocity = 0.23529
+
+[[notes]]
+member = "Rook Halliday"
+time = 170.628818
+duration = 2.083333
+midi = 52
+velocity = 0.26613
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 170.830854
+duration = 1.0
+midi = 59
+velocity = 0.23529
+
+[[notes]]
+member = "Juniper Pell"
+time = 171.249453
+duration = 0.791667
+midi = 67
+velocity = 0.49678
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 171.25045
+duration = 0.791667
+midi = 55
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 171.251986
+duration = 1.125
+midi = 43
+velocity = 0.40554
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 172.083374
+duration = 0.395833
+midi = 59
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 172.085431
+duration = 0.395833
+midi = 71
+velocity = 0.49678
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 172.496761
+duration = 2.4
+midi = 60
+velocity = 0.27919
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 172.497934
+duration = 1.125
+midi = 45
+velocity = 0.51702
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 172.498341
+duration = 1.1875
+midi = 60
+velocity = 0.54287
+voice = "head"
+glide_from = 58
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 172.498432
+duration = 1.1875
+midi = 72
+velocity = 0.50668
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 172.498497
+duration = 2.4
+midi = 55
+velocity = 0.27919
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 172.501858
+duration = 2.4
+midi = 45
+velocity = 0.27919
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 173.748254
+duration = 1.1875
+midi = 69
+velocity = 0.50668
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 173.7485
+duration = 1.1875
+midi = 57
+velocity = 0.54287
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 173.750621
+duration = 1.125
+midi = 40
+velocity = 0.41362
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 174.997397
+duration = 2.4
+midi = 57
+velocity = 0.28208
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 174.998887
+duration = 0.791667
+midi = 69
+velocity = 0.51192
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 175.000852
+duration = 0.791667
+midi = 57
+velocity = 0.54849
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 175.00112
+duration = 2.4
+midi = 52
+velocity = 0.28208
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 175.00209
+duration = 1.125
+midi = 41
+velocity = 0.52237
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 175.002788
+duration = 2.4
+midi = 41
+velocity = 0.28208
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 175.003411
+duration = 2.083333
+midi = 60
+velocity = 0.27425
+articulation = "harmonic"
+
+[[notes]]
+member = "Rook Halliday"
+time = 175.6276
+duration = 2.083333
+midi = 52
+velocity = 0.27425
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 175.831778
+duration = 0.395833
+midi = 60
+velocity = 0.54849
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 175.837054
+duration = 0.395833
+midi = 72
+velocity = 0.51192
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 176.248247
+duration = 1.125
+midi = 48
+velocity = 0.4179
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 176.249539
+duration = 0.791667
+midi = 76
+velocity = 0.51192
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 176.253495
+duration = 0.791667
+midi = 64
+velocity = 0.54849
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 177.081047
+duration = 0.395833
+midi = 60
+velocity = 0.54849
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 177.08326
+duration = 0.395833
+midi = 72
+velocity = 0.51192
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 177.496898
+duration = 2.4
+midi = 59
+velocity = 0.28105
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 177.497331
+duration = 2.4
+midi = 43
+velocity = 0.28105
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 177.499705
+duration = 1.1875
+midi = 62
+velocity = 0.54648
+voice = "head"
+glide_from = 60
+glide_seconds = 0.09
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 177.501573
+duration = 1.125
+midi = 43
+velocity = 0.52046
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 177.502457
+duration = 2.4
+midi = 53
+velocity = 0.28105
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 177.503062
+duration = 1.1875
+midi = 74
+velocity = 0.51005
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 178.747609
+duration = 1.125
+midi = 50
+velocity = 0.41636
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 178.749328
+duration = 1.1875
+midi = 71
+velocity = 0.51005
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 178.753667
+duration = 1.1875
+midi = 59
+velocity = 0.54648
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 179.997079
+duration = 2.4
+midi = 62
+velocity = 0.27657
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 179.997869
+duration = 1.125
+midi = 40
+velocity = 0.51217
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 179.999097
+duration = 2.4
+midi = 55
+velocity = 0.27657
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 179.99949
+duration = 0.791667
+midi = 67
+velocity = 0.50193
+voice = "head"
+
+[[notes]]
+member = "Rook Halliday"
+time = 180.000445
+duration = 2.083333
+midi = 59
+velocity = 0.26889
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 180.000963
+duration = 0.791667
+midi = 55
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 180.001374
+duration = 2.4
+midi = 40
+velocity = 0.27657
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 180.626315
+duration = 2.083333
+midi = 50
+velocity = 0.26889
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 180.834239
+duration = 0.395833
+midi = 59
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 180.835102
+duration = 0.395833
+midi = 71
+velocity = 0.50193
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 181.249105
+duration = 0.791667
+midi = 62
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 181.251073
+duration = 0.791667
+midi = 74
+velocity = 0.50193
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 181.253692
+duration = 1.125
+midi = 47
+velocity = 0.40974
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 182.080154
+duration = 0.395833
+midi = 71
+velocity = 0.50193
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 182.081154
+duration = 0.395833
+midi = 59
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 182.496559
+duration = 2.4
+midi = 55
+velocity = 0.27077
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 182.498495
+duration = 1.125
+midi = 45
+velocity = 0.50142
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 182.500022
+duration = 1.1875
+midi = 72
+velocity = 0.49139
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 182.502003
+duration = 1.1875
+midi = 60
+velocity = 0.52649
+voice = "head"
+glide_from = 58
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 182.502149
+duration = 2.4
+midi = 60
+velocity = 0.27077
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 182.503944
+duration = 2.4
+midi = 45
+velocity = 0.27077
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 183.749193
+duration = 1.1875
+midi = 64
+velocity = 0.52649
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 183.751314
+duration = 1.125
+midi = 40
+velocity = 0.40114
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 183.75304
+duration = 1.1875
+midi = 76
+velocity = 0.49139
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 184.996846
+duration = 0.791667
+midi = 77
+velocity = 0.48339
+voice = "head"
+
+[[notes]]
+member = "Rook Halliday"
+time = 184.997621
+duration = 2.083333
+midi = 60
+velocity = 0.25896
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 185.001363
+duration = 0.791667
+midi = 65
+velocity = 0.51792
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 185.002565
+duration = 2.4
+midi = 60
+velocity = 0.26636
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 185.002673
+duration = 2.4
+midi = 38
+velocity = 0.26636
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 185.003886
+duration = 2.4
+midi = 53
+velocity = 0.26636
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 185.00395
+duration = 1.125
+midi = 50
+velocity = 0.49326
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 185.628343
+duration = 2.083333
+midi = 53
+velocity = 0.25896
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 185.830244
+duration = 0.395833
+midi = 64
+velocity = 0.51792
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 185.837278
+duration = 0.395833
+midi = 76
+velocity = 0.48339
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 186.247593
+duration = 1.125
+midi = 45
+velocity = 0.39461
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 186.25069
+duration = 0.791667
+midi = 62
+velocity = 0.51792
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 186.251194
+duration = 0.791667
+midi = 74
+velocity = 0.48339
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 187.082631
+duration = 0.395833
+midi = 57
+velocity = 0.51792
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 187.08484
+duration = 0.395833
+midi = 69
+velocity = 0.48339
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 187.499754
+duration = 2.375
+midi = 59
+velocity = 0.5161
+voice = "head"
+glide_from = 57
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 187.499891
+duration = 2.4
+midi = 53
+velocity = 0.26542
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 187.500239
+duration = 2.375
+midi = 71
+velocity = 0.48169
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 187.500668
+duration = 2.4
+midi = 43
+velocity = 0.26542
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 187.501486
+duration = 1.125
+midi = 43
+velocity = 0.49152
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 187.503876
+duration = 2.4
+midi = 59
+velocity = 0.26542
+voice = "left"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 188.749204
+duration = 1.125
+midi = 50
+velocity = 0.39322
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 189.997854
+duration = 2.4
+midi = 41
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 189.998177
+duration = 2.083333
+midi = 60
+velocity = 0.26613
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 189.999058
+duration = 2.4
+midi = 64
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 189.999474
+duration = 1.125
+midi = 41
+velocity = 0.50692
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 190.000211
+duration = 2.4
+midi = 69
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 190.00339
+duration = 0.791667
+midi = 57
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 190.003471
+duration = 2.4
+midi = 60
+velocity = 0.24515
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 190.626032
+duration = 2.083333
+midi = 52
+velocity = 0.26613
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 190.835404
+duration = 0.395833
+midi = 60
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 191.246078
+duration = 0.791667
+midi = 65
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 191.247447
+duration = 1.125
+midi = 48
+velocity = 0.40554
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 192.079457
+duration = 0.395833
+midi = 64
+velocity = 0.53227
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 192.49715
+duration = 2.4
+midi = 62
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 192.498964
+duration = 2.4
+midi = 41
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 192.49902
+duration = 2.4
+midi = 68
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 192.500866
+duration = 1.125
+midi = 41
+velocity = 0.51702
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 192.5018
+duration = 2.4
+midi = 60
+velocity = 0.25003
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 192.503783
+duration = 0.791667
+midi = 56
+velocity = 0.54287
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 193.33157
+duration = 0.395833
+midi = 60
+velocity = 0.54287
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 193.751097
+duration = 0.791667
+midi = 65
+velocity = 0.54287
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 193.753328
+duration = 1.125
+midi = 48
+velocity = 0.41362
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 194.585888
+duration = 0.395833
+midi = 62
+velocity = 0.54287
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 194.996705
+duration = 1.1875
+midi = 67
+velocity = 0.54849
+voice = "head"
+glide_from = 65
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 194.996965
+duration = 2.4
+midi = 48
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 194.996998
+duration = 1.125
+midi = 36
+velocity = 0.52237
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 194.997386
+duration = 2.083333
+midi = 59
+velocity = 0.27425
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 195.000203
+duration = 2.4
+midi = 59
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 195.000243
+duration = 2.4
+midi = 64
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 195.001963
+duration = 2.4
+midi = 67
+velocity = 0.25262
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 195.62299
+duration = 2.083333
+midi = 52
+velocity = 0.27425
+articulation = "harmonic"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 196.246541
+duration = 1.125
+midi = 43
+velocity = 0.4179
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 196.252362
+duration = 1.1875
+midi = 64
+velocity = 0.54849
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 197.498616
+duration = 2.4
+midi = 64
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 197.499274
+duration = 1.125
+midi = 33
+velocity = 0.52046
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 197.500155
+duration = 2.4
+midi = 45
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 197.500605
+duration = 2.4
+midi = 67
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 197.501335
+duration = 0.791667
+midi = 60
+velocity = 0.54648
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 197.502293
+duration = 2.4
+midi = 60
+velocity = 0.25169
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 198.336301
+duration = 0.395833
+midi = 59
+velocity = 0.54648
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 198.75035
+duration = 1.1875
+midi = 57
+velocity = 0.54648
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 198.752706
+duration = 1.125
+midi = 40
+velocity = 0.41636
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 199.996871
+duration = 2.4
+midi = 50
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 199.997247
+duration = 2.4
+midi = 60
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 199.99849
+duration = 1.125
+midi = 38
+velocity = 0.51217
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 199.999169
+duration = 2.083333
+midi = 60
+velocity = 0.26889
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 200.001845
+duration = 2.4
+midi = 69
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 200.002382
+duration = 0.791667
+midi = 53
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 200.003203
+duration = 2.4
+midi = 65
+velocity = 0.24769
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 200.623959
+duration = 2.083333
+midi = 53
+velocity = 0.26889
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 200.835365
+duration = 0.395833
+midi = 57
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 201.246166
+duration = 0.791667
+midi = 60
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 201.250867
+duration = 1.125
+midi = 45
+velocity = 0.40974
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 202.082561
+duration = 0.395833
+midi = 57
+velocity = 0.53778
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 202.497642
+duration = 2.4
+midi = 43
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 202.499544
+duration = 2.4
+midi = 59
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 202.499637
+duration = 2.4
+midi = 65
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 202.500915
+duration = 0.791667
+midi = 59
+velocity = 0.52649
+voice = "head"
+
+[[notes]]
+member = "Juniper Pell"
+time = 202.501643
+duration = 2.4
+midi = 62
+velocity = 0.24249
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 202.502997
+duration = 1.125
+midi = 43
+velocity = 0.50142
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 203.335818
+duration = 0.395833
+midi = 62
+velocity = 0.52649
+voice = "head"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 203.747925
+duration = 1.125
+midi = 50
+velocity = 0.40114
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 203.749152
+duration = 0.791667
+midi = 65
+velocity = 0.52649
+voice = "head"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 204.585942
+duration = 0.395833
+midi = 62
+velocity = 0.52649
+voice = "head"
+
+[[notes]]
+member = "Rook Halliday"
+time = 204.996003
+duration = 2.083333
+midi = 59
+velocity = 0.25896
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 204.996021
+duration = 2.4
+midi = 64
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 204.996824
+duration = 1.125
+midi = 48
+velocity = 0.49326
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 204.999071
+duration = 2.375
+midi = 64
+velocity = 0.51792
+voice = "head"
+glide_from = 62
+glide_seconds = 0.09
+
+[[notes]]
+member = "Juniper Pell"
+time = 204.999294
+duration = 2.4
+midi = 48
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 204.999443
+duration = 2.4
+midi = 59
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 205.000419
+duration = 2.4
+midi = 67
+velocity = 0.23854
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 205.627788
+duration = 2.083333
+midi = 52
+velocity = 0.25896
+articulation = "harmonic"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 206.247841
+duration = 1.125
+midi = 43
+velocity = 0.39461
+voice = "pocket"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 207.496144
+duration = 1.125
+midi = 48
+velocity = 0.49152
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 207.498222
+duration = 2.4
+midi = 67
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 207.498893
+duration = 2.4
+midi = 48
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 207.498895
+duration = 2.4
+midi = 64
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 207.499124
+duration = 2.4
+midi = 59
+velocity = 0.2377
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 208.750209
+duration = 1.125
+midi = 43
+velocity = 0.39322
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 209.997636
+duration = 2.083333
+midi = 59
+velocity = 0.24627
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 209.999911
+duration = 2.4
+midi = 67
+velocity = 0.22685
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 210.001122
+duration = 1.0
+midi = 48
+velocity = 0.34713
+
+[[notes]]
+member = "Juniper Pell"
+time = 210.001806
+duration = 2.4
+midi = 59
+velocity = 0.22685
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 210.002354
+duration = 1.125
+midi = 48
+velocity = 0.46909
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 210.002942
+duration = 2.4
+midi = 48
+velocity = 0.22685
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 210.003217
+duration = 2.4
+midi = 64
+velocity = 0.22685
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 210.415703
+duration = 1.0
+midi = 59
+velocity = 0.24993
+
+[[notes]]
+member = "Rook Halliday"
+time = 210.628608
+duration = 2.083333
+midi = 52
+velocity = 0.24627
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 210.832452
+duration = 1.0
+midi = 64
+velocity = 0.24993
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 211.246885
+duration = 1.125
+midi = 43
+velocity = 0.37527
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 211.250185
+duration = 1.0
+midi = 48
+velocity = 0.34713
+
+[[notes]]
+member = "Marlo Fennick"
+time = 211.253097
+duration = 1.0
+midi = 67
+velocity = 0.24993
+
+[[notes]]
+member = "Marlo Fennick"
+time = 211.664137
+duration = 1.0
+midi = 59
+velocity = 0.24993
+
+[[notes]]
+member = "Marlo Fennick"
+time = 211.668951
+duration = 1.0
+midi = 64
+velocity = 0.24993
+
+[[notes]]
+member = "Marlo Fennick"
+time = 212.080251
+duration = 1.0
+midi = 59
+velocity = 0.24993
+
+[[notes]]
+member = "Marlo Fennick"
+time = 212.08239
+duration = 1.0
+midi = 64
+velocity = 0.24993
+
+[[notes]]
+member = "Juniper Pell"
+time = 212.496909
+duration = 2.4
+midi = 68
+velocity = 0.21964
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 212.496986
+duration = 1.125
+midi = 41
+velocity = 0.45419
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 212.497237
+duration = 2.4
+midi = 41
+velocity = 0.21964
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 212.502213
+duration = 2.4
+midi = 62
+velocity = 0.21964
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 212.502618
+duration = 1.0
+midi = 67
+velocity = 0.24993
+
+[[notes]]
+member = "Marlo Fennick"
+time = 212.503295
+duration = 1.0
+midi = 41
+velocity = 0.3361
+
+[[notes]]
+member = "Juniper Pell"
+time = 212.503572
+duration = 2.4
+midi = 60
+velocity = 0.21964
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 212.919915
+duration = 1.0
+midi = 64
+velocity = 0.24993
+
+[[notes]]
+member = "Marlo Fennick"
+time = 212.920315
+duration = 1.0
+midi = 56
+velocity = 0.24199
+
+[[notes]]
+member = "Marlo Fennick"
+time = 213.330607
+duration = 1.0
+midi = 60
+velocity = 0.24199
+
+[[notes]]
+member = "Marlo Fennick"
+time = 213.331231
+duration = 1.0
+midi = 59
+velocity = 0.24993
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 213.750827
+duration = 1.125
+midi = 48
+velocity = 0.36335
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 213.750945
+duration = 1.0
+midi = 41
+velocity = 0.3361
+
+[[notes]]
+member = "Marlo Fennick"
+time = 213.753838
+duration = 1.0
+midi = 60
+velocity = 0.24199
+
+[[notes]]
+member = "Marlo Fennick"
+time = 214.166727
+duration = 1.0
+midi = 60
+velocity = 0.24199
+
+[[notes]]
+member = "Marlo Fennick"
+time = 214.167757
+duration = 1.0
+midi = 56
+velocity = 0.24199
+
+[[notes]]
+member = "Marlo Fennick"
+time = 214.583521
+duration = 1.0
+midi = 60
+velocity = 0.24199
+
+[[notes]]
+member = "Marlo Fennick"
+time = 214.583803
+duration = 1.0
+midi = 56
+velocity = 0.24199
+
+[[notes]]
+member = "Juniper Pell"
+time = 214.997619
+duration = 2.4
+midi = 48
+velocity = 0.21007
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 214.998459
+duration = 2.083333
+midi = 59
+velocity = 0.22805
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 214.999311
+duration = 2.4
+midi = 64
+velocity = 0.21007
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 214.999814
+duration = 1.0
+midi = 60
+velocity = 0.24199
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 215.00106
+duration = 1.125
+midi = 36
+velocity = 0.43438
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 215.002564
+duration = 2.4
+midi = 59
+velocity = 0.21007
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 215.00267
+duration = 2.4
+midi = 67
+velocity = 0.21007
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 215.003637
+duration = 1.0
+midi = 48
+velocity = 0.32144
+
+[[notes]]
+member = "Marlo Fennick"
+time = 215.413782
+duration = 1.0
+midi = 59
+velocity = 0.23144
+
+[[notes]]
+member = "Marlo Fennick"
+time = 215.415418
+duration = 1.0
+midi = 60
+velocity = 0.24199
+
+[[notes]]
+member = "Rook Halliday"
+time = 215.626818
+duration = 2.083333
+midi = 52
+velocity = 0.22805
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 215.831704
+duration = 1.0
+midi = 64
+velocity = 0.23144
+
+[[notes]]
+member = "Marlo Fennick"
+time = 215.832105
+duration = 1.0
+midi = 56
+velocity = 0.24199
+
+[[notes]]
+member = "Marlo Fennick"
+time = 216.247413
+duration = 1.0
+midi = 67
+velocity = 0.23144
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 216.24797
+duration = 1.125
+midi = 43
+velocity = 0.34751
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 216.248355
+duration = 1.0
+midi = 48
+velocity = 0.32144
+
+[[notes]]
+member = "Marlo Fennick"
+time = 216.663018
+duration = 1.0
+midi = 59
+velocity = 0.23144
+
+[[notes]]
+member = "Marlo Fennick"
+time = 216.668135
+duration = 1.0
+midi = 64
+velocity = 0.23144
+
+[[notes]]
+member = "Marlo Fennick"
+time = 217.082652
+duration = 1.0
+midi = 64
+velocity = 0.23144
+
+[[notes]]
+member = "Marlo Fennick"
+time = 217.084342
+duration = 1.0
+midi = 59
+velocity = 0.23144
+
+[[notes]]
+member = "Juniper Pell"
+time = 217.49716
+duration = 2.4
+midi = 62
+velocity = 0.19749
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 217.499597
+duration = 1.0
+midi = 41
+velocity = 0.3022
+
+[[notes]]
+member = "Juniper Pell"
+time = 217.500994
+duration = 2.4
+midi = 60
+velocity = 0.19749
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 217.501433
+duration = 2.4
+midi = 68
+velocity = 0.19749
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 217.501791
+duration = 1.0
+midi = 67
+velocity = 0.23144
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 217.50302
+duration = 1.125
+midi = 41
+velocity = 0.40837
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 217.503299
+duration = 2.4
+midi = 41
+velocity = 0.19749
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 217.914759
+duration = 1.0
+midi = 56
+velocity = 0.21758
+
+[[notes]]
+member = "Marlo Fennick"
+time = 217.91722
+duration = 1.0
+midi = 64
+velocity = 0.23144
+
+[[notes]]
+member = "Marlo Fennick"
+time = 218.332916
+duration = 1.0
+midi = 59
+velocity = 0.23144
+
+[[notes]]
+member = "Marlo Fennick"
+time = 218.333878
+duration = 1.0
+midi = 60
+velocity = 0.21758
+
+[[notes]]
+member = "Marlo Fennick"
+time = 218.748576
+duration = 1.0
+midi = 60
+velocity = 0.21758
+
+[[notes]]
+member = "Marlo Fennick"
+time = 218.748961
+duration = 1.0
+midi = 41
+velocity = 0.3022
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 218.749632
+duration = 1.125
+midi = 48
+velocity = 0.3267
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 219.170256
+duration = 1.0
+midi = 56
+velocity = 0.21758
+
+[[notes]]
+member = "Marlo Fennick"
+time = 219.170281
+duration = 1.0
+midi = 60
+velocity = 0.21758
+
+[[notes]]
+member = "Marlo Fennick"
+time = 219.581685
+duration = 1.0
+midi = 60
+velocity = 0.21758
+
+[[notes]]
+member = "Marlo Fennick"
+time = 219.586813
+duration = 1.0
+midi = 56
+velocity = 0.21758
+
+[[notes]]
+member = "Juniper Pell"
+time = 219.996033
+duration = 2.4
+midi = 67
+velocity = 0.18273
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 219.998227
+duration = 2.4
+midi = 48
+velocity = 0.18273
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 219.998572
+duration = 1.0
+midi = 48
+velocity = 0.27961
+
+[[notes]]
+member = "Marlo Fennick"
+time = 219.999774
+duration = 1.0
+midi = 60
+velocity = 0.21758
+
+[[notes]]
+member = "Juniper Pell"
+time = 220.001339
+duration = 2.4
+midi = 64
+velocity = 0.18273
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 220.00199
+duration = 2.4
+midi = 59
+velocity = 0.18273
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 220.002112
+duration = 1.125
+midi = 36
+velocity = 0.37785
+voice = "pocket"
+
+[[notes]]
+member = "Rook Halliday"
+time = 220.00392
+duration = 2.083333
+midi = 59
+velocity = 0.19837
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 220.413149
+duration = 1.0
+midi = 60
+velocity = 0.21758
+
+[[notes]]
+member = "Marlo Fennick"
+time = 220.414602
+duration = 1.0
+midi = 59
+velocity = 0.20132
+
+[[notes]]
+member = "Rook Halliday"
+time = 220.6267
+duration = 2.083333
+midi = 52
+velocity = 0.19837
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 220.830232
+duration = 1.0
+midi = 64
+velocity = 0.20132
+
+[[notes]]
+member = "Marlo Fennick"
+time = 220.837082
+duration = 1.0
+midi = 56
+velocity = 0.21758
+
+[[notes]]
+member = "Marlo Fennick"
+time = 221.247343
+duration = 1.0
+midi = 67
+velocity = 0.20132
+
+[[notes]]
+member = "Marlo Fennick"
+time = 221.250162
+duration = 1.0
+midi = 48
+velocity = 0.27961
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 221.251233
+duration = 1.125
+midi = 43
+velocity = 0.30228
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 221.667096
+duration = 1.0
+midi = 59
+velocity = 0.20132
+
+[[notes]]
+member = "Marlo Fennick"
+time = 221.669127
+duration = 1.0
+midi = 64
+velocity = 0.20132
+
+[[notes]]
+member = "Marlo Fennick"
+time = 222.081045
+duration = 1.0
+midi = 64
+velocity = 0.20132
+
+[[notes]]
+member = "Marlo Fennick"
+time = 222.086537
+duration = 1.0
+midi = 59
+velocity = 0.20132
+
+[[notes]]
+member = "Juniper Pell"
+time = 222.497241
+duration = 2.4
+midi = 62
+velocity = 0.16752
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 222.497416
+duration = 2.4
+midi = 60
+velocity = 0.16752
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 222.49982
+duration = 2.4
+midi = 68
+velocity = 0.16752
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 222.499897
+duration = 1.125
+midi = 41
+velocity = 0.3464
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 222.502009
+duration = 2.4
+midi = 41
+velocity = 0.16752
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 222.502031
+duration = 1.0
+midi = 41
+velocity = 0.25633
+
+[[notes]]
+member = "Marlo Fennick"
+time = 222.502212
+duration = 1.0
+midi = 67
+velocity = 0.20132
+
+[[notes]]
+member = "Marlo Fennick"
+time = 222.915016
+duration = 1.0
+midi = 64
+velocity = 0.20132
+
+[[notes]]
+member = "Marlo Fennick"
+time = 222.916907
+duration = 1.0
+midi = 56
+velocity = 0.18456
+
+[[notes]]
+member = "Marlo Fennick"
+time = 223.332847
+duration = 1.0
+midi = 59
+velocity = 0.20132
+
+[[notes]]
+member = "Marlo Fennick"
+time = 223.333386
+duration = 1.0
+midi = 60
+velocity = 0.18456
+
+[[notes]]
+member = "Marlo Fennick"
+time = 223.749666
+duration = 1.0
+midi = 60
+velocity = 0.18456
+
+[[notes]]
+member = "Marlo Fennick"
+time = 223.752245
+duration = 1.0
+midi = 41
+velocity = 0.25633
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 223.753621
+duration = 1.125
+midi = 48
+velocity = 0.27712
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 224.165278
+duration = 1.0
+midi = 60
+velocity = 0.18456
+
+[[notes]]
+member = "Marlo Fennick"
+time = 224.167198
+duration = 1.0
+midi = 56
+velocity = 0.18456
+
+[[notes]]
+member = "Marlo Fennick"
+time = 224.58097
+duration = 1.0
+midi = 56
+velocity = 0.18456
+
+[[notes]]
+member = "Marlo Fennick"
+time = 224.587125
+duration = 1.0
+midi = 60
+velocity = 0.18456
+
+[[notes]]
+member = "Marlo Fennick"
+time = 224.996476
+duration = 1.0
+midi = 48
+velocity = 0.23504
+
+[[notes]]
+member = "Juniper Pell"
+time = 224.998686
+duration = 2.4
+midi = 64
+velocity = 0.1536
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 224.99946
+duration = 1.0
+midi = 60
+velocity = 0.18456
+
+[[notes]]
+member = "Juniper Pell"
+time = 224.999686
+duration = 2.4
+midi = 67
+velocity = 0.1536
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 225.000331
+duration = 2.4
+midi = 59
+velocity = 0.1536
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 225.00208
+duration = 2.083333
+midi = 59
+velocity = 0.16675
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 225.002574
+duration = 2.4
+midi = 48
+velocity = 0.1536
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 225.003053
+duration = 1.125
+midi = 36
+velocity = 0.31762
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 225.417315
+duration = 1.0
+midi = 59
+velocity = 0.16923
+
+[[notes]]
+member = "Marlo Fennick"
+time = 225.418689
+duration = 1.0
+midi = 60
+velocity = 0.18456
+
+[[notes]]
+member = "Rook Halliday"
+time = 225.624804
+duration = 2.083333
+midi = 52
+velocity = 0.16675
+articulation = "harmonic"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 225.836306
+duration = 1.0
+midi = 56
+velocity = 0.18456
+
+[[notes]]
+member = "Marlo Fennick"
+time = 225.837028
+duration = 1.0
+midi = 64
+velocity = 0.16923
+
+[[notes]]
+member = "Marlo Fennick"
+time = 226.249549
+duration = 1.0
+midi = 48
+velocity = 0.23504
+
+[[notes]]
+member = "Marlo Fennick"
+time = 226.25001
+duration = 1.0
+midi = 67
+velocity = 0.16923
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 226.252617
+duration = 1.125
+midi = 43
+velocity = 0.2541
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 226.663646
+duration = 1.0
+midi = 64
+velocity = 0.16923
+
+[[notes]]
+member = "Marlo Fennick"
+time = 226.669874
+duration = 1.0
+midi = 59
+velocity = 0.16923
+
+[[notes]]
+member = "Marlo Fennick"
+time = 227.079862
+duration = 1.0
+midi = 64
+velocity = 0.16923
+
+[[notes]]
+member = "Marlo Fennick"
+time = 227.080945
+duration = 1.0
+midi = 59
+velocity = 0.16923
+
+[[notes]]
+member = "Juniper Pell"
+time = 227.497898
+duration = 2.4
+midi = 48
+velocity = 0.14191
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 227.498884
+duration = 1.0
+midi = 48
+velocity = 0.21715
+
+[[notes]]
+member = "Marlo Fennick"
+time = 227.499895
+duration = 1.0
+midi = 67
+velocity = 0.16923
+
+[[notes]]
+member = "Juniper Pell"
+time = 227.501978
+duration = 2.4
+midi = 59
+velocity = 0.14191
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 227.502048
+duration = 2.4
+midi = 67
+velocity = 0.14191
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 227.50291
+duration = 1.125
+midi = 36
+velocity = 0.29344
+voice = "pocket"
+
+[[notes]]
+member = "Juniper Pell"
+time = 227.503687
+duration = 2.4
+midi = 64
+velocity = 0.14191
+voice = "pad"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 227.914136
+duration = 1.0
+midi = 59
+velocity = 0.15635
+
+[[notes]]
+member = "Marlo Fennick"
+time = 227.915782
+duration = 1.0
+midi = 64
+velocity = 0.16923
+
+[[notes]]
+member = "Marlo Fennick"
+time = 228.329774
+duration = 1.0
+midi = 59
+velocity = 0.16923
+
+[[notes]]
+member = "Marlo Fennick"
+time = 228.33575
+duration = 1.0
+midi = 64
+velocity = 0.15635
+
+[[notes]]
+member = "Marlo Fennick"
+time = 228.747589
+duration = 1.0
+midi = 67
+velocity = 0.15635
+
+[[notes]]
+member = "Marlo Fennick"
+time = 228.749775
+duration = 1.0
+midi = 48
+velocity = 0.21715
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 228.751961
+duration = 1.125
+midi = 43
+velocity = 0.23476
+voice = "pocket"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 229.167821
+duration = 1.0
+midi = 64
+velocity = 0.15635
+
+[[notes]]
+member = "Marlo Fennick"
+time = 229.17024
+duration = 1.0
+midi = 59
+velocity = 0.15635
+
+[[notes]]
+member = "Marlo Fennick"
+time = 229.581198
+duration = 1.0
+midi = 64
+velocity = 0.15635
+
+[[notes]]
+member = "Marlo Fennick"
+time = 229.583223
+duration = 1.0
+midi = 59
+velocity = 0.15635
+
+[[notes]]
+member = "Juniper Pell"
+time = 229.996756
+duration = 9.0
+midi = 55
+velocity = 0.42
+voice = "release"
+pedal = true
+
+[[notes]]
+member = "Rook Halliday"
+time = 229.996764
+duration = 1.25
+midi = 64
+velocity = 0.4
+voice = "release"
+
+[[notes]]
+member = "Dorrie Mudd"
+time = 229.996769
+duration = 4.0
+midi = 36
+velocity = 0.6
+voice = "release"
+
+[[notes]]
+member = "Juniper Pell"
+time = 229.998034
+duration = 9.0
+midi = 36
+velocity = 0.42
+voice = "release"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 229.999936
+duration = 9.0
+midi = 48
+velocity = 0.45
+
+[[notes]]
+member = "Juniper Pell"
+time = 230.000204
+duration = 9.0
+midi = 59
+velocity = 0.42
+voice = "release"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 230.001355
+duration = 1.0
+midi = 67
+velocity = 0.15635
+
+[[notes]]
+member = "Juniper Pell"
+time = 230.003071
+duration = 9.0
+midi = 64
+velocity = 0.42
+voice = "release"
+pedal = true
+
+[[notes]]
+member = "Juniper Pell"
+time = 230.003754
+duration = 9.0
+midi = 60
+velocity = 0.42
+voice = "release"
+pedal = true
+
+[[notes]]
+member = "Marlo Fennick"
+time = 230.033168
+duration = 9.0
+midi = 55
+velocity = 0.432
+
+[[notes]]
+member = "Marlo Fennick"
+time = 230.061392
+duration = 9.0
+midi = 59
+velocity = 0.414
+
+[[notes]]
+member = "Marlo Fennick"
+time = 230.092293
+duration = 9.0
+midi = 64
+velocity = 0.396
+
+[[notes]]
+member = "Marlo Fennick"
+time = 230.119754
+duration = 9.0
+midi = 67
+velocity = 0.378
+
+[[notes]]
+member = "Rook Halliday"
+time = 230.162659
+duration = 1.25
+midi = 59
+velocity = 0.36
+voice = "release"
+
+[[notes]]
+member = "Rook Halliday"
+time = 230.319687
+duration = 1.25
+midi = 60
+velocity = 0.32
+voice = "release"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 230.41748
+duration = 1.0
+midi = 64
+velocity = 0.15635
+
+[[notes]]
+member = "Rook Halliday"
+time = 230.483609
+duration = 1.25
+midi = 67
+velocity = 0.28
+voice = "release"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 230.8339
+duration = 1.0
+midi = 59
+velocity = 0.15635
+
+[[notes]]
+member = "Marlo Fennick"
+time = 232.599434
+duration = 2.2
+midi = 55
+velocity = 0.3
+voice = "release"
+articulation = "harmonic"
+
+[[notes]]
+member = "Juniper Pell"
+time = 234.80004
+duration = 2.2
+midi = 79
+velocity = 0.3
+voice = "release"
+
+[[notes]]
+member = "Marlo Fennick"
+time = 236.996428
+duration = 2.2
+midi = 52
+velocity = 0.3
+voice = "release"
+articulation = "harmonic"

@@ -91,4 +91,4 @@ Plainchant into calypso, Hijaz drones in 7/8 and 11/8, iron-bell dub bembe and a
 
 ## Provenance
 
-- Made 2026-12-05 by the ClangorVisualisMachina swarm in Antigravity with antigravity/carbon-4.
+- Made 2026-12-05 by the ClangorVisualisMachina school in Antigravity with antigravity/carbon-4.

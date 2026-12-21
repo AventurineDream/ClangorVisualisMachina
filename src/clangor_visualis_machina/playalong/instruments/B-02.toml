@@ -1,0 +1,108 @@
+# Drowning Collective play-along instruments. Two piano voices, a melodic
+# electronic bass and drums, with piano memory hanging around the attacks: a
+# third, felted piano voice, a bass to answer Mica, and soft resonant colors.
+version = 1
+band = "B-02"
+name = "Drowning Collective"
+
+[[instruments]]
+name = "Memory Piano"
+engine = "pluck"
+summary = "A felted third piano voice that rings long, the band's memory layer under your hands."
+range = [28, 100]
+octave = 4
+level = 0.38
+room = 0.45
+release = 0.45
+brightness = 0.4
+vibrato = "amplitude"
+vibrato_depth = 0.03
+vibrato_rate = 4.0
+voices = 8
+[instruments.params]
+decay = 4.5
+damping = 0.55
+position = 0.12
+stiffness = 0.55
+noise = 0.35
+
+[[instruments]]
+name = "Pressure Bass"
+engine = "fm"
+summary = "A melodic electronic bass that slides between notes, to answer Mica Low's lines."
+range = [28, 67]
+octave = 2
+level = 0.85
+room = 0.12
+release = 0.2
+brightness = 0.35
+vibrato_depth = 0.08
+vibrato_rate = 5.0
+voices = 1
+glide = 0.09
+[instruments.params]
+ratio = 1.0
+index = 1.2
+index_decay = 0.25
+decay = 4.0
+sustain = 0.6
+click = 0.0
+
+[[instruments]]
+name = "Reef Kalimba"
+engine = "mallet"
+summary = "Thumb-piano tines, dry and woody, for odd-meter figures between the pianos."
+range = [55, 96]
+octave = 4
+level = 0.46
+room = 0.4
+release = 0.5
+brightness = 0.45
+vibrato = "amplitude"
+vibrato_depth = 0.05
+vibrato_rate = 5.0
+[instruments.params]
+ratios = [1.0, 5.85, 15.3]
+decay = 1.6
+damping = 0.9
+hardness = 0.45
+
+[[instruments]]
+name = "Tide Bells"
+engine = "fm"
+summary = "Soft FM bells that bloom and drift like light under water."
+range = [60, 100]
+octave = 5
+level = 0.4
+room = 0.6
+release = 1.2
+brightness = 0.45
+vibrato = "amplitude"
+vibrato_depth = 0.06
+vibrato_rate = 2.0
+[instruments.params]
+ratio = 3.5
+index = 3.0
+index_decay = 1.2
+decay = 4.5
+click = 0.1
+
+[[instruments]]
+name = "Silt Pad"
+engine = "pad"
+summary = "A dark, slow pad that settles under the band like silt."
+range = [36, 84]
+octave = 4
+level = 0.7
+room = 0.6
+attack = 0.6
+release = 1.8
+brightness = 0.35
+vibrato_depth = 0.05
+vibrato_rate = 4.0
+[instruments.params]
+stack = 3
+detune = 9
+partials = 10
+tilt = 1.8
+movement = 0.5

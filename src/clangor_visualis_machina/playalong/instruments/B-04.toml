@@ -1,0 +1,105 @@
+# Quiet Machinery play-along instruments. Chamber bass and mallet jazz: marimba,
+# vibraphone, sub-bass, flute, clarinet and percussion. These are struck and
+# bowed metal and soft breath, small enough not to fill the room.
+version = 1
+band = "B-04"
+name = "Quiet Machinery"
+
+[[instruments]]
+name = "Bowed Bar"
+engine = "bowed"
+summary = "A vibraphone bar drawn with a bow: long, glassy decay against the clipped attacks."
+range = [53, 89]
+octave = 4
+level = 0.68
+room = 0.55
+attack = 0.35
+release = 1.2
+brightness = 0.4
+vibrato = "amplitude"
+vibrato_depth = 0.1
+vibrato_rate = 4.5
+[instruments.params]
+partials = 3
+tilt = 2.4
+formant = 1200
+formant_gain = 0.5
+noise = 0.08
+
+[[instruments]]
+name = "Clockwork Box"
+engine = "mallet"
+summary = "Music-box tines plucked by a turning comb, a small mechanism keeping time."
+range = [60, 100]
+octave = 5
+level = 0.41
+room = 0.45
+release = 0.6
+brightness = 0.55
+vibrato = "amplitude"
+vibrato_depth = 0.04
+vibrato_rate = 6.0
+[instruments.params]
+ratios = [1.0, 6.2, 17.5]
+decay = 2.2
+damping = 0.5
+hardness = 0.8
+
+[[instruments]]
+name = "Bronze Gender"
+engine = "mallet"
+summary = "Paired gamelan bars that beat against each other, a recurring cell on bronze."
+range = [48, 88]
+octave = 4
+level = 0.41
+room = 0.5
+release = 0.8
+brightness = 0.5
+vibrato = "amplitude"
+vibrato_depth = 0.05
+vibrato_rate = 4.5
+[instruments.params]
+ratios = [1.0, 2.76, 5.4, 8.93]
+decay = 2.8
+damping = 0.7
+hardness = 0.55
+beat = 4.5
+
+[[instruments]]
+name = "Breath Flute"
+engine = "wind"
+summary = "A low, airy flute, more breath than tone, to answer Sela without doubling the mallets."
+range = [59, 96]
+octave = 4
+level = 0.64
+room = 0.45
+attack = 0.05
+release = 0.12
+brightness = 0.45
+vibrato_depth = 0.12
+vibrato_rate = 5.0
+voices = 1
+glide = 0.04
+[instruments.params]
+harmonics = [1.0, 0.25, 0.08, 0.03]
+noise = 0.45
+chiff = 0.5
+
+[[instruments]]
+name = "Copper Celesta"
+engine = "mallet"
+summary = "Small bright bars, high and short, measured light above the marimba."
+range = [60, 108]
+octave = 5
+level = 0.45
+room = 0.45
+release = 0.4
+brightness = 0.55
+vibrato = "amplitude"
+vibrato_depth = 0.04
+vibrato_rate = 5.0
+[instruments.params]
+ratios = [1.0, 2.71, 5.15]
+decay = 1.4
+damping = 0.6
+hardness = 0.5

@@ -21,7 +21,7 @@ side = "A"  # EP, LP and 2LP only: the record side, A to D; delete it otherwise
 
 # One credit per member per part, each with the model that did the work. Every instrument part is
 # a recording slot; composition, mastering and visuals are reserved part names. A sung part is
-# `part = "vocals"` with `voicebank = "VB-NN"`, on a singing band's album only (spec §1.10).
+# `part = "vocals"` with `voicebank = "VB-NN"`, on a singing band's album only (spec §1.12).
 [[credits]]
 member = "Member One"
 part = "composition"

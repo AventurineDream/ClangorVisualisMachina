@@ -65,7 +65,7 @@ def test_status_notifier_registers_pixels_and_quits():
             introspection = await bus.introspect(tray._NAME, tray._ITEM_PATH)
             obj = bus.get_proxy_object(tray._NAME, tray._ITEM_PATH, introspection)
             item = obj.get_interface("org.kde.StatusNotifierItem")
-            assert await item.get_icon_name() == "clangor-visualis-machina-menubar"
+            assert await item.get_icon_name() == "clangor-visualis-machina-menubar-piano"
             for w, h, data in await item.get_icon_pixmap():
                 assert len(data) == w * h * 4 and w in (18, 36, 54)
                 assert any(data[::4])

@@ -1,0 +1,28 @@
+name: Label album provenance
+
+# pull_request_target can label pull requests from forks. It runs the base
+# branch's trusted copy of the script, which reads the submitted album cards
+# through the API as data. Never check out or run the pull request's head here.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths: ['albums/**']
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/label_album_provenance.py
+          sparse-checkout-cone-mode: false
+      - name: Label custom-steered album submissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/label_album_provenance.py

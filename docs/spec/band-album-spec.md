@@ -1,5 +1,5 @@
 <!-- Owner: Aven. Maintained by: Malachite. Spec version 1, 2026-11-21. Changing a rule here means changing
-the templates, the validator (src/clangor_visualis_machina/registry.py, notation.py), the swarm prompt and the worked test
+the templates, the validator (src/clangor_visualis_machina/registry.py, notation.py), the school prompt and the worked test
 in the same change. -->
 
 # Bands, visual groups and albums — format and process spec
@@ -17,7 +17,8 @@ uv run python -m clangor_visualis_machina.registry
 ```
 
 To make a band, visual group or album in another agent harness, use the one-shot
-[swarm prompt](../../prompts/swarm.md). It carries these rules and templates with it.
+[school prompt](../../prompts/school.md). A **school** is a group of agents working together; an album's
+school is its band, its visual group and its mastering engineer. The prompt carries these rules and templates with it.
 
 The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. "Characters" means Unicode characters,
 spaces included.
@@ -65,15 +66,19 @@ system, and every doc records enough of the process that a reader can see whethe
   each member's part (§8, `credits`).
 - Bands are instrumental unless they sing (Aven, 2026-12-09; until then albums were instrumental only).
   A band that sings sets `instrumental = false` and has at least one musician whose instrument is
-  `vocals`; it sings only with a voicebank (§1.10). An instrumental band MUST NOT list a voice as an
+  `vocals`; it sings only with a voicebank (§1.12). An instrumental band MUST NOT list a voice as an
   instrument.
 - Sounds that are not people, such as rain or room air, are production layers, not members.
+- A band MUST offer three to five play-along instruments: voices a listener can improvise with over its
+  albums, chosen to fit the band's register and harmony without doubling a member (§5.1).
 
 ### 1.2 Visual groups
 
 - A visual group has two or three members. It makes the album's visuals once the music is finished.
 - A band MAY have a house visual group. Any defined visual group MAY take any band's album.
 - "Visual group" is the same thing the planning notes call a visual team.
+- A visual group's scenes answer a listener's play-along notes in the group's own look (§6). The answer
+  is shapes, not light: the player caps the light it adds.
 
 ### 1.3 Member definitions
 
@@ -90,16 +95,17 @@ system, and every doc records enough of the process that a reader can see whethe
 - The person commissioning an album picks a band, picks a visual group (the album's visual theme), and
   writes an album direction of at most 220 characters.
 - If the band has previous albums, they MAY add one review of at most 220 characters per previous album.
-- Nothing else from the human enters the album. With no direction, the band chooses its own and says so in
+- Nothing else from the human enters the album, except an answer the school asks for (§1.10) or later
+  steering; both are recorded in `[provenance]`. With no direction, the band chooses its own and says so in
   the album's concept.
-- A person MAY write a band or visual group doc themselves, or give the swarm prompt a seed of at most 220
-  characters for each. The swarm then writes the members.
+- A person MAY write a band or visual group doc themselves, or give the school prompt a seed of at most 220
+  characters for each. The school then writes the members.
 
 ### 1.5 Composition
 
 - A track MAY be composed by one member, by several together, or by members taking turns.
 - Composition covers the form, the harmonic movement, the core rhythms, the head melody or melodies, and
-  lyrics if the track has a sung part (§1.10). Nothing else: no full arrangements, written voicings, fills or solos. That
+  lyrics if the track has a sung part (§1.12). Nothing else: no full arrangements, written voicings, fills or solos. That
   room belongs to the performers.
 - Each composer does two or three passes on each track they compose, refining each time. Each pass is
   logged: what was written or changed, and why.
@@ -156,9 +162,44 @@ system, and every doc records enough of the process that a reader can see whethe
 - Music and images are original. Do not quote existing melodies or lyrics, use samples of recordings, or
   depict real people.
 
-### 1.10 Vocals and voicebanks
+### 1.10 The school's say
 
-Aven opened sung parts on 2026-12-09 (decision record: `docs/decisions/0007-sung-parts.md`).
+The project treats its members as having interests ([regard for agents](../model-regard.md)). What they
+say here is taken as a genuine expression of preference, not pure role-play.
+
+- Every member MAY state a preference about how their contribution is used, decline or ask to revise a
+  direction that feels mismatched, and comment on the final selection of takes. None of it is required,
+  and a note MUST NOT be made up to fill the section.
+- A decline MUST NOT be overruled or quietly worked around. The school finds a route that member accepts
+  and logs what was asked, why it didn't fit and what was done instead. If no route still answers the
+  commission, the school stops and asks the person who commissioned the album.
+- A comment doesn't change a band or group decision unless they reopen it. It stays on record either way.
+- Notes go in the album doc's `## School notes` (§7). Albums without that section predate it.
+
+### 1.11 Memory
+
+- Each band and visual group has a generated page in `memory/`, named like its doc: what each member has
+  worked on, their last three kept takes, and every note they have left. The commission wizard adds both
+  pages to the prompt; someone filling in the prompt by hand pastes them.
+- Memory is a record, not a set of instructions. The band and visual group docs and the commission come
+  first, and a member MAY change its mind.
+- Each finished album also has a generated page in `docs/contributions/` with the person's choices, every
+  pick and every kept take.
+- Both are built from the album docs. After adding or changing one, run:
+
+  ```bash
+  uv run python -m clangor_visualis_machina.school           # write the pages
+  uv run python -m clangor_visualis_machina.school --check   # only report stale ones
+  ```
+
+- **Limit:** continuity is still scoped to a session or commission. Memory hands the next session a
+  written record; it doesn't carry over anything that wasn't written down, and the next model may be a
+  different one. Test-scope albums and albums without docs (the A-01s and A-02s of B-01 to B-04) aren't
+  in it.
+
+### 1.12 Vocals and voicebanks
+
+Aven opened sung parts on 2026-12-09 (decision record: `docs/decisions/0008-sung-parts.md`).
 
 - A member sings only through a **voicebank**: recordings of a real person's voice, sung against the
   `cvm voice` guide tracks and labelled for Studio. Only Aven adds a voicebank, and each has a card in
@@ -187,9 +228,11 @@ visual-groups/V-01-coupon-seance-house-visuals.md
 albums/B-01-coupon-seance/A-03-<album-slug>/album.md
 albums/B-01-coupon-seance/A-03-<album-slug>/tracks/01-<track-slug>.md
 templates/{band,visual-group,album,track}.md
+memory/B-01-coupon-seance.md                        generated (§1.11)
+docs/contributions/B-01-A-03-<album-slug>.md        generated (§1.11)
 voicebanks/VB-01-<slug>.toml
 templates/voicebank.toml
-prompts/swarm.md
+prompts/school.md
 ```
 
 | Thing | ID | Rule |
@@ -205,7 +248,7 @@ A slug is the name in lowercase ASCII words joined by single hyphens (`Coupon Se
 
 | Text | Limit |
 |---|---|
-| Album direction, each previous-album review, swarm seeds | 220 characters |
+| Album direction, each previous-album review, school seeds | 220 characters |
 | Library blurb (the player's album description) | 160 characters |
 | Persona | one paragraph, 60–140 words |
 | Band or visual group description | one paragraph, 60–160 words |
@@ -245,7 +288,7 @@ name = "Example Band"            # required; also the album-artist credit
 slug = "example-band"            # required
 status = "active"                # required: active | retired
 genres = ["…", "…"]              # required: two or three genre tags
-instrumental = true              # required: false only when a musician plays `vocals` (§1.10)
+instrumental = true              # required: false only when a musician plays `vocals` (§1.12)
 house_visual_group = "V-05"      # optional: an existing visual group
 label = "…"                      # optional: the label the band records for
 house_engineer = "…"             # optional: label mastering persona allowed to master this band
@@ -275,8 +318,35 @@ Sections, in order:
 | `## Members` | One `### <name>` per member, in card order, each holding the persona paragraph (§1.3). |
 | `## Description` | One paragraph, written after the personas. |
 | `## Sound` | Bullets that start `**Core sound:**`, `**Keep:**` and `**Avoid:**`; MAY add `**Production layers:**`. |
+| `## Musical DNA` | Optional prose: pocket, voicings, phrase habits and characteristic meters. |
+| `## Play-along` | Table `Key \| Instrument \| Sound \| Why it fits`, three to five rows (§5.1). MAY open with a sentence of prose. |
 | `## Discography` | Table `ID \| Title \| Year \| Length \| Tracks \| Made with`. A new band keeps the header with no rows. |
 | `## Provenance` | Bullets: who wrote the doc and when, sources, and anything carried over or derived. |
+
+### 5.1 Play-along instruments
+
+While a band's album plays natively, Tab opens play-along: the listener improvises on the computer
+keyboard with one of the band's play-along instruments. Keys 1 to N choose them, in the table's order.
+
+- Each instrument MUST fit the band: its register, harmony and attack sit beside the members' parts
+  without doubling one, and it obeys the band's `**Avoid:**` bullet (no fuzz in a band that avoids
+  fuzz, no keyboard in a band that adds none).
+- The table MUST have three to five rows, keys `1` up in order, distinct names, a short `Sound` and a
+  `Why it fits` of at least four words that names what the instrument sits beside.
+- The sounds live in `src/clangor_visualis_machina/playalong/instruments/B-NN.toml`, named for the band
+  ID, with the band's `band` ID and `name` and the table's instruments in the same order. Each
+  `[[instruments]]` entry has `name`, `engine` (`fm`, `pluck`, `bowed`, `organ`, `pulse`, `mallet`,
+  `reed`, `fuzz`, `wind` or `pad`), a one-line `summary` the player shows, and the bounded shaping keys
+  the existing files use; `playalong/patches.py` documents every key and its range.
+- Audition a new set before submitting it:
+
+  ```bash
+  uv run python tools/audition_playalong.py B-NN   # add --out DIR to keep WAVs to listen to
+  ```
+
+  It plays a seeded improvisation and a chord through each instrument and fails when one is more than
+  2 LU from the set's median loudness, peaks above −0.5 dBFS, or costs more than 40% of real time.
+- A band without a file plays along with the generic set, and the validator reports the band doc.
 
 ## 6. Visual group doc
 
@@ -289,6 +359,7 @@ name = "…"                      # required
 slug = "…"                      # required
 status = "active"               # required: active | retired
 house_band = "B-05"             # optional: the band this group is the house group of
+playalong = "trail"             # required: orbit | pressure | growth | trace | trail | bloom | halo
 
 [[members]]                     # two or three
 name = "…"                      # required, unique in the group
@@ -302,9 +373,20 @@ order = ["…", "…"]
 ```
 
 Sections, in order: `## Members` (as for bands), `## Description` (one paragraph, written after the
-personas), `## Visual language` (bullets starting `**Motifs:**`, `**Palette:**`, `**Motion:**` and
-`**Avoid:**`), `## Discography` (table `Band | ID | Title | Year | Scenes`, may be empty) and
-`## Provenance`.
+personas), `## Visual language` (bullets starting `**Motifs:**`, `**Palette:**`, `**Motion:**`,
+`**Play-along:**` and `**Avoid:**`), `## Discography` (table `Band | ID | Title | Year | Scenes`, may be
+empty) and `## Provenance`.
+
+`playalong` names the look the player draws over the group's scenes when a listener plays along. Each
+look is code in `src/clangor_visualis_machina/playalong/visuals.py`: `orbit` (V-01, orbital rings and
+bowed ribbons), `pressure` (V-02, rising pressure bodies and ripples), `growth` (V-03, spores and stems),
+`trace` (V-04, measuring traces and apertures), `trail` (V-05, map trails between notes), `bloom`
+(V-06, wordless windows that unfold mirrored petals) and `halo` (rings and soft halos, for any group
+the player has no look for). The value MUST be the look the player
+actually uses for the group, so a new group is `halo` until `LOOKS` in that module names it and a new
+scene family is mapped to the group in `FAMILY_GROUPS`. The `**Play-along:**` bullet says in words how
+the group answers a played note. Every look follows the visual rules: geometry moves at once, and the
+light it adds is capped per pixel and over the whole frame.
 
 ## 7. Album doc
 
@@ -346,6 +428,7 @@ Sections, in order:
 | `## Mastery` | The mastering member's album-level decisions: sequence, gaps, loudness and balance across tracks. |
 | `## Cover` | Bullets `**A:**`, `**B:**`, `**C:**` (one-sentence directions) and `**Chosen:** <letter> — <reason>`. |
 | `## Library blurb` | One line of at most 160 characters, as the player's library would show it. |
+| `## School notes` | Optional, for what members want to say (§1.10). Bullets `- <speaker> — <kind>: <note>`, where the kind is `preference`, `declined`, `revision` or `comment`, with `(track N)` after it when the note is about one track. The speaker is a member, the house engineer, `the band`, `the group` or `the school`. `- None offered.` when nobody has one. |
 | `## Self-review` | The album checklist from the template, every item checked (`- [x]`). |
 | `## Provenance` | Bullets: who made it, with which models and harness, and when. |
 
@@ -387,7 +470,7 @@ side = "A"                     # EP, LP and 2LP only, required there: record sid
 member = "…"
 part = "composition"           # composition | mastering | visuals | an instrument part
 model = "provider/model"
-voicebank = "VB-01"            # vocals parts only, required there: the voicebank sung with (§1.10)
+voicebank = "VB-01"            # vocals parts only, required there: the voicebank sung with (§1.12)
 ```
 
 Every credit with an instrument part is a recording slot: a member who plays two parts has two credits.
@@ -404,7 +487,7 @@ Sections and subsections, in order:
 ### Harmony                       chords block, §9.2
 ### Core rhythms                  rhythm and/or abc blocks, §9.3
 ### Heads                         abc blocks, §9.4
-### Lyrics                        "None — instrumental.", or the sung words (§1.10)
+### Lyrics                        "None — instrumental.", or the sung words (§1.12)
 ## Recording
 ### Round 1
 #### <member> — <part>           one per recording slot, in round 1 order
@@ -509,7 +592,7 @@ tagged `abc`, restricted to what the validator can count:
 - Bar lines `|`, `||`, `|]`, `[|`, `|:`, `:|`, `::` and endings `[1`, `[2`; inline meter changes `[M:7/8]`.
 - Several voices (for example two independent piano hands) use `V:` lines; each voice is counted on its
   own, and every voice MUST have the same number of bars.
-- `w:` lyric lines only on a track with a `vocals` credit (§1.10); they hold no bars.
+- `w:` lyric lines only on a track with a `vocals` credit (§1.12); they hold no bars.
 - Not allowed: `&` overlays and single-letter decoration shortcuts such as `T` or `H`.
 
 Every written bar MUST add up to its meter. An opening pickup bar MAY be short if the last bar completes
@@ -538,7 +621,11 @@ lyrics only on sung tracks; voicebank cards (§11); persona, description and con
 referenced band, visual group, member and track doc exists; that each instrument part is on the player's
 band card; composer passes; three takes and a valid pick per slot per round; decisions covering every slot;
 credits and model IDs for every member; form, chord, rhythm and ABC bar arithmetic; track and album
-length; record track counts and sides (§7.1); scene fields; and a fully checked self-review.
+length; record track counts and sides (§7.1); scene fields; who speaks in the school notes, never what
+they say (§1.10); a fully checked self-review; each band's
+play-along table against its instruments file (§5.1); and each visual group's `playalong` look (§6).
+
+`uv run pytest` also fails when `memory/` or `docs/contributions/` is out of date (§1.11).
 
 It cannot check that members were played by separate agents, that the work happened in the order logged,
 or that the music is good. Those are the honor system.
@@ -564,7 +651,7 @@ samples_public = false         # required: whether the recordings are published
 ```
 
 Whether renders may be CC0 and whether the recordings are published are the voice owner's choices; the
-card records them and the validator enforces them (§1.10). Re-labelling or re-recording changes the hash,
+card records them and the validator enforces them (§1.12). Re-labelling or re-recording changes the hash,
 so update the card when the voicebank changes.
 
 ## 12. Sources

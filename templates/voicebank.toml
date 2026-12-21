@@ -1,4 +1,4 @@
-# Voicebank card template (docs/spec/band-album-spec.md §1.10, §11). Only Aven adds voicebanks.
+# Voicebank card template (docs/spec/band-album-spec.md §1.12, §11). Only Aven adds voicebanks.
 # Save as voicebanks/VB-NN-<slug>.toml once the recordings are labelled, and check it with
 # `uv run python -m clangor_visualis_machina.registry`. The recordings themselves stay in the
 # voicebank folder outside the repository; this card is the public record of them.
