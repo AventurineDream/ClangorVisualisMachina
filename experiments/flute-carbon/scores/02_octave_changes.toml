@@ -23,7 +23,7 @@ embouchure = 0.60
 breath = [[0.0, 0.78], [1.0, 0.72]]
 vibrato = 0.16
 
-# Two-octave connected climb G4 -> G5 -> G6 (MIDI 67 -> 79 -> 91) and descent E6 -> E5 -> E4.
+# Two-octave connected climb G4 -> G5 -> G6 (MIDI 67 -> 79 -> 91).
 [[notes]]
 midi = 67
 beat = 3.25

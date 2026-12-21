@@ -245,7 +245,10 @@ def _parse_defaults(raw: object) -> FluteDefaults:
         air=_check_range("synth.air", raw.get("air", base.air), 0.0, 1.0),
         vibrato=_check_range("synth.vibrato", raw.get("vibrato", base.vibrato), 0.0, 1.0),
         vibrato_rate_hz=_check_range(
-            "synth.vibrato_rate_hz", raw.get("vibrato_rate_hz", base.vibrato_rate_hz), 3.0, 8.5
+            "synth.vibrato_rate_hz",
+            raw.get("vibrato_rate_hz", base.vibrato_rate_hz),
+            3.0,
+            8.5,
         ),
         bend=_check_range("synth.bend", raw.get("bend", base.bend), 0.0, 1.0),
         release_ms=_check_range(
@@ -333,6 +336,8 @@ def parse_score_text(text: str) -> FluteScore:
                 valid_art = ", ".join(sorted(_ARTICULATIONS))
                 raise ValueError(f"{loc} unknown articulation {articulation!r}; try {valid_art}")
 
+        if idx == 0 and articulation == "legato":
+            raise ValueError("note 0 needs an attack before a legato join")
         default_tongue = 0.04 if articulation == "breath" else defaults.tongue
         tongue = _check_range(f"{loc} tongue", entry.get("tongue", default_tongue), 0.0, 1.0)
 
@@ -366,10 +371,16 @@ def parse_score_text(text: str) -> FluteScore:
                 ),
                 bend=parse_curve(f"{loc} bend", entry.get("bend"), defaults.bend),
                 release_ms=_check_range(
-                    f"{loc} release_ms", entry.get("release_ms", defaults.release_ms), 15.0, 400.0
+                    f"{loc} release_ms",
+                    entry.get("release_ms", defaults.release_ms),
+                    15.0,
+                    400.0,
                 ),
                 glide_ms=_check_range(
-                    f"{loc} glide_ms", entry.get("glide_ms", defaults.glide_ms), 5.0, 250.0
+                    f"{loc} glide_ms",
+                    entry.get("glide_ms", defaults.glide_ms),
+                    5.0,
+                    250.0,
                 ),
                 overblow_octave=overblow,
             )
@@ -388,7 +399,7 @@ def parse_score_text(text: str) -> FluteScore:
                 f"note {idx} overlaps note {idx - 1} on a monophonic flute chair; "
                 "use separate members for chords or end the previous gate first"
             )
-        if curr.joined and abs(curr.onset_seconds - prev.end_seconds) > 0.025:
+        if curr.joined and abs(curr.onset_seconds - prev.end_seconds) > 1e-6:
             gap = curr.onset_seconds - prev.end_seconds
             raise ValueError(
                 f"note {idx} uses legato/join across a {gap:.3f}s rest; "

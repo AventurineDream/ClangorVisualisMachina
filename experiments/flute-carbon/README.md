@@ -1,5 +1,7 @@
 # Boehm Concert Flute · Physical Jet–Bore Study (`experiments/flute-carbon`, V2 #99)
 
+See the [Astra review](REVIEW.md) for the current adapter, crossover handling and actual CVM reed comparison. The original play.py backing is a separate harmonic sketch.
+
 Self-contained physical modeling prototype for **CVM V2 #99** on branch `v2/carbon-flute` (branched from `origin/v2/integration` at `d5d582331c1221b0d9b251b8f82918176f84ffe8`). Keeps all code, tests, and editable TOML studies isolated under `experiments/flute-carbon/` with zero shared `src/` edits so Primary Astra can audition, adjust, and integrate into `src/clangor_visualis_machina/studio/` alongside `#90` and `#95`.
 
 ---
@@ -35,17 +37,17 @@ Outputs written to `/tmp/flute99/`:
 ## 2. Physical Architecture (`flute_carbon/model.py`)
 
 1. **Open-open bidirectional cylindrical waveguide bore** (Coltman 1968; Benade 1976; Fletcher & Rossing ch. 16):
-   - Unlike the closed-open quarter-wave clarinet (`#97`), the flute is an **open-open** pressure-release resonator terminated by inverting lowpass reflections (`-r_bore * H_lp(z)`) at both the embouchure chimney (`x = 0`) and the first open tone-hole lattice (`x = L`), supporting the complete harmonic series (`f_m = m * f_0`).
+   - The flute is an **open-open** pressure-release resonator terminated by inverting lowpass reflections (`-r_bore * H_lp(z)`) at both the embouchure chimney (`x = 0`) and the first open tone-hole lattice (`x = L`), supporting the complete harmonic series (`f_m = m * f_0`).
    - Uses two delay segments with centered 4-tap cubic Lagrange fractional interpolation (compensated for both filter and Lagrange phase dispersion) separated by a zero-delay 3-port shunt vent junction:
      - *First octave (`MIDI 59..73`, `B3..C#5`):* unvented fundamental mode `m = 1`.
      - *Second octave (`MIDI 74..85`, `D5..C#6`):* mode `m = 2` on the **long low-octave bore length** (`2 * f_s / f_0`), with open `C#5` hole venting on `D5`/`Eb5` (`alpha = -0.22`) and hydrodynamic mode selection on `E5..C#6`. Because `D4 -> D5` shares the same total tube length, legato octave slurs bloom organically inside one continuous air column without buffer resets.
      - *Third octave (`MIDI 86..96`, `D6..C7`):* cross-fingered mode `m = 3` node venting at `x = L/3` (`alpha = -0.24`).
-     - *Raw single-tube overblowing (`overblow_octave = true`):* holds an unvented low-octave tube (`alpha = 0`) and shortens jet convection timing `tau_jet` via `embouchure` and `breath` so `D4` (`MIDI 62`) physically jumps to `D5` (`~587 Hz`) purely through hydrodynamic Strouhal phase selection.
+     - *Raw single-tube overblowing (`overblow_octave = true`):* holds an unvented low-octave tube (`alpha = 0`) and shortens jet convection timing `tau_jet` via `embouchure` and `breath` so `D4` (`MIDI 62`) physically jumps to `D5` (`~587 Hz`) when a modeled threshold selects the octave jet timing. The control law explicitly selects the target register.
 2. **Hydrodynamic air-jet convection & Bickley inflection-point labium splitter** (Verge et al. 1997; Fabre & Hirschberg 2000):
    - AC-coupled transverse chimney particle velocity `v_ac` perturbs the jet at the lip aperture, convects through fractional jet delay `d_jet` (`~0.5 * f_s / f_0`, modulated by `embouchure` lip-to-edge distance and `breath` jet velocity) and a 2-pole Rayleigh sinuous jet-thickness lowpass filter (preventing active jet cancellation of `H2` inside the bore).
-   - The jet splits across the sharp labium wedge via `-(tanh(eta + y_0) - tanh(y_0))`. At neutral `embouchure = 0.5`, `y_0 ≈ 0.59` sits near the Bickley `sech^2` inflection point (`atanh(1/sqrt(3)) ≈ 0.658`, where `tanh''' == 0` and `tanh''` is maximal), naturally giving the concert flute's warm, singing second harmonic (`H2 > H3`) while quadratic labium vortex shedding (`-c_v * v_ac * |v_ac|`) stabilizes limit-cycle amplitude smoothly without square-wave clipping.
+   - The jet splits across the sharp labium wedge via `-(tanh(eta + y_0) - tanh(y_0))`. At neutral `embouchure = 0.5`, `y_0 = 0.51` sits near the Bickley `sech^2` inflection point (`atanh(1/sqrt(3)) ≈ 0.658`, where `tanh''' == 0` and `tanh''` is maximal), naturally giving the concert flute's warm, singing second harmonic (`H2 > H3`) while quadratic labium vortex shedding (`-c_v * v_ac * |v_ac|`) stabilizes limit-cycle amplitude smoothly without square-wave clipping.
 3. **In-loop aeroacoustic dipole breath & diaphragm vibrato:**
-   - Band-limited jet-shear turbulence (`~380 Hz – 4.4 kHz`, scaled by `u_jet^1.35` and `air`) and tongued release chiff enter directly into the embouchure chimney (`f1_in`), exciting pitched tube-resonated breath air below the Hopf threshold (`u_jet < 0.14`) before pure oscillation locks and as notes decrescendo into silence.
+   - Band-limited jet-shear turbulence (`~380 Hz – 4.4 kHz`, scaled by `u_jet^1.12` and `air`) and tongued onset chiff enter directly into the embouchure chimney (`f1_in`), exciting pitched tube-resonated breath air below the Hopf threshold (`u_jet < 0.14`) before pure oscillation locks and as notes decrescendo into silence.
    - `vibrato` modulates diaphragm breath support after a `~140 ms` post-attack onset, coupling amplitude shimmer, `H2/H1` warmth, and subtle aerodynamic pitch motion.
 
 ---

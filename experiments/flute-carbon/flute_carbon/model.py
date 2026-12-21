@@ -12,8 +12,8 @@ Physical basis:
   Wijnands 1997; Fabre & Hirschberg 2000): AC-coupled transverse chimney particle
   velocity perturbs the emerging jet sheet, convects across the lip-to-labium distance
   through a fractional jet delay and 2-pole Rayleigh sheet-thickness filter, and splits
-  across the labium wedge near the Bickley jet inflection point (y0 ~ 0.62 at neutral
-  embouchure, maximizing H2 while suppressing harsh cubic H3). Quadratic vortex-shedding
+  across the labium wedge with a Bickley jet offset (y0 = 0.51 at neutral
+  embouchure, favoring H2 over H3). Quadratic vortex-shedding
   loss (-c_v * v_ac * |v_ac|) at the labium edge stabilizes the limit cycle smoothly.
 - In-loop aeroacoustic dipole turbulence & cycle-locked edge hiss: jet shear noise enters
   at the embouchure chimney so sub-threshold breath (below the Hopf bifurcation) excites
@@ -115,7 +115,7 @@ class _BoreSetup:
     r_bore: float
     vent_alpha: float
     jet_comp: float
-    air_delay: int
+    air_delay: float
     reg_norm: float
 
 
@@ -129,7 +129,7 @@ def _calibrate_state(
     params: FluteParams,
 ) -> _BoreSetup:
     """Solve exact bore and jet delays for sounding MIDI, embouchure, and jet speed."""
-    # Bend covers ±2 semitones around 0.5; embouchure roll/cover shades ±16 cents.
+    # Bend covers ±2 semitones around 0.5; embouchure roll/cover shades ±8 cents.
     effective_midi = midi + 4.0 * (bend - 0.5) + (16.0 / 100.0) * (embouchure - 0.5)
     f_tube_base = 440.0 * (2.0 ** ((effective_midi - 69.0) / 12.0))
 
@@ -224,7 +224,7 @@ def _calibrate_state(
     # Listener path difference (~26% of physical fingered half-wavelength) avoids
     # comb cancellation at H2 of m=2 while keeping m=1, m=2, m=3 levels matched.
     fingered_oneway = 0.5 * (sr / sounding_hz)
-    air_delay = max(1, min(512, round(0.26 * fingered_oneway)))
+    air_delay = max(1, min(512, 0.26 * fingered_oneway))
     reg_norm = 0.88 + 0.22 * compass_pos + (0.28 if 73.5 <= midi < 85.5 else 0.0)
 
     return _BoreSetup(
@@ -260,11 +260,24 @@ def _find_active_note(notes: tuple[FluteNote, ...], t: float) -> tuple[int, Flut
 def synthesize_score(
     score: FluteScore,
     params: FluteParams = FluteParams(),
+    *,
+    delivered: np.ndarray | None = None,
+    jaw_cents: np.ndarray | None = None,
 ) -> np.ndarray:
     """Render a ``FluteScore`` into deterministic 1-D float64 mono audio."""
     sr = score.sample_rate
     total_frames = max(1, round(score.total_seconds * sr))
     notes = score.notes
+    if jaw_cents is not None and (
+        jaw_cents.shape != (total_frames,) or not np.all(np.abs(jaw_cents) <= 100)
+    ):
+        raise ValueError("jaw_cents needs one value per frame within ±100 cents")
+    # The player has already applied velocity, articulation and its own envelope.
+    # Use mouth pressure divided by the declared reference pressure, once.
+    if delivered is not None and (
+        delivered.shape != (total_frames,) or not np.all((delivered >= 0) & (delivered <= 1))
+    ):
+        raise ValueError("delivered needs one normalized pressure per frame")
 
     # Control-rate grid (~1.38 kHz at 44.1 kHz, 32-sample block) keeps smooth
     # continuous parameter interpolation fast and deterministic.
@@ -294,11 +307,13 @@ def synthesize_score(
     tk_vent = array("d", [0.0]) * n_ticks
     tk_jcomp = array("d", [1.0]) * n_ticks
     tk_reg = array("d", [1.0]) * n_ticks
-    tk_air_del = array("i", [12]) * n_ticks
+    tk_air_del = array("d", [12.0]) * n_ticks
 
     vib_phase = 0.0
     prev_t = 0.0
+    phrase_start = 0.0
 
+    # Keep a single turbulent stream across a joined phrase.
     for ti, frame in enumerate(tick_frames):
         t = frame / sr
         dt = max(0.0, t - prev_t)
@@ -306,6 +321,7 @@ def synthesize_score(
         drift = float(np.interp(t, drift_anchors, drift_vals))
         occ_damp = 1.0
 
+        bridge = None
         idx, active = _find_active_note(notes, t)
         if active is not None:
             note = active
@@ -327,9 +343,17 @@ def synthesize_score(
             midi_now = note.midi
             if note.joined and idx > 0:
                 prev_note = notes[idx - 1]
-                glide_s = max(0.005, note.glide_ms / 1000.0)
+                glide_s = min(eff_dur, max(0.005, note.glide_ms / 1000.0))
                 g = _smoothstep(elapsed / glide_s)
                 midi_now = prev_note.midi + (note.midi - prev_note.midi) * g
+                # A slurred D4 to D5 uses essentially the same tube. Interpolating
+                # MIDI through C#5 would halve its length and jump back in one tick.
+                if g < 1 and any(
+                    min(note.midi, prev_note.midi) < boundary <= max(note.midi, prev_note.midi)
+                    for boundary in (73.5, 75.5, 85.5)
+                ):
+                    bridge = (prev_note, g)
+                    midi_now = note.midi
                 prev_emb = eval_curve(prev_note.embouchure, 1.0)
                 emb = prev_emb + (emb - prev_emb) * g
                 prev_br = eval_curve(prev_note.breath, 1.0) * (0.28 + 0.72 * prev_note.velocity)
@@ -383,13 +407,15 @@ def synthesize_score(
                 rel_env = _smoothstep(rem / rel_s) if rem < rel_s else 1.0
 
             # Diaphragm vibrato blooms naturally after each fresh attack.
-            vib_onset_age = (t - notes[0].onset_seconds) if note.joined else elapsed
+            if not note.joined:
+                phrase_start = note.onset_seconds
+            vib_onset_age = t - phrase_start
             vib_gate = _smoothstep((vib_onset_age - 0.14) / 0.22)
             vib_phase += 2.0 * math.pi * note.vibrato_rate_hz * dt
             vib_mod = math.sin(vib_phase) * vib_depth * vib_gate
 
             u_jet = base_drive * attack_env * rel_env
-            if u_jet > 1e-4:
+            if delivered is None and u_jet > 1e-4:
                 u_jet = min(
                     1.0,
                     max(0.0, u_jet * (1.0 + 0.095 * vib_mod + 0.011 * drift)),
@@ -397,6 +423,16 @@ def synthesize_score(
                 # Subtle aerodynamic pitch/embouchure coupling with diaphragm vibrato.
                 emb = min(1.0, max(0.0, emb + 0.045 * vib_mod))
 
+            if delivered is not None:
+                u_jet = float(delivered[frame])
+                # Retain local edge articulation without reapplying the score's breath.
+                chiff = (
+                    (0.06 + 0.42 * note.tongue) * u_jet * math.exp(-elapsed / 0.0095)
+                    if not note.joined
+                    else 0
+                )
+            if jaw_cents is not None:
+                bend = min(1.0, max(0.0, bend + float(jaw_cents[frame]) / 400))
             setup = _calibrate_state(
                 midi=midi_now,
                 embouchure=emb,
@@ -406,6 +442,19 @@ def synthesize_score(
                 sr=sr,
                 params=params,
             )
+            if bridge:
+                prev, g = bridge
+                old = _calibrate_state(
+                    prev.midi, emb, u_jet, bend, prev.overblow_octave, sr, params
+                )
+                setup = _BoreSetup(
+                    **{
+                        k: (1 - g) * getattr(old, k) + g * getattr(setup, k)
+                        for k in _BoreSetup.__slots__
+                    }
+                )
+                # A brief opening at the transition lets the old mode decay.
+                occ_damp *= 1 - 0.024 * 4 * g * (1 - g)
         else:
             # In a rest or post-phrase tail: hold last fingered tube so the air column
             # rings out naturally at the released pitch without retuning glitches!
@@ -416,7 +465,12 @@ def synthesize_score(
             since_end = t - ref_note.end_seconds
             # Gentle residual breath tail over first 35 ms after unjoined release if breath > 0.
             end_br = eval_curve(ref_note.breath, 1.0) * (0.28 + 0.72 * ref_note.velocity)
-            if 0.0 <= since_end < 0.038 and end_br > 0.02:
+            if (
+                delivered is None
+                and ref_note.articulation != "staccato"
+                and 0.0 <= since_end < 0.038
+                and end_br > 0.02
+            ):
                 u_jet = 0.08 * end_br * (1.0 - _smoothstep(since_end / 0.038))
             else:
                 u_jet = 0.0
@@ -509,7 +563,8 @@ def synthesize_score(
         va0, dva = tk_vent[ti], (tk_vent[ti + 1] - tk_vent[ti]) * inv_span
         jc0, djc = tk_jcomp[ti], (tk_jcomp[ti + 1] - tk_jcomp[ti]) * inv_span
         rg0, drg = tk_reg[ti], (tk_reg[ti + 1] - tk_reg[ti]) * inv_span
-        air_delay = tk_air_del[ti]
+        ad0 = tk_air_del[ti]
+        dad = (tk_air_del[ti + 1] - ad0) * inv_span
 
         for step in range(f_end - f_start):
             i = f_start + step
@@ -642,14 +697,23 @@ def synthesize_score(
             f1[wnext] = f1_in
             b1[wnext] = b1_in
 
-            foot_delayed = foot_air[(w - air_delay) & mask]
+            # Fractional radiation path avoids single-sample jumps as a finger moves.
+            distance = ad0 + dad * step
+            whole = int(distance)
+            fraction = distance - whole
+            foot_delayed = (1 - fraction) * foot_air[(w - whole) & mask] + fraction * foot_air[
+                (w - whole - 1) & mask
+            ]
             foot_rad_lp = (1.0 - foot_rad_pole) * foot_delayed + foot_rad_pole * foot_rad_lp
             u_sum = -0.68 * u_emb + 0.44 * foot_rad_lp
             rad_shelf = reg_norm * (0.80 * u_sum + 0.90 * (u_sum - rad_prev))
             rad_prev = u_sum
 
             body_lp = (1.0 - body_pole) * rad_shelf + body_pole * body_lp
-            voiced = rad_shelf + 0.16 * body_lp
+            # A little direct labium air escapes the bore, following the
+            # local jet and tongue rather than an independent hiss track.
+            direct = nz_lp * (0.019 + 0.064 * air) * u_jet**0.78
+            voiced = rad_shelf + 0.16 * body_lp + direct
 
             dc_y = voiced - dc_x + dc_pole * dc_y
             dc_x = voiced
