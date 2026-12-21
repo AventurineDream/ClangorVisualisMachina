@@ -1,0 +1,44 @@
+# Tenor template. The playback script moves these intervals to each low key.
+title = "Across the Break"
+duration = 10
+tempo = 120
+room_seconds = 0
+[[phrases]]
+member = "Solo"
+instrument = "sax"
+pitches = [42]
+beats = 5.75
+velocity = 0.96
+play.breath = [0.15,0.33,0.68,0.96,1,0.69,0.37,0.1]
+play.air = [0.66,0.28,0.19,0.85]
+play.vibrato = 0.12
+[[phrases]]
+member = "Solo"
+instrument = "sax"
+beat = 6.5
+pitches = [55,57,58,60,58,57,55]
+beats = [0.5,0.5,0.75,1.25,0.5,0.5,1]
+velocity = [0.54,0.56,0.63,0.68,0.58,0.56,0.48]
+legato = true
+glide = 0.038
+play.bend = [0.45,0.5,0.5,0.47,0.5,0.5,0.36]
+[[phrases]]
+member = "Solo"
+instrument = "sax"
+beat = 12.5
+pitches = [62,62,62,62]
+beats = 0.5
+velocity = 0.6
+synth.release = 0.055
+play.tongue = [0.1,0.34,0.69,1]
+[[phrases]]
+member = "Solo"
+instrument = "sax"
+beat = 15
+pitches = [70,74,72]
+beats = [0.68,1.32,2]
+velocity = [0.54,0.62,0.43]
+legato = true
+glide = 0.057
+play.breath = [0.64,0.85,0.78,0.55,0.17]
+play.air = [0.22,0.44,0.91]

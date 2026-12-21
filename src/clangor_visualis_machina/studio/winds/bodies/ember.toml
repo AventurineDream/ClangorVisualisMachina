@@ -1,0 +1,17 @@
+# Fictional endurance study. Both response curves are artistic choices.
+version = 1
+name = "ember"
+[body]
+vital_l = 3.6
+inhale_lps = 2.2
+airway_kpa_per_lps = 0.24
+response_ms = 10
+lip_gap_mm = 0.50
+mass_kg = 68
+vo2_max = 24
+smoking = "current"
+years = 25
+cigarettes_day = 20
+years_since = 0
+smoke_response = 1.0
+fatigue_response = 1.0

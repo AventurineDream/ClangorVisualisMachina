@@ -1,0 +1,14 @@
+# Sounding MIDI, quarter-note beats, one chair. The two instruments read this unchanged.
+title = "A little distance"
+tempo = 96
+seed = 121
+fill = 0.82
+feel = "soft attack, steady breath, taper off"
+notes = [
+  {at=0,beats=1.5,midi=55,velocity=0.57,vowel="oh"},
+  {at=2,beats=0.5,midi=58,velocity=0.65,attack="firm"},
+  {at=2.5,beats=0.5,midi=60,velocity=0.70,join=true,vowel="ee"},
+  {at=3,beats=2.5,midi=62,velocity=0.74,join=true,vowel="oo"},
+  {at=6,beats=0.5,midi=60,velocity=0.60,attack="firm"},
+  {at=6.5,beats=1.5,midi=55,velocity=0.52,join=true,vowel="ah"},
+]

@@ -1,0 +1,14 @@
+title="attacks"
+tempo=100
+seed=117
+notes=[
+  {at=0,beats=1.33,midi=55,velocity=0.23},
+  {at=1.75,beats=1.33,midi=65,velocity=0.23},
+  {at=3.5,beats=1.33,midi=77,velocity=0.23},
+  {at=5.25,beats=1.33,midi=55,velocity=0.55},
+  {at=7,beats=1.33,midi=65,velocity=0.55},
+  {at=8.75,beats=1.33,midi=77,velocity=0.55},
+  {at=10.5,beats=1.33,midi=55,velocity=0.9},
+  {at=12.25,beats=1.33,midi=65,velocity=0.9},
+  {at=14,beats=1.33,midi=77,velocity=0.9},
+]

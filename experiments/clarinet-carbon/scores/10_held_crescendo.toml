@@ -1,0 +1,9 @@
+# Held crescendo on Chalumeau A3 (sounding MIDI 57 = 220.00 Hz) driven by an explicit
+# normalized [0, 1] breath curve crossing sub-threshold air -> held pp -> mf -> ff -> release.
+title = "Study · Held crescendo (Chalumeau A3)"
+seed = 9710
+tail_seconds = 0.55
+
+notes = [
+  { midi = 57, time = 0.05, duration = 4.20, velocity = 1.0, breath = [[0.0, 0.04], [0.08, 0.11], [0.26, 0.15], [0.54, 0.48], [0.82, 0.98], [0.94, 0.70], [1.0, 0.0]] },
+]

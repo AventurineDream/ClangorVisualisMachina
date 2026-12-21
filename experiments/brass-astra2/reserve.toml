@@ -1,0 +1,16 @@
+# Same phrase and same fictional player, four combinations of response.
+title = "Second breath"
+tempo = 96
+seed = 122
+fill = 0.415
+inhale_sound = 0.65
+feel = "normal attack, full breath, taper off"
+notes = [
+  {at=0,beats=0.5,midi=55,velocity=0.72},
+  {at=0.5,beats=0.5,midi=58,velocity=0.79,join=true},
+  {at=1,beats=4,midi=62,velocity=0.84,join=true,vowel="ee"},
+  {at=5.5,beats=0.5,midi=60,velocity=0.86,attack="firm"},
+  {at=6,beats=3.5,midi=62,velocity=0.84,join=true,vowel="ee"},
+  {at=11,beats=0.5,midi=60,velocity=0.86,attack="firm"},
+  {at=11.5,beats=2.5,midi=62,velocity=0.84,join=true,vowel="ee"},
+]

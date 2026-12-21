@@ -1,0 +1,55 @@
+title = "Nocturne for a Paper Wing"
+tempo = 100
+duration = 10
+seed = 101
+room_seconds = 1.0
+
+[[phrases]]
+member = "Lamp"
+instrument = "additive"
+synth.model = "bell"
+synth.release = 1.05
+pitches = [74,69,72,76,74,69,67,64,65,69,76,72,69,67,64,62]
+beats = [0.75,0.75,0.5,1.5,0.5,0.5,1.5,0.75,0.75,1.5,0.5,1,1.5,0.5,0.5,1.5]
+velocity = [0.52,0.38,0.3,0.36,0.28,0.24,0.38,0.32,0.27,0.22,0.33,0.28,0.18,0.27,0.24,0.38]
+play.pan = [0.62,0.23,0.7,0.22,0.4]
+play.focus = [0.2,0.88,0.12,0.26]
+
+[[phrases]]
+member = "Root"
+instrument = "additive"
+synth.model = "bass"
+synth.attack = 0.045
+pitches = [38,45,41,36,43,40,34,41,33,38]
+beats = [2.75,0.75,0.5,2.75,0.75,0.5,2.5,0.5,1,2.25]
+velocity = [0.69,0.43,0.45,0.62,0.52,0.45,0.67,0.46,0.5,0.58]
+play.bright = [0.1,0.35,0.15,0.43,0.04]
+play.focus = [0.16,0.65,0.11,0.82,0.18,0.72,0.14]
+play.hollow = 0.55
+
+[[drums]]
+member = "Floor"
+instrument = "drums"
+kit = "felt"
+midi = 36
+at = [0,1.5,3.25,4,6.5,7.5,8,9.5,11,12]
+velocity = 0.76
+
+[[drums]]
+member = "Floor"
+instrument = "drums"
+kit = "felt"
+midi = 38
+at = [2,3.75,6,7.75,10,11.75,13.5]
+velocity = [0.51,0.22,0.5,0.23,0.48,0.2,0.3]
+timing = 12
+
+[[drums]]
+member = "Floor"
+instrument = "drums"
+kit = "chrome"
+midi = 42
+at = [0.5,1.5,2.25,2.5,3.5,4.5,5.5,6.5,7.25,7.5,8.5,9.5,10.5,11.25,11.5,12.5,13.5]
+velocity = 0.28
+humanize = 7
+pan = 0.32

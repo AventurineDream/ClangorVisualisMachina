@@ -1,0 +1,19 @@
+# Repeated tonguing in chalumeau (G3, MIDI 55) and clarion (D5, MIDI 74), including
+# staccato detachment, testing tongue-reed damping while lung pressure stays supported.
+title = "Study · Repeated tonguing (G3 and D5)"
+tempo = 108
+seed = 9711
+tail_seconds = 0.45
+
+notes = [
+  { midi = 55, beat = 0.0, beats = 0.5, velocity = 0.58 },
+  { midi = 55, beat = 0.5, beats = 0.5, velocity = 0.62 },
+  { midi = 55, beat = 1.0, beats = 0.5, velocity = 0.66 },
+  { midi = 55, beat = 1.5, beats = 0.5, velocity = 0.72, articulation = "staccato" },
+  { midi = 55, beat = 2.0, beats = 1.0, velocity = 0.76 },
+  { midi = 74, beat = 3.5, beats = 0.5, velocity = 0.56 },
+  { midi = 74, beat = 4.0, beats = 0.5, velocity = 0.62 },
+  { midi = 74, beat = 4.5, beats = 0.5, velocity = 0.68 },
+  { midi = 74, beat = 5.0, beats = 0.5, velocity = 0.74, articulation = "staccato" },
+  { midi = 74, beat = 5.5, beats = 1.2, velocity = 0.78 },
+]

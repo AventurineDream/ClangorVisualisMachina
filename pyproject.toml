@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clangor-visualis-machina"
-version = "1.0.0"
+dynamic = ["version"]
 description = "Terminal album library and abstract visual player. Code MIT; bundled albums CC0."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -24,12 +24,16 @@ watch-music = "clangor_visualis_machina.cli:main"
 aav = "clangor_visualis_machina.cli:main"
 aav-menubar = "clangor_visualis_machina.menubar:main"
 
+[tool.setuptools.dynamic]
+version = { attr = "clangor_visualis_machina.__version__" }
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 clangor_visualis_machina = [
     "demo/*.toml",
+    "studio/winds/*.toml", "studio/winds/bodies/*.toml", "studio/winds/*.c", "studio/winds/*.h",
     "playalong/instruments/*.toml",
     "catalog-index.json",
     "scores/maps/*.json.gz",
@@ -49,6 +53,9 @@ clangor_visualis_machina = [
 "share/clangor-visualis-machina/bands" = ["bands/*.md"]
 "share/clangor-visualis-machina/visual-groups" = ["visual-groups/*.md"]
 "share/clangor-visualis-machina/memory" = ["memory/*.md"]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/clangor_visualis_machina/__init__.py" }]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8", "pyte>=0.8.2"]

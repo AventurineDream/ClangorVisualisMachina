@@ -1,0 +1,13 @@
+# Four bars under Lantern. All notes below are sounding MIDI.
+chords = [
+  [51,58,62,67],  # Cm9 over C
+  [50,56,60,65],  # Fm6 over F
+  [50,55,58,65],  # Eb maj9 over Eb
+  [51,55,58,62],  # Cm9
+]
+bass = [
+  [36,43,46,40],
+  [41,48,44,38],
+  [39,46,43,35],
+  [36,43,36,36],
+]

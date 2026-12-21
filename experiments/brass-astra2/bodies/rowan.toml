@@ -1,0 +1,16 @@
+# Saved breathing and face parameters only. No horn or score settings.
+version = 1
+name = "rowan"
+[body]
+vital_l = 5.3
+inhale_lps = 3.2
+response_ms = 4
+tongue_ms = 7
+lip_mm = 6
+lip_width_mm = 14
+lip_gap_mm = 0.43
+cheek_ml_kpa = 0.45
+tract_mm = 157
+tongue_shape = "arched"
+arch_mm = 19
+tongue_front = 0.65

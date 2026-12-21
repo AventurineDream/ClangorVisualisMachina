@@ -1,0 +1,17 @@
+# Legato slurs ascending and descending across the throat-to-clarion break (MIDI 68 <-> 69),
+# switching live between the short m=1 throat bore and the 3x overblown vented clarion bore.
+title = "Study · Register crossing across the break"
+tempo = 76
+seed = 9712
+tail_seconds = 0.50
+
+notes = [
+  { midi = 65, beat = 0.0, beats = 1.25, velocity = 0.54 },
+  { midi = 67, beat = 1.25, beats = 1.25, velocity = 0.58, legato = true },
+  { midi = 68, beat = 2.50, beats = 1.25, velocity = 0.62, legato = true },
+  { midi = 69, beat = 3.75, beats = 1.50, velocity = 0.66, legato = true },
+  { midi = 72, beat = 5.25, beats = 1.50, velocity = 0.70, legato = true },
+  { midi = 68, beat = 6.75, beats = 1.25, velocity = 0.58, legato = true },
+  { midi = 65, beat = 8.00, beats = 1.25, velocity = 0.52, legato = true },
+  { midi = 71, beat = 9.25, beats = 1.75, velocity = 0.64, legato = true },
+]

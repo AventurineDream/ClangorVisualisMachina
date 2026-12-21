@@ -1,0 +1,14 @@
+title="Ta da"
+tempo=108
+seed=114
+notes=[
+ {at=0,beats=0.43,midi=65,velocity=0.64,tongue=0.18},
+ {at=0.5,beats=0.43,midi=65,velocity=0.64,tongue=0.18},
+ {at=1,beats=0.43,midi=65,velocity=0.64,tongue=0.18},
+ {at=1.5,beats=0.43,midi=65,velocity=0.64,tongue=0.18},
+ {at=2.25,beats=0.24,midi=65,velocity=0.64,tongue=0.92},
+ {at=2.5,beats=0.24,midi=65,velocity=0.64,tongue=0.92},
+ {at=2.75,beats=0.24,midi=65,velocity=0.64,tongue=0.92},
+ {at=3,beats=0.24,midi=65,velocity=0.64,tongue=0.92},
+ {at=3.5,beats=1,midi=65,velocity=0.84,tongue=0.86,release_ms=42},
+]

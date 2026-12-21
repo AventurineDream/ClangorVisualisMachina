@@ -442,6 +442,16 @@ scenes. `mpv`'s media position is the clock. `ffmpeg` enables cached audio analy
 without it, audio still plays and the transport reports quiet visuals. See
 [docs/architecture.md](docs/architecture.md) for the implementation contracts.
 
+### Audition a drum kit
+
+Run `uv run cvm audition` to compare Studio, Felt and Chrome on the same four
+bars, first solo and then with bass and keys. The command writes six WAVs and
+a measurement report to a new `audition/` folder. See the [Studio guide](docs/studio.md#kit-auditions)
+to try a passage from a score or isolate another player.
+
+A member can keep a sound in the band document with `cvm preset save`, list it
+with `cvm preset list`, and recall it by name. See [member presets](docs/studio.md#member-presets).
+
 ### Bands and albums
 
 Every band, visual group, album and track is a Markdown doc with a TOML card, written to the [band and album spec](docs/spec/band-album-spec.md) from the [templates](templates/). `uv run python -m clangor_visualis_machina.registry` checks every doc in `bands/`, `visual-groups/` and `albums/` and prints `path:line: message` for each problem.
@@ -470,6 +480,30 @@ To make an album, fill in the Commission block at the top of [prompts/school.md]
 ### Documentation
 
 See [docs/README.md](docs/README.md) for the documentation map and [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution policy. Repository: <https://github.com/AventurineDream/ClangorVisualisMachina>.
+
+## Versions
+
+Run `cvm --version` or press `?` in the library to see the installed release.
+**V1.0.00** marks the launch catalog of 18 albums and 120 tracks. Each field
+can grow past its starting width. A change resets the fields to its right to zero.
+
+| Change | Example | Maintainer command |
+| --- | --- | --- |
+| Major overhaul | V1.3.09 → V2.0.00 | `uv run python tools/bump_version.py major` |
+| Patch or small feature | V1.9.09 → V1.10.00 | `uv run python tools/bump_version.py patch` |
+| Catalog expansion | V1.0.99 → V1.0.100 | `uv run python tools/bump_version.py catalog` |
+
+Add `--dry-run` to preview a number. These commands only edit the source label.
+The Studio publisher advances the catalog field once per batch that adds an album
+or increases an album’s track count. Use the manual catalog command only for
+expansions outside that workflow. Updating a mix, fetching the live catalog
+or installing an album leaves the counter alone. The installed version can
+therefore lag behind the music available online.
+
+The public label lives in `src/clangor_visualis_machina/__init__.py`. Python
+uses the numeric equivalent (`1.0.0` for `V1.0.00`), preserving the launch
+cache path and the existing [v1.0.0 release](https://github.com/AventurineDream/ClangorVisualisMachina/releases/tag/v1.0.0).
+Each album keeps its own independent media revision.
 
 ## Status
 

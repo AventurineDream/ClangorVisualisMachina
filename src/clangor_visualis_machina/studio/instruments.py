@@ -5,9 +5,11 @@ from __future__ import annotations
 import numpy as np
 from scipy import signal
 
+from . import additive, clarinet, sax, subtractive, vector
+from .drums import RATE, perform
 from .score import Note
+from .wavetable import voice as wavetable_voice
 
-RATE = 44_100
 TAU = 2 * np.pi
 
 # Frequency ratios and levels capture the different bore, bar and tine resonances.
@@ -85,6 +87,69 @@ def _percussion(note: Note, t: np.ndarray, noise: np.ndarray) -> np.ndarray:
     return (0.8 * np.sin(TAU * frequency * t) + 0.35 * noise) * np.exp(-27 * t)
 
 
+def _kit(note: Note, t: np.ndarray, noise: np.ndarray) -> np.ndarray:
+    """Strike a damped felt kit or a brighter chrome kit with the same noise draw."""
+    key = round(note.midi)
+    chrome = note.kit == "chrome"
+    force = note.velocity
+    # A harder stroke excites the rim and high partials. Use the existing excitation
+    # to vary tuning slightly without shifting the random stream for later players.
+    edge = 0.5 * note.brightness + 0.32 * force + 0.18 * note.bite
+    pitch = (1.06 if chrome else 0.94) * (1 + 0.008 * np.tanh(noise[0]))
+    damp = (0.8 if chrome else 1.2) * (0.63 + 0.74 * note.pressure)
+    if note.articulation == "muted":
+        damp *= 2
+    if key in {42, 44, 46, 49, 51, 53, 57, 59}:
+        # Inharmonic modes under two bands of stick and wash noise.
+        ride = key in {51, 53, 59}
+        crash = key in {49, 57}
+        decay = {42: 47, 44: 68, 46: 8}.get(key, 3.2 if crash else 4.5) * damp
+        base = (610 if ride else 830 if crash else 1430) * pitch
+        ring = sum(
+            np.sin(TAU * base * ratio * t) * np.exp(-decay * ratio**0.4 * t)
+            for ratio in (1, 1.49, 2.37, 3.81, 5.03, 6.42, 8.71)
+        )
+        wash = _filtered_noise(
+            noise, (2000 if crash else 3700, 7400 + (10500 if chrome else 5700) * edge)
+        )
+        tick = _filtered_noise(noise, (1800, 6800)) * np.exp(-145 * t)
+        bell = 0.24 * np.sin(TAU * 1510 * pitch * t) * np.exp(-7 * damp * t)
+        return (
+            (0.05 if ride else (0.048 if chrome else 0.019)) * ring
+            + (0.42 if crash else 0.2 + 0.14 * edge) * wash * np.exp(-decay * t)
+            + (0.15 + note.bite * 0.45) * tick
+            + (bell if key == 53 else 0)
+        )
+    if key == 37:
+        return (
+            0.57 * np.sin(TAU * 489 * pitch * t) * np.exp(-60 * damp * t)
+            + 0.35 * np.sin(TAU * 1590 * pitch * t) * np.exp(-120 * damp * t)
+            + edge * noise * np.exp(-240 * t)
+        )
+    if key in {38, 40}:
+        phase = TAU * ((207 if key == 40 else 177) * pitch * t + force * (1 - np.exp(-72 * t)))
+        head = np.sin(phase) + 0.39 * np.sin(1.58 * phase) + edge * 0.4 * np.sin(2.14 * phase)
+        wires = _filtered_noise(noise, (800, 3200 + edge * (11500 if chrome else 6800)))
+        snap = _filtered_noise(noise, (2000, 11200))
+        return (
+            (0.76 if chrome else 0.9) * head * np.exp(-23 * damp * t)
+            + (0.24 + edge * (0.8 if chrome else 0.56)) * wires * np.exp(-26 * damp * t)
+            + (0.24 + note.bite) * snap * np.exp(-146 * t)
+        )
+    shells = {35: 44, 36: 52, 41: 74, 43: 92, 45: 114, 47: 130, 48: 155, 50: 185}
+    if key in shells:
+        kick = key in {35, 36}
+        bend = (1.25 if kick else 0.68) * (0.52 + force)
+        phase = TAU * (shells[key] * pitch * t + bend * (1 - np.exp(-49 * t)))
+        decay = (11 if kick else 9) * damp
+        body = np.sin(phase) + (0.18 + edge * 0.22) * np.sin((2 if kick else 1.56) * phase)
+        beater = _filtered_noise(noise, (750, 2400 + edge * 6000))
+        return np.tanh(body * (1.4 + note.bite)) * np.exp(-decay * t) + (
+            0.09 + (0.52 if chrome else 0.18) * edge + 0.24 * note.bite
+        ) * beater * np.exp(-165 * t)
+    return _percussion(note, t, noise)
+
+
 def _hand(note: Note, t: np.ndarray, noise: np.ndarray) -> np.ndarray:
     """Model thimbles on a washboard, a wired cajon box, and a brushed snare.
 
@@ -138,14 +203,50 @@ def _hand(note: Note, t: np.ndarray, noise: np.ndarray) -> np.ndarray:
     return bristles * np.exp(-decay * t) + body * shell * np.exp(-38 * t)
 
 
-def synthesize(note: Note, rng: np.random.Generator, phrase_seconds: float) -> np.ndarray:
-    """Generate a band-limited mono voice with a declicked release."""
+def _tail(note: Note) -> float:
+    return 0.45 if note.pedal or note.instrument in {"vibraphone", "piano-memory"} else 0.08
+
+
+def noise_frames(note: Note) -> int:
+    """Size the shared noise draw even when a solo skips this voice."""
+    tail = _tail(note)
+    return round((note.gate + tail) * RATE)
+
+
+def synthesize(
+    note: Note, rng: np.random.Generator, phrase_seconds: float, *, tempo: float = 120
+) -> np.ndarray:
+    """Render a declicked voice, optionally stereo for spatial synth patches."""
+    noise = rng.standard_normal(noise_frames(note))
+    from .winds import NEW
+
+    if note.instrument in NEW:
+        from .winds.session import single
+
+        return single(note, tempo)
+    if note.instrument == "wavetable":
+        return wavetable_voice(note, RATE, tempo)
+    if note.instrument == "blackthorn":
+        return clarinet.voice(note, RATE)
+    if note.instrument == "sax":
+        return sax.voice(note, RATE)
+    if note.instrument == "additive":
+        return additive.voice(note, RATE)
+    if note.instrument == "vector":
+        return vector.voice(note, RATE)
+    if note.instrument == "subtractive":
+        return subtractive.voice(note, RATE, tempo)
     gate = note.gate
-    tail = 0.45 if note.pedal or note.instrument in {"vibraphone", "piano-memory"} else 0.08
-    t = np.arange(round((gate + tail) * RATE)) / RATE
-    progress = np.minimum(t / gate, 1)
-    noise = rng.standard_normal(len(t))
-    if note.instrument in {"drums", "percussion"}:
+    tail = _tail(note)
+    t = np.arange(len(noise)) / RATE
+    if note.part or note.uses_technique:
+        # Consume exactly the legacy draw so retuning never re-rolls the band.
+        sample = perform(note, int(noise.view(np.uint64)[0]))
+        accent = {"ghost": 0.34, "muted": 0.65}.get(note.articulation, 1)
+        return 0.32 * accent * note.velocity**1.25 * sample
+    if note.kit != "studio":
+        sample = _kit(note, t, noise)
+    elif note.instrument in {"drums", "percussion"}:
         sample = _percussion(note, t, noise)
     elif note.instrument in HAND_PERCUSSION:
         sample = _hand(note, t, noise)
@@ -154,7 +255,7 @@ def synthesize(note: Note, rng: np.random.Generator, phrase_seconds: float) -> n
         sample = _filtered_noise(noise, (460, 9200) if rain else (45, 430))
         sample *= (1 + 0.31 * np.sin(TAU * 0.7 * (t + note.onset))) * (0.20 if rain else 0.35)
     else:
-        sample = _pitched(note, t, progress, noise, phrase_seconds)
+        sample = _pitched(note, t, np.minimum(t / gate, 1), noise, phrase_seconds)
     attack = 0.04 if note.instrument in SUSTAINED or note.instrument == "piano-memory" else 0.003
     envelope = np.minimum(t / attack, 1) * np.clip((gate + tail - t) / tail, 0, 1) ** 2
     accent = {"ghost": 0.34, "muted": 0.65}.get(note.articulation, 1)

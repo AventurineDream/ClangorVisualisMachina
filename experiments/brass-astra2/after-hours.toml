@@ -1,0 +1,14 @@
+# A two-breath test, concert pitch.
+title = "After hours"
+tempo = 88
+seed = 213
+motion = 1
+feel = "soft attack, steady breath, taper off"
+notes = [
+  {at=0,beats=0.5,midi=57,velocity=0.5},
+  {at=0.5,beats=0.5,midi=60,velocity=0.6,join=true},
+  {at=1,beats=3.5,midi=65,velocity=0.69,join=true},
+  {at=5,beats=0.75,midi=64,velocity=0.65},
+  {at=5.75,beats=0.25,midi=60,velocity=0.52,join=true},
+  {at=6,beats=3.5,midi=62,velocity=0.57,join=true},
+]
