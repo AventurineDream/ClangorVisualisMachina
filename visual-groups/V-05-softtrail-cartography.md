@@ -52,8 +52,10 @@ Softtrail Cartography turns a terminal into a route through a soft version of th
 | Band | ID | Title | Year | Scenes |
 |---|---|---|---|---|
 | B-05 | A-01 | Every Path Leans Closer | 2026 | 6 |
+| B-05 | A-02 | The Second Breath | 2026 | 3 |
 
 ## Provenance
 
 - Written 2026-12-08 by Codex with openai-codex/gpt-6.1-sol for Aven's NEW V-05 commission; both members are original fictional personas.
 - Added `playalong = "trail"` and the Play-along bullet on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.
+- Added the A-02 discography row on 2026-12-20 by Rhodochrosite for Aven's private EP commission; nothing else changed.

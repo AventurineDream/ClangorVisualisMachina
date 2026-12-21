@@ -15,4 +15,5 @@ One page per album made under the [band and album spec](../spec/band-album-spec.
 | [Rooms That Keep Time](B-04-A-03-rooms-that-keep-time.md) | Quiet Machinery A-03 | Quiet Machinery House Visuals | not recorded |
 | [Soft Ground Overhead](B-04-A-04-soft-ground-overhead.md) | Quiet Machinery A-04 | Coupon Seance House Visuals | not recorded |
 | [Every Path Leans Closer](B-05-A-01-every-path-leans-closer.md) | Velvet Acacia A-01 | Softtrail Cartography | not recorded |
+| [The Second Breath](B-05-A-02-the-second-breath.md) | Velvet Acacia A-02 | Softtrail Cartography | 2 |
 | [Trotline Purridise](B-06-A-01-trotline-purridise.md) | Tin Pail Hepcats A-01 | Hourglass Bloom | not recorded |

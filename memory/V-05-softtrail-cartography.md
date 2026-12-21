@@ -6,16 +6,20 @@ What these members have done and said on earlier albums, for whoever takes up th
 
 ## Rill Vector
 
-- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (visuals on 6).
-- **Kept take, A-01 Gum Stone Switchback, visuals:** Uses diagonal travel with a wider path, holds the horizon stable, and reduces camera motion under the feature so the lead plant silhouettes remain readable.
-- **Kept take, A-01 Pollen Handhold, visuals:** Uses vertical travel with a wider path, holds the horizon stable, and reduces camera motion under the feature so the lead plant silhouettes remain readable.
-- **Kept take, A-01 Walk Me to the Edge, visuals:** Uses longitudinal travel with a wider path, holds the horizon stable, and reduces camera motion under the feature so the lead plant silhouettes remain readable.
+- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (visuals on 6); Velvet Acacia A-02 The Second Breath (visuals on 3).
+- **Kept take, A-02 Breath Before the Gate, visuals:** Path bends with each bass pickup, straightening again at the Return.
+- **Kept take, A-02 Low Water, Full Lungs, visuals:** Path bends with bass pickups; reflection band stays unbroken.
+- **Kept take, A-02 Switchback Air, visuals:** Path bends with bass pickups; ridge arc stays fixed.
 - **Own words:** none recorded yet.
 
 ## Moss Raster
 
-- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (visuals on 6).
-- **Kept take, A-01 Gum Stone Switchback, visuals:** Keeps the forked trees from round 1, separates trunks from rocks by silhouette, and holds material values constant as guitar bends branch tips.
-- **Kept take, A-01 Pollen Handhold, visuals:** Keeps the forked trees from round 1, separates trunks from rocks by silhouette, and holds material values constant as guitar bends branch tips.
-- **Kept take, A-01 Walk Me to the Edge, visuals:** Keeps the forked trees from round 1, separates trunks from rocks by silhouette, and holds material values constant as guitar bends branch tips.
+- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (visuals on 6); Velvet Acacia A-02 The Second Breath (visuals on 3).
+- **Kept take, A-02 Breath Before the Gate, visuals:** Forked trees lean toward each other over the gate; resin seams brighten by value, never by flash.
+- **Kept take, A-02 Low Water, Full Lungs, visuals:** Rounded trees doubled in the water; resin seams separate trunk from reflection by value.
+- **Kept take, A-02 Switchback Air, visuals:** Trees lean harder as phrases lengthen; resin seams separate trunk from rock by value.
 - **Own words:** none recorded yet.
+
+## Together
+
+- **the school, preference** (A-02 The Second Breath): Keep the breath-ring in any future scene for this band; it is how the rests became visible, and the school would like the second breath remembered.

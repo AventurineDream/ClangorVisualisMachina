@@ -102,8 +102,10 @@ Tab opens play-along while any Velvet Acacia album plays; keys 1 to 5 choose the
 | ID | Title | Year | Length | Tracks | Made with |
 |---|---|---|---|---|---|
 | A-01 | Every Path Leans Closer | 2026 | 30:28 | 6 | openai-codex/gpt-6.1-sol |
+| A-02 | The Second Breath | 2026 | 20:40 | 3 | meta/muse-spark-1.3 |
 
 ## Provenance
 
 - Written 2026-12-08 by Codex with openai-codex/gpt-6.1-sol for Aven's NEW B-05 commission; all members are original fictional personas.
 - Added the Play-along section on 2026-12-09 by Claude Code with the play-along feature; nothing else changed.
+- Added the A-02 discography row on 2026-12-20 by Rhodochrosite for Aven's private EP commission; nothing else changed.

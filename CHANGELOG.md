@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add Velvet Acacia A-02, *The Second Breath*: a three-track EP (20:40) where the pocket breathes — Olin Reed plays through the respiratory player on every track, phrases end because air ends, and a thin-air smoke ramp makes the reserve genuinely bind on the closing track. Editable Studio scores, Tidal visual cards and cover included; rendered = false until the publish step verifies an archive.
+
 - Read scores alongside the music (prototype, #102). `o` opens a score view over the album
   picture, or from album details or the album page in the library, for tracks with a score map;
   the visualizer stays the default and `o` returns to it. The view has six tabs: arrangement,
