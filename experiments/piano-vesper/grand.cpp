@@ -1,0 +1,215 @@
+// Experimental grand, #109. No samples or Studio dependencies.
+// The two state coordinates are sqrt(modal mass) times velocity and
+// angular frequency times displacement. Thus a rotation preserves energy.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <vector>
+
+namespace {
+constexpr double tau = 6.283185307179586;
+constexpr double rate = 48000;
+constexpr double dt = 1 / rate;
+struct Mode {
+  double x = 0, v = 0, hc, hs, c, s, gain, felt, bridge, pickup, left;
+  Mode(double hz, double loss, double hit, double end, double out, double pan)
+      : hc(std::cos(tau * hz * dt / 6)), hs(std::sin(tau * hz * dt / 6)),
+        c(std::cos(tau * hz * dt)), s(std::sin(tau * hz * dt)),
+        gain(std::exp(-loss * dt)), felt(hit), bridge(end), pickup(out),
+        left(pan) {}
+  void step(double damp) {
+    const double old = x, r = gain * damp;
+    x = r * (s * v + c * old);
+    v = r * (c * v - s * old);
+  }
+};
+struct Course {
+  std::array<Mode, 3> strings;
+  double coupling;
+};
+struct Key {
+  std::vector<Course> modes;
+  int wires;
+  double mass, stiffness, release, damp = 1, speed = 0, dent = 0, reaction = 0;
+  int off = 0, contact = 0;
+  Key(int midi, bool alone, double spread, double hardness, double character) {
+    const double f = 440 * std::exp2((midi - 69) / 12.);
+    const double reg = std::log2(f / 220);
+    wires = alone ? 1 : midi < 34 ? 1 : midi < 47 ? 2 : 3;
+    const double impedance = std::clamp(2.32 * std::pow(220 / f, .64), .69, 9.);
+    const double norm = std::sqrt(4 * f / impedance);
+    mass = .0081 * std::exp2(-.30 * reg);
+    stiffness = hardness * 315 * std::exp2(.98 * reg);
+    release = std::clamp(23 + 5 * reg, 13., 60.);
+    const double B = .000075 + .000012 * std::pow(220 / f, 1.38) +
+                     .000105 * std::pow(f / 440, 1.62);
+    const double strike = .12 + .009 * character - .008 * reg;
+    const double pan = .5 - .063 * reg;
+    const double beats =
+        spread * (.255 + .065 * character) * std::pow(f / 440, .38);
+    for (int n = 1; n <= 90; n++) {
+      const double hz = f * n * std::sqrt((1 + B * n * n) / (1 + B));
+      if (hz > 11500)
+        break;
+      const double loss = .11 + .232 * std::pow(f / 440, .73) + .000154 * hz +
+                          .000000136 * hz * hz;
+      const double hammer = norm * std::sin(.5 * tau * n * strike) *
+                            std::exp(-.00023 * n * n) / wires;
+      const double sign = n % 2 ? 1 : -1;
+      const double foot = sign * std::sqrt(impedance / wires);
+      const double radiation =
+          foot / std::sqrt(1 + B * n * n) * (.25 + 1.52 * hz / (hz + 1070)) *
+          std::pow(f / 220, .42) / (1 + std::pow(hz / 4100, 2.6));
+      auto wire = [&](int j) {
+        const double delta = wires == 1   ? 0
+                             : wires == 2 ? j - .5
+                             : j == 0     ? -.72
+                             : j == 1     ? 0
+                                          : 1.28;
+        const double pitch =
+            hz * (1 + beats * delta / f) * (1 + delta * .00000048 * n * n);
+        return Mode(pitch, loss * (1 + .043 * delta),
+                    hammer * (1 + .06 * delta), foot, radiation,
+                    pan - .057 * delta);
+      };
+      modes.push_back(
+          {{wire(0), wire(1), wire(2)}, (.38 + .00037 * hz) * dt / wires});
+    }
+  }
+  void strike(double velocity, int until) {
+    // Only the hammer starts afresh. Even a dry repeat inherits the moving
+    // wire.
+    speed = .19 + 4.28 * std::pow(velocity, 1.43);
+    dent = 0;
+    contact = 0;
+    off = until;
+  }
+  void impact(double damp) {
+    reaction = 0;
+    constexpr double h = dt / 6;
+    for (int j = 0; j < 6; j++) {
+      double surface = 0;
+      for (auto &course : modes)
+        for (int j = 0; j < wires; j++) {
+          auto &m = course.strings[j];
+          surface += m.felt * m.v;
+        }
+      // Hardening felt with a loading/unloading loop, unilateral contact.
+      const double relative = speed - surface;
+      dent += h * relative;
+      const double impulse = h * stiffness *
+                             std::pow(std::max(0., dent) * 1000, 2.62) *
+                             std::clamp(1 + .12 * relative, .35, 1.65);
+      reaction += impulse;
+      speed -= impulse / mass;
+      for (auto &course : modes)
+        for (int j = 0; j < wires; j++) {
+          auto &m = course.strings[j];
+          m.v += impulse * m.felt;
+          double old = m.x;
+          m.x = m.hs * m.v + m.hc * old;
+          m.v = m.hc * m.v - m.hs * old;
+        }
+    }
+    for (auto &course : modes)
+      for (int j = 0; j < wires; j++) {
+        auto &m = course.strings[j];
+        m.v *= m.gain * damp;
+        m.x *= m.gain * damp;
+      }
+    if ((dent < -.00010 && speed < 0) || ++contact > rate * .012) {
+      contact = -1;
+      speed = 0;
+    }
+  }
+};
+} // namespace
+
+// Arrays are constructed and bounded in study.py. All study keys, including
+// unstruck ones, participate in the same bridge from the first sample.
+extern "C" void play(int frames, int count, const int *midi,
+                     const double *variation, int events, const int *strikes,
+                     const double *velocity, const double *pedal,
+                     const double *setup, double *out, double *residual,
+                     double *knocks) {
+  std::vector<Key> keys;
+  for (int j = 0; j < count; j++) {
+    keys.emplace_back(midi[j], setup[0] == midi[j], setup[1], setup[2],
+                      variation[j]);
+    keys.back().contact = -1;
+  }
+  // Board modes are short lived. Seconds of sustain must come from the strings.
+  std::vector<Mode> wood;
+  for (double hz : {56.,   82.,   107.,  136.,  174.,  206.,  245., 289.,
+                    331.,  384.,  447.,  530.,  627.,  716.,  844., 983.,
+                    1154., 1408., 1731., 2095., 2590., 3170., 4020.}) {
+    const double area = 1 / std::sqrt(1 + hz / 1050);
+    wood.emplace_back(hz, 16 + hz * .046, 0, -6 * area, 10 * area,
+                      .5 + .24 * std::sin(hz));
+  }
+  int next = 0;
+  const double joint = setup[3] * dt;
+  for (int i = 0; i < frames; i++) {
+    while (next < events && strikes[3 * next] == i) {
+      keys[strikes[3 * next + 1]].strike(velocity[next], strikes[3 * next + 2]);
+      ++next;
+    }
+    double flux = 0, left = 0, right = 0;
+    for (auto &key : keys) {
+      const double closed = i < key.off ? 0 : 1 - pedal[i];
+      // A lifted key clears its felt at once. Return takes a few ms.
+      key.damp =
+          closed < key.damp ? closed : key.damp + .0048 * (closed - key.damp);
+      double r = 1. - dt * key.release * key.damp * key.damp * key.damp;
+      const bool striking = key.contact >= 0;
+      if (striking) {
+        key.impact(r);
+        knocks[i] += key.reaction;
+      }
+      for (auto &course : key.modes) {
+        double common = 0;
+        for (int j = 0; j < key.wires; j++) {
+          auto &m = course.strings[j];
+          if (!striking)
+            m.step(r);
+          common += m.v;
+          double signal = (.88 * m.x + .28 * m.v) * m.pickup;
+          left += signal * m.left;
+          right += signal * (1 - m.left);
+        }
+        // Fast loss of in-phase motion leaves a slowly beating residue.
+        for (int j = 0; j < key.wires; j++) {
+          auto &m = course.strings[j];
+          m.v -= course.coupling * common;
+          flux += m.bridge * m.v;
+        }
+      }
+    }
+    for (auto &m : wood) {
+      m.step(1);
+      flux += m.bridge * m.v;
+      left += m.pickup * m.x * m.left;
+      right += m.pickup * m.x * (1 - m.left);
+    }
+    // One reciprocal, dissipative bridge port. Open strings can take
+    // energy from the board, so a damper lift really changes the instrument.
+    const double transfer = flux * joint;
+    for (auto &key : keys)
+      for (auto &course : key.modes)
+        for (int j = 0; j < key.wires; j++) {
+          auto &m = course.strings[j];
+          m.v -= m.bridge * transfer;
+        }
+    for (auto &m : wood)
+      m.v -= m.bridge * transfer;
+    out[2 * i] = left;
+    out[2 * i + 1] = right;
+  }
+  for (int j = 0; j < count; j++)
+    for (auto &course : keys[j].modes)
+      for (int k = 0; k < keys[j].wires; k++) {
+        auto &m = course.strings[k];
+        residual[j] += m.x * m.x + m.v * m.v;
+      }
+}

@@ -1,0 +1,7 @@
+# Issue 109, sounding MIDI. The strings outside this list are absent.
+seed = 1909
+keys = [33, 38, 45, 50, 52, 53, 57, 60, 62, 64, 65, 67, 69, 72, 74, 76, 81, 88]
+hardness = 1.0
+spread = 1.0
+bridge = 0.265
+gain = 0.94

@@ -1,0 +1,24 @@
+# What the Sill Kept · Vesper, with Vincent · 2026
+# Seconds from first sample. Key-up is time + duration.
+tail = 4.4
+pedal = [[0.0, 0.0], [0.18, 1.0], [6.96, 1.0], [7.13, 0.0]]
+notes = [
+ {time=0.12, midi=38, duration=1.25, velocity=0.43},
+ {time=0.51, midi=57, duration=0.59, velocity=0.40},
+ {time=0.88, midi=64, duration=0.84, velocity=0.54},
+ {time=1.19, midi=65, duration=0.51, velocity=0.46},
+ {time=1.58, midi=69, duration=1.16, velocity=0.62},
+ {time=1.635, midi=50, duration=0.52, velocity=0.31},
+ {time=2.34, midi=76, duration=0.23, velocity=0.43},
+ {time=2.65, midi=76, duration=0.44, velocity=0.32},
+ {time=3.26, midi=33, duration=1.07, velocity=0.37},
+ {time=3.59, midi=53, duration=0.68, velocity=0.45},
+ {time=3.94, midi=60, duration=0.42, velocity=0.42},
+ {time=4.015, midi=67, duration=0.46, velocity=0.57},
+ {time=4.48, midi=64, duration=0.76, velocity=0.47},
+ {time=4.91, midi=62, duration=0.33, velocity=0.32},
+ {time=5.52, midi=45, duration=0.53, velocity=0.28},
+ {time=5.57, midi=57, duration=0.64, velocity=0.29},
+ {time=5.67, midi=64, duration=0.51, velocity=0.32},
+ {time=5.89, midi=74, duration=0.49, velocity=0.37},
+]
