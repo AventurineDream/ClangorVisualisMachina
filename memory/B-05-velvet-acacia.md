@@ -6,40 +6,44 @@ What these members have done and said on earlier albums, for whoever takes up th
 
 ## Neri Coil
 
-- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (composed 2, electric guitar on 6).
-- **Kept take, A-01 Gum Stone Switchback, electric guitar:** Uses the round 1 offbeat fragments with only three upper chord tones, leaves every fourth feature bar empty, and shapes Return from mp to mf; Kit opens eight-bar windows with single timbale answers; guitar answers in the following eight, twice. Neri Coil states the written head in the first eight bars of A1, then yields the next eight bars and the A2 and Return heads to Olin Reed.
-- **Kept take, A-01 Pollen Handhold, electric guitar:** Uses the round 1 offbeat fragments with only three upper chord tones, leaves every fourth feature bar empty, and shapes Return from mp to mf. Neri Coil states the written head in the first eight bars of A1, then yields the next eight bars and the A2 and Return heads to Olin Reed.
-- **Kept take, A-01 Walk Me to the Edge, electric guitar:** Uses the round 1 offbeat fragments with only three upper chord tones, leaves every fourth feature bar empty, and shapes Return from mp to mf. Neri Coil states the written head in the first eight bars of A1, then yields the next eight bars and the A2 and Return heads to Olin Reed.
+- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (composed 2, electric guitar on 6); Velvet Acacia A-02 The Second Breath (composed 1, electric guitar on 3).
+- **Kept take, A-02 Breath Before the Gate, electric guitar:** Return voicings widen by one extension each repeat, then narrow again through the Coda.
+- **Kept take, A-02 Low Water, Full Lungs, electric guitar:** Return stabs widen by one extension each repeat, mirroring track one at half speed.
+- **Kept take, A-02 Switchback Air, electric guitar:** Return voicings widen each repeat; Coda narrows back to the Intro shape.
 - **Own words:** none recorded yet.
 
 ## Olin Reed
 
-- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (composed 2, bass clarinet on 6).
-- **Kept take, A-01 Gum Stone Switchback, bass clarinet:** Keeps the low eight-bar head against round 1's clipped guitar, restores every written breath, and reduces pressure during B1; the feature receives only two-bar answers
-- **Kept take, A-01 Pollen Handhold, bass clarinet:** Keeps the low eight-bar head against round 1's clipped guitar, restores every written breath, and reduces pressure during B1; Clarinet and bass trade two-bar answers, leaving the last beat of every answer empty.
-- **Kept take, A-01 Walk Me to the Edge, bass clarinet:** Keeps the low eight-bar head against round 1's clipped guitar, restores every written breath, and reduces pressure during B1; the feature receives only two-bar answers
-- **Own words:** none recorded yet.
+- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (composed 2, bass clarinet on 6); Velvet Acacia A-02 The Second Breath (composed 1, bass clarinet on 3).
+- **Kept take, A-02 Breath Before the Gate, bass clarinet:** Takes the breath one bar earlier than written in A2, and the band's thinning suddenly sounds planned.
+- **Kept take, A-02 Low Water, Full Lungs, bass clarinet:** Answers the guitar feature in one-bar breaths, each a third lower than the last.
+- **Kept take, A-02 Switchback Air, bass clarinet:** Feature phrases lengthen by a bar each repeat while the gaps stay fixed, until the air binds.
+- **Comment** (A-02 The Second Breath, track 3): The air binding in the Feature is the first time a written phrase could really fail; the early breath before the Return should stay exactly where it is.
 
 ## Tavi Root
 
-- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (composed 2, upright bass on 6, mastered it).
-- **Kept take, A-01 Gum Stone Switchback, upright bass:** Keeps the root-fifth pocket and the eighth-bar descending pickup, shortens notes before the kick, and reduces the feature to two warm attacks per bar; Return restores the octave answer without adding volume
-- **Kept take, A-01 Pollen Handhold, upright bass:** Keeps the root-fifth pocket and the eighth-bar descending pickup, shortens notes before the kick, and reduces the feature to two warm attacks per bar; Clarinet and bass trade two-bar answers, leaving the last beat of every answer empty.
-- **Kept take, A-01 Walk Me to the Edge, upright bass:** Keeps the root-fifth pocket and the eighth-bar descending pickup, shortens notes before the kick, and reduces the feature to two warm attacks per bar; Return restores the octave answer without adding volume
+- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (composed 2, upright bass on 6, mastered it); Velvet Acacia A-02 The Second Breath (composed 1, upright bass on 3, mastered it).
+- **Kept take, A-02 Breath Before the Gate, upright bass:** Root-fifth pocket with the eighth-bar descending pickup; notes shorten before the kick so the attacks stay separate.
+- **Kept take, A-02 Low Water, Full Lungs, upright bass:** Long roots under the sway with the pickup arriving before the next downbeat, never on it.
+- **Kept take, A-02 Switchback Air, upright bass:** Root on the first group, fifth on the second, pickup closing the three into the next bar.
 - **Own words:** none recorded yet.
 
 ## Suri Halo
 
-- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (theremin on 6).
-- **Kept take, A-01 Gum Stone Switchback, theremin:** Waits for the head's rests, places one upper chord tone per four bars with a 0.08-semitone delayed vibrato, and uses one short approach slide per feature phrase; the last head statement stays clear
-- **Kept take, A-01 Pollen Handhold, theremin:** Waits for the head's rests, places one upper chord tone per four bars with a 0.08-semitone delayed vibrato, and uses one short approach slide per feature phrase; the last head statement stays clear
-- **Kept take, A-01 Walk Me to the Edge, theremin:** Waits for the head's rests, places one upper chord tone per four bars with a 0.08-semitone delayed vibrato, and uses one short approach slide per feature phrase; Theremin holds chord thirds and ninths, gliding only into the first note of each four-bar phrase.
+- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (theremin on 6); Velvet Acacia A-02 The Second Breath (theremin on 3).
+- **Kept take, A-02 Breath Before the Gate, theremin:** Holds the horizon through the Bridge with two tones a semitone apart, then resolves as the Return lands.
+- **Kept take, A-02 Low Water, Full Lungs, theremin:** Bridge horizon held with two tones; resolution lands with the Return downbeat.
+- **Kept take, A-02 Switchback Air, theremin:** Ridge arc held through the Bridge with two tones, resolving at the Return.
 - **Own words:** none recorded yet.
 
 ## Bram Moss
 
-- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (Latin drum kit on 6).
-- **Kept take, A-01 Gum Stone Switchback, Latin drum kit:** Keeps straight eighths with a lightly delayed backbeat, moves the second kick to the last offbeat of beat three, and places one conga ghost after beat four; Coda loses the hat. A single timbale answers the opening guitar in bar 2, then the full pocket enters in bar 5; the first and third eight-bar feature windows receive one timbale answer each.
-- **Kept take, A-01 Pollen Handhold, Latin drum kit:** Keeps straight eighths with a lightly delayed backbeat, moves the second kick to the last offbeat of beat three, and places one conga ghost after beat four; Coda loses the hat.
-- **Kept take, A-01 Walk Me to the Edge, Latin drum kit:** Opens the first four bars on snare rim and conga ghosts, then enters the full straight-eighth pocket in bar 5 with a lightly delayed backbeat, the second kick on the last offbeat of beat three, and one conga ghost after beat four; Coda loses the hat.
+- **Worked on:** Velvet Acacia A-01 Every Path Leans Closer (Latin drum kit on 6); Velvet Acacia A-02 The Second Breath (Latin drum kit on 3).
+- **Kept take, A-02 Breath Before the Gate, Latin drum kit:** Plays the Bridge on rim and conga only, then restores the full pocket at the Return without adding volume.
+- **Kept take, A-02 Low Water, Full Lungs, Latin drum kit:** Feature: removes the second snare so guitar phrases can end where they like.
+- **Kept take, A-02 Switchback Air, Latin drum kit:** Bridge on rim and conga; full pocket returns at the Return without extra volume.
 - **Own words:** none recorded yet.
+
+## Together
+
+- **the school, preference** (A-02 The Second Breath): Keep the breath-ring in any future scene for this band; it is how the rests became visible, and the school would like the second breath remembered.
