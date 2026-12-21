@@ -1,0 +1,66 @@
+title = "02 · Octave changes and physical single-tube overblow"
+tempo = 88
+seed = 99
+tail_seconds = 0.45
+
+# Legato octave leap D4 -> D5 (MIDI 62 -> 74) on the shared long bore.
+[[notes]]
+midi = 62
+beat = 0.0
+beats = 1.5
+velocity = 0.65
+embouchure = 0.46
+breath = [[0.0, 0.58], [1.0, 0.74]]
+vibrato = 0.0
+
+[[notes]]
+midi = 74
+beat = 1.5
+beats = 1.5
+velocity = 0.76
+legato = true
+embouchure = 0.60
+breath = [[0.0, 0.78], [1.0, 0.72]]
+vibrato = 0.16
+
+# Two-octave connected climb G4 -> G5 -> G6 (MIDI 67 -> 79 -> 91) and descent E6 -> E5 -> E4.
+[[notes]]
+midi = 67
+beat = 3.25
+beats = 1.25
+velocity = 0.64
+embouchure = 0.48
+breath = 0.70
+vibrato = 0.0
+
+[[notes]]
+midi = 79
+beat = 4.5
+beats = 1.25
+velocity = 0.75
+legato = true
+embouchure = 0.58
+breath = 0.78
+vibrato = 0.12
+
+[[notes]]
+midi = 91
+beat = 5.75
+beats = 1.5
+velocity = 0.84
+legato = true
+embouchure = 0.70
+breath = 0.86
+vibrato = 0.18
+
+# Unvented single-tube physical overblow: fixed D4 fingering (MIDI 62) jumps to D5 (~587 Hz)
+# purely from tighter embouchure + faster jet speed (overblow_octave = true).
+[[notes]]
+midi = 62
+beat = 7.75
+beats = 1.75
+velocity = 0.86
+embouchure = 0.84
+breath = 0.90
+overblow_octave = true
+vibrato = 0.0

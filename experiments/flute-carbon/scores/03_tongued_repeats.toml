@@ -1,0 +1,106 @@
+title = "03 · Tongued repeats (soft du, crisp tu, incisive staccato ta)"
+tempo = 108
+seed = 99
+tail_seconds = 0.40
+
+# Four soft 'du' repeats on A4 (MIDI 69, tongue = 0.20).
+[[notes]]
+midi = 69
+beat = 0.0
+beats = 0.75
+velocity = 0.60
+tongue = 0.20
+vibrato = 0.0
+
+[[notes]]
+midi = 69
+beat = 0.75
+beats = 0.75
+velocity = 0.62
+tongue = 0.20
+vibrato = 0.0
+
+[[notes]]
+midi = 69
+beat = 1.5
+beats = 0.75
+velocity = 0.64
+tongue = 0.20
+vibrato = 0.0
+
+[[notes]]
+midi = 69
+beat = 2.25
+beats = 0.75
+velocity = 0.66
+tongue = 0.20
+vibrato = 0.0
+
+# Four crisp 'tu' repeats on E5 (MIDI 76, tongue = 0.62).
+[[notes]]
+midi = 76
+beat = 3.5
+beats = 0.5
+velocity = 0.72
+tongue = 0.62
+vibrato = 0.0
+
+[[notes]]
+midi = 76
+beat = 4.0
+beats = 0.5
+velocity = 0.74
+tongue = 0.62
+vibrato = 0.0
+
+[[notes]]
+midi = 76
+beat = 4.5
+beats = 0.5
+velocity = 0.76
+tongue = 0.62
+vibrato = 0.0
+
+[[notes]]
+midi = 76
+beat = 5.0
+beats = 0.5
+velocity = 0.78
+tongue = 0.62
+vibrato = 0.0
+
+# Four fast staccato 'ta' repeats on A5 (MIDI 81, tongue = 0.94) + held resolution.
+[[notes]]
+midi = 81
+beat = 6.0
+beats = 0.5
+velocity = 0.82
+articulation = "staccato"
+tongue = 0.94
+vibrato = 0.0
+
+[[notes]]
+midi = 81
+beat = 6.5
+beats = 0.5
+velocity = 0.84
+articulation = "staccato"
+tongue = 0.94
+vibrato = 0.0
+
+[[notes]]
+midi = 81
+beat = 7.0
+beats = 0.5
+velocity = 0.86
+articulation = "staccato"
+tongue = 0.94
+vibrato = 0.0
+
+[[notes]]
+midi = 81
+beat = 7.5
+beats = 2.0
+velocity = 0.82
+tongue = 0.88
+vibrato = 0.24
