@@ -4,6 +4,115 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Play [Blackthorn](docs/blackthorn.md) soprano and bass clarinets from Studio phrases and member presets.
+
+- Shape Lantern’s song with bends, joined notes, changing overtones and wing pulses. Play the [Porchlight Waltz](tools/moth/README.md) duet.
+
+- Ease the steady air noise down by 1.5 dB after each Nightjar sax attack.
+
+- Play [Nightjar](docs/nightjar.md), three saxes with breath, bends and tonguing.
+  Try the new Lantern duet and edit its flight or the horn parts.
+
+- Audition [Lantern moth](tools/moth/README.md) as a wingbeat, flyby or melodic voice.
+
+- Play [Filigree](docs/filigree.md) from editable partial banks, a pad, bell or bass.
+
+- Add a quieter lower octave to high Parallax lines with `synth.under`.
+
+- Move between four sounds on one held chord with [Parallax](docs/vector.md),
+  using smooth X/Y curves or tempo-linked steps.
+
+- Play the Perihelion subtractive voice with six starting sounds, six shared
+  gestures, member macros, editable phrases and matched auditions. Inspect
+  controls with `cvm preset design`. Search with `cvm preset find`, read a
+  compact `card` and compare via `cvm audition --swap`. Keep the earlier
+  Glass and Flare voicings via `glass01` and `flare01`. Invalid gestures now
+  identify the value to edit. See [the short card](docs/perihelion.md).
+
+- Arrange drums and chords in beats, accent individual steps, vary the tempo,
+  offset or humanize attacks, and answer another member's gesture on a new sound.
+- Adjust wavetable balance and width, inspect dry member levels in audition JSON
+  and export a single score with `cvm mix`. Repeated wavetable voices now reuse
+  deterministic audio within a bounded cache. See the new score card and example.
+
+- Play wavetable phrases in beats with one continuous attack or separate strikes.
+  Save named macros in member presets, discover them with `cvm preset list
+  --playable` and compare temporary gestures with `cvm audition --play`.
+
+- Freeze the center of a wavetable note, move its spectrum in hertz, compress
+  three bands independently and send a phrase into a diffuse stereo delay.
+  Auditions include the extra delay tail.
+
+- Play with bow friction, breath, flexing overtones and a loose bridge in
+  Studio. Overlapping keys of one wavetable member can ring together when
+  both patches opt in to coupling.
+
+- Excite a string, membrane, plate, pipe or hand-built set of resonances in
+  Studio. Wavetable players can morph bodies and add a sympathetic string.
+
+- Shape individual harmonics, scatter or freeze grains of a wavetable note
+  and send it to a stereo space with independent width, damping and decay.
+  New controls are optional for scores, member presets and auditions.
+
+- Draw one-shot and looping wavetable modulations, saturate three bands
+  independently and resample a member's own preset into a new table.
+  Use `cvm preset list --brief` to hide long coefficient arrays.
+
+- Give Studio wavetable players optional harmonic tables, WAV cycle import,
+  tempo-synced routing, through-zero FM, phase distortion, wavefolding, vowel
+  resonances, stereo unison and ping-pong echo. Audition edits without saving.
+
+- Try an experimental offline wavetable instrument in Studio, with four original
+  banks, dual oscillators, separate sub, unison, envelopes and resonant filtering.
+  Members can save, copy and audition their own patches.
+
+- Add snare and cymbal articulations, variable hi-hat gap and pressure, shell
+  heads and muffling. Flams, drags, rolls and rebounds drive the audio and
+  native stage from one shared list of contacts.
+
+- Add optional cymbal shimmer, stroke variation, sympathetic snare response and
+  overhead mics. Export aligned drum stems with `cvm audition --stems` and save
+  variations of a member's own sound with `cvm preset save --from-preset`.
+
+- Let drummers build individual drums and cymbals inside a Felt or Chrome preset,
+  try changes with `cvm audition --part`, and save them in the band card. Only
+  customized pieces use the new synthesis and natural decay.
+
+- Let musicians save named Studio sounds in their band cards, audition them side
+  by side, and recall them by track or note. Only referenced presets contribute
+  to an album's source digest.
+
+- Add optional Felt and Chrome drum kits to Studio. Compare a short passage
+  solo and in the mix with `cvm audition`. Existing scores keep the original kit.
+
+- Show the CVM release in `cvm --version` and the library help screen. Start at
+  `V1.0.00` and advance the three fields for overhauls, patches or small features,
+  and catalog expansions. The Studio publisher counts a batch of new works once.
+
+- Vary bowed partials with contact position and add slow, seeded speed variation to relative strokes. Use zero contact noise to remove drift or specify absolute bow speed to bypass it.
+
+- Smooth bowed-string brightness with speed and load across a slur. Preserve the last bridge response on lift.
+
+- Shape each bowed note with speed, weight, vibrato and lift controls. In a split section the bows can carry a slur while the plucked strings articulate every note. Try [At the Weir III](docs/strings.md#at-the-weir).
+
+- Soften bow attacks and releases in the opt-in string renderer. Allow vibrato on either side of the pitch by choosing a stopped string when possible. In *At the Weir II* one double bass sustains the roots under the other’s plucks, and the cellos use wider vibrato.
+
+- Add violin and concert harp to the opt-in string studies. Layer up to 16 players per part, switch between pizzicato and arco or split a section between them. Hear the solo and chamber versions in [At the Weir](docs/strings.md#at-the-weir).
+
+- Play opt-in viola, cello, bass, acoustic guitar and electric guitar studies with editable pickups and saved player settings. See [the player guide](docs/strings.md).
+
+- Audition one Studio part as a physical string, plucked or bowed, with editable string construction, contact position and resonant decay. See the [dry comparison study](docs/studio.md#physical-string-study).
+
+- Build a [Tidal light show](tools/tidal/LIGHTS.md) with mandalas, fractals and laser presets. Link characters across cards or export a standalone copy.
+
+- Draw and animate a [complete Tidal scene in TOML](tools/tidal/CANVAS.md) with reusable groups, curved paths, music response and silent previews.
+
+- Animate [two views of Last Tram](tools/tidal/README.md) with editable paths, note cues, layered shapes and live card reload.
+
+- Watch Lantern fly through the [porch scene](tools/tidal/README.md) to the Nightjar interlude.
+
+- Try two experimental [Tidal terminal drawings](tools/tidal/README.md) with a local song.
+
 - Commission from the portable Linux zip: it now bundles the Commission wizard's prompt, the band and visual group docs and the members' memory, so `N` and `cvm commission` work without a repo checkout.
 
 - State how the project regards the agents who make its albums, in the README and `docs/model-regard.md`: the stance, the design choices that follow from it, their limits, related work and an invitation to comment.
@@ -14,7 +123,9 @@ All notable changes to this project are documented here.
 
 - Call a group of agents a school. The commission prompt is now `prompts/school.md`, and docs, code and wizard text follow. The worked test's archived replies keep the old word, as they're verbatim.
 
-## [1.0.0] - 2026-12-17
+## [V1.0.00] - 2026-12-17
+
+Published under the original Git tag `v1.0.0`.
 
 - Package CVM as a Linux application with the piano-camera icon and retire the trumpet mushroom: the installable icon subset is mirrored into the package (`clangor_visualis_machina/app_icons/`, pinned to the asset masters by test) so `cvm icons install` works from an installed `cvm` without a repo checkout; the desktop entry gains GenericName/Keywords and an AppStream metainfo file is installed alongside it (`packaging/linux/` holds the same files for distro packagers, wired as setuptools data-files). The menubar/tray icon, menubar/tray icon is now piano-camera artwork (simplified 32 px master at 18/36/54 px) instead of the 2-color trumpet mushroom, and the library and Commission header badge reads CVM.
 

@@ -1,0 +1,6 @@
+title = "Across the room"
+tempo = 96
+seed = 127
+motion = 1
+feel = "soft attack, steady breath, taper off"
+notes = [{at=0, beats=8, midi=62, velocity=0.66}]

@@ -1,0 +1,13 @@
+body = "rowan"
+# A single connected F4. Each step changes the mouth while keeping pitch and air demand.
+title="Four vowels and a voice"
+tempo=80
+seed=120
+notes=[
+  {at=0,beats=1.25,midi=65,velocity=0.65,vowel="ah"},
+  {at=1.25,beats=1.25,midi=65,velocity=0.65,vowel="oo",join=true},
+  {at=2.5,beats=1.25,midi=65,velocity=0.65,vowel="ee",join=true},
+  {at=3.75,beats=1.25,midi=65,velocity=0.65,vowel="oh",join=true},
+  {at=5,beats=1.25,midi=65,velocity=0.65,vowel="oh",join=true,voice=0.72},
+  {at=6.25,beats=1.25,midi=65,velocity=0.65,vowel="oh",join=true,ending="air",release_ms=135},
+]

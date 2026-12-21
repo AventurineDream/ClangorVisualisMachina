@@ -1,0 +1,29 @@
+# Original solo miniature for the standalone clarinet-carbon V2 experiment (CC0).
+# Does not speak for or alter Merrit Reed, Olin Reed, or any CVM band score.
+title = "Phrase · Salt Pillar Breath (Carbon sandbox study in D Dorian)"
+tempo = 74
+seed = 9714
+tail_seconds = 0.90
+
+notes = [
+  # Low chalumeau opening statement: D3 -> A3 -> C4 -> D4
+  { midi = 50, beat = 0.0, beats = 2.0, velocity = 0.42, breath = [[0.0, 0.25], [0.55, 0.85], [1.0, 0.72]] },
+  { midi = 57, beat = 2.0, beats = 1.0, velocity = 0.52, legato = true },
+  { midi = 60, beat = 3.0, beats = 1.0, velocity = 0.58, legato = true },
+  { midi = 62, beat = 4.0, beats = 2.2, velocity = 0.62, breath = [[0.0, 0.85], [0.65, 0.95], [1.0, 0.0]] },
+
+  # Breath gap (0.3 beats), then tongued throat pickup rising across the break into clarion
+  { midi = 65, beat = 6.5, beats = 0.75, velocity = 0.48 },
+  { midi = 67, beat = 7.25, beats = 0.75, velocity = 0.56 },
+  { midi = 69, beat = 8.0, beats = 1.5, velocity = 0.68, legato = true },
+  { midi = 74, beat = 9.5, beats = 2.0, velocity = 0.84, legato = true, breath = [[0.0, 0.74], [0.60, 1.0], [1.0, 0.82]] },
+  { midi = 77, beat = 11.5, beats = 1.0, velocity = 0.78, legato = true },
+  { midi = 76, beat = 12.5, beats = 1.5, velocity = 0.64, legato = true, breath = [[0.0, 0.90], [1.0, 0.15]] },
+
+  # Brief breath, then descending answer crossing back down to low chalumeau D3
+  { midi = 72, beat = 14.4, beats = 0.8, velocity = 0.54 },
+  { midi = 67, beat = 15.2, beats = 0.8, velocity = 0.48, legato = true },
+  { midi = 64, beat = 16.0, beats = 1.0, velocity = 0.44, legato = true },
+  { midi = 57, beat = 17.0, beats = 1.0, velocity = 0.38, legato = true },
+  { midi = 50, beat = 18.0, beats = 3.2, velocity = 0.46, legato = true, breath = [[0.0, 0.78], [0.50, 0.68], [0.88, 0.14], [1.0, 0.0]] },
+]

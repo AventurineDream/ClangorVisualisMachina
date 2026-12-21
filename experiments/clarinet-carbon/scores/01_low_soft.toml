@@ -1,0 +1,8 @@
+# Low register (Chalumeau sounding F3, MIDI 53 = 174.61 Hz), soft dynamic (p).
+title = "Low register · Soft (Chalumeau F3, p)"
+seed = 9701
+tail_seconds = 0.45
+
+notes = [
+  { midi = 53, time = 0.04, duration = 1.80, velocity = 0.18 },
+]

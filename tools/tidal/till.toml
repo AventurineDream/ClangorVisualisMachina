@@ -1,0 +1,6 @@
+# Night, shadow, fruit, paper, foil, ink.
+scene = "till"
+ink = ["#1c0d2a", "#532959", "#ff7750", "#ffe697", "#62dfc7", "#a84665"]
+seed = 442
+motion = 0.92
+response = 0.74

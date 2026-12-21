@@ -1,0 +1,6 @@
+# Indigo dusk, violet hills, saffron wings, silk, sea glass, poppy.
+scene = "porch"
+ink = ["#100e25","#46305c","#ffb633","#fff4b9","#62d7bd","#f16b48"]
+seed = 951
+motion = 1
+response = 0.85

@@ -3,17 +3,19 @@
 from __future__ import annotations
 
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
+from .presets import load_sounds
 from .score import INSTRUMENTS, Note
 
-CORE = frozenset({"pan", "room_send", "microtiming", "brightness", "pressure", "bite"})
+CORE = frozenset({"pan", "room_send", "microtiming", "kit", "brightness", "pressure", "bite"})
 MODULATION = frozenset(
     {
         "brightness",
         "pressure",
         "bite",
+        "pan",
         "bite_to",
         "vibrato_rate",
         "vibrato_depth",
@@ -21,6 +23,9 @@ MODULATION = frozenset(
         "glide_from",
         "glide_seconds",
         "articulation",
+        "openness",
+        "pedal_pressure",
+        "stroke_rate",
         "pedal",
     }
 )
@@ -39,18 +44,29 @@ class MemberRig:
     velocity_max: float
     alternate_voices: dict[str, str]
 
-    def note(self, note: dict) -> Note:
+    def note(self, note: dict, sound: dict | None = None) -> Note:
         """Resolve an event against the member's fixed instrument and sound."""
         note = dict(note)
         velocity = note.pop("velocity", 0.7)
         if type(velocity) not in (int, float) or not 0 < velocity <= 1:
             raise ValueError(f"{self.name}: velocity must be in (0, 1]")
         permitted = {"member", "time", "duration", "midi", "voice"} | self.controls
+        spatial = note.get("play")
+        if (
+            self.instrument in ("subtractive", "vector", "additive", "sax", "blackthorn")
+            or (sound or {}).get("synth", {}).get("macros")
+            or (
+                self.instrument == "wavetable"
+                and isinstance(spatial, dict)
+                and spatial.keys() <= {"pan", "width"}
+            )
+        ):
+            permitted.add("play")
         if forbidden := sorted(note.keys() - permitted):
             raise ValueError(f"{self.name}: locked parameters: {', '.join(forbidden)}")
         shaped = self.velocity_min + (self.velocity_max - self.velocity_min) * velocity
         instrument = self.alternate_voices.get(note.get("voice"), self.instrument)
-        return Note(**(self.core | note), instrument=instrument, velocity=shaped)
+        return Note(**(self.core | (sound or {}) | note), instrument=instrument, velocity=shaped)
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,6 +78,13 @@ class BandRig:
     room_seed: int
     members: dict[str, MemberRig]
     layers: dict[str, MemberRig]
+    presets: dict[tuple[str, str], dict] = field(default_factory=dict)
+
+    def sound(self, member: str, name: str) -> dict:
+        """Only the owning player can recall a named tone."""
+        if not isinstance(name, str) or (member, name) not in self.presets:
+            raise ValueError(f"{member}: unknown preset {name!r}")
+        return self.presets[member, name]
 
     def note(self, note: dict) -> Note:
         """Apply the rig belonging to the named performer or production layer."""
@@ -69,7 +92,10 @@ class BandRig:
         selected = self.members.get(name) or self.layers.get(name)
         if selected is None:
             raise ValueError(f"{self.band}: no rig for {name!r}")
-        return selected.note(note)
+        if "preset" not in note:
+            return selected.note(note)
+        event = note.copy()
+        return selected.note(event, self.sound(name, event.pop("preset")))
 
     @classmethod
     def load(cls, path: Path) -> BandRig:
@@ -98,7 +124,8 @@ class BandRig:
                 raise ValueError("layers must have distinct names and production-layer instruments")
             if data:
                 raise ValueError(f"unknown rig fields: {', '.join(sorted(data))}")
-            return cls(band, room_seconds, room_seed, members, layers)
+            sounds = load_sounds(path, band, {name: m.instrument for name, m in members.items()})
+            return cls(band, room_seconds, room_seed, members, layers, sounds)
         except (KeyError, TypeError, ValueError, OSError) as error:
             raise ValueError(f"{path}: {error}") from error
 

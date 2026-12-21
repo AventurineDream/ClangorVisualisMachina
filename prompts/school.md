@@ -148,6 +148,33 @@ as a brief, not as text to quote.
 
 ### 2.3 Recording: three takes, two rounds
 
+For a short route from one phrase to a complete mix, open `docs/score-card.md`.
+Beat-based drums, chords, accents, gesture responses and timing offsets are optional.
+For a private sketch, `cvm mix SCORE --rig RIG --output FRESH_FOLDER` writes a WAV,
+MP3 and measurements. `cvm audition` reports per-member levels for the chosen window.
+The rig at `bands/rigs/NAME.toml` reads sounds from `bands/NAME.md`.
+
+A musician with a Studio rig may save a sound under `[[presets]]` in the band card.
+Use the exact member name, a new name for the sound, and any of `brightness`, `pressure`,
+`bite`, `room_send` (0 to 1), or `kit` (drums only, studio/felt/chrome). Recall it with
+`preset = "name"` on a note or a member entry under `[presets]` in a score. Auditioning
+or saving is optional. A drummer can customize just one piece on Felt or Chrome
+with `parts.snare.wires = 12`, for example. Optional `close_mic` and `overhead`
+levels run from 0 to 1. Use `cvm preset save --from-preset` to revise your own
+sound under a new name. See the kit builder in `docs/studio.md`.
+Leave existing sounds intact and never choose for another member.
+A `subtractive` player can start with the [short card](docs/perihelion.md).
+Try `play.open = [0,0.5,0]` on a phrase, or inspect one sound with
+`cvm preset design velvet`. Keep any gestures you like in your own preset.
+Drummers may use one articulation such as `flam`, `roll`, `sweep` or `bell` on a
+compatible note. A musician with a `wavetable` rig may play it as-is or save
+a sound with `synth.bank = "glass"`, for example. To hear motion before saving,
+try `--route "lfo2 cutoff 1.5"` in an audition. Use `cvm preset list BAND.md
+--brief` for a short view. You may resample your own preset into a fresh sound.
+Optional `synth.grain` and `synth.space` add texture and ambience. Try
+`synth.body = "string"` with `synth.exciter = "bow"` for a bowed sound. See
+`docs/studio.md` for examples.
+
 - Round 1 runs in the album's `round1_order`. Each member records three takes of their part. A take is
   one complete performance, written as performance directions: feel, dynamics, articulation,
   register, how the open space is used, and any deliberate departure from the composition. The three
@@ -604,6 +631,34 @@ name = "Member Two"
 roles = ["musician"]
 instruments = ["instrument"]
 influences = ["genre or tradition", "genre or tradition"]
+
+# Optional with a Studio rig. Each musician may add their own named sounds.
+# [[presets]]
+# member = "Member One"
+# name = "Soft edge"
+# brightness = 0.25
+# bite = 0.1
+# A drummer can also include any of the following with a Felt or Chrome kit.
+# kit = "felt"
+# parts.snare.wires = 12
+# parts.snare.variation = 0.4
+# parts.snare.head = "coated"
+# parts.snare.muffle = 0.2
+# overhead = 0.3
+# A wavetable player can use this in their own preset.
+# synth.bank = "glass"
+# For a struck plate, try synth.body = "plate" in a fresh preset.
+# With a body, synth.coupling = 0.6 lets your own participating keys ring together.
+# synth.grain = 0.25
+# synth.space = 0.35
+# Optional alternatives include synth.freeze = 0.8 or synth.orbit = 0.4.
+# You can name a control for a performer and choose what it moves.
+# synth.macros.hunger = ["cutoff 2", "vowel .7", "warp .31"]
+# A subtractive player can start a separate preset with these two fields.
+# synth.model = "brass"
+# synth.macros.lift = ["cutoff 1.5", "chorus .2"]
+# synth.curve = [[0, 0], [0.25, 1], [1, 0]]
+# synth.routes = ["lfo2 cutoff 1.5", "curve mid_drive 0.4"]
 
 [process]
 composer_rotation = ["Member One"]

@@ -15,8 +15,11 @@ import tomllib
 from dataclasses import asdict
 from pathlib import Path
 
+from bump_version import bump_version
+
 from clangor_visualis_machina.catalog import Track
 from clangor_visualis_machina.releases import REPO, parse_index
+from clangor_visualis_machina.studio.rig import BandRig
 
 ROOT = Path(__file__).resolve().parents[1]
 _INDEX = ROOT / "catalog-index.json"
@@ -89,10 +92,25 @@ def build_archive(rendered: Path, target: Path, title: str, family: str) -> list
 
 def _source_digest(album_dir: Path, rig: Path) -> str:
     digest = hashlib.sha256()
+    used = set()
     for path in [rig, *sorted(album_dir.rglob("*"))]:
         if path.is_file():
             digest.update(path.relative_to(ROOT).as_posix().encode())
-            digest.update(hashlib.sha256(path.read_bytes()).digest())
+            raw = path.read_bytes()
+            digest.update(hashlib.sha256(raw).digest())
+            if path.parent == album_dir / "performance" and path.suffix == ".toml":
+                score = tomllib.loads(raw.decode("utf-8"))
+                defaults = score.get("presets", {})
+                for note in score["notes"]:
+                    member = note["member"]
+                    name = note.get("preset", defaults.get(member))
+                    if name is not None:
+                        used.add((member, name))
+    # A new unused sound or an edit to band prose must never republish old records.
+    if used:
+        band = BandRig.load(rig)
+        sounds = [(member, name, band.sound(member, name)) for member, name in sorted(used)]
+        digest.update(json.dumps(sounds, sort_keys=True).encode())
     return digest.hexdigest()
 
 
@@ -211,9 +229,15 @@ def _publish_release(tag: str, title: str, bundle: Path, cover: Path, row: dict)
     subprocess.run(["gh", "release", "edit", tag, "--draft=false", "--latest=false"], check=True)
 
 
+def _track_counts(index: dict) -> dict[tuple[str, str], int]:
+    """Identify expansions by stable album identity, independent of asset revisions."""
+    return {(row["band_id"], row["album_id"]): len(row["tracks"]) for row in index["albums"]}
+
+
 def main() -> None:
     """Publish final album directories with Studio scores and update both index copies."""
     index = json.loads(_INDEX.read_text())
+    before = _track_counts(index)
     changed = False
     for album in sorted((ROOT / "albums").glob("*/*")):
         if (album / "album.md").is_file() and any((album / "performance").glob("*.toml")):
@@ -224,6 +248,9 @@ def main() -> None:
         data = json.dumps(index, ensure_ascii=False, indent=2) + "\n"
         _INDEX.write_text(data, encoding="utf-8")
         _PACKAGED.write_text(data, encoding="utf-8")
+        # A batch of new works is one release, even when several albums arrive together.
+        if any(total > before.get(key, 0) for key, total in _track_counts(index).items()):
+            print(f"Catalog expanded to {bump_version('catalog')}")
 
 
 if __name__ == "__main__":

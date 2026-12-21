@@ -1,0 +1,20 @@
+# First drawing. Change count and step together, or leave a gap.
+scene = "canvas"
+seed = 3
+motion = 1
+response = 1
+ink = ["#172442","#613456","#fa9476","#fff5cb","#f7cb5c","#ff5359"]
+paper = [0,1]
+grain = 4
+layers = [
+ {use="flower",x=320,y=180,turn=[[0,0],[16,90]]},
+]
+[symbols]
+flower = [
+ {use="petal",count=12,step=30,delay=0.12},
+ {oval=[65,65],ink=4,edge=0,width=4,scale={base=1,drive="low",amount=0.19}},
+]
+petal = [
+ {oval=[46,117],ink=2,edge=0,width=4,y={base=-81,amp=10,period=3,drive="mid",amount=-12}},
+ {path="M0 -35 Q6 -60 0 -110",edge=3,width=2},
+]

@@ -1,0 +1,15 @@
+[players.Study]
+nut = "bone"
+saddle = "wood"
+action_mm = 3.2
+coupling = 0.28
+
+[[players.Study.strings]]
+name = "D"
+tuning_midi = 50
+scale_mm = 650
+gauge_mm = 0.59
+core = "synthetic"
+construction = "flatwound"
+winding = "nickel"
+damping = 0.65

@@ -1,0 +1,8 @@
+# Middle register (Clarion sounding C5, MIDI 72 = 523.25 Hz, 3x overblown), medium (mf).
+title = "Middle register · Medium (Clarion C5, mf)"
+seed = 9705
+tail_seconds = 0.45
+
+notes = [
+  { midi = 72, time = 0.04, duration = 1.80, velocity = 0.54 },
+]

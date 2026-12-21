@@ -1,0 +1,16 @@
+body="thin-air"
+horn="tenor"
+seed=421
+tempo=96
+fill=0.86
+motion=1
+inhale_sound=1
+rasp=0
+feel="soft attack, steady breath, taper off"
+notes=[
+ {at=0, beats=1, midi=57, velocity=0.52},
+ {at=1, beats=1, midi=60, velocity=0.64, join=true},
+ {at=2, beats=4, midi=62, velocity=0.75, join=true},
+ {at=7, beats=1, midi=65, velocity=0.68, attack="firm"},
+ {at=8, beats=3, midi=62, velocity=0.55, join=true},
+]

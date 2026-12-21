@@ -1,0 +1,13 @@
+# Keep all rendered audio, spectrograms, and local scratch outputs outside Git.
+*.wav
+*.flac
+*.ogg
+*.mp3
+*.mp4
+*.mkv
+*.webm
+*.png
+renders/
+out/
+__pycache__/
+.pytest_cache/

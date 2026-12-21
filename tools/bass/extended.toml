@@ -1,0 +1,32 @@
+title="Across six"
+preset="glass"
+tempo=101
+tail=2.2
+cycle=["index","middle"]
+notes=[
+  {at=0, voice="B",fret=0,beats=1.5,stop=0.92,velocity=0.94},
+  {at=1.5,voice="B",fret=0,play="ghost"},
+  {at=1.75,voice="E",fret=2,beats=0.75,stop=0.87},
+  {at=2.5,voice="A",fret=2,beats=0.5,stop=0.81},
+  {at=3,voice="D",fret=4,beats=0.5,velocity=0.61},
+  {at=3.5,voice="D",fret=5,beats=0.5,link="hammer"},
+  {at=4,voice="D",fret=4,beats=0.5,link="pull",stop=0.85},
+  {at=4.5,voice="E",fret=7,beats=1.25,stop=0.95,velocity=0.8},
+  {at=4.5,voice="G",fret=7,beats=1.25,stop=0.92,velocity=0.54,offset_ms=14},
+  {at=4.5,voice="C",fret=6,beats=1.25,stop=0.92,velocity=0.44,offset_ms=29},
+  {at=6,voice="A",fret=2,beats=0.75,stop=0.80,velocity=0.77},
+  {at=6.75,voice="G",fret=4,play="harmonic",beats=1.25,velocity=0.54},
+  {at=7,voice="B",fret=0,beats=1,velocity=0.86},
+]
+[touches.index]
+finger="index"
+callus=0.46
+angle_deg=15
+[touches.middle]
+finger="middle"
+callus=0.66
+angle_deg=-8
+[grid]
+position=[[0,0.19],[3,0.24],[5,0.3],[7,0.21]]
+[sweep]
+treble=[[0,0.5],[4,0.72],[7,0.6]]

@@ -283,6 +283,57 @@ refinement_order = ["…"]         # same musicians; usually the reverse
 A declared Studio rig must use the band card filename stem, live under
 `bands/rigs/`, and define the same band ID and musician roster.
 
+A band with a Studio rig MAY add `[[presets]]` tables in the band card. Each has a
+musician's exact `member` name, a nonempty single-line `name` unique to that member,
+and at least one setting. All musicians may use `brightness`, `pressure`, `bite`
+and `room_send` (numbers in 0–1). Only `drums` may use `close_mic`, `overhead`
+(numbers in 0–1) and `kit` (`studio`, `felt`, `chrome`). A Felt or
+Chrome preset MAY add nonempty `parts.<piece>.<control>` settings as specified in
+[the kit builder](../studio.md#kit-builder). The Studio rig validator checks each
+piece, type, choice and range. Custom shells accept `head` (`clear`, `coated` or
+`double-ply`) and `muffle` (0–1). Stroke techniques belong in score events. No other instrument or kit accepts parts.
+A wavetable preset may expose `synth.macros.NAME` as 1 to 16 strings of
+the form `"target depth"` using the modulation matrix destinations and bounds.
+Up to eight names are allowed. Each must be a valid Python identifier with at
+most 48 characters. The owning member chooses what to expose. A rig score can
+use a member macro only on a preset declaring that control. The standard
+`play.pan` and `play.width` are built into wavetable voices unless the member
+maps the same name. A rig may opt in to direct `pan` via its controls. Score gestures and
+connected lines are described in [Playing phrases](../studio.md#playing-phrases).
+
+Members with primary instrument `wavetable` or `subtractive` may save
+`synth` settings. A subtractive musician can select a model, override individual
+controls and name up to eight additional macros. The original `open`, `heat`,
+`tide`, `tear`, `pan` and `width` names are reserved. Member macros called
+`spark` or `sway` override the built-in strike and drift gestures. See [Perihelion](../studio.md#perihelion)
+for distinct route names and units.
+
+The following settings apply to [wavetable](../studio.md#wavetable).
+A patch MAY use a named `bank` or up to nine embedded `harmonics` frames with
+optional matching `cosines`. Import stores coefficients in the card. The score
+and rig never load a source WAV. A patch MAY include up to 16 `routes`, each
+a string with a source, a destination and a signed depth as defined in the guide.
+A `curve` or `loop` source requires the corresponding array of 2–32 time/value
+pairs. Points, frequency splits and drive amounts follow the
+[Studio guide](../studio.md#drawing-motion). Resampling reads only a preset owned
+by that musician and embeds its new coefficients, with no live preset references.
+Members may add 1–24 unique harmonic rows in `synth.partials` and use
+[texture controls](../studio.md#texture-and-space). Each routed partial must
+have a matching row. Grains use that note's own synthesis. No external
+sample, room file or additional step is required.
+A wavetable player may choose a [resonant body](../studio.md#resonant-bodies).
+Body controls and routes require `synth.body`. Morphing also needs `synth.body_to`.
+A custom endpoint requires 1–16 rows in `synth.modes`. Friction requires a bow,
+and breath requires a bow or air. Only overlapping notes with positive
+`synth.coupling` in the same member's part can excite each other.
+See [bow pressure and sympathetic chords](../studio.md#bow-pressure-and-sympathetic-chords).
+An optional [spectral hold and stereo delay](../studio.md#spectral-hold-and-stereo-delay)
+can accompany any wavetable sound. Frequency translation, per-band compression
+and delay sends can follow the player's routes. The same validation
+applies to auditions, scores and saved sounds.
+A member chooses whether to save or recall a sound. Use a fresh name for revisions so earlier scores
+keep their sound. See [the Studio guide](../studio.md#member-presets).
+
 Sections, in order:
 
 | Section | Content |
