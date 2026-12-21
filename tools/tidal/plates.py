@@ -22,6 +22,7 @@ class Card:
     mark: tuple = ()
     roles: dict = field(default_factory=dict)
     drawing: tuple = ()
+    credits: tuple = ()
 
     @classmethod
     def load(cls, path):
@@ -35,6 +36,17 @@ class Card:
         is_canvas = p["scene"] == "canvas"
         sheet = {}
         if is_canvas:
+            from shelf import inks, resolve
+
+            p.setdefault("seed", 0)
+            p.setdefault("motion", 1)
+            p.setdefault("response", 1)
+            credits = p.pop("credits", [])
+            if not isinstance(credits, list) or not all(isinstance(c, str) for c in credits):
+                raise ValueError("credits needs a list of strings")
+            p["ink"] = ["#{:02x}{:02x}{:02x}".format(*c) for c in inks(p)]
+            p.pop("palette", None)
+            imported = resolve(p, path)
             sheet = {k: p.pop(k) for k in ("symbols", "layers", "paper", "grain") if k in p}
         if set(p) - {"scene", "ink", "seed", "response", "motion", "curves", "mark", "roles"}:
             raise ValueError("unknown scene field, check your card")
@@ -64,7 +76,8 @@ class Card:
         if is_canvas:
             from canvas import compile_scene
 
-            p["drawing"] = compile_scene(sheet, p["ink"])
+            p["credits"] = tuple(credits)
+            p["drawing"] = compile_scene(sheet, p["ink"], imported)
         return cls(**p)
 
 

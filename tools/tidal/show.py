@@ -144,7 +144,20 @@ def play(args, scene, levels):
 def main():
     """Use a local audio file, a tiny card and optional raw RGB output."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("card", type=Path)
+    parser.add_argument("card", type=Path, nargs="?")
+    parser.add_argument("--presets", action="store_true", help="list lights and palettes")
+    parser.add_argument(
+        "--save-symbol", metavar="NAME", help="copy a local symbol with its dependencies"
+    )
+    parser.add_argument(
+        "--symbols", action="store_true", help="list reusable local artwork and credits"
+    )
+    parser.add_argument(
+        "--new", metavar="LIGHT", nargs="+", help="start a card with one or more lights"
+    )
+    parser.add_argument("--palette", help="palette for --new")
+    parser.add_argument("--out", type=Path, help="new TOML card for --save-symbol or --new")
+    parser.add_argument("--credit", help="add an attribution line to the new card")
     parser.add_argument("audio", type=Path, nargs="?")
     parser.add_argument("--check", action="store_true", help="validate a drawing without audio")
     parser.add_argument("--start", type=float, default=0)
@@ -159,9 +172,40 @@ def main():
     )
     parser.add_argument("--png", type=Path)
     args = parser.parse_args()
+    if args.presets:
+        from shelf import inventory
+
+        inventory()
+        return
+    if args.new:
+        from shelf import start_card
+
+        if not args.out or args.card or args.save_symbol or args.credit or args.symbols:
+            parser.error("use --new LIGHT ... --out new.toml with optional --palette")
+        try:
+            start_card(args.new, args.palette or "ion", args.out)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        return
+    if args.palette:
+        parser.error("--palette needs --new")
+    if not args.card:
+        parser.error("supply a TOML card or --presets")
+    if bool(args.save_symbol) != bool(args.out) or (args.credit and not args.out):
+        parser.error("use --save-symbol NAME --out new.toml and optional --credit")
     try:
         args.events = read_events(args.events)
         scene = Plates(Card.load(args.card))
+        if args.symbols:
+            from shelf import list_symbols
+
+            list_symbols(args.card)
+            return
+        if args.save_symbol:
+            from shelf import save_symbol
+
+            save_symbol(args.card, args.save_symbol, args.out, args.credit)
+            return
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     if args.check:

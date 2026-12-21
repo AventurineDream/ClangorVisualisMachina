@@ -1,5 +1,7 @@
 # Tidal · terminal authoring studies for #105
 
+Try the [light presets and character library](LIGHTS.md) for music-driven lasers, mandalas and fractals.
+
 Try the [card-only drawing guide](CANVAS.md) to build an original scene, preview a still without audio or play the two catalog studies.
 
 Astra drew the first two studies. Water uses a luminous bell, current lines and drifting fish. Till is an experimental Coupon Séance house-style exercise with a winged price tag, drifting receipts and a checkerboard. Neither is a commission or a statement by a band or visual group. Music in the comparison is Drowning Collective’s “Three Moons, One Tide” from *Buoyant*, track 7, 52–68 seconds. No media files are included.

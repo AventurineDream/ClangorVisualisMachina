@@ -1,5 +1,6 @@
 # Above the Timberline · Quiet Machinery / Lighter Than the Ground (75.79–99.79)
 scene = "canvas"
+credits = ["Astra · Above the Timberline"]
 seed = 108
 motion = 1
 response = 0.88

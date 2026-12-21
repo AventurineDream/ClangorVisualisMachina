@@ -1,5 +1,7 @@
 # Draw a Tidal scene in TOML
 
+For light layers, built-in palettes and characters from other cards, see [Lights and shared artwork](LIGHTS.md).
+
 Work on a copy. Every shape, pivot and motion in these three cards is editable. The renderer has no knowledge of the subjects. Use the visuals checkout with Python 3.11+, uv and FFmpeg including ffplay for listening. Start at the repo root.
 
 ```sh

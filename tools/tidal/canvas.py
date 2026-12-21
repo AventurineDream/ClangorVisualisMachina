@@ -127,16 +127,16 @@ class Layer:
                 d.line(pairs, self.edge, w, joint="curve")
 
 
-def compile_scene(p, ink):
+def compile_scene(p, ink, imported=None):
     """Resolve named symbols with cycle, field, color and expanded workload checks."""
     symbols = p.get("symbols", {})
     if not isinstance(symbols, dict) or len(symbols) > 96:
         raise ValueError("symbols needs a table with up to 96 entries")
 
-    def color(i, label):
-        if type(i) is not int or not 0 <= i < len(ink):
-            raise ValueError(f"{label} needs an ink index from 0 to {len(ink) - 1}")
-        return ink[i]
+    def color(i, label, palette=ink):
+        if type(i) is not int or not 0 <= i < len(palette):
+            raise ValueError(f"{label} needs an ink index from 0 to {len(palette) - 1}")
+        return palette[i]
 
     paper = p.get("paper", [0])
     if not isinstance(paper, list) or not 1 <= len(paper) <= 16:
@@ -151,9 +151,19 @@ def compile_scene(p, ink):
         if not isinstance(rows, list) or not 1 <= len(rows) <= 256:
             raise ValueError(f"{label} needs 1 to 256 drawing tables")
         layers = []
+        lights = 0
+        colors = (imported or {}).get(chain[-1], ink) if chain else ink
         nodes = samples = highest = 0
         for i, row in enumerate(rows):
             where = f"{label}[{i}]"
+            if isinstance(row, dict) and "light" in row:
+                from lights import Light
+
+                lights += 1
+                if chain or lights > 16:
+                    raise ValueError(f"{where} use lights in the top-level layers list, up to 16")
+                layers.append(Light(row, ink, where))
+                continue
             if not isinstance(row, dict) or len(row.keys() & KINDS) != 1:
                 raise ValueError(f"{where} needs one path, box, oval or use")
             kind = next(iter(row.keys() & KINDS))
@@ -195,9 +205,9 @@ def compile_scene(p, ink):
             else:
                 depth = 0
                 if "ink" in row:
-                    fill = color(row["ink"], where)
+                    fill = color(row["ink"], where, colors)
                 if "edge" in row:
-                    edge = color(row["edge"], where)
+                    edge = color(row["edge"], where, colors)
                 if (fill is None and edge is None) or not number(width, 0.05, 128):
                     raise ValueError(f"{where} needs ink or edge and a positive width up to 128")
                 if kind == "path":
@@ -262,7 +272,10 @@ class Canvas:
         image = self.paper.copy()
         d = ImageDraw.Draw(image)
         for layer in self.layers:
-            layer.paint(d, t, levels, 0j, 1 + 0j, 1j)
+            if isinstance(layer, Layer):
+                layer.paint(d, t, levels, 0j, 1 + 0j, 1j)
+            else:
+                layer.render(image, t, levels)
         if self.texture:
             return ImageChops.add(image, self.texture, offset=-128)
         return image

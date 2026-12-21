@@ -11,7 +11,8 @@ from show import FrameEncoder, cells
 
 
 @pytest.mark.parametrize(
-    "name", ["water", "till", "porch", "tram", "loom", "above", "twelve", "bloom"]
+    "name",
+    ["water", "till", "porch", "tram", "loom", "above", "twelve", "bloom", "receipt", "sounding"],
 )
 def test_hold_resize_and_repeat(name):
     """Recreate a large held picture after a narrow seek and check both glyph paths."""
