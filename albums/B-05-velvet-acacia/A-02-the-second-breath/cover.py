@@ -17,6 +17,7 @@ Run:  python3 cover.py   (writes cover.jpg beside this script)
 
 from __future__ import annotations
 
+import itertools
 import math
 import random
 from pathlib import Path
@@ -25,14 +26,15 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 SEED = 20261220
-OUT = 1600          # final square size
-SS = 2              # supersample factor
-S = OUT * SS        # working canvas
-U = S / 1600.0      # unit: coordinates below are in 1600-space
+OUT = 1600  # final square size
+SS = 2  # supersample factor
+S = OUT * SS  # working canvas
+U = S / 1600.0  # unit: coordinates below are in 1600-space
 
 
 def hx(c: str) -> tuple[int, int, int]:
-    return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+    """Parse a hex color into an RGB tuple."""
+    return tuple(int(c[i : i + 2], 16) for i in (1, 3, 5))
 
 
 BG = hx("#151b23")
@@ -44,6 +46,7 @@ PALE = hx("#c8c7b3")
 
 
 def mix(a, b, t):
+    """Blend two RGB colors by fraction t."""
     return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
@@ -55,7 +58,8 @@ def shade(c, t):
 RNG = random.Random(SEED)
 
 
-def P(x, y):
+def pt(x, y):
+    """Scale a cover-space point to supersampled pixels."""
     return (x * U, y * U)
 
 
@@ -77,16 +81,16 @@ def radial_glow(img, cx, cy, r, color, peak=110):
     for i in range(steps, 0, -1):
         rr = r * i / steps
         a = int(peak * (1 - i / steps) ** 2)
-        d.ellipse([P(cx - rr, cy - rr), P(cx + rr, cy + rr)], fill=color + (a,))
+        d.ellipse([pt(cx - rr, cy - rr), pt(cx + rr, cy + rr)], fill=(*color, a))
     layer = layer.filter(ImageFilter.GaussianBlur(18 * U))
     img.alpha_composite(layer)
 
 
 # ---------------------------------------------------------------- sky
 def draw_sky(img):
+    """Paint the sky, nebula and stars."""
     horizon = 668
-    sky = vgrad((S, int(horizon * U) + 2), mix(BG, (0, 0, 0), 0.35),
-                mix(MAUVE, BG, 0.60))
+    sky = vgrad((S, int(horizon * U) + 2), mix(BG, (0, 0, 0), 0.35), mix(MAUVE, BG, 0.60))
     img.paste(sky, (0, 0))
     # warm breath of light sitting on the horizon, behind the bend
     radial_glow(img, 850, horizon - 30, 560, mix(OCHRE, MAUVE, 0.45), peak=120)
@@ -102,8 +106,7 @@ def draw_sky(img):
         r = RNG.uniform(45, 150)
         col = MAUVE if RNG.random() < 0.62 else SAGE
         a = RNG.randint(14, 44)
-        d.ellipse([P(cx - r, cy - r * 0.42), P(cx + r, cy + r * 0.42)],
-                  fill=col + (a,))
+        d.ellipse([pt(cx - r, cy - r * 0.42), pt(cx + r, cy + r * 0.42)], fill=(*col, a))
     neb = neb.filter(ImageFilter.GaussianBlur(26 * U))
     img.alpha_composite(neb)
 
@@ -113,36 +116,39 @@ def draw_sky(img):
         x = RNG.uniform(0, 1600)
         y = 640 * RNG.random() ** 1.35
         b = RNG.random()
-        r = 0.7 + 1.9 * b ** 3
+        r = 0.7 + 1.9 * b**3
         a = int(46 + 200 * b * (1 - y / 760))
         col = PALE if RNG.random() < 0.8 else SAGE
-        d.ellipse([P(x - r, y - r), P(x + r, y + r)], fill=col + (a,))
+        d.ellipse([pt(x - r, y - r), pt(x + r, y + r)], fill=(*col, a))
     for _ in range(10):  # a few with cross sparkle
         x, y = RNG.uniform(40, 1560), RNG.uniform(20, 430)
         r = RNG.uniform(5, 11)
-        d.line([P(x - r, y), P(x + r, y)], fill=PALE + (52,), width=max(1, int(1.2 * U)))
-        d.line([P(x, y - r), P(x, y + r)], fill=PALE + (52,), width=max(1, int(1.2 * U)))
+        d.line([pt(x - r, y), pt(x + r, y)], fill=(*PALE, 52), width=max(1, int(1.2 * U)))
+        d.line([pt(x, y - r), pt(x, y + r)], fill=(*PALE, 52), width=max(1, int(1.2 * U)))
 
 
 # ---------------------------------------------------------------- land
 def ridge(d, base_y, amp, color, seed, alpha=255):
+    """Draw one seeded ridge silhouette."""
     r = random.Random(seed)
     ph = [r.uniform(0, 6.28) for _ in range(4)]
     pts = []
     for x in range(-40, 1641, 20):
-        y = base_y - amp * (0.55 + 0.45 * math.sin(x / 310 + ph[0])) \
-            - amp * 0.5 * abs(math.sin(x / 137 + ph[1])) \
+        y = (
+            base_y
+            - amp * (0.55 + 0.45 * math.sin(x / 310 + ph[0]))
+            - amp * 0.5 * abs(math.sin(x / 137 + ph[1]))
             - amp * 0.22 * math.sin(x / 61 + ph[2])
-        pts.append(P(x, y))
-    pts += [P(1640, 1700), P(-40, 1700)]
-    d.polygon(pts, fill=color + (alpha,))
+        )
+        pts.append(pt(x, y))
+    pts += [pt(1640, 1700), pt(-40, 1700)]
+    d.polygon(pts, fill=(*color, alpha))
 
 
 def path_center(y):
     """S-curve centreline: bend right at the ring, swing left, return."""
-    ctrl = [(668, 845), (735, 882), (850, 800), (1020, 688),
-            (1220, 706), (1420, 770), (1600, 800)]
-    for (y0, x0), (y1, x1) in zip(ctrl, ctrl[1:]):
+    ctrl = [(668, 845), (735, 882), (850, 800), (1020, 688), (1220, 706), (1420, 770), (1600, 800)]
+    for (y0, x0), (y1, x1) in itertools.pairwise(ctrl):
         if y0 <= y <= y1:
             t = (y - y0) / (y1 - y0)
             t = t * t * (3 - 2 * t)
@@ -151,14 +157,15 @@ def path_center(y):
 
 
 def path_half(y):
+    """Half-width of the trail at height y."""
     t = max(0.0, (y - 668) / 932)
-    return 9 + 300 * t ** 1.9
+    return 9 + 300 * t**1.9
 
 
 def draw_ground(img):
+    """Paint the ground plane and its bands."""
     horizon = 668
-    gnd = vgrad((S, S - int(horizon * U)), mix(MID, MAUVE, 0.22),
-                mix(BG, (24, 18, 16), 0.55))
+    gnd = vgrad((S, S - int(horizon * U)), mix(MID, MAUVE, 0.22), mix(BG, (24, 18, 16), 0.55))
     img.paste(gnd, (0, int(horizon * U)))
 
     d = ImageDraw.Draw(img, "RGBA")
@@ -178,23 +185,24 @@ def draw_ground(img):
             continue
         r = RNG.uniform(30, 130) * (0.35 + t)
         col = MAUVE if RNG.random() < 0.55 else SAGE
-        pd.ellipse([P(x - r, y - r * 0.30), P(x + r, y + r * 0.30)],
-                   fill=col + (RNG.randint(10, 34),))
+        pd.ellipse(
+            [pt(x - r, y - r * 0.30), pt(x + r, y + r * 0.30)], fill=(*col, RNG.randint(10, 34))
+        )
     patch = patch.filter(ImageFilter.GaussianBlur(16 * U))
     img.alpha_composite(patch)
     d = ImageDraw.Draw(img, "RGBA")
 
 
-
 def ground_texture(img):
+    """Scatter texture over the ground."""
     bands = Image.new("RGBA", img.size, (0, 0, 0, 0))
     bd = ImageDraw.Draw(bands)
     # low dune bands so the plain undulates instead of reading as a flat sheet
     for i, y0 in enumerate((800, 930, 1100, 1330)):
         pts = []
         for x in range(-20, 1621, 40):
-            pts.append(P(x, y0 + 30 * math.sin(x / 380 + i * 1.7)))
-        pts += [P(1620, y0 + 90), P(-20, y0 + 90)]
+            pts.append(pt(x, y0 + 30 * math.sin(x / 380 + i * 1.7)))
+        pts += [pt(1620, y0 + 90), pt(-20, y0 + 90)]
         bd.polygon(pts, fill=(SAGE if i % 2 else MAUVE) + (30,))
     img.alpha_composite(bands.filter(ImageFilter.GaussianBlur(22 * U)))
     d = ImageDraw.Draw(img, "RGBA")
@@ -206,21 +214,24 @@ def ground_texture(img):
             continue
         r = RNG.uniform(0.8, 2.8) * (0.35 + t)
         col = [SAGE, MAUVE, OCHRE, MID][RNG.randrange(4)]
-        d.ellipse([P(x - r, y - r * 0.55), P(x + r, y + r * 0.55)],
-                  fill=shade(col, -0.1) + (RNG.randint(36, 110),))
+        d.ellipse(
+            [pt(x - r, y - r * 0.55), pt(x + r, y + r * 0.55)],
+            fill=(*shade(col, -0.1), RNG.randint(36, 110)),
+        )
 
 
 def draw_path(img):
+    """Draw the winding trail toward the gate."""
     ys = list(range(664, 1601, 12))
-    left = [P(path_center(y) - path_half(y), y) for y in ys]
-    right = [P(path_center(y) + path_half(y), y) for y in reversed(ys)]
+    left = [pt(path_center(y) - path_half(y), y) for y in ys]
+    right = [pt(path_center(y) + path_half(y), y) for y in reversed(ys)]
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    d.polygon(left + right, fill=mix(OCHRE, BG, 0.44) + (255,))
+    d.polygon(left + right, fill=(*mix(OCHRE, BG, 0.44), 255))
     # lighter worn centre strip
-    left2 = [P(path_center(y) - path_half(y) * 0.58, y) for y in ys]
-    right2 = [P(path_center(y) + path_half(y) * 0.58, y) for y in reversed(ys)]
-    d.polygon(left2 + right2, fill=mix(OCHRE, BG, 0.16) + (235,))
+    left2 = [pt(path_center(y) - path_half(y) * 0.58, y) for y in ys]
+    right2 = [pt(path_center(y) + path_half(y) * 0.58, y) for y in reversed(ys)]
+    d.polygon(left2 + right2, fill=(*mix(OCHRE, BG, 0.16), 235))
     layer = layer.filter(ImageFilter.GaussianBlur(6.5 * U))
     img.alpha_composite(layer)
 
@@ -232,8 +243,7 @@ def draw_path(img):
         t = (y - 668) / 932
         cx = path_center(y) + side * path_half(y) * 0.20
         rx, ry = 3 + 17 * t, 2 + 11 * t
-        d.ellipse([P(cx - rx, y - ry), P(cx + rx, y + ry)],
-                  fill=shade(OCHRE, -0.42) + (58,))
+        d.ellipse([pt(cx - rx, y - ry), pt(cx + rx, y + ry)], fill=(*shade(OCHRE, -0.42), 58))
         side = -side
         y += 26 + 74 * t
     # grit on the path
@@ -242,8 +252,9 @@ def draw_path(img):
         x = path_center(y) + RNG.gauss(0, path_half(y) * 0.55)
         r = RNG.uniform(0.8, 3.4) * (0.4 + (y - 668) / 932)
         col = PALE if RNG.random() < 0.5 else shade(OCHRE, -0.35)
-        d.ellipse([P(x - r, y - r * 0.6), P(x + r, y + r * 0.6)],
-                  fill=col + (RNG.randint(50, 150),))
+        d.ellipse(
+            [pt(x - r, y - r * 0.6), pt(x + r, y + r * 0.6)], fill=(*col, RNG.randint(50, 150))
+        )
 
 
 # ---------------------------------------------------------------- plants & rocks
@@ -251,8 +262,9 @@ def crown(d, cx, cy, r, dark=0.0, seed=0):
     """Joshua-tree pom: dense radiating spikes, sage with pale tips."""
     r_ = random.Random(seed)
     base = shade(mix(SAGE, MID, 0.45), -0.30 - dark)
-    d.ellipse([P(cx - r * 0.40, cy - r * 0.40), P(cx + r * 0.40, cy + r * 0.40)],
-              fill=base + (255,))
+    d.ellipse(
+        [pt(cx - r * 0.40, cy - r * 0.40), pt(cx + r * 0.40, cy + r * 0.40)], fill=(*base, 255)
+    )
     for _ in range(int(r * 2.6)):
         ang = r_.uniform(0, 6.283)
         ln = r * r_.uniform(0.58, 1.12)
@@ -263,10 +275,11 @@ def crown(d, cx, cy, r, dark=0.0, seed=0):
         t = r_.random()
         col = mix(shade(mix(SAGE, MID, 0.5), -0.34 - dark), mix(SAGE, MID, 0.30), t)
         w = max(1, int((1.6 + r / 30) * U))
-        d.line([P(x0, y0), P(x1, y1)], fill=col + (255,), width=w)
+        d.line([pt(x0, y0), pt(x1, y1)], fill=(*col, 255), width=w)
         if r_.random() < 0.22:  # pale tip
-            d.ellipse([P(x1 - 1.6, y1 - 1.6), P(x1 + 1.6, y1 + 1.6)],
-                      fill=mix(PALE, SAGE, 0.35) + (200,))
+            d.ellipse(
+                [pt(x1 - 1.6, y1 - 1.6), pt(x1 + 1.6, y1 + 1.6)], fill=(*mix(PALE, SAGE, 0.35), 200)
+            )
 
 
 def branch(d, x, y, ang, length, width, depth, lean, dark, seed):
@@ -284,19 +297,25 @@ def branch(d, x, y, ang, length, width, depth, lean, dark, seed):
         qx = (1 - t) ** 2 * x + 2 * (1 - t) * t * mx + t * t * x1
         qy = (1 - t) ** 2 * y + 2 * (1 - t) * t * my + t * t * y1
         pts.append((qx, qy))
-    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
-        d.line([P(ax, ay), P(bx, by)], fill=bark + (255,),
-               width=max(1, int(width * U)))
-        d.ellipse([P(bx - width / 2, by - width / 2),
-                   P(bx + width / 2, by + width / 2)], fill=bark + (255,))
+    for (ax, ay), (bx, by) in itertools.pairwise(pts):
+        d.line([pt(ax, ay), pt(bx, by)], fill=(*bark, 255), width=max(1, int(width * U)))
+        d.ellipse(
+            [pt(bx - width / 2, by - width / 2), pt(bx + width / 2, by + width / 2)],
+            fill=(*bark, 255),
+        )
     # bark striations + a desaturated neon rim on the lean side
-    for off, col, a in ((-0.22, shade(bark, -0.35), 150),
-                        (0.16, mix(bark, OCHRE, 0.35), 120),
-                        (0.46, mix(MAUVE, SAGE, 0.4), 95)):
+    for off, col, a in (
+        (-0.22, shade(bark, -0.35), 150),
+        (0.16, mix(bark, OCHRE, 0.35), 120),
+        (0.46, mix(MAUVE, SAGE, 0.4), 95),
+    ):
         ox = math.cos(ang + math.pi / 2) * width * off
         oy = math.sin(ang + math.pi / 2) * width * off
-        d.line([P(px + ox, py + oy) for px, py in pts], fill=col + (a,),
-               width=max(1, int(width * 0.14 * U)))
+        d.line(
+            [pt(px + ox, py + oy) for px, py in pts],
+            fill=(*col, a),
+            width=max(1, int(width * 0.14 * U)),
+        )
     if depth == 0:
         crown(d, x1, y1, max(30, width * 4.4), dark=dark, seed=seed * 7 + 1)
         return
@@ -307,47 +326,67 @@ def branch(d, x, y, ang, length, width, depth, lean, dark, seed):
         spread = r_.uniform(0.30, 0.58) * (1 if i % 2 == 0 else -1)
         if n == 3 and i == 2:
             spread = r_.uniform(-0.14, 0.14)
-        branch(d, x1, y1, ang + spread + lean * 0.07,
-               length * r_.uniform(0.58, 0.70), width * 0.66,
-               depth - 1, lean, dark, seed * 3 + i + 1)
+        branch(
+            d,
+            x1,
+            y1,
+            ang + spread + lean * 0.07,
+            length * r_.uniform(0.58, 0.70),
+            width * 0.66,
+            depth - 1,
+            lean,
+            dark,
+            seed * 3 + i + 1,
+        )
 
 
 def tree(img, x, y, height, lean, dark=0.0, seed=1, depth=3):
+    """Draw one leaning Joshua tree."""
     d = ImageDraw.Draw(img, "RGBA")
     # soft shadow pooling at the base, cast away from the path glow
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
     sd = ImageDraw.Draw(sh)
-    sd.ellipse([P(x - height * 0.34, y - height * 0.045),
-                P(x + height * 0.40, y + height * 0.075)],
-               fill=(0, 0, 0, 72))
+    sd.ellipse(
+        [pt(x - height * 0.34, y - height * 0.045), pt(x + height * 0.40, y + height * 0.075)],
+        fill=(0, 0, 0, 72),
+    )
     img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10 * U)))
     d = ImageDraw.Draw(img, "RGBA")
     rw = height * 0.055
-    d.ellipse([P(x - rw, y - rw * 0.32), P(x + rw, y + rw * 0.42)],
-              fill=mix(hx("#4a3a30"), BG, dark * 0.55) + (255,))
-    branch(d, x, y, -math.pi / 2 + lean * 0.22, height * 0.40,
-           height * 0.058, depth, lean, dark, seed)
+    d.ellipse(
+        [pt(x - rw, y - rw * 0.32), pt(x + rw, y + rw * 0.42)],
+        fill=(*mix(hx("#4a3a30"), BG, dark * 0.55), 255),
+    )
+    branch(
+        d, x, y, -math.pi / 2 + lean * 0.22, height * 0.40, height * 0.058, depth, lean, dark, seed
+    )
 
 
 def boulder(img, cx, cy, rx, ry, seed=0, seam=True):
+    """Draw one resin-seamed boulder."""
     r_ = random.Random(seed)
     # contact shadow so the dome sits on the ground instead of floating
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).ellipse(
-        [P(cx - rx * 1.08, cy + ry * 0.30), P(cx + rx * 1.14, cy + ry * 0.86)],
-        fill=(0, 0, 0, 82))
+        [pt(cx - rx * 1.08, cy + ry * 0.30), pt(cx + rx * 1.14, cy + ry * 0.86)], fill=(0, 0, 0, 82)
+    )
     img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9 * U)))
 
     # dome silhouette: rounded top, flattened buried base
     pts = []
     for i in range(49):
-        a = math.pi + i / 48 * math.pi          # top half, left -> right
+        a = math.pi + i / 48 * math.pi  # top half, left -> right
         wob = 1 + 0.045 * math.sin(a * 3 + seed)
         pts.append((cx + math.cos(a) * rx * wob, cy + math.sin(a) * ry))
-    pts += [(cx + rx * 1.0, cy + ry * 0.14), (cx + rx * 0.92, cy + ry * 0.42),
-            (cx + rx * 0.62, cy + ry * 0.62), (cx, cy + ry * 0.72),
-            (cx - rx * 0.62, cy + ry * 0.62), (cx - rx * 0.92, cy + ry * 0.42),
-            (cx - rx * 1.0, cy + ry * 0.14)]
+    pts += [
+        (cx + rx * 1.0, cy + ry * 0.14),
+        (cx + rx * 0.92, cy + ry * 0.42),
+        (cx + rx * 0.62, cy + ry * 0.62),
+        (cx, cy + ry * 0.72),
+        (cx - rx * 0.62, cy + ry * 0.62),
+        (cx - rx * 0.92, cy + ry * 0.42),
+        (cx - rx * 1.0, cy + ry * 0.14),
+    ]
     x0, y0 = int((cx - rx - 6) * U), int((cy - ry - 6) * U)
     x1, y1 = int((cx + rx + 6) * U), int((cy + ry + 6) * U)
     mask = Image.new("L", (x1 - x0, y1 - y0), 0)
@@ -360,12 +399,13 @@ def boulder(img, cx, cy, rx, ry, seed=0, seam=True):
     # lit shoulder, upper left, clipped by redrawing only inside via mask paste
     hi = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ImageDraw.Draw(hi).ellipse(
-        [P(cx - rx * 0.78, cy - ry * 0.92), P(cx + rx * 0.30, cy + ry * 0.05)],
-        fill=mix(PALE, MAUVE, 0.45) + (40,))
+        [pt(cx - rx * 0.78, cy - ry * 0.92), pt(cx + rx * 0.30, cy + ry * 0.05)],
+        fill=(*mix(PALE, MAUVE, 0.45), 40),
+    )
     hi = hi.filter(ImageFilter.GaussianBlur(14 * U))
-    hi.putalpha(Image.composite(hi.getchannel("A"),
-                                Image.new("L", img.size, 0),
-                                _full_mask(img, pts)))
+    hi.putalpha(
+        Image.composite(hi.getchannel("A"), Image.new("L", img.size, 0), _full_mask(img, pts))
+    )
     layer.alpha_composite(hi)
     d = ImageDraw.Draw(layer, "RGBA")
     for _ in range(int(rx * 0.55)):  # mineral speckle
@@ -373,11 +413,16 @@ def boulder(img, cx, cy, rx, ry, seed=0, seam=True):
         x, y = cx + math.cos(a) * rx * rr * 0.94, cy + math.sin(a) * ry * rr
         s_ = r_.uniform(1, 4.2)
         col = PALE if r_.random() < 0.4 else shade(rock, -0.45)
-        d.ellipse([P(x - s_, y - s_ * 0.6), P(x + s_, y + s_ * 0.6)],
-                  fill=col + (r_.randint(16, 48),))
-    d.arc([P(cx - rx * 0.98, cy - ry * 0.98), P(cx + rx * 0.98, cy + ry * 0.98)],
-          start=198, end=342, fill=mix(PALE, MAUVE, 0.3) + (165,),
-          width=max(1, int(3.0 * U)))
+        d.ellipse(
+            [pt(x - s_, y - s_ * 0.6), pt(x + s_, y + s_ * 0.6)], fill=(*col, r_.randint(16, 48))
+        )
+    d.arc(
+        [pt(cx - rx * 0.98, cy - ry * 0.98), pt(cx + rx * 0.98, cy + ry * 0.98)],
+        start=198,
+        end=342,
+        fill=(*mix(PALE, MAUVE, 0.3), 165),
+        width=max(1, int(3.0 * U)),
+    )
     img.alpha_composite(layer)
 
     if seam:  # resin seam: a wavy vein running down the dome, small droplets
@@ -389,22 +434,26 @@ def boulder(img, cx, cy, rx, ry, seed=0, seam=True):
             x = sx + math.sin(t * 5.2 + seed) * rx * 0.16 + t * rx * 0.42
             y = cy - ry * 0.94 + t * ry * 1.5
             pts.append((x, y))
-        for w, col, a in ((6.0, OCHRE, 52), (2.8, mix(OCHRE, PALE, 0.45), 185),
-                          (1.2, PALE, 220)):
-            d.line([P(x, y) for x, y in pts], fill=col + (a,),
-                   width=max(1, int(w * U)), joint="curve")
+        for w, col, a in ((6.0, OCHRE, 52), (2.8, mix(OCHRE, PALE, 0.45), 185), (1.2, PALE, 220)):
+            d.line(
+                [pt(x, y) for x, y in pts], fill=(*col, a), width=max(1, int(w * U)), joint="curve"
+            )
         for t in (0.3, 0.62, 0.88):
             x, y = pts[int(t * 24)]
             rr = rx * 0.028 + 2.2
-            d.ellipse([P(x - rr, y - rr * 1.25), P(x + rr, y + rr * 1.25)],
-                      fill=mix(OCHRE, PALE, 0.55) + (215,))
-            d.ellipse([P(x - rr * 0.4, y - rr * 0.7),
-                       P(x + rr * 0.05, y - rr * 0.25)], fill=PALE + (240,))
+            d.ellipse(
+                [pt(x - rr, y - rr * 1.25), pt(x + rr, y + rr * 1.25)],
+                fill=(*mix(OCHRE, PALE, 0.55), 215),
+            )
+            d.ellipse(
+                [pt(x - rr * 0.4, y - rr * 0.7), pt(x + rr * 0.05, y - rr * 0.25)],
+                fill=(*PALE, 240),
+            )
 
 
 def _full_mask(img, pts):
     m = Image.new("L", img.size, 0)
-    ImageDraw.Draw(m).polygon([P(x, y) for x, y in pts], fill=255)
+    ImageDraw.Draw(m).polygon([pt(x, y) for x, y in pts], fill=255)
     return m
 
 
@@ -428,26 +477,31 @@ def scrub(img, count, y_lo, y_hi, seed=5):
         h = w * r_.uniform(0.34, 0.5)
         tone = r_.random()
         base = shade(mix(SAGE, MAUVE, tone * 0.55), -0.62)
-        d.ellipse([P(x - w * 0.30, y - h * 0.22), P(x + w * 0.30, y + h * 0.10)],
-                  fill=base + (255,))
+        d.ellipse(
+            [pt(x - w * 0.30, y - h * 0.22), pt(x + w * 0.30, y + h * 0.10)], fill=(*base, 255)
+        )
         for _ in range(int(40 + 90 * t)):
             bx = x + r_.gauss(0, w * 0.24)
             dome = max(0.22, 1 - ((bx - x) / (w * 0.52)) ** 2)
             bh = h * r_.uniform(0.55, 1.35) * dome
             lean = r_.uniform(-0.4, 0.4)
-            col = shade(mix(SAGE, MAUVE, r_.random() * 0.6),
-                        -0.30 + 0.34 * r_.random())
-            d.line([P(bx, y - h * 0.18), P(bx + lean * bh, y - h * 0.18 - bh)],
-                   fill=col + (215,), width=max(1, int((0.9 + 1.6 * t) * U)))
+            col = shade(mix(SAGE, MAUVE, r_.random() * 0.6), -0.30 + 0.34 * r_.random())
+            d.line(
+                [pt(bx, y - h * 0.18), pt(bx + lean * bh, y - h * 0.18 - bh)],
+                fill=(*col, 215),
+                width=max(1, int((0.9 + 1.6 * t) * U)),
+            )
         for _ in range(int(3 + 9 * t)):  # ochre flower flecks
             fx = x + r_.gauss(0, w * 0.32)
             fy = y - h * r_.uniform(0.5, 1.25)
             s_ = 1.2 + 2.6 * t
-            d.ellipse([P(fx - s_, fy - s_), P(fx + s_, fy + s_)],
-                      fill=shade(OCHRE, -0.05) + (200,))
+            d.ellipse(
+                [pt(fx - s_, fy - s_), pt(fx + s_, fy + s_)], fill=(*shade(OCHRE, -0.05), 200)
+            )
 
 
 def pebbles(img):
+    """Scatter pebbles along the trail."""
     d = ImageDraw.Draw(img, "RGBA")
     for _ in range(140):
         y = RNG.uniform(700, 1600)
@@ -457,29 +511,35 @@ def pebbles(img):
         rx = (2 + 15 * t) * RNG.uniform(0.5, 1.3)
         col = mix(MAUVE, PALE, RNG.random() * 0.4)
         col = shade(col, -0.42)
-        d.ellipse([P(x - rx, y - rx * 0.55), P(x + rx, y + rx * 0.55)],
-                  fill=col + (235,))
-        d.arc([P(x - rx, y - rx * 0.55), P(x + rx, y + rx * 0.55)],
-              200, 340, fill=PALE + (70,), width=max(1, int(1.4 * U)))
+        d.ellipse([pt(x - rx, y - rx * 0.55), pt(x + rx, y + rx * 0.55)], fill=(*col, 235))
+        d.arc(
+            [pt(x - rx, y - rx * 0.55), pt(x + rx, y + rx * 0.55)],
+            200,
+            340,
+            fill=(*PALE, 70),
+            width=max(1, int(1.4 * U)),
+        )
 
 
 # ---------------------------------------------------------------- breath ring
 def breath_ring(img, cx, cy):
+    """Draw the breath ring over the gate."""
     # glow pool spilled on the path below
     pool = Image.new("RGBA", img.size, (0, 0, 0, 0))
     pd = ImageDraw.Draw(pool)
-    pd.ellipse([P(cx - 150, cy + 52), P(cx + 150, cy + 128)],
-               fill=mix(PALE, OCHRE, 0.4) + (64,))
+    pd.ellipse([pt(cx - 150, cy + 52), pt(cx + 150, cy + 128)], fill=(*mix(PALE, OCHRE, 0.4), 64))
     img.alpha_composite(pool.filter(ImageFilter.GaussianBlur(20 * U)))
     radial_glow(img, cx, cy, 300, PALE, peak=64)
     radial_glow(img, cx, cy, 165, mix(PALE, SAGE, 0.3), peak=80)
 
     d = ImageDraw.Draw(img, "RGBA")
     # the ring itself: a held breath, slightly elliptical, double-walled
-    for rx, ry, w, a in ((118, 106, 13, 60), (112, 100, 5.5, 235),
-                         (88, 78, 3.0, 150)):
-        d.ellipse([P(cx - rx, cy - ry), P(cx + rx, cy + ry)],
-                  outline=PALE + (a,), width=max(1, int(w * U)))
+    for rx, ry, w, a in ((118, 106, 13, 60), (112, 100, 5.5, 235), (88, 78, 3.0, 150)):
+        d.ellipse(
+            [pt(cx - rx, cy - ry), pt(cx + rx, cy + ry)],
+            outline=(*PALE, a),
+            width=max(1, int(w * U)),
+        )
     # pearl of air at its centre
     r = 40
     pearl = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -487,43 +547,59 @@ def breath_ring(img, cx, cy):
     bx1, by1 = int((cx + r + 2) * U), int((cy + r + 2) * U)
     mask = Image.new("L", (bx1 - bx0, by1 - by0), 0)
     ImageDraw.Draw(mask).ellipse(
-        [(cx - r) * U - bx0, (cy - r) * U - by0, (cx + r) * U - bx0, (cy + r) * U - by0],
-        fill=255)
-    grad = vgrad((bx1 - bx0, by1 - by0), mix(PALE, (255, 255, 255), 0.6),
-                 mix(MAUVE, SAGE, 0.4))
+        [(cx - r) * U - bx0, (cy - r) * U - by0, (cx + r) * U - bx0, (cy + r) * U - by0], fill=255
+    )
+    grad = vgrad((bx1 - bx0, by1 - by0), mix(PALE, (255, 255, 255), 0.6), mix(MAUVE, SAGE, 0.4))
     pearl.paste(grad, (bx0, by0), mask)
     img.alpha_composite(pearl)
     d = ImageDraw.Draw(img, "RGBA")
-    d.ellipse([P(cx - 15, cy - 24), P(cx + 6, cy - 6)], fill=(255, 255, 255, 215))
-    d.arc([P(cx - r, cy - r), P(cx + r, cy + r)], 300, 80,
-          fill=mix(SAGE, PALE, 0.4) + (160,), width=max(1, int(3 * U)))
+    d.ellipse([pt(cx - 15, cy - 24), pt(cx + 6, cy - 6)], fill=(255, 255, 255, 215))
+    d.arc(
+        [pt(cx - r, cy - r), pt(cx + r, cy + r)],
+        300,
+        80,
+        fill=(*mix(SAGE, PALE, 0.4), 160),
+        width=max(1, int(3 * U)),
+    )
     # the second breath: a smaller ring taken early, up and to the right
     sx, sy, sr = cx + 168, cy - 118, 34
     radial_glow(img, sx, sy, 95, PALE, peak=46)
     d = ImageDraw.Draw(img, "RGBA")
-    d.ellipse([P(sx - sr, sy - sr * 0.9), P(sx + sr, sy + sr * 0.9)],
-              outline=PALE + (205,), width=max(1, int(3.4 * U)))
-    d.ellipse([P(sx - 7, sy - 7), P(sx + 7, sy + 7)], fill=PALE + (230,))
+    d.ellipse(
+        [pt(sx - sr, sy - sr * 0.9), pt(sx + sr, sy + sr * 0.9)],
+        outline=(*PALE, 205),
+        width=max(1, int(3.4 * U)),
+    )
+    d.ellipse([pt(sx - 7, sy - 7), pt(sx + 7, sy + 7)], fill=(*PALE, 230))
     # drifting motes of air around both rings
     for _ in range(70):
         a, rr = RNG.uniform(0, 6.283), RNG.uniform(70, 230)
         x, y = cx + math.cos(a) * rr, cy + math.sin(a) * rr * 0.82
         s = RNG.uniform(1.2, 3.6)
-        d.ellipse([P(x - s, y - s), P(x + s, y + s)], fill=PALE + (RNG.randint(60, 190),))
+        d.ellipse([pt(x - s, y - s), pt(x + s, y + s)], fill=(*PALE, RNG.randint(60, 190)))
 
 
 # ---------------------------------------------------------------- compose
 def main():
-    img = Image.new("RGBA", (S, S), BG + (255,))
+    """Render the cover and write cover.jpg beside this script."""
+    img = Image.new("RGBA", (S, S), (*BG, 255))
     draw_sky(img)
     draw_ground(img)
 
     # distant tree silhouettes on the plain (depth cue, kept small/dark)
-    for i, (x, y, h) in enumerate([
-            (300, 742, 92), (470, 724, 66), (610, 712, 48), (1010, 716, 54),
-            (1150, 730, 74), (1320, 748, 96), (196, 772, 128), (1428, 780, 132)]):
-        tree(img, x, y, h, lean=0.25 if x < 800 else -0.25,
-             dark=0.55, seed=100 + i, depth=2)
+    for i, (x, y, h) in enumerate(
+        [
+            (300, 742, 92),
+            (470, 724, 66),
+            (610, 712, 48),
+            (1010, 716, 54),
+            (1150, 730, 74),
+            (1320, 748, 96),
+            (196, 772, 128),
+            (1428, 780, 132),
+        ]
+    ):
+        tree(img, x, y, h, lean=0.25 if x < 800 else -0.25, dark=0.55, seed=100 + i, depth=2)
 
     ground_texture(img)
     draw_path(img)
