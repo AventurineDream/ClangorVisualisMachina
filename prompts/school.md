@@ -265,7 +265,12 @@ undisturbed. Use one album per branch. Preview in an isolated XDG data and cache
    and documented in the handoff. Never overwrite an existing bundled archive or cover. Each
    performance score copies its track doc's `key` (such as `key = "F dorian"`), which play-along's
    in-key lock follows. A NEW band also needs its play-along instruments file, auditioned (section
-   2.1).
+   2.1). Copy the exact track title and Scene slug to the score. Match the duration in seconds.
+   Check these against the actual native painter before a long render with
+   `uv run python tools/check_school_session.py ALBUM_DIR --rig RIG --family FAMILY`.
+   Use the native family name, for example `velvet_acacia` or `tin_pail_hepcats`.
+   Check the returned painter names. A generic fallback can hide an incorrect family.
+   Fix the source or generator, then regenerate any stale scores.
 2. Render locally with the band rig when one exists, for example:
    `uv run cvm render albums/<band>/<album> --rig bands/rigs/<band>.toml --output <new-dir>`.
    Keep generated MP3/score output out of git unless the repository rules for the chosen route say
@@ -275,13 +280,18 @@ undisturbed. Use one album per branch. Preview in an isolated XDG data and cache
    album's who-did-what page from the docs (skip it for scope `test`); the render's
    `audio-qa.json` passes for every movement; preview sheets render for **every** movement; the
    visual audit passes for every movement (full-duration flash scan, no violations); eyeball at
-   least one representative sheet per album. Example audit:
+   least one representative sheet per album. Select the same painter route the listener will use.
+   For a native painter, run
+   `uv run python -m clangor_visualis_machina.viz.preview FAMILY all --rendered DIR --audit --size 80x24`.
+   A style override replaces the native painter. To check that route use
    `uv run python -m clangor_visualis_machina.viz.preview <family> all --rendered <dir> --audit --style visual-groups/styles/<V-NN>.toml`.
 4. Verify the player can actually see it, not only that `cvm tracks` enumerates it. Refresh a stale
    catalog cache (`~/.cache/clangor-visualis-machina/catalog-index.json` has a one-day TTL), install the album into the player data root (`~/.local/share/clangor-visualis-machina/albums/` or
    `$XDG_DATA_HOME/clangor-visualis-machina/albums/`) through the player's install path, reopen the
    library, and confirm the title is visible/installed. For a not-yet-published Studio album, use a
-   local preview install or the rendered output and state exactly what was installed where.
+   local preview install with
+   `uv run python tools/preview_studio_album.py ALBUM_DIR --rendered DIR --root PREVIEW_ALBUMS`.
+   Report the install path and whether you saw the title in the reopened library.
 5. Report the title, tracks, paths, render hashes and audit results. List any unfinished
    check and its exact blocker. A private preview ends with the local handoff. Otherwise
    after verification ask **"Would you like to preview it locally, or should I open a PR?"**

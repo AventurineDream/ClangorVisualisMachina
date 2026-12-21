@@ -5,7 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - Give every Studio wind a [continuous respiratory player](docs/wind-players.md), with scored strain, refill, seeded coughs and an air forecast. Add concert flute, trumpet, experimental lower brass and baritone Nightjar.
-- Commission a school from a playable sketch with a V2 instrument and scene guide, private previews and explicit verification.
+- Commission a school from a playable sketch with a V2 instrument and scene guide, private previews and explicit verification. Use `tools/check_school_session.py` to catch mismatched score and scene names before rendering.
 
 - Play [Blackthorn](docs/blackthorn.md) soprano and bass clarinets from Studio phrases and member presets.
 
