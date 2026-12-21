@@ -181,7 +181,11 @@ control permission, repair it and replay the same window. Keep the musical inten
   takes MUST differ in ways a listener would hear.
 - Each block of three takes is picked by the next member to record who is not the player. When no
   other member records after it, the band picks (`Picked by the band`). Every pick gives a musical
-  reason.
+  reason. Pin each one to the take and its consequence. For example, “The short bass
+  pickup in bar 8 leaves beat one clear for the brush accent.” For a visual pick,
+  identify a specific shape and what happens to it at a particular musical cue.
+  If the same explanation fits several different takes, revisit the choice. Keep
+  a shared reason when it is intentional. Avoid paraphrasing it just to look different.
 - A member with two parts on a track records three takes of each part, one part after the other.
 - Round 2 runs over the finished round 1 in `round2_order`, the reverse order. Every member records
   three new takes that refine their part against what round 1 became.
@@ -271,6 +275,8 @@ undisturbed. Use one album per branch. Preview in an isolated XDG data and cache
    Use the native family name, for example `velvet_acacia` or `tin_pail_hepcats`.
    Check the returned painter names. A generic fallback can hide an incorrect family.
    Fix the source or generator, then regenerate any stale scores.
+   Review repeated reasons with the members who made the picks. These notices are
+   advisory and do not change the work.
 2. Render locally with the band rig when one exists, for example:
    `uv run cvm render albums/<band>/<album> --rig bands/rigs/<band>.toml --output <new-dir>`.
    Keep generated MP3/score output out of git unless the repository rules for the chosen route say
@@ -542,7 +548,9 @@ A take block is exactly four bullets:
    Check the head against the chart and hear or inspect a return, a transition and
    the ending. Confirm a muted member leaves the intended space. Write down one
    timestamp where the arrangement changed because of another player's choice.
-3. Complete the other tracks. Change at least one important relationship each time.
+3. Complete the other tracks. Compare the forms side by side. If each solo, break
+   and return lands in the same place, decide whether the pattern earns its repeats.
+   Change at least one important relationship each time.
    Try different leaders, a rhythm heard in a new meter or a visual motif that returns
    in a different role. Check side totals again before mastering.
 4. Sequence and name the record. Finish the album card, cover, scene sources, credits,

@@ -2,6 +2,7 @@
 
 import argparse
 import re
+from collections import Counter
 from pathlib import Path
 
 from check_album_submission import _card
@@ -24,10 +25,14 @@ def check(album: Path, rig_path: Path, family: str) -> list[str]:
     if not paths or len(paths) != len(card["tracks"]):
         raise ValueError(f"expected {len(card['tracks'])} performance scores, got {len(paths)}")
     summary = []
+    reasons = Counter()
     for index, (path, doc) in enumerate(zip(paths, card["tracks"], strict=True)):
         track = _card(album / doc)["track"]
         score = PerformanceScore.load(path, rig)
-        scene = re.search(r"^- \*\*Scene:\*\*[ \t]*(\S+)", (album / doc).read_text(), re.M)
+        text = (album / doc).read_text(encoding="utf-8")
+        picks = re.findall(r"^- Picked by .+?:[ \t]*Take [123][ \t]+—[ \t]+(.+)$", text, re.M)
+        reasons.update(" ".join(reason.casefold().split()) for reason in picks)
+        scene = re.search(r"^- \*\*Scene:\*\*[ \t]*(\S+)", text, re.M)
         if not scene:
             raise ValueError(f"{doc}: missing Scene line")
         for key, expected in (
@@ -63,6 +68,10 @@ def check(album: Path, rig_path: Path, family: str) -> list[str]:
             f"{path.name} · {score.title} · {len(score.notes)} notes · "
             f"{score.scene} → {type(painter).__name__}"
         )
+    # Shared choices can be intentional. Keep this advisory outside the release gate.
+    for reason, count in reasons.most_common():
+        if count > 1:
+            summary.append(f"Review {count} picks with the same reason: {reason}")
     return summary
 
 
