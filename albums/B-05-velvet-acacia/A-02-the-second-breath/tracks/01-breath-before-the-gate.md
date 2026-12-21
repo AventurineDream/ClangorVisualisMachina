@@ -148,35 +148,35 @@ None — instrumental.
 - Take 1: Straight eighths, snare a breath late, one conga ghost after beat four; hats never fill the written rests.
 - Take 2: Drops the hat in bars seven and eight of every eight so the refill is audible as a hole in the pocket.
 - Take 3: Moves the second kick to the last offbeat of beat three and answers the head with one dry timbale stroke.
-- Picked by Tavi Root: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Tavi Root: Take 2 — the missing hats in bars seven and eight turn each refill into a hole you can actually hear in the pocket.
 
 #### Tavi Root — upright bass
 
 - Take 1: Root-fifth pocket with the eighth-bar descending pickup; notes shorten before the kick so the attacks stay separate.
 - Take 2: Holds roots through the breath bars and plays the pickup only when the head is about to return.
 - Take 3: Slides into the Return downbeat from below, arriving before the kick rather than with it.
-- Picked by Neri Coil: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Neri Coil: Take 1 — its shortened notes keep bass and kick as separate attacks while the descending eighth-bar pickup still points home.
 
 #### Neri Coil — electric guitar
 
 - Take 1: Three upper chord tones on offbeats, every fourth feature bar left empty, ninths resolving by one descending note.
 - Take 2: Two stabs only in the last two bars of every eight; the rests are tapped, not filled.
 - Take 3: States the head with the clarinet in A1, then removes chord attacks entirely under Olin Reed's second statement.
-- Picked by Olin Reed: Take 3 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Olin Reed: Take 3 — doubling the head in A1 and then vanishing under Olin Reed's second statement gives that statement a clean entrance of its own.
 
 #### Olin Reed — bass clarinet
 
 - Take 1: Low eight-bar head with every written breath restored; pressure drops in B1 and the feature answers stay two bars long.
 - Take 2: Takes the breath one bar earlier than written in A2, and the band's thinning suddenly sounds planned.
 - Take 3: Holds the bar-four G until it thins, then leaves a full bar of air before the second half of the head.
-- Picked by Suri Halo: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Suri Halo: Take 2 — taking the A2 breath a bar early makes the band's thinning feel intentional rather than like a gap someone fell into.
 
 #### Suri Halo — theremin
 
 - Take 1: One upper chord tone per four bars, narrow delayed vibrato, leaving before the next bass pickup.
 - Take 2: Waits for the head's rests and places a single tone inside the longest one.
 - Take 3: One short approach slide per feature phrase; the last head statement stays completely clear.
-- Picked by Bram Moss: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Bram Moss: Take 1 — a single upper tone every four bars, its vibrato arriving late, clears out before the bass pickup so nothing crowds the refill.
 
 ### Round 2
 
@@ -185,35 +185,35 @@ None — instrumental.
 - Take 1: Holds the horizon through the Bridge with two tones a semitone apart, then resolves as the Return lands.
 - Take 2: Answers the breath-ring moments with a tone that starts after the intake, never during it.
 - Take 3: Coda tones shorten each repeat until the final section has no theremin at all.
-- Picked by Olin Reed: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Olin Reed: Take 2 — waiting until after the intake to sound means the theremin answers the breath instead of masking the refill itself.
 
 #### Olin Reed — bass clarinet
 
 - Take 1: Feature phrases are two-bar breath groups with the intake left audible; no phrase starts on empty air.
 - Take 2: Answers the guitar's gap fills a third lower each time, ending the Feature in the speaking register.
 - Take 3: Last breath section: the head once more, slower, with longer rests, ending on air rather than on a note.
-- Picked by Neri Coil: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Neri Coil: Take 1 — the audible intakes between two-bar Feature phrases let you hear each phrase being earned before it starts.
 
 #### Neri Coil — electric guitar
 
 - Take 1: Answers inside the refill gaps with single high chord tones, once per eight bars and never twice the same way.
 - Take 2: Comping thins to muted-string brushes in the Bridge so the theremin horizon stays in front.
 - Take 3: Return voicings widen by one extension each repeat, then narrow again through the Coda.
-- Picked by Tavi Root: Take 3 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Tavi Root: Take 3 — widening the Return voicings one extension at a time builds the lift harmonically, and the Coda narrowing lets it exhale.
 
 #### Tavi Root — upright bass
 
 - Take 1: Answers Olin Reed's feature phrases with two warm attacks per bar and nothing in the refill gaps.
 - Take 2: Plays the Bridge an octave lower with longer decays, making the thinned pocket feel closer, not emptier.
 - Take 3: Restores the octave answer in the Return and then withdraws it bar by bar through the Coda.
-- Picked by Bram Moss: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Bram Moss: Take 2 — dropping the Bridge bass an octave with longer decays makes the thinned pocket feel nearer rather than hollowed out.
 
 #### Bram Moss — Latin drum kit
 
 - Take 1: Keeps the late snare but removes the conga ghost under the Feature, leaving Olin Reed's intake unmasked.
 - Take 2: Plays the Bridge on rim and conga only, then restores the full pocket at the Return without adding volume.
 - Take 3: Lets the Coda lose the hat entirely, two bars earlier each repeat, until only kick and snare remain.
-- Picked by the band: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by the band: Take 1 — keeping the late snare while pulling the conga ghost from under the Feature leaves Olin Reed's intake completely unmasked.
 
 ### Band decision
 
@@ -238,14 +238,14 @@ Tavi Root keeps kick and bass as two attacks, the dry guitar left and the breath
 - Take 1: Depth travel toward the gate; camera slows in the breath bars so the ring has time to open.
 - Take 2: Diagonal approach with the horizon held stable; trail ribbons displace on drum articulations.
 - Take 3: Longitudinal travel, wider path, reduced motion under the Feature so lead silhouettes stay readable.
-- Picked by Moss Raster: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Moss Raster: Take 2 — the diagonal approach holds the horizon steady while the trail ribbons kick sideways on each drum articulation.
 
 #### Moss Raster
 
 - Take 1: Forked trees lean toward each other over the gate; resin seams brighten by value, never by flash.
 - Take 2: Trunks separated from rocks by silhouette; branch tips flex on guitar stabs.
 - Take 3: Squat boulders carry the foreground while the ring stays pale stone against charcoal.
-- Picked by Rill Vector: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Rill Vector: Take 1 — the forked trees leaning in over the gate frame the path, and the resin seams brightening by value avoid any flash.
 
 ### Round 2
 
@@ -254,14 +254,14 @@ Tavi Root keeps kick and bass as two attacks, the dry guitar left and the breath
 - Take 1: Resin beads gather along the seams nearest the ring, as if the air were sticky.
 - Take 2: One tree leans further each Return repeat, then settles back in the Coda.
 - Take 3: Final frame: gate open, ring closed, no plants moving.
-- Picked by Rill Vector: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Rill Vector: Take 2 — one tree leaning further on every Return repeat, then settling in the Coda, gives the repeats a visible accumulation.
 
 #### Rill Vector
 
 - Take 1: Camera stops entirely during the Last breath section; only the ring moves.
 - Take 2: Path bends with each bass pickup, straightening again at the Return.
 - Take 3: Gate approaches in eight-bar stages, one stage per breath group.
-- Picked by the group: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by the group: Take 1 — stopping the camera dead for the Last breath section leaves the ring as the sole motion the eye has to follow.
 
 ### Group decision
 

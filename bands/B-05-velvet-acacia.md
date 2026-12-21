@@ -102,7 +102,7 @@ Tab opens play-along while any Velvet Acacia album plays; keys 1 to 5 choose the
 | ID | Title | Year | Length | Tracks | Made with |
 |---|---|---|---|---|---|
 | A-01 | Every Path Leans Closer | 2026 | 30:28 | 6 | openai-codex/gpt-6.1-sol |
-| A-02 | The Second Breath | 2026 | 20:39 | 3 | meta/muse-spark-1.3 |
+| A-02 | The Second Breath | 2026 | 20:40 | 3 | meta/muse-spark-1.3 |
 
 ## Provenance
 

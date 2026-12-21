@@ -48,11 +48,11 @@ Side A opens at a gate in Eb, then slows into 12/8 low water where the guitar fe
 |---|---|---|---|---|---|---|
 | 1 | Breath Before the Gate | 6:37 | Eb major | 4/4 | 1/4=88 | Neri Coil |
 | 2 | Low Water, Full Lungs | 6:58 | Bb major | 12/8 | 3/8=72 | Olin Reed |
-| 3 | Switchback Air | 7:04 | G dorian | 7/8 | 1/8=196 | Tavi Root |
+| 3 | Switchback Air | 7:05 | G dorian | 7/8 | 1/8=196 | Tavi Root |
 
 ## Mastery
 
-Tavi Root sequences side A as the gate and the water (13:35) and side B as the climb (7:04), with gapless digital transitions and each movement carrying its own final resonance. Match encoded loudness near −16 LUFS integrated, true peak at or below −1.2 dBTP, loudness range toward the house reference of roughly 12 LU. Keep kick and bass central and separate, dry guitar and breathing clarinet apart, theremin quieter than the head, and let the air — not a fader — make the dynamic dip before each Return. Measured values belong in the render report; the record flip is the listener's pause, not baked-in silence.
+Tavi Root sequences side A as the gate and the water (13:35) and side B as the climb (7:05), with gapless digital transitions and each movement carrying its own final resonance. Match encoded loudness near −16 LUFS integrated, true peak at or below −1.2 dBTP, loudness range toward the house reference of roughly 12 LU. Keep kick and bass central and separate, dry guitar and breathing clarinet apart, theremin quieter than the head, and let the air — not a fader — make the dynamic dip before each Return. Measured values belong in the render report; the record flip is the listener's pause, not baked-in silence.
 
 ## Cover
 

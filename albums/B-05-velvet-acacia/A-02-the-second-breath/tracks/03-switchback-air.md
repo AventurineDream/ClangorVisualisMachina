@@ -10,7 +10,7 @@ slug = "switchback-air"
 key = "G dorian"
 meter = "7/8"
 tempo = "1/8=196"
-length = "7:04"
+length = "7:05"
 composers = ["Tavi Root"]
 side = "B"
 
@@ -157,35 +157,35 @@ None — instrumental.
 - Take 1: Backbeat grammar inside 2+2+3; snare on the second group, ghost conga closing the three.
 - Take 2: Hats drop the last eighth of every bar so the grouping breathes at the turn.
 - Take 3: Kick moves to the first eighth of the three-group in B1, pushing the climb uphill.
-- Picked by Tavi Root: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Tavi Root: Take 2 — dropping the hat on the last eighth of every bar lets the 2+2+3 grouping exhale right at its turn.
 
 #### Tavi Root — upright bass
 
 - Take 1: Root on the first group, fifth on the second, pickup closing the three into the next bar.
 - Take 2: Holds roots through the breath bars; pickups only when the head returns.
 - Take 3: Slides up the switchback turns, arriving before the kick at each section change.
-- Picked by Neri Coil: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Neri Coil: Take 1 — root, fifth, then a pickup closing the three-group maps the bassline exactly onto the bar's uneven shape.
 
 #### Neri Coil — electric guitar
 
 - Take 1: Upper extensions on the group accents; rests tapped; ninths resolve down by step.
 - Take 2: Two stabs per bar in the breath bars, answering only inside refill gaps.
 - Take 3: States the head rhythm in muted strings in the Intro, then yields to the clarinet.
-- Picked by Olin Reed: Take 3 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Olin Reed: Take 3 — muted-string head rhythm in the Intro previews the climb's gait before handing the line over to the clarinet.
 
 #### Olin Reed — bass clarinet
 
 - Take 1: Climbing head in two-bar breath groups; every refill gap left empty and audible.
 - Take 2: Feature phrases lengthen by a bar each repeat while the gaps stay fixed, until the air binds.
 - Take 3: Takes the breath a full bar early before the Return, and the head lands with air to spare.
-- Picked by Suri Halo: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Suri Halo: Take 2 — lengthening each Feature phrase by a bar against fixed refill gaps makes the air shortage something you can measure.
 
 #### Suri Halo — theremin
 
 - Take 1: One tone per four bars over the climb, narrow delayed vibrato, gone before the pickup.
 - Take 2: Single tone inside the longest refill gap; nothing during the intake itself.
 - Take 3: Semitone approach once per Feature phrase; the Return head stays clear.
-- Picked by Bram Moss: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Bram Moss: Take 1 — sparse tones over the climb, each vanishing ahead of the pickup, leave the ascent mostly to the instruments doing the climbing.
 
 ### Round 2
 
@@ -194,35 +194,35 @@ None — instrumental.
 - Take 1: Ridge arc held through the Bridge with two tones, resolving at the Return.
 - Take 2: Tones start after each intake, marking refills the ear might otherwise miss.
 - Take 3: Coda tones shorten each repeat and stop before the final switchback.
-- Picked by Olin Reed: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Olin Reed: Take 2 — tones arriving after each intake flag refills that would otherwise slip past unnoticed.
 
 #### Olin Reed — bass clarinet
 
 - Take 1: Answers the guitar's gap fills lower each time, conserving air for the climb.
 - Take 2: Bridge phrases shorten to one bar; the pocket carries what the lungs cannot.
 - Take 3: Coda head fragment once, ending on the release of breath rather than a held note.
-- Picked by Neri Coil: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Neri Coil: Take 1 — answering the guitar's gap fills lower each time sounds like air being budgeted for the climb ahead.
 
 #### Neri Coil — electric guitar
 
 - Take 1: Gap answers shorten as Olin Reed's phrases lengthen, trading space for air.
 - Take 2: Bridge comping narrows to two notes under the theremin ridge arc.
 - Take 3: Return voicings widen each repeat; Coda narrows back to the Intro shape.
-- Picked by Tavi Root: Take 3 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Tavi Root: Take 3 — Return voicings that widen per repeat and then narrow back to the Intro shape in the Coda close the track's harmonic loop.
 
 #### Tavi Root — upright bass
 
 - Take 1: Feature support thins to one attack per bar as the air binds, then restores at the Return.
 - Take 2: Bridge roots an octave lower, longer decay, sway carried by drums alone.
 - Take 3: Coda pickup withdrawn bar by bar until the last root rings into the release.
-- Picked by Bram Moss: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Bram Moss: Take 2 — an octave-lower Bridge with longer decays grounds the thinned section while the drums alone keep it moving.
 
 #### Bram Moss — Latin drum kit
 
 - Take 1: Feature: removes the second snare as phrases lengthen, leaving the intake exposed.
 - Take 2: Bridge on rim and conga; full pocket returns at the Return without extra volume.
 - Take 3: Coda hats thin to the group accents only, then stop before the final bar.
-- Picked by the band: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by the band: Take 1 — removing the second snare as the Feature phrases lengthen exposes each intake exactly when air gets scarce.
 
 ### Band decision
 
@@ -247,14 +247,14 @@ Tavi Root keeps the 7/8 pocket legible at speed, kick and bass separate, and let
 - Take 1: Diagonal travel up the switchbacks; camera pace follows the 2+2+3 grouping.
 - Take 2: Depth travel with horizon locked; ribbons displace on drum accents.
 - Take 3: Climb pauses at every refill gap, ring opening while the path waits.
-- Picked by Moss Raster: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Moss Raster: Take 2 — depth travel under a locked horizon keeps the frame calm while the ribbons jump on drum accents.
 
 #### Moss Raster
 
 - Take 1: Trees lean harder as phrases lengthen; resin seams separate trunk from rock by value.
 - Take 2: Foreground boulders mark each switchback turn, readable without color.
 - Take 3: Branch tips flex on guitar stabs; ring stays pale against charcoal.
-- Picked by Rill Vector: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Rill Vector: Take 1 — trees leaning harder as phrases lengthen tie the picture to the air, with resin seams keeping trunk and rock distinct.
 
 ### Round 2
 
@@ -263,14 +263,14 @@ Tavi Root keeps the 7/8 pocket legible at speed, kick and bass separate, and let
 - Take 1: Resin beads gather on the uphill seams as the air thins.
 - Take 2: One tree straightens at the Return, as if it had taken the early breath too.
 - Take 3: Final frame: ring open, path level, plants still.
-- Picked by Rill Vector: Take 2 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by Rill Vector: Take 2 — the single tree straightening at the Return reads as a visible recovery, like a breath finally caught.
 
 #### Rill Vector
 
 - Take 1: Switchbacks steepen through the Feature and level at the Return.
 - Take 2: Path bends with bass pickups; ridge arc stays fixed.
 - Take 3: Coda descent mirrors the Intro climb at half pace.
-- Picked by the group: Take 1 — it leaves the most room for the next player to answer, and the rests stay audible.
+- Picked by the group: Take 1 — switchbacks that steepen through the Feature and level at the Return turn the phrase lengths into terrain.
 
 ### Group decision
 
