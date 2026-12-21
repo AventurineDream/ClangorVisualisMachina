@@ -11,6 +11,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --group dev
+      - name: Ensure FFmpeg MP3 encoder
+        run: |
+          if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libmp3lame; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
       - run: uv run ruff format --check
       - run: uv run ruff check
       - name: Stage public album test fixtures
