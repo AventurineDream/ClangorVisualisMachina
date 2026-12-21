@@ -109,7 +109,7 @@ def _spectrum(b, key, hz, drive, lip):
     return modes / np.sqrt(np.sum(abs(modes) ** 2, axis=1, keepdims=True))
 
 
-def voice(note, rate):
+def voice(note, rate, *, feed=None):
     """Render one player with a shared pressure envelope across finger changes."""
     p = DEFAULT | {"model": "soprano", "release": RELEASE} | (note.synth or {})
     b = BORES[p["model"]]
@@ -161,6 +161,12 @@ def voice(note, rate):
     )
     support = (1 + 0.038 * shade + 0.016 * flutter + 0.087 * trem * vib) * (1 - 0.27 * click)
     pressure = np.clip(depth * start * fall * support, 0, 1)
+    if feed is not None:
+        pressure, jaw = feed.at(ticks)
+        pressure *= 1 - 0.27 * click
+        depth = pressure
+        trem = np.zeros_like(t)
+        fall = np.ones_like(t)
     cents = (
         400 * (bend - 0.5)
         + 42 * (lip - 0.5)
@@ -170,6 +176,8 @@ def voice(note, rate):
         - 18 * tail**2
         - (7 + 32 * (1 - tongue[0])) * np.exp(-t / (0.57 * attack))
     )
+    if feed is not None:
+        cents += jaw
     hz = 440 * np.exp2((key - 69 + cents / 100) / 12)
     bite = np.clip(lip + 0.035 * shade + 0.018 * motion(8), 0, 1)
     drive = np.clip(pressure + 0.13 * start * np.exp(-t / 0.105) * tongue + 0.035 * shade, 0, 1)

@@ -106,6 +106,9 @@ def mix(
     phrase = 6 * score.beats_per_bar * 60 / score.tempo
     energy: dict[str, float] = defaultdict(float)
     notes = sorted(score.notes, key=lambda item: item.onset)
+    from .winds.session import performances
+
+    wind = performances(score, notes, solo)
     # A pedal closes only the same drummer's open hi-hats, including overlapping ones.
     coupled = defaultdict(list)
     closures: dict[str, int] = {}
@@ -127,7 +130,13 @@ def mix(
             # Preserve the exact noise stream without rendering inaudible voices.
             rng.standard_normal(noise_frames(note))
             continue
-        voice = cache.render(note, rng, phrase, score.tempo, synthesize)
+        if index in wind:
+            # The complete session, including previous notes, determines the
+            # pressure. A note-only cache cannot represent its history.
+            rng.standard_normal(noise_frames(note))
+            voice = wind.pop(index)
+        else:
+            voice = cache.render(note, rng, phrase, score.tempo, synthesize)
         if note.parts:
             voice = sympathetic(note, voice)
         voice = voice[: frames - start]

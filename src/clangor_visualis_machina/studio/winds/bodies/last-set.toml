@@ -1,0 +1,10 @@
+version=1
+name="last-set"
+[body]
+vital_l=2.1
+inhale_lps=2.05
+leak_mm2=1.65
+vo2_max=21
+response_ms=30
+max_pressure_kpa=5.5
+fatigue_response=1

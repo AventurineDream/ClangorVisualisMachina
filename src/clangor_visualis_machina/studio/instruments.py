@@ -218,6 +218,12 @@ def synthesize(
 ) -> np.ndarray:
     """Render a declicked voice, optionally stereo for spatial synth patches."""
     noise = rng.standard_normal(noise_frames(note))
+    from .winds import NEW
+
+    if note.instrument in NEW:
+        from .winds.session import single
+
+        return single(note, tempo)
     if note.instrument == "wavetable":
         return wavetable_voice(note, RATE, tempo)
     if note.instrument == "blackthorn":

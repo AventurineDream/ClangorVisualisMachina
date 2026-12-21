@@ -3,11 +3,12 @@
 from dataclasses import dataclass, replace
 
 import numpy as np
-from clangor_visualis_machina.studio.strings.performance import Take
-from clangor_visualis_machina.studio.strings.setup import bounded
 from hands import points
 from impact import impacts
 from scipy import signal
+
+from clangor_visualis_machina.studio.strings.performance import Take
+from clangor_visualis_machina.studio.strings.setup import bounded
 
 # Neutral positions. Blend is enabled only for an explicitly selected pickup pair.
 KNOBS = {

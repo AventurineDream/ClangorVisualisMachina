@@ -28,6 +28,7 @@ class Horn:
 HORNS = {
     "alto": Horn(49, 81, 65, 3400, 890, 2420, 0.030, 0.52),
     "tenor": Horn(42, 74, 58, 2750, 590, 1660, 0.044, 0.67),
+    "baritone": Horn(36, 69, 52, 2130, 460, 1370, 0.056, 0.63),
     "bass": Horn(30, 62, 46, 1720, 310, 1040, 0.069, 0.60),
 }
 DEFAULT = dict(
@@ -45,7 +46,7 @@ def validate(p):
     for name, value in p.items():
         if name == "model":
             if not isinstance(value, str) or value not in HORNS:
-                raise ValueError("synth.model needs alto, tenor or bass")
+                raise ValueError("synth.model needs alto, tenor, baritone or bass")
         elif name == "release":
             if not bounded(value, 0.035, 0.6):
                 raise ValueError("synth.release needs 0.035 to 0.6 seconds")
@@ -124,7 +125,7 @@ def _modes(h, hz, key, drive, lip):
     return modes
 
 
-def voice(note, rate):
+def voice(note, rate, *, feed=None):
     """Render a continuous breath, with spectral updates at about 500 Hz."""
     p = DEFAULT | {"model": "tenor", "release": RELEASE} | (note.synth or {})
     h = HORNS[p["model"]]
@@ -176,6 +177,9 @@ def voice(note, rate):
         0,
         1,
     )
+    if feed is not None:
+        pressure, jaw = feed.at(ticks)
+        trem = np.zeros_like(t)
     # Each fingering change briefly unloads the reed. Crossing the vent
     # costs more pressure than moving between two neighboring open holes.
     key_noise = np.zeros_like(t)
@@ -197,6 +201,8 @@ def voice(note, rate):
         + 0.038 * motion(11)
         + 0.13 * rasp
     )
+    if feed is not None:
+        offset += jaw / 100
     hz = 440 * np.exp2((key + offset - 69) / 12)
     modes = _modes(
         h, hz, key, pressure, np.clip(lip + 0.11 * (bend - 0.5) + 0.036 * motion(13), 0, 1)
@@ -236,7 +242,7 @@ def voice(note, rate):
         + 0.054 * end
         + 0.057 * key_noise
     )
-    wind *= depth * _ease(t / min(0.012, attack)) * fall
+    wind *= pressure if feed is not None else depth * _ease(t / min(0.012, attack)) * fall
     sound = 0.42 * (
         tone * up(pressure) * (1 + 0.21 * jitter) + hiss * up(wind) * (1 + 0.33 * np.sin(phase))
     )

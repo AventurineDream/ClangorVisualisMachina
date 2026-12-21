@@ -1,0 +1,15 @@
+version = 1
+name = "mica"
+[body]
+vital_l = 3.4
+inhale_lps = 1.8
+response_ms = 32
+tongue_ms = 43
+lip_mm = 12
+lip_width_mm = 11
+lip_gap_mm = 0.29
+cheek_ml_kpa = 2.6
+tract_mm = 188
+tongue_shape = "flat"
+arch_mm = 12
+tongue_front = 0.32

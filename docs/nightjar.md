@@ -1,4 +1,4 @@
-# Nightjar • alto, tenor and bass saxophone
+# Nightjar • alto, tenor, baritone and bass saxophone
 
 In a fresh instruments worktree with Python 3.11+, uv and FFmpeg, run `uv run --frozen cvm mix docs/examples/nightjar.toml --output ../call`. To hear just one change use `uv run --frozen cvm audition docs/examples/nightjar.toml --member Call --play air=0.78 --output ../airy`. Always choose new folders.
 
@@ -19,7 +19,7 @@ play.breath = [0.4, 0.9, 0.83, 0.31]
 play.bend = [0.36, 0.5, 0.5, 0.45]
 ```
 
-Write sounding MIDI. Choose alto 49–81, tenor 42–74 (default) or bass 30–62. A phrase is one player. Use separate members for chords. Standard fingering and vent changes are automatic. Remove legato and glide to tongue each step. Leave room after the last gate for `synth.release` in seconds (0.035–0.6, default 0.16). Keep a connected line within 32 seconds.
+Write sounding MIDI. Choose alto 49–81, tenor 42–74 (default), baritone 36–69 or bass 30–62. A phrase is one player. Use separate members for chords. Standard fingering and vent changes are automatic. Remove legato and glide to tongue each step. Leave room after the last gate for `synth.release` in seconds (0.035–0.6, default 0.16). Keep a connected line within 32 seconds.
 
 | Gesture from 0 to 1 | Listen for |
 | --- | --- |

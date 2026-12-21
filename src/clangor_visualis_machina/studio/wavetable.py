@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from scipy import signal
 
-from . import modal, spectral, texture
+from . import modal, spectral, texture, winds
 from .modulation import active_targets, bindings, matrix, routes
 from .performance import pitch_path, values, velocity_path
 from .shaping import DRIVES, saturate, validate_points
@@ -223,7 +223,7 @@ def synth_edits(args, rig=None, member=None) -> dict:
 def edit_synth(base: dict | None, edits: dict, instrument="wavetable") -> dict:
     """Replace both halves of an imported table when switching sources."""
     result = dict(base or {})
-    if instrument in ("subtractive", "vector", "additive", "sax", "blackthorn"):
+    if instrument in ("subtractive", "vector", "additive", "sax", "blackthorn", *winds.NEW):
         from . import additive, clarinet, sax, subtractive, vector
 
         validate = {
@@ -232,6 +232,7 @@ def edit_synth(base: dict | None, edits: dict, instrument="wavetable") -> dict:
             "additive": additive.validate,
             "sax": sax.validate,
             "blackthorn": clarinet.validate,
+            **dict.fromkeys(winds.NEW, winds.validate),
         }[instrument]
 
         result.update(edits)

@@ -3,8 +3,9 @@
 import numpy as np
 import pytest
 from bass import CARD, phrase, read, render
-from clangor_visualis_machina.studio.strings.playing import allocate
 from play import GROOVE, drums
+
+from clangor_visualis_machina.studio.strings.playing import allocate
 
 
 def test_agreed_fixture():

@@ -1,6 +1,7 @@
 """Optional short string-to-fret contact for the isolated bass, ahead of the preamp."""
 
 import numpy as np
+
 from clangor_visualis_machina.studio.strings.playing import allocate
 
 

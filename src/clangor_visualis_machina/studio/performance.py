@@ -10,6 +10,7 @@ import numpy as np
 
 from .arrangement import Steps, bounded, gestures_for, series, timing
 from .shaping import draw
+from .winds import NEW
 
 
 @dataclass(frozen=True, slots=True)
@@ -179,11 +180,10 @@ def _phrase(row, clock, gestures, resolve, calls, seed):
             "additive",
             "sax",
             "blackthorn",
+            *NEW,
         ):
-            raise ValueError(
-                "phrases require wavetable, subtractive, vector, additive, sax or blackthorn"
-            )
-        if n.instrument in ("sax", "blackthorn") and len(chords[i]) != 1:
+            raise ValueError("phrases require a Studio synth or physical wind instrument")
+        if n.instrument in ("sax", "blackthorn", *NEW) and len(chords[i]) != 1:
             raise ValueError(
                 f"use one pitch per {n.instrument} step and separate members for a section"
             )

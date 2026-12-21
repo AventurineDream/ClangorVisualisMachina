@@ -9,13 +9,13 @@ from pathlib import Path
 
 import numpy as np
 from bass import RIGS, STYLES, phrase, read, render
-from clangor_visualis_machina.studio.strings.playing import allocate
 from electronics import KNOBS
 from hands import ATTACK, FINGERS
 from scipy.io import wavfile
 
 from clangor_visualis_machina.studio.instruments import RATE, synthesize
 from clangor_visualis_machina.studio.score import Note
+from clangor_visualis_machina.studio.strings.playing import allocate
 
 GROOVE = Path(__file__).with_name("hinge.toml")
 

@@ -3,6 +3,7 @@
 from dataclasses import replace
 
 import numpy as np
+
 from clangor_visualis_machina.studio.strings.setup import bounded
 
 # Pad width in mm, nominal release time in ms, rake angle in degrees.

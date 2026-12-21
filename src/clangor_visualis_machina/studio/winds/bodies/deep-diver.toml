@@ -1,0 +1,9 @@
+version=1
+name="deep-diver"
+[body]
+vital_l=8.6
+inhale_lps=1.15
+compliance_l_kpa=1.85
+vo2_max=59
+fatigue_response=0.15
+lip_gap_mm=0.55

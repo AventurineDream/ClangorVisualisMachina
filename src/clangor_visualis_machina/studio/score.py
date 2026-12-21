@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ..playalong.keys import parse_key
-from . import additive, clarinet, sax, subtractive, vector
+from . import additive, clarinet, sax, subtractive, vector, winds
 from .arrangement import Clock, drums
 from .parts import BY_KEY, validate_parts
 from .performance import Line, check_play, expand
@@ -35,6 +35,7 @@ INSTRUMENTS = frozenset(
         "vibraphone",
         "violin",
         "theremin",
+        *winds.NEW,
         "blackthorn",
         "sax",
         "tenor-sax",
@@ -159,7 +160,8 @@ class Note:
         if self.instrument != "drums" and (self.close_mic != 1 or self.overhead != 0):
             raise ValueError("only drums have close and overhead microphones")
         if (
-            self.instrument in ("subtractive", "vector", "additive", "sax", "blackthorn")
+            self.instrument
+            in ("subtractive", "vector", "additive", "sax", "blackthorn", *winds.NEW)
             and self.duration > 32
         ):
             raise ValueError(f"split a {self.instrument} note longer than 32 seconds")
@@ -171,6 +173,7 @@ class Note:
                 "additive",
                 "sax",
                 "blackthorn",
+                *winds.NEW,
             ):
                 raise ValueError(
                     "synth requires wavetable, subtractive, vector, additive, sax or blackthorn"
@@ -179,6 +182,7 @@ class Note:
                 "subtractive": subtractive.validate,
                 "vector": vector.validate,
                 "additive": additive.validate,
+                **dict.fromkeys(winds.NEW, winds.validate),
                 "sax": sax.validate,
                 "blackthorn": clarinet.validate,
                 "wavetable": validate_synth,
@@ -191,6 +195,7 @@ class Note:
                 "additive",
                 "sax",
                 "blackthorn",
+                *winds.NEW,
             ):
                 raise ValueError(
                     "macros require wavetable, subtractive, vector, additive, sax or blackthorn"
@@ -198,6 +203,8 @@ class Note:
             patch = self.synth or {}
             if self.instrument == "subtractive":
                 patch = {"macros": subtractive.knobs(patch)}
+            elif self.instrument in winds.NEW:
+                patch = {"macros": winds.KNOBS}
             elif self.instrument == "blackthorn":
                 patch = {"macros": clarinet.KNOBS}
             elif self.instrument == "sax":
@@ -210,7 +217,15 @@ class Note:
         if self.line is not None and (
             not isinstance(self.line, Line)
             or self.instrument
-            not in ("wavetable", "subtractive", "vector", "additive", "sax", "blackthorn")
+            not in (
+                "wavetable",
+                "subtractive",
+                "vector",
+                "additive",
+                "sax",
+                "blackthorn",
+                *winds.NEW,
+            )
         ):
             raise ValueError("use [[phrases]] for connected lines")
         if self.parts is not None:
@@ -275,6 +290,8 @@ class Note:
             if self.line:
                 for _, key in self.line.steps:
                     reed.check_key(self.synth, key)
+        if self.instrument in winds.NEW:
+            winds.check_keys(self)
         if self.sounding_midi > 127:
             raise ValueError("harmonic target exceeds the MIDI pitch range")
 
@@ -318,6 +335,7 @@ class PerformanceScore:
     room_seed: int | None = None
     scene: str = ""
     key: str = ""
+    players: dict = field(default_factory=dict, hash=False)
 
     def __post_init__(self) -> None:
         """Validate track metadata and note bounds."""
@@ -350,6 +368,10 @@ class PerformanceScore:
             note.onset + note.duration > self.duration + 1e-9 for note in self.notes
         ):
             raise ValueError("score must contain notes that fit within its duration")
+
+        from .winds.session import validate_players
+
+        validate_players(self)
 
     @classmethod
     def load(
@@ -398,6 +420,10 @@ class PerformanceScore:
                 return note
 
             clock = Clock(data.get("tempo", 120), data.pop("tempo_curve", []))
+            if "players" in data and len(clock.points) > 1:
+                from .winds.session import map_beats
+
+                map_beats(data["players"], clock)
             seed = data.get("seed", 0)
             notes = (
                 tuple(map(resolve, rows))

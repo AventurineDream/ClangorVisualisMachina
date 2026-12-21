@@ -5,14 +5,14 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
-from clangor_visualis_machina.studio.strings.body import Body, Mode
-from clangor_visualis_machina.studio.strings.performance import Gesture
-from clangor_visualis_machina.studio.strings.pickups import PRESETS
-from clangor_visualis_machina.studio.strings.setup import Contact, Setup, String, bounded
 from electronics import KNOBS, BassTake, automation
 from hands import attacks, points, resolve, shape
 
 from clangor_visualis_machina.studio.score import Note, PerformanceScore
+from clangor_visualis_machina.studio.strings.body import Body, Mode
+from clangor_visualis_machina.studio.strings.performance import Gesture
+from clangor_visualis_machina.studio.strings.pickups import PRESETS
+from clangor_visualis_machina.studio.strings.setup import Contact, Setup, String, bounded
 
 CARD = Path(__file__).with_name("voice.toml")
 RIGS = {"hinge": CARD, **{p.stem: p for p in sorted(CARD.with_name("rigs").glob("*.toml"))}}

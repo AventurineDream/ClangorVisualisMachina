@@ -1,0 +1,10 @@
+version=1
+name="tidal"
+[body]
+vital_l=4.3
+inhale_lps=2.45
+leak_mm2=1.1
+response_ms=19
+lip_gap_mm=0.43
+tongue_ms=26
+fatigue_response=0.47

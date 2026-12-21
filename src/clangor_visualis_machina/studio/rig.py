@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .presets import load_sounds
 from .score import INSTRUMENTS, Note
+from .winds import NEW
 
 CORE = frozenset({"pan", "room_send", "microtiming", "kit", "brightness", "pressure", "bite"})
 MODULATION = frozenset(
@@ -53,7 +54,7 @@ class MemberRig:
         permitted = {"member", "time", "duration", "midi", "voice"} | self.controls
         spatial = note.get("play")
         if (
-            self.instrument in ("subtractive", "vector", "additive", "sax", "blackthorn")
+            self.instrument in ("subtractive", "vector", "additive", "sax", "blackthorn", *NEW)
             or (sound or {}).get("synth", {}).get("macros")
             or (
                 self.instrument == "wavetable"

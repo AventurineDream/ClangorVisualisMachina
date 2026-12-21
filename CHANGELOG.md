@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Give every Studio wind a [continuous respiratory player](docs/wind-players.md), with scored strain, refill, seeded coughs and an air forecast. Add concert flute, trumpet, experimental lower brass and baritone Nightjar.
+- Commission a school from a playable sketch with a V2 instrument and scene guide, private previews and explicit verification.
+
 - Play [Blackthorn](docs/blackthorn.md) soprano and bass clarinets from Studio phrases and member presets.
 
 - Shape Lantern’s song with bends, joined notes, changing overtones and wing pulses. Play the [Porchlight Waltz](tools/moth/README.md) duet.

@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 
-from . import additive, clarinet, sax, subtractive, vector
+from . import additive, clarinet, sax, subtractive, vector, winds
 from .drums import length
 from .instruments import RATE
 from .mix import TARGET_LUFS, _measure, mix
@@ -124,7 +124,7 @@ def _synth_lead(score):
             max(4, _release(n, score.tempo))
             for n in score.notes
             if n.instrument
-            in ("wavetable", "subtractive", "vector", "additive", "sax", "blackthorn")
+            in ("wavetable", "subtractive", "vector", "additive", "sax", "blackthorn", *winds.NEW)
         ),
         default=0,
     )
@@ -145,6 +145,11 @@ def passage(
     end = min(start + seconds, score.duration)
     if round((end - start) * RATE) < RATE // 2:
         raise ValueError("select at least half a second before the end")
+
+    # A clipped score must retain both the prior reservoir and lookahead for
+    # inhalations. Slice the performed signal, never restart a player's body.
+    if score.players or any(n.instrument in winds.NEW for n in score.notes):
+        return score, round(start * RATE), round(end * RATE)
     natural = natural or any(n.part or n.uses_technique for n in score.notes)
     # Align comparisons even when only one of the takes has natural decay.
     origin = max(
@@ -486,12 +491,18 @@ def command(argv: list[str]) -> int:
             if not any(
                 n.member == member
                 and n.instrument
-                in ("wavetable", "subtractive", "vector", "additive", "sax", "blackthorn")
+                in (
+                    "wavetable",
+                    "subtractive",
+                    "vector",
+                    "additive",
+                    "sax",
+                    "blackthorn",
+                    *winds.NEW,
+                )
                 for n in base.notes
             ):
-                raise ValueError(
-                    "select a wavetable, subtractive, vector, additive, sax or blackthorn member"
-                )
+                raise ValueError("select a Studio synth or physical wind member")
             preset_scores[label] = base
             updated = tuple(
                 replace(
@@ -501,7 +512,15 @@ def command(argv: list[str]) -> int:
                 )
                 if n.member == member
                 and n.instrument
-                in ("wavetable", "subtractive", "vector", "additive", "sax", "blackthorn")
+                in (
+                    "wavetable",
+                    "subtractive",
+                    "vector",
+                    "additive",
+                    "sax",
+                    "blackthorn",
+                    *winds.NEW,
+                )
                 else n
                 for n in base.notes
             )

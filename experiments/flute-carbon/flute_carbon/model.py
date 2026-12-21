@@ -46,6 +46,9 @@ class FluteParams:
     # Jet pressure drive scale and output calibration (headroom >= 3 dB at ff).
     jet_drive_scale: float = 0.32
     output_gain: float = 0.56
+    # Opt in to slightly unsettled upper-register jet transit and escaping air.
+    upper_air: float = 0.0
+    vent_switch: bool = False
 
 
 def _smoothstep(x: float) -> float:
@@ -268,6 +271,8 @@ def synthesize_score(
     sr = score.sample_rate
     total_frames = max(1, round(score.total_seconds * sr))
     notes = score.notes
+    if not 0 <= params.upper_air <= 1:
+        raise ValueError("upper_air must be in [0, 1]")
     if jaw_cents is not None and (
         jaw_cents.shape != (total_frames,) or not np.all(np.abs(jaw_cents) <= 100)
     ):
@@ -308,6 +313,13 @@ def synthesize_score(
     tk_jcomp = array("d", [1.0]) * n_ticks
     tk_reg = array("d", [1.0]) * n_ticks
     tk_air_del = array("d", [12.0]) * n_ticks
+
+    # Independent, time-based knots keep the original jet noise and player intact.
+    tk_edge = array("d", [0.0]) * n_ticks
+    if params.upper_air:
+        eddies = np.random.default_rng([score.seed, 9903]).uniform(
+            -1.0, 1.0, 2 + math.ceil(score.total_seconds * 31)
+        )
 
     vib_phase = 0.0
     prev_t = 0.0
@@ -447,6 +459,18 @@ def synthesize_score(
                 old = _calibrate_state(
                     prev.midi, emb, u_jet, bend, prev.overblow_octave, sr, params
                 )
+                # On a descending E5 -> C5, the lower mode actually uses a
+                # shorter effective tube. Sweeping that length bends the old
+                # mode UP before the new one speaks. Open the vent briefly and
+                # switch taps near maximum loss. Preserve all delay histories.
+                if params.vent_switch and not (note.overblow_octave or prev.overblow_octave):
+                    old_len = old.d_seg1 + old.d_seg2
+                    new_len = setup.d_seg1 + setup.d_seg2
+                    wrong_way = (new_len - old_len) * (note.midi - prev.midi) > 0
+                    if wrong_way and abs(new_len / old_len - 1) > 0.045:
+                        vent = _smoothstep(g / 0.31) * _smoothstep((1 - g) / 0.35)
+                        occ_damp *= 1 - 0.59 * vent
+                        g = 0.0 if g < 0.60 else 1.0
                 setup = _BoreSetup(
                     **{
                         k: (1 - g) * getattr(old, k) + g * getattr(setup, k)
@@ -495,6 +519,19 @@ def synthesize_score(
         tk_d1[ti] = setup.d_seg1
         tk_d2[ti] = setup.d_seg2
         tk_dj[ti] = setup.d_jet
+        if params.upper_air and active is not None:
+            # Smoothly introduce the effect between F5 and C6, including slurs.
+            key = midi_now
+            if bridge:
+                key = (1 - g) * prev.midi + g * key
+            upper = params.upper_air * _smoothstep((key - 77) / 7)
+            phase = t * 31
+            knot = int(phase)
+            w = _smoothstep(phase - knot)
+            eddy = (1 - w) * eddies[knot] + w * eddies[knot + 1]
+            tk_edge[ti] = upper * (1 + 0.33 * eddy)
+            # Vary transit without moving the tube tuning or applying pressure twice.
+            tk_dj[ti] *= 1 + 0.040 * upper * u_jet * eddy
         tk_a_end[ti] = setup.a_end
         tk_a_emb[ti] = setup.a_emb
         tk_a_jet[ti] = setup.a_jet
@@ -563,6 +600,8 @@ def synthesize_score(
         va0, dva = tk_vent[ti], (tk_vent[ti + 1] - tk_vent[ti]) * inv_span
         jc0, djc = tk_jcomp[ti], (tk_jcomp[ti + 1] - tk_jcomp[ti]) * inv_span
         rg0, drg = tk_reg[ti], (tk_reg[ti + 1] - tk_reg[ti]) * inv_span
+        edge0 = tk_edge[ti]
+        dedge = (tk_edge[ti + 1] - edge0) * inv_span
         ad0 = tk_air_del[ti]
         dad = (tk_air_del[ti + 1] - ad0) * inv_span
 
@@ -713,6 +752,15 @@ def synthesize_score(
             # A little direct labium air escapes the bore, following the
             # local jet and tongue rather than an independent hiss track.
             direct = nz_lp * (0.019 + 0.064 * air) * u_jet**0.78
+            if params.upper_air:
+                # The existing cycle-dependent jet turbulence radiates at the edge.
+                direct += (
+                    (edge0 + step * dedge)
+                    * (0.021 + 0.098 * air)
+                    * u_jet
+                    * nz_lp
+                    * (0.55 + 0.85 * min(1.0, abs(v_ac)))
+                )
             voiced = rad_shelf + 0.16 * body_lp + direct
 
             dc_y = voiced - dc_x + dc_pole * dc_y
