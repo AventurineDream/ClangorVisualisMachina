@@ -21,6 +21,7 @@ class Habit:
     bend: float
     lag: float
     swell: float
+    surf: float = 0
 
     def __post_init__(self):
         for key in ("support_hz", "jaw_hz"):
@@ -29,6 +30,7 @@ class Habit:
         bounded("bend", self.bend, 0, 35)
         bounded("lag", self.lag, 0, 1)
         bounded("swell", self.swell, 0, 0.2)
+        bounded("surf", self.surf, 0, 1)
 
 
 def ease(x):

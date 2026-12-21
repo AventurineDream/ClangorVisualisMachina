@@ -51,11 +51,8 @@ def ease(t):
     return u * u * (3 - 2 * u)
 
 
-def render(line, body, *, pressure_kpa, area_mm2, reed_hz, closure_kpa, report, motion=None):
-    """Resolve a single-reed phrase on the supplied player's respiratory clock."""
-    bounded("reed_hz", reed_hz, 1200, 3600)
-    bounded("closure_kpa", closure_kpa, 4, 15)
-    load = Load(pressure_kpa, area_mm2)
+def controls(line):
+    """Prepare the cone target and air request without running the reed."""
     rate = line.rate
     if rate != 44100:
         raise ValueError("tenor study uses 44100 Hz")
@@ -87,7 +84,23 @@ def render(line, body, *, pressure_kpa, area_mm2, reed_hz, closure_kpa, report, 
     idx = np.maximum.accumulate(np.where(hz > 0, np.arange(line.frames), 0))
     hz[0] = hz[line.notes[0].start]
     hz = hz[idx]
-    air = perform(body, load, rate, demand, steps, fill=line.fill, motion=motion)
+    return hz, demand, noise, steps
+
+
+def render(
+    line, body, *, pressure_kpa, area_mm2, reed_hz, closure_kpa, report, motion=None, delivered=None
+):
+    """Resolve a single-reed phrase on the supplied player's respiratory clock."""
+    bounded("reed_hz", reed_hz, 1200, 3600)
+    bounded("closure_kpa", closure_kpa, 4, 15)
+    load = Load(pressure_kpa, area_mm2)
+    rate = line.rate
+    hz, demand, noise, steps = controls(line)
+    air = (
+        delivered
+        if delivered is not None
+        else perform(body, load, rate, demand, steps, fill=line.fill, motion=motion)
+    )
     interrupt = source = np.zeros(line.frames)
     if motion is not None:
         # Lower lip bends the guided cone mode and changes the reed operating point.

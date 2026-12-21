@@ -1,5 +1,7 @@
 # Lantern at the Bend · trumpet study #113
 
+For scripted breaths, failure forecasts and horn changes, start with [BREATH-CARD.md](BREATH-CARD.md).
+
 For named players, the two-horn study and release comparison see [WIND-CARD.md](WIND-CARD.md) and [WIND.md](WIND.md).
 
 Second Astra for CVM V2 #98. Standalone listening draft on `v2/astra2-brass`,

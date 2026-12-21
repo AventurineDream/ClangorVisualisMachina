@@ -48,10 +48,12 @@ class Line:
     cough: float = 0
     cough_seed: int | None = None
 
+    duration: int | None = None
+
     @property
     def frames(self):
         """Include 450 ms of silence or ring-out after the final gate."""
-        return self.notes[-1].end + round(0.45 * self.rate)
+        return self.duration or self.notes[-1].end + round(0.45 * self.rate)
 
 
 ATTACK = {"soft": 0.16, "normal": 0.5, "firm": 0.86}
@@ -61,7 +63,11 @@ RELEASE = {"taper off": 145, "short": 40, "regular": 72}
 
 def read_line(path):
     """Read the common, deliberately small performance vocabulary."""
-    data = tomllib.loads(Path(path).read_text())
+    return parse_line(tomllib.loads(Path(path).read_text()))
+
+
+def parse_line(data):
+    """Consume a decoded line table, including lines assembled from score blocks."""
     data.pop("title", None)
     intake = data.pop("inhale_sound", 0)
     bounded("inhale_sound", intake, 0, 1)
@@ -118,8 +124,12 @@ def read_line(path):
                 raise ValueError("join=true needs a touching previous note")
             if notes and start < notes[-1].end:
                 raise ValueError("one chair cannot overlap")
-            stroke = ATTACK[row.pop("attack", choices[0].removesuffix(" attack"))]
-            breath = BREATH[row.pop("breath", choices[1].removesuffix(" breath"))]
+            attack = row.pop("attack", choices[0].removesuffix(" attack"))
+            stroke = ATTACK[attack] if isinstance(attack, str) else attack
+            bounded("attack", stroke, 0, 1)
+            choice = row.pop("breath", choices[1].removesuffix(" breath"))
+            breath = BREATH[choice] if isinstance(choice, str) else choice
+            bounded("breath", breath, 0, 1)
             release = RELEASE[row.pop("release", choices[2])]
             notes.append(Note(start, end, midi, v, stroke, breath, join, release, Gesture(**row)))
         except (KeyError, TypeError, ValueError) as err:
@@ -134,6 +144,27 @@ def read_line(path):
         cough=cough,
         cough_seed=cough_seed,
     )
+
+
+def brass_score(line, body, hardware):
+    """Map the common controls once, before either forecast or synthesis."""
+    notes = []
+    for n in line.notes:
+        e = trumpet.event(
+            1,
+            at=n.start / RATE,
+            beats=(n.end - n.start) / RATE,
+            midi=n.midi,
+            velocity=n.velocity,
+            tongue=n.tongue,
+            join=n.join,
+            breath=n.breath,
+            ending="air" if n.release_ms > 100 else "stop" if n.release_ms < 50 else "original",
+            release_ms=n.release_ms,
+            bell_round=hardware["bell_round"],
+        )
+        notes.append(replace(e, gesture=n.gesture))
+    return trumpet.Score("Wind line", 60, line.seed, tuple(notes), body, line.fill, line.duration)
 
 
 def perform_line(line, name, horn, folder=BODIES, setup=ROOT / "setups.toml", habits=HABITS):
@@ -162,23 +193,7 @@ def perform_line(line, name, horn, folder=BODIES, setup=ROOT / "setups.toml", ha
     if horn == "tenor":
         x = tenor.render(line, body, report=report, motion=motion, **hardware)
     elif horn == "trumpet":
-        notes = []
-        for n in line.notes:
-            e = trumpet.event(
-                1,
-                at=n.start / RATE,
-                beats=(n.end - n.start) / RATE,
-                midi=n.midi,
-                velocity=n.velocity,
-                tongue=n.tongue,
-                join=n.join,
-                breath=n.breath,
-                ending="air" if n.release_ms > 100 else "stop" if n.release_ms < 50 else "original",
-                release_ms=n.release_ms,
-                bell_round=hardware["bell_round"],
-            )
-            notes.append(replace(e, gesture=n.gesture))
-        score = trumpet.Score("Wind line", 60, line.seed, tuple(notes), body, line.fill)
+        score = brass_score(line, body, hardware)
         x = trumpet.render(
             score,
             report=report,

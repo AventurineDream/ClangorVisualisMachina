@@ -157,11 +157,12 @@ class Score:
     notes: tuple
     player: Player | None = None
     fill: float = 0.82
+    duration: int | None = None
 
     @property
     def frames(self):
         """Return the duration hint in frames."""
-        return self.notes[-1].end + round(TAIL * RATE)
+        return self.duration or self.notes[-1].end + round(TAIL * RATE)
 
 
 def load(path):
@@ -378,7 +379,7 @@ def breathe(score, lanes, load=TRUMPET_LOAD, motion=None):
     return perform(score.player, load, RATE, lanes[2], steps, fill=score.fill, motion=motion)
 
 
-def render(score, *, report=None, load=TRUMPET_LOAD, inhale_sound=0, motion=None):
+def render(score, *, report=None, load=TRUMPET_LOAD, inhale_sound=0, motion=None, delivered=None):
     """Return dry mono, preserving dynamics and the pressure release."""
     lanes = controls(score)
     sound = np.zeros(2 * score.frames)
@@ -389,7 +390,7 @@ def render(score, *, report=None, load=TRUMPET_LOAD, inhale_sound=0, motion=None
     if score.player:
         p = score.player
         controls_gate = lanes[2].copy()
-        air = breathe(score, lanes, load, motion)
+        air = delivered if delivered is not None else breathe(score, lanes, load, motion)
         if motion is not None:
             # Bend lip aim against a fixed valve slot. Release the buzz when coughing.
             jaw, lanes[8], lanes[9] = motion.couple(air)

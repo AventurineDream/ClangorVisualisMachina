@@ -1,0 +1,8 @@
+version=1
+name="thin-air"
+[body]
+vital_l=4.5
+inhale_lps=2.4
+max_pressure_kpa=1.65
+compliance_l_kpa=2.7
+fatigue_response=0.5

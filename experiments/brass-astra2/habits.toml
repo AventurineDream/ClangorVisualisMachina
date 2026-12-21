@@ -23,3 +23,46 @@ jaw_hz = 4.35
 bend = 8.5
 lag = 0.25
 swell = 0.06
+
+[choirboy]
+support_hz=4.8
+support_depth=0.021
+jaw_hz=4.8
+bend=3
+lag=0.23
+swell=0.015
+
+[tidal]
+surf=1
+support_hz=0.35
+support_depth=0.19
+jaw_hz=3.5
+bend=9
+lag=0.27
+swell=0.1
+
+[last-set]
+surf=0.52
+support_hz=4.2
+support_depth=0.11
+jaw_hz=4.5
+bend=15
+lag=0.25
+swell=0.07
+
+[thin-air]
+support_hz=3.2
+support_depth=0.075
+jaw_hz=4.3
+bend=8
+lag=0.14
+swell=0.05
+
+[deep-diver]
+surf=0.82
+support_hz=0.29
+support_depth=0.07
+jaw_hz=4.7
+bend=5
+lag=0.19
+swell=0.04

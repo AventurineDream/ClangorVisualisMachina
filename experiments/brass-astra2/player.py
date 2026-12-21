@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, fields
 from math import exp, sqrt
+from weakref import proxy
 
 import numpy as np
 
@@ -272,7 +273,43 @@ class Performance:
         return np.interp(np.arange(count), self.frame, values)
 
 
-def perform(p, load, rate, demand, steps, *, fill=0.82, motion=None):
+@dataclass
+class Reserve:
+    """Transient state at a control boundary. Never serialized into a body."""
+
+    litres: float
+    command: float = 0
+    mouth: float = 0
+    debt: float = 0
+    elapsed_s: float = 0
+    forced_at: int | None = None
+
+
+class Timeline:
+    """Session input lanes and air ledger. Loads belong to the instrument adapters."""
+
+    def __init__(self, rate, count, load, smoke, attacks, splits=()):
+        if any(not 0 < k < count for k in splits):
+            raise ValueError("use interior control boundaries")
+        self.hop = round(rate / 1000)
+        self.frame = np.arange(0, count, self.hop)
+        self.scale = np.full(len(self.frame), load.pressure_kpa, dtype=float)
+        self.area = np.full(len(self.frame), load.area_mm2, dtype=float)
+        self.smoke = np.broadcast_to(smoke, self.scale.shape)
+        if not np.all((self.smoke >= 0) & (self.smoke <= 1)):
+            raise ValueError("smoke must be in [0,1]")
+        self.attacks = set(np.searchsorted(self.frame, attacks))
+        self.splits = np.unique(np.searchsorted(self.frame, [*splits, count]))
+
+    def begin(self, p, fill):
+        """Allocate one continuous control clock with a single declared fill."""
+        self.capacity = p.vital_l * (1 - 0.42 * self.smoke)
+        self.start = fill * self.capacity[0]
+        self.snapshots = {}
+        self.leak, self.spill, self.forced = np.zeros((3, len(self.frame)))
+
+
+def perform(p, load, rate, demand, steps, *, fill=0.82, motion=None, timeline=None):
     """Solve a lung reservoir feeding a compliant mouth and a passive inlet load.
 
     Demand is a normalized pressure target on the audio clock. Load is the
@@ -324,71 +361,160 @@ def perform(p, load, rate, demand, steps, *, fill=0.82, motion=None):
     # Bernoulli flow coefficient for air at 1.2 kg/m³, discharge coefficient 0.7.
     coeff = 0.7 * sqrt(2000 / 1.2) * 0.001
     loss = np.sum(1 / (coeff * area[:5]) ** 2, axis=0)
-    effective = 1 / np.sqrt(1 / load.area_mm2**2 + 1 / area[5] ** 2)
+    n = len(frame)
+    live = timeline is not None
+    if live:
+        timeline.begin(p, fill)
+        timeline = proxy(timeline)
+        scale, aperture, smoke = timeline.scale, timeline.area, timeline.smoke
+        capacity = timeline.capacity
+    else:
+        scale = np.full(n, load.pressure_kpa)
+        aperture = np.full(n, load.area_mm2)
+        smoke = np.zeros(n)
+        capacity = np.full(n, p.vital_l, dtype=float)
+    effective = 1 / np.sqrt(1 / aperture**2 + 1 / area[5] ** 2)
     outlet = coeff * (effective + p.leak_mm2)
-    # Lung elastic recoil relative to resting volume. The player compensates
-    # for recoil until the muscle pressure limit or low-air reserve is reached.
-    pressure, volume, stream, effort = np.zeros((4, len(frame)))
-    air = fill * p.vital_l
-    command = mouth = inhaled = exhaled = starved = 0.0
-    # The two artistic mappings are independent and off at zero. A narrower
-    # effective passage increases the quadratic pressure loss and also limits
-    # refill. No additional pitch, noise, or output-gain effect is applied.
-    obstruction = p.obstruction
+    pressure, volume, stream, effort, strain, intake = np.zeros((6, n))
+    inhaled = exhaled = starved = 0.0
+    # Extra exposure occupies the remaining range of the saved history response.
+    obstruction = p.obstruction + (1 - p.obstruction) * smoke
     resistance = p.airway_kpa_per_lps * (1 + 6 * obstruction)
     loss += 18 * obstruction**2
     refill_rate = p.inhale_lps * (1 - 0.82 * obstruction)
-    strain, intake = np.zeros((2, len(frame)))
-    debt = 0.0
+    fatigue = p.fatigue_response + (1 - p.fatigue_response) * smoke
     budget = p.work_scale
     recovery_time = 5 * sqrt(2.94 / (p.vo2_max * p.mass_kg / 1000))
     response = 1 - exp(-1000 * dt / p.response_ms)
     storage = (p.cheek_ml_kpa + 0.5) * 0.001 / dt
-    for k, value in enumerate(targets):
-        target = value * load.pressure_kpa
-        incoming = min(p.vital_l - air, refill_rate * refill[k] * dt) if target == 0 else 0.0
-        intake[k] = incoming / dt
-        inhaled += incoming
-        air += incoming
-        fraction = air / p.vital_l
-        recoil = (air - 0.4 * p.vital_l) / p.compliance_l_kpa
-        ceiling = max(0.0, p.max_pressure_kpa + recoil)
-        # Respiratory response limits pressure buildup. The player can
-        # immediately interrupt flow with the tongue on descending commands.
-        command += response * (target - command)
-        command = min(target, command)
-        # Vent stored cheek air away from the horn when the mouth opens in rests.
-        exit_area = outlet[k] if target else coeff * 55
-        # Stored effort affects pressure delivery before the horn. Independent
-        # low-air reserve still limits the supply even after a full recovery.
-        drive = min(command, ceiling) * min(1.0, fraction / 0.12)
-        drive *= 1 - 0.64 * debt
-        if target > 0.1 and fraction < 0.12:
-            starved += dt
-        # Backward Euler with bisection on mouth pressure. A closed supply
-        # cannot draw from an empty reservoir or refill it by backflow.
-        lo, hi = 0.0, max(mouth, drive)
-        for _ in range(17):
-            mid = (lo + hi) / 2
-            supply = min(air / dt, flow(drive - mid, resistance, loss[k]))
-            if supply - exit_area * sqrt(mid) > storage * (mid - mouth):
-                lo = mid
+
+    commands = np.zeros(n)
+
+    def advance(state, first, stop, *, project=False, dt=dt, response=response, storage=storage):
+        """Advance exactly the owned ticks. Keep cheek storage and debt across blocks."""
+        nonlocal inhaled, exhaled, starved
+        air, command, mouth, debt, forced = (
+            state.litres,
+            state.command,
+            state.mouth,
+            state.debt,
+            state.forced_at,
+        )
+        for offset in range(first, stop):
+            k = first if project else offset
+            limit = capacity[k]
+            target = targets[k] * scale[k]
+            draw = refill[k]
+            if live and not project:
+                # Capacity reductions dump excess to ambient. Expanding creates no air.
+                timeline.spill[k] = max(0.0, air - limit)
+                air = min(air, limit)
+                if k in timeline.attacks:
+                    forced = None
+                if forced is not None and target:
+                    # A failed slur stays broken until a fresh articulation.
+                    t = (k - forced) * dt
+                    draw = min(1.0, max(0.0, (t - 0.045) / 0.07), max(0.0, (0.55 - t) / 0.1))
+                    timeline.forced[k] = draw
+                    target = 0.0
+            incoming = min(limit - air, refill_rate[k] * draw * dt) if target == 0 else 0.0
+            if not project:
+                intake[k] = incoming / dt
+                inhaled += incoming
+            air += incoming
+            fraction = air / limit
+            recoil = (air - 0.4 * limit) / p.compliance_l_kpa
+            ceiling = max(0.0, p.max_pressure_kpa + recoil)
+            command += response * (target - command)
+            command = min(target, command)
+            exit_area = outlet[k] if target else coeff * 55
+            drive = min(command, ceiling) * min(1.0, fraction / 0.12)
+            drive *= 1 - 0.64 * debt
+            if not project and target > 0.1 and fraction < 0.12:
+                starved += dt
+            # Backward Euler on compliant mouth pressure with bounded reservoir supply.
+            lo, hi = 0.0, max(mouth, drive)
+            for _ in range(17):
+                mid = (lo + hi) / 2
+                supply = min(air / dt, flow(drive - mid, resistance[k], loss[k]))
+                if supply - exit_area * sqrt(mid) > storage * (mid - mouth):
+                    lo = mid
+                else:
+                    hi = mid
+            mouth = (lo + hi) / 2
+            if mouth < 1e-12:
+                mouth = 0.0
+            q = min(air / dt, flow(drive - mouth, resistance[k], loss[k]))
+            if live:
+                # As the seal fails, part of the player's leak vents upstream of
+                # the weakened mouth. A sealed player can approach zero forever.
+                bypass = (
+                    coeff * p.leak_mm2 * sqrt(min(command, ceiling)) * max(0.0, 1 - fraction / 0.12)
+                )
+                lost = min(air, dt * (q + bypass))
+                normal = q * dt * effective[k] / (effective[k] + p.leak_mm2)
+                if not project:
+                    timeline.leak[k] = max(0.0, lost - normal)
+                if lost == air and air > 0 and target:
+                    forced = k
+                air -= lost
+                q = lost / dt
+                if not project:
+                    exhaled += lost
             else:
-                hi = mid
-        mouth = (lo + hi) / 2
-        # End the numerical tail before interpolation can undershoot zero.
-        if mouth < 1e-12:
-            mouth = 0.0
-        q = min(air / dt, flow(drive - mouth, resistance, loss[k]))
-        air -= dt * q
-        exhaled += dt * q
-        work = max(0.0, drive - recoil) * q
-        if p.fatigue_response:
-            build = p.fatigue_response * (work / budget) ** 1.4 / 3
-            recovery = (1 if target == 0 else 0.35) / recovery_time
-            debt = (debt + dt * build) / (1 + dt * (build + recovery))
+                air -= dt * q
+                exhaled += dt * q
+            work = max(0.0, drive - recoil) * q
+            if fatigue[k]:
+                build = fatigue[k] * (work / budget) ** 1.4 / 3
+                recovery = (1 if target == 0 else 0.35) / recovery_time
+                debt = (debt + dt * build) / (1 + dt * (build + recovery))
+            elif debt:
+                debt /= 1 + dt * (1 if target == 0 else 0.35) / recovery_time
+            if project:
+                if air == 0:
+                    return (offset - first + 1) * dt, "crossing"
+                if ceiling == 0:
+                    return None, "pressure ceiling"
+                continue
+            commands[k] = command
             strain[k] = debt
-        pressure[k], volume[k], stream[k], effort[k] = mouth, air, q, work
+            pressure[k], volume[k], stream[k], effort[k] = mouth, air, q, work
+        if project:
+            return None, "beyond 60 s"
+        return Reserve(air, command, mouth, debt, min(stop * hop, len(demand)) / rate, forced)
+
+    state = Reserve(fill * capacity[0])
+    first = 0
+    for stop in timeline.splits if live else [n]:
+        state = advance(state, first, stop)
+        if live:
+            timeline.snapshots[int(stop)] = state
+        first = stop
+    if live:
+
+        def hold(k):
+            """Freeze the load, target, geometry and automation, letting effort evolve."""
+            if volume[k] == 0:
+                return 0.0, "empty"
+            if not targets[k] or not commands[k]:
+                return None, "no drain"
+            if not p.leak_mm2:
+                return None, "sealed low-air limit"
+            # A 10 ms projection step keeps long holds cheap. Written automation
+            # always uses the original control clock above.
+            start = Reserve(volume[k], commands[k], pressure[k], strain[k])
+            return advance(
+                start,
+                k,
+                k + 6000,
+                project=True,
+                dt=0.01,
+                response=1 - exp(-10 / p.response_ms),
+                storage=(p.cheek_ml_kpa + 0.5) * 0.1,
+            )
+
+        timeline.hold = hold
     return Performance(
         frame,
         pressure,
@@ -399,7 +525,7 @@ def perform(p, load, rate, demand, steps, *, fill=0.82, motion=None):
         intake,
         area,
         paths[6],
-        fill * p.vital_l,
+        fill * capacity[0],
         inhaled,
         exhaled,
         starved,
