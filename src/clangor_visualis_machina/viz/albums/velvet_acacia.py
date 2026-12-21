@@ -21,6 +21,10 @@ SCENES = (
     "gum-stone-switchback",
     "pollen-handhold",
     "walk-me-to-the-edge",
+    # A-02, The Second Breath: depth, horizontal sway, diagonal switchback.
+    "breath-before-the-gate",
+    "low-water-full-lungs",
+    "switchback-air",
 )
 
 
@@ -62,11 +66,11 @@ class VelvetAcaciaScene(Scene):
     def _camera(self, tau: float, bass: float) -> tuple[float, float, float]:
         """Return lateral lean, horizon height and roll for this trail chapter."""
         phase = tau * 0.055
-        amplitudes = (0.025, 0.21, 0.11, 0.17, 0.035, 0.055)
+        amplitudes = (0.025, 0.21, 0.11, 0.17, 0.035, 0.055, 0.04, 0.19, 0.17)
         lateral = amplitudes[self.chapter] * np.sin(phase + self.chapter)
         lateral += bass * 0.035
-        horizon = -0.23 + (0.085 if self.chapter == 4 else 0.018) * np.sin(phase * 1.2)
-        roll = (0.12 if self.chapter == 2 else 0.025) * np.sin(phase * 0.8)
+        horizon = -0.23 + (0.085 if self.chapter in (4, 7) else 0.018) * np.sin(phase * 1.2)
+        roll = (0.12 if self.chapter in (2, 8) else 0.025) * np.sin(phase * 0.8)
         return lateral, horizon, roll
 
     def _bend(self, z, distance: float, bass: float):
@@ -179,7 +183,7 @@ class VelvetAcaciaScene(Scene):
         theremin = self._signal(frame, "Suri Halo")
         drums = self._signal(frame, "drums")
         camera = self._camera(frame.tau, bass)
-        distance = frame.tau * (0.32, 0.36, 0.28, 0.43, 0.25, 0.3)[self.chapter]
+        distance = frame.tau * (0.32, 0.36, 0.28, 0.43, 0.25, 0.3, 0.3, 0.27, 0.38)[self.chapter]
         self._ground(surface, frame, distance, camera, bass, drums)
         self._rocks(surface, distance, camera, bass)
         self._trees(surface, frame, distance, camera, bass, guitar, clarinet)
@@ -190,6 +194,17 @@ class VelvetAcaciaScene(Scene):
         y += 0.015 * np.sin(q * 6 + frame.tau * 0.035)
         lines(surface, self._layer, x, y, 0.45)
         surface.cover(self._layer * 0.25, self.colors[5])
+        if self.chapter >= 6:
+            # The breath-ring the A-02 school asked to keep: a pale ring over
+            # the trail that opens with the clarinet and settles in the rests.
+            # Geometry only; its color and luminance never follow the audio.
+            breathe = 0.5 + 0.5 * np.sin(frame.tau * 0.45 + self.chapter)
+            radius = 0.16 + 0.05 * breathe + 0.09 * clarinet
+            ring_x = camera[0] * 0.6
+            ring_y = camera[1] - 0.34
+            ellipse = ((surface.u - ring_x) / radius) ** 2 + ((surface.v - ring_y) / radius) ** 2
+            ring = 1 - smoothstep(0.82, 1.0, np.abs(ellipse - 1.0) / 0.18)
+            surface.cover(np.clip(ring, 0, 1) * 0.55, self.colors[5])
 
 
 def build_scene(movement: Movement) -> Scene:
