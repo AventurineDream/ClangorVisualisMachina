@@ -6,7 +6,8 @@ Collective's (V-02) raise pressure bodies with ripples, Nurse Log's (V-03) relea
 spores and grow stems, Quiet Machinery's (V-04) open apertures on measuring traces,
 Softtrail Cartography (V-05) draws map trails at constant light, and Hourglass
 Bloom (V-06) opens wordless windows whose mirrored petals unfold. The
-Carbon Parade (V-07) lifts folded wings off their carbon prints. A note's
+Carbon Parade (V-07) lifts folded wings off their carbon prints. Wrong Foot
+(V-08) launches spring-loaded boxing gloves. A note's
 pitch class sets its column, so the screen reads like the keyboard, and its
 register sets its height. Colors come from the movement's palette, one per
 instrument.
@@ -56,6 +57,7 @@ FAMILY_GROUPS: dict[str, str] = {
     "velvet_acacia": "V-05",
     "tin_pail_hepcats": "V-06",
     "the_spare_keys": "V-07",
+    "kite_socket": "V-08",
 }
 LOOKS: dict[str, str] = {
     "V-01": "orbit",
@@ -65,6 +67,7 @@ LOOKS: dict[str, str] = {
     "V-05": "trail",
     "V-06": "bloom",
     "V-07": "carbon",
+    "V-08": "spring",
 }
 _LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 _FAST_CAP = 0.06
@@ -671,6 +674,34 @@ class LiveVisuals:
                 ys = y + dy + size * np.array([0, -0.4, -tip, 0.48, 0, -tip])
                 self._line(note.slot, xs, ys, note.env * (0.54 if copy else 1.0))
             self._soft(grid, glow, x, y, size, size * 0.7, self._tint(note.slot), note.env * 0.4)
+
+    def _draw_spring(self, grid: Surface, glow: np.ndarray) -> None:
+        """V-08: punch towards centre, overshoot, then fold the spring on release."""
+        coil = np.linspace(0, 1, 9, dtype=np.float32)
+        zig = np.array([0, 1, -1, 1, -1, 1, -1, 1, 0], np.float32)
+        mitt_x = np.array([0, 0, 1, 1.7, 2, 2, 1.5, 0, 0], np.float32)
+        mitt_y = np.array([0.8, -0.6, -1.2, -1, -0.6, 0.4, 0.8, 0.8, -0.6], np.float32)
+        for note in self._notes.values():
+            cx, cy = self._place(grid, note)
+            side = 1 if cx <= 0 else -1
+            travel = 1 - math.exp(-9 * note.age) * math.cos(15 * note.age)
+            if note.released_age is not None:
+                travel *= math.exp(-6 * (note.age - note.released_age))
+            reach = side * (0.04 + (0.1 + 0.12 * note.velocity) * travel)
+            wrist = cx + reach
+            size = 0.047 + 0.029 * note.velocity
+            self._line(note.slot, cx + coil * reach, cy + zig * size * 0.55, note.env * 0.8)
+            self._line(note.slot, wrist + side * size * mitt_x, cy + size * mitt_y, note.env)
+            self._soft(
+                grid,
+                glow,
+                wrist + side * size,
+                cy,
+                0.13,
+                0.1,
+                self._tint(note.slot),
+                note.env * 0.55,
+            )
 
     def _draw_halo(self, grid: Surface, glow: np.ndarray) -> None:
         """Any other scene: a widening ring and a soft halo per note."""

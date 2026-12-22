@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 - Rehearse a change of player with `cvm handoff` and the optional [school companion](prompts/school-companion.md).
 
+- Join Kite Socket on *Thumbprint Relay* for four tracks with Wrong Foot’s animated jackrabbit and three new play-along instruments.
+
 - Play *Someone Else Knows the Words* by The Spare Keys, with one delegate from each founding band and a new visual trio.
 
 - Add Velvet Acacia A-02, *The Second Breath*: a three-track EP (20:40) where the pocket breathes — Olin Reed plays through the respiratory player on every track, phrases end because air ends, and a thin-air smoke ramp makes the reserve genuinely bind on the closing track. Editable Studio scores, Tidal visual cards and cover included; rendered = false until the publish step verifies an archive.
