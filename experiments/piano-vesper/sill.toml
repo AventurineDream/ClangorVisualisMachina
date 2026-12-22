@@ -1,0 +1,36 @@
+# What the Sill Kept · Vesper, with Vincent · 2026
+# Seconds from first sample. Key-up is time + duration.
+tail = 8.0
+pedal = [
+ # Start open enough to keep D2. Let the felt skim the chord under the A.
+ [0.00,0.0], [0.22,0.07], [0.37,0.90], [1.22,0.81],
+ [1.51,0.47], [1.67,0.36], [1.85,0.87], [2.67,0.96],
+ # Clear the old harmony, catch E5 and change again as A1 arrives.
+ [2.85,0.44], [3.04,0.13], [3.12,0.77], [3.21,0.73],
+ [3.32,0.04], [3.39,0.17], [3.57,0.85],
+ # Shallow changes above a low A. Carry some bass across the rolled chord.
+ [4.19,0.96], [4.50,0.69], [4.77,0.56], [5.07,0.78],
+ [5.29,0.75], [5.49,0.44], [5.59,0.53], [5.74,1.0],
+ # Hold the final chord beyond key-up, then slowly return through half travel.
+ [8.93,0.99], [9.64,0.78], [10.21,0.64], [10.83,0.46], [11.68,0.0]
+]
+notes = [
+ {time=0.12, midi=38, duration=1.25, velocity=0.43},
+ {time=0.51, midi=57, duration=0.59, velocity=0.40},
+ {time=0.88, midi=64, duration=0.84, velocity=0.54},
+ {time=1.19, midi=65, duration=0.51, velocity=0.46},
+ {time=1.58, midi=69, duration=1.16, velocity=0.62},
+ {time=1.635, midi=50, duration=0.52, velocity=0.31},
+ {time=2.34, midi=76, duration=0.23, velocity=0.43},
+ {time=2.65, midi=76, duration=0.44, velocity=0.32},
+ {time=3.26, midi=33, duration=1.07, velocity=0.37},
+ {time=3.59, midi=53, duration=0.68, velocity=0.45},
+ {time=3.94, midi=60, duration=0.42, velocity=0.42},
+ {time=4.015, midi=67, duration=0.46, velocity=0.57},
+ {time=4.48, midi=64, duration=0.76, velocity=0.47},
+ {time=4.91, midi=62, duration=0.33, velocity=0.32},
+ {time=5.52, midi=45, duration=0.53, velocity=0.28},
+ {time=5.57, midi=57, duration=0.64, velocity=0.29},
+ {time=5.67, midi=64, duration=0.51, velocity=0.32},
+ {time=5.89, midi=74, duration=0.49, velocity=0.37},
+]

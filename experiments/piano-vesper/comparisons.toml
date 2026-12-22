@@ -1,0 +1,21 @@
+# Strike and hold scores, plus four pedal substitutions for sill.toml.
+[registers]
+keys = [33, 57, 88]
+soft = 0.26
+hard = 0.85
+time = 0.08
+duration = 1.6
+tail = 1.1
+
+[held]
+notes = [{time=0.08, midi=57, duration=4.8, velocity=0.63}]
+tail = 1.2
+
+[phrase]
+dry = []
+full = [[0.0,0.0],[0.18,1.0],[11.6,1.0],[12.0,0.0]]
+half = [[0.0,0.0],[0.18,0.5],[11.6,0.5],[12.0,0.0]]
+# First E5 releases at 2.57. Catch its residual just before the repeat.
+catch = [[0.0,0.0],[2.585,0.0],[2.626,1.0],[3.12,1.0],[3.24,0.0],
+         [4.515,0.0],[4.56,1.0],[5.26,1.0],[5.48,0.0],
+         [6.39,0.0],[6.43,1.0],[9.42,1.0],[9.82,0.0]]

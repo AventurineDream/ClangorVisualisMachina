@@ -1,0 +1,35 @@
+# Clerestory · Vesper with Vincent · treble check for CVM 109
+# Let the first E6 ring alone. The same key returns over A1, then very softly.
+tail = 5.4
+pedal = [
+ [0.0,0.0],[0.18,0.78],[1.21,0.84],[1.56,0.48],[1.92,0.93],
+ [3.06,0.91],[3.42,0.19],[3.53,0.84],[4.60,0.96],[5.16,0.60],
+ [5.89,0.77],[6.10,0.21],[6.25,0.40],[6.56,0.99],
+ [9.25,0.95],[10.26,0.64],[11.35,0.0]
+]
+notes = [
+ {time=0.14, midi=88, duration=0.61, velocity=0.32},
+ {time=0.93, midi=81, duration=0.44, velocity=0.36},
+ {time=1.22, midi=76, duration=0.51, velocity=0.31},
+ {time=1.57, midi=38, duration=1.18, velocity=0.33},
+ {time=1.64, midi=74, duration=0.72, velocity=0.37},
+ {time=1.93, midi=57, duration=0.61, velocity=0.27},
+ {time=2.32, midi=65, duration=0.48, velocity=0.29},
+ {time=2.59, midi=69, duration=0.49, velocity=0.34},
+ {time=2.96, midi=76, duration=0.33, velocity=0.36},
+ {time=3.29, midi=81, duration=0.27, velocity=0.41},
+ {time=3.51, midi=33, duration=1.37, velocity=0.40},
+ {time=3.67, midi=88, duration=0.70, velocity=0.71},
+ {time=4.09, midi=52, duration=0.68, velocity=0.34},
+ {time=4.33, midi=60, duration=0.49, velocity=0.39},
+ {time=4.46, midi=81, duration=0.59, velocity=0.44},
+ {time=4.93, midi=76, duration=0.52, velocity=0.36},
+ {time=5.36, midi=72, duration=0.41, velocity=0.31},
+ {time=5.79, midi=74, duration=0.23, velocity=0.26},
+ {time=6.28, midi=50, duration=1.42, velocity=0.32},
+ {time=6.48, midi=57, duration=0.91, velocity=0.24},
+ {time=6.62, midi=64, duration=1.04, velocity=0.22},
+ {time=6.86, midi=69, duration=0.89, velocity=0.25},
+ {time=7.28, midi=81, duration=0.42, velocity=0.20},
+ {time=7.79, midi=88, duration=0.37, velocity=0.225},
+]
