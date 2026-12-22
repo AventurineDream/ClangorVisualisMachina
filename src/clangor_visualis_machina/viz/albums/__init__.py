@@ -23,6 +23,7 @@ _FAMILIES = frozenset(
         "tin_pail_hepcats",
         "the_spare_keys",
         "kite_socket",
+        "spare_leaf",
     )
 )
 

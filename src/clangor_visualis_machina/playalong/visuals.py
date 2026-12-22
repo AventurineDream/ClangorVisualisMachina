@@ -7,7 +7,8 @@ spores and grow stems, Quiet Machinery's (V-04) open apertures on measuring trac
 Softtrail Cartography (V-05) draws map trails at constant light, and Hourglass
 Bloom (V-06) opens wordless windows whose mirrored petals unfold. The
 Carbon Parade (V-07) lifts folded wings off their carbon prints. Wrong Foot
-(V-08) launches spring-loaded boxing gloves. A note's
+(V-08) launches spring-loaded boxing gloves.
+Loose Rivet (V-09) slides a pin inside a punched washer. A note's
 pitch class sets its column, so the screen reads like the keyboard, and its
 register sets its height. Colors come from the movement's palette, one per
 instrument.
@@ -58,6 +59,7 @@ FAMILY_GROUPS: dict[str, str] = {
     "tin_pail_hepcats": "V-06",
     "the_spare_keys": "V-07",
     "kite_socket": "V-08",
+    "spare_leaf": "V-09",
 }
 LOOKS: dict[str, str] = {
     "V-01": "orbit",
@@ -68,6 +70,7 @@ LOOKS: dict[str, str] = {
     "V-06": "bloom",
     "V-07": "carbon",
     "V-08": "spring",
+    "V-09": "washer",
 }
 _LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 _FAST_CAP = 0.06
@@ -702,6 +705,28 @@ class LiveVisuals:
                 self._tint(note.slot),
                 note.env * 0.55,
             )
+
+    def _draw_washer(self, grid: Surface, glow: np.ndarray) -> None:
+        """V-09 lets the player pull a pin across a washer and spring it back on release."""
+        for note in self._notes.values():
+            cx, cy = self._place(grid, note)
+            radius = 0.1 + 0.07 * note.velocity
+            stop = note.age if note.released_age is None else note.released_age
+            pull = min(1.0, stop / 0.45) * max(0.0, 1 - (note.age - stop) / 0.32)
+            # The two halves of the keyboard pull their pins toward each other.
+            side = 1 if note.x < 0.5 else -1
+            pin = cx + side * radius * 0.48 * pull
+            self._ring(grid, note.slot, cx, cy, radius, 0.056, note.env)
+            self._ring(grid, note.slot, pin, cy, 0, radius * 0.8, note.env)
+            for angle in (-1.3, -1.0, -0.7):
+                dx, dy = side * math.cos(angle) * radius, math.sin(angle) * radius
+                end = 1.6 + 0.5 * pull
+                self._line(
+                    note.slot,
+                    [cx + 1.3 * dx, cx + end * dx],
+                    [cy + 1.3 * dy, cy + end * dy],
+                    note.env,
+                )
 
     def _draw_halo(self, grid: Surface, glow: np.ndarray) -> None:
         """Any other scene: a widening ring and a soft halo per note."""

@@ -1,0 +1,14 @@
+group = "V-09"
+material = "paper"
+rotation = 0
+period = 12
+density = 6
+symmetry = 2
+
+[palette]
+background = "#101c2b"
+midground = "#33475b"
+primary = "#df6543"
+secondary = "#55aca5"
+accent = "#f5b944"
+highlight = "#fff1ce"
