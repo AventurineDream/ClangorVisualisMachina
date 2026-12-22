@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add Last Lamp Service’s debut *Until All the Windows Go Dark* with 4 Studio scores, native scenes and three play-along instruments (#117).
+
 - Install *The Quiet Buoy*, *Someone Else Knows the Words* and *Thumbprint Relay* from the V2 catalog. Together with *The Second Breath* in #118, the catalog now holds 22 albums and 136 tracks.
 
 - Add *The Quiet Buoy*, a three-track Tin Pail Hepcats EP with Hourglass Bloom scenes.

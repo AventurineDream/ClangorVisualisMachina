@@ -7,7 +7,8 @@ spores and grow stems, Quiet Machinery's (V-04) open apertures on measuring trac
 Softtrail Cartography (V-05) draws map trails at constant light, and Hourglass
 Bloom (V-06) opens wordless windows whose mirrored petals unfold. The
 Carbon Parade (V-07) lifts folded wings off their carbon prints. Wrong Foot
-(V-08) launches spring-loaded boxing gloves. A note's
+(V-08) launches spring-loaded boxing gloves.
+Last Lamp Service (V-10) projects a broken rail from a small window. A note's
 pitch class sets its column, so the screen reads like the keyboard, and its
 register sets its height. Colors come from the movement's palette, one per
 instrument.
@@ -58,6 +59,7 @@ FAMILY_GROUPS: dict[str, str] = {
     "tin_pail_hepcats": "V-06",
     "the_spare_keys": "V-07",
     "kite_socket": "V-08",
+    "last_lamp_service": "V-10",
 }
 LOOKS: dict[str, str] = {
     "V-01": "orbit",
@@ -68,6 +70,7 @@ LOOKS: dict[str, str] = {
     "V-06": "bloom",
     "V-07": "carbon",
     "V-08": "spring",
+    "V-10": "sash",
 }
 _LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 _FAST_CAP = 0.06
@@ -702,6 +705,30 @@ class LiveVisuals:
                 self._tint(note.slot),
                 note.env * 0.55,
             )
+
+    def _draw_sash(self, grid: Surface, glow: np.ndarray) -> None:
+        """Keep a split window on the key while its broken rail reaches the foreground."""
+        for note in self._notes.values():
+            x, y = self._place(grid, note)
+            half = 0.055 + 0.035 * note.velocity
+            reach = min(1.0, note.age / 0.8)
+            if note.released_age is not None:
+                reach *= max(0.0, 1 - (note.age - note.released_age) / 0.55)
+            left, right = x - half, x + half
+            top, sill = y - half, y + half
+            self._line(
+                note.slot, [left, left, right, right, left], [sill, top, top, sill, sill], note.env
+            )
+            width = half * (1 + 1.7 * reach)
+            floor = sill + 0.04 + 0.14 * reach
+            self._line(
+                note.slot,
+                [left, x, x + half * 0.4, right, x - width, x, x + width * 0.4, x + width],
+                [y] * 4 + [floor] * 4,
+                note.env,
+                joined=False,
+            )
+            self._soft(grid, glow, x, y, half, half, self._tint(note.slot), note.env * 0.5)
 
     def _draw_halo(self, grid: Surface, glow: np.ndarray) -> None:
         """Any other scene: a widening ring and a soft halo per note."""
