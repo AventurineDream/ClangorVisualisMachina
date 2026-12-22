@@ -1,0 +1,9303 @@
+title = "Ticket Stub"
+key = "G major"
+tempo = 128
+beats_per_bar = 4
+duration = 377
+seed = 7701
+scene = "ticket-stub"
+
+[[notes]]
+member = "Iris Current"
+time = 0.0
+duration = 0.73125
+midi = 43
+velocity = 0.2301
+
+[[notes]]
+member = "Iris Current"
+time = 0.0
+duration = 0.407813
+midi = 67
+velocity = 0.295
+
+[[notes]]
+member = "Iris Current"
+time = 1.875
+duration = 0.73125
+midi = 38
+velocity = 0.2574
+
+[[notes]]
+member = "Iris Current"
+time = 1.875
+duration = 0.407813
+midi = 69
+velocity = 0.33
+
+[[notes]]
+member = "Mira Fern"
+time = 2.109375
+duration = 0.632812
+midi = 66
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 2.578125
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 3.28125
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 3.75
+duration = 0.73125
+midi = 40
+velocity = 0.2847
+
+[[notes]]
+member = "Iris Current"
+time = 3.75
+duration = 0.407813
+midi = 64
+velocity = 0.365
+
+[[notes]]
+member = "Iris Current"
+time = 4.453125
+duration = 0.407813
+midi = 67
+velocity = 0.33
+
+[[notes]]
+member = "Iris Current"
+time = 5.15625
+duration = 0.407813
+midi = 71
+velocity = 0.295
+
+[[notes]]
+member = "Vera Rosin"
+time = 4.21875
+duration = 1.289062
+midi = 71
+velocity = 0.37
+pressure = 0.554
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 4.453125
+duration = 0.09375
+midi = 55
+velocity = 0.2583
+
+[[notes]]
+member = "Calder Mallet"
+time = 5.15625
+duration = 0.09375
+midi = 59
+velocity = 0.2233
+
+[[notes]]
+member = "Rook Halliday"
+time = 4.453125
+duration = 0.107813
+midi = 67
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 5.15625
+duration = 0.107813
+midi = 67
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 5.625
+duration = 0.73125
+midi = 36
+velocity = 0.312
+
+[[notes]]
+member = "Iris Current"
+time = 5.625
+duration = 0.407813
+midi = 67
+velocity = 0.4
+
+[[notes]]
+member = "Iris Current"
+time = 6.328125
+duration = 0.407813
+midi = 60
+velocity = 0.365
+
+[[notes]]
+member = "Iris Current"
+time = 7.03125
+duration = 0.407813
+midi = 55
+velocity = 0.33
+
+[[notes]]
+member = "Mira Fern"
+time = 5.859375
+duration = 0.632812
+midi = 64
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 6.796875
+duration = 0.632812
+midi = 72
+velocity = 0.35
+
+[[notes]]
+member = "Iris Current"
+time = 7.5
+duration = 0.73125
+midi = 43
+velocity = 0.3393
+
+[[notes]]
+member = "Iris Current"
+time = 7.5
+duration = 0.407813
+midi = 67
+velocity = 0.435
+
+[[notes]]
+member = "Iris Current"
+time = 8.203125
+duration = 0.407813
+midi = 71
+velocity = 0.4
+
+[[notes]]
+member = "Iris Current"
+time = 8.90625
+duration = 0.407813
+midi = 74
+velocity = 0.365
+
+[[notes]]
+member = "Iris Current"
+time = 9.375
+duration = 0.73125
+midi = 45
+velocity = 0.3666
+
+[[notes]]
+member = "Iris Current"
+time = 9.375
+duration = 0.407813
+midi = 76
+velocity = 0.47
+
+[[notes]]
+member = "Iris Current"
+time = 10.078125
+duration = 0.407813
+midi = 69
+velocity = 0.435
+
+[[notes]]
+member = "Iris Current"
+time = 10.78125
+duration = 0.407813
+midi = 64
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 9.609375
+duration = 0.632812
+midi = 60
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 10.078125
+duration = 0.107813
+midi = 60
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 10.78125
+duration = 0.107813
+midi = 60
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 11.25
+duration = 0.73125
+midi = 38
+velocity = 0.3939
+
+[[notes]]
+member = "Iris Current"
+time = 11.25
+duration = 0.407813
+midi = 62
+velocity = 0.505
+
+[[notes]]
+member = "Iris Current"
+time = 11.953125
+duration = 0.407813
+midi = 66
+velocity = 0.47
+
+[[notes]]
+member = "Iris Current"
+time = 12.65625
+duration = 0.407813
+midi = 69
+velocity = 0.435
+
+[[notes]]
+member = "Calder Mallet"
+time = 11.953125
+duration = 0.09375
+midi = 57
+velocity = 0.2583
+
+[[notes]]
+member = "Calder Mallet"
+time = 12.65625
+duration = 0.09375
+midi = 62
+velocity = 0.2233
+
+[[notes]]
+member = "Olin Reed"
+time = 11.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 11.953125
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 12.65625
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 13.125
+duration = 0.73125
+midi = 43
+velocity = 0.4212
+
+[[notes]]
+member = "Iris Current"
+time = 13.125
+duration = 0.407813
+midi = 74
+velocity = 0.54
+
+[[notes]]
+member = "Iris Current"
+time = 13.828125
+duration = 0.407813
+midi = 67
+velocity = 0.505
+
+[[notes]]
+member = "Iris Current"
+time = 14.53125
+duration = 0.407813
+midi = 62
+velocity = 0.47
+
+[[notes]]
+member = "Iris Current"
+time = 15.0
+duration = 0.583594
+midi = 71
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 15.703125
+duration = 0.583594
+midi = 74
+velocity = 0.675
+
+[[notes]]
+member = "Iris Current"
+time = 16.40625
+duration = 0.389062
+midi = 79
+velocity = 0.64
+
+[[notes]]
+member = "Iris Current"
+time = 15.0
+duration = 0.529687
+midi = 43
+velocity = 0.4615
+
+[[notes]]
+member = "Calder Mallet"
+time = 15.703125
+duration = 0.09375
+midi = 59
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 16.40625
+duration = 0.09375
+midi = 62
+velocity = 0.4186
+
+[[notes]]
+member = "Iris Current"
+time = 16.875
+duration = 0.389062
+midi = 78
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 17.34375
+duration = 0.194531
+midi = 76
+velocity = 0.675
+
+[[notes]]
+member = "Iris Current"
+time = 17.578125
+duration = 0.583594
+midi = 74
+velocity = 0.64
+
+[[notes]]
+member = "Vera Rosin"
+time = 17.578125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 18.28125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 17.109375
+duration = 0.632812
+midi = 66
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 17.578125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 18.28125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 18.75
+duration = 0.583594
+midi = 71
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 19.453125
+duration = 0.583594
+midi = 74
+velocity = 0.675
+
+[[notes]]
+member = "Iris Current"
+time = 20.15625
+duration = 0.389062
+midi = 76
+velocity = 0.64
+
+[[notes]]
+member = "Iris Current"
+time = 18.75
+duration = 0.529687
+midi = 40
+velocity = 0.4615
+
+[[notes]]
+member = "Mira Fern"
+time = 18.984375
+duration = 0.632812
+midi = 71
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 19.921875
+duration = 0.632812
+midi = 79
+velocity = 0.35
+
+[[notes]]
+member = "Calder Mallet"
+time = 19.453125
+duration = 0.09375
+midi = 55
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 20.15625
+duration = 0.09375
+midi = 59
+velocity = 0.4186
+
+[[notes]]
+member = "Olin Reed"
+time = 19.453125
+duration = 0.440625
+midi = 59
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 19.453125
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 20.15625
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 20.625
+duration = 0.389062
+midi = 72
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 21.09375
+duration = 0.194531
+midi = 71
+velocity = 0.675
+
+[[notes]]
+member = "Iris Current"
+time = 21.328125
+duration = 0.194531
+midi = 69
+velocity = 0.64
+
+[[notes]]
+member = "Iris Current"
+time = 21.5625
+duration = 0.389062
+midi = 67
+velocity = 0.605
+
+[[notes]]
+member = "Mira Fern"
+time = 20.859375
+duration = 0.632812
+midi = 64
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 21.796875
+duration = 0.632812
+midi = 72
+velocity = 0.35
+
+[[notes]]
+member = "Iris Current"
+time = 22.5
+duration = 0.679688
+midi = 43
+velocity = 0.4757
+
+[[notes]]
+member = "Iris Current"
+time = 23.90625
+duration = 0.239063
+midi = 59
+velocity = 0.3692
+
+[[notes]]
+member = "Vera Rosin"
+time = 22.5
+duration = 0.646875
+midi = 71
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 23.203125
+duration = 0.646875
+midi = 74
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 23.90625
+duration = 0.43125
+midi = 79
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 23.203125
+duration = 0.09375
+midi = 62
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 23.90625
+duration = 0.09375
+midi = 67
+velocity = 0.4186
+
+[[notes]]
+member = "Iris Current"
+time = 24.375
+duration = 0.679688
+midi = 52
+velocity = 0.4757
+
+[[notes]]
+member = "Vera Rosin"
+time = 24.375
+duration = 0.43125
+midi = 81
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 24.84375
+duration = 0.215625
+midi = 79
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 25.078125
+duration = 0.646875
+midi = 76
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 25.78125
+duration = 0.43125
+midi = 72
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 24.609375
+duration = 0.632812
+midi = 60
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 25.078125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 25.78125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 26.25
+duration = 0.679688
+midi = 38
+velocity = 0.4757
+
+[[notes]]
+member = "Vera Rosin"
+time = 26.25
+duration = 0.215625
+midi = 74
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 26.484375
+duration = 0.215625
+midi = 69
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 26.71875
+duration = 0.43125
+midi = 69
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 27.1875
+duration = 0.43125
+midi = 66
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 27.65625
+duration = 0.43125
+midi = 69
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 26.484375
+duration = 0.632812
+midi = 69
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 27.421875
+duration = 0.632812
+midi = 78
+velocity = 0.35
+
+[[notes]]
+member = "Calder Mallet"
+time = 26.953125
+duration = 0.09375
+midi = 57
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 27.65625
+duration = 0.09375
+midi = 62
+velocity = 0.4186
+
+[[notes]]
+member = "Olin Reed"
+time = 26.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 26.953125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 27.65625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Vera Rosin"
+time = 28.125
+duration = 0.67275
+midi = 67
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Iris Current"
+time = 30.0
+duration = 0.679688
+midi = 43
+velocity = 0.4757
+
+[[notes]]
+member = "Iris Current"
+time = 31.40625
+duration = 0.239063
+midi = 59
+velocity = 0.3692
+
+[[notes]]
+member = "Calder Mallet"
+time = 30.703125
+duration = 0.09375
+midi = 59
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 31.40625
+duration = 0.09375
+midi = 62
+velocity = 0.4186
+
+[[notes]]
+member = "Olin Reed"
+time = 30.0
+duration = 0.583594
+midi = 59
+velocity = 0.61
+pressure = 0.57
+
+[[notes]]
+member = "Olin Reed"
+time = 30.703125
+duration = 0.583594
+midi = 62
+velocity = 0.549
+pressure = 0.545
+
+[[notes]]
+member = "Olin Reed"
+time = 31.40625
+duration = 0.389062
+midi = 67
+velocity = 0.549
+pressure = 0.545
+
+[[notes]]
+member = "Iris Current"
+time = 31.875
+duration = 0.679688
+midi = 45
+velocity = 0.4757
+
+[[notes]]
+member = "Vera Rosin"
+time = 32.578125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 33.28125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 32.109375
+duration = 0.632812
+midi = 66
+velocity = 0.32
+
+[[notes]]
+member = "Olin Reed"
+time = 31.875
+duration = 0.389062
+midi = 66
+velocity = 0.61
+pressure = 0.57
+
+[[notes]]
+member = "Olin Reed"
+time = 32.34375
+duration = 0.194531
+midi = 64
+velocity = 0.549
+pressure = 0.545
+
+[[notes]]
+member = "Olin Reed"
+time = 32.578125
+duration = 0.583594
+midi = 62
+velocity = 0.549
+pressure = 0.545
+
+[[notes]]
+member = "Rook Halliday"
+time = 32.578125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 33.28125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 33.75
+duration = 0.679688
+midi = 40
+velocity = 0.4757
+
+[[notes]]
+member = "Mira Fern"
+time = 33.984375
+duration = 0.632812
+midi = 71
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 34.921875
+duration = 0.632812
+midi = 79
+velocity = 0.35
+
+[[notes]]
+member = "Calder Mallet"
+time = 34.453125
+duration = 0.09375
+midi = 55
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 35.15625
+duration = 0.09375
+midi = 59
+velocity = 0.4186
+
+[[notes]]
+member = "Olin Reed"
+time = 33.75
+duration = 0.583594
+midi = 59
+velocity = 0.61
+pressure = 0.57
+
+[[notes]]
+member = "Olin Reed"
+time = 34.453125
+duration = 0.583594
+midi = 62
+velocity = 0.549
+pressure = 0.545
+
+[[notes]]
+member = "Olin Reed"
+time = 35.15625
+duration = 0.389062
+midi = 64
+velocity = 0.549
+pressure = 0.545
+
+[[notes]]
+member = "Rook Halliday"
+time = 34.453125
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 35.15625
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Mira Fern"
+time = 35.859375
+duration = 0.632812
+midi = 64
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 36.796875
+duration = 0.632812
+midi = 72
+velocity = 0.35
+
+[[notes]]
+member = "Olin Reed"
+time = 35.625
+duration = 0.389062
+midi = 60
+velocity = 0.61
+pressure = 0.57
+
+[[notes]]
+member = "Olin Reed"
+time = 36.09375
+duration = 0.194531
+midi = 59
+velocity = 0.549
+pressure = 0.545
+
+[[notes]]
+member = "Olin Reed"
+time = 36.328125
+duration = 0.194531
+midi = 57
+velocity = 0.549
+pressure = 0.545
+
+[[notes]]
+member = "Olin Reed"
+time = 36.5625
+duration = 0.389062
+midi = 55
+velocity = 0.549
+pressure = 0.545
+
+[[notes]]
+member = "Iris Current"
+time = 37.5
+duration = 0.679688
+midi = 43
+velocity = 0.4757
+
+[[notes]]
+member = "Iris Current"
+time = 38.90625
+duration = 0.239063
+midi = 59
+velocity = 0.3692
+
+[[notes]]
+member = "Calder Mallet"
+time = 38.203125
+duration = 0.09375
+midi = 62
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 38.90625
+duration = 0.09375
+midi = 67
+velocity = 0.4186
+
+[[notes]]
+member = "Rook Halliday"
+time = 37.5
+duration = 0.45
+midi = 71
+velocity = 0.6966
+
+[[notes]]
+member = "Rook Halliday"
+time = 37.96875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 38.203125
+duration = 0.45
+midi = 74
+velocity = 0.6321
+
+[[notes]]
+member = "Rook Halliday"
+time = 38.671875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 38.90625
+duration = 0.3
+midi = 79
+velocity = 0.6966
+
+[[notes]]
+member = "Iris Current"
+time = 39.375
+duration = 0.679688
+midi = 52
+velocity = 0.4757
+
+[[notes]]
+member = "Vera Rosin"
+time = 40.078125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 40.78125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 39.609375
+duration = 0.632812
+midi = 60
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 39.375
+duration = 0.3
+midi = 81
+velocity = 0.6966
+
+[[notes]]
+member = "Rook Halliday"
+time = 39.84375
+duration = 0.15
+midi = 79
+velocity = 0.6966
+
+[[notes]]
+member = "Rook Halliday"
+time = 40.078125
+duration = 0.45
+midi = 76
+velocity = 0.6321
+
+[[notes]]
+member = "Rook Halliday"
+time = 40.546875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 40.78125
+duration = 0.3
+midi = 72
+velocity = 0.6966
+
+[[notes]]
+member = "Iris Current"
+time = 41.25
+duration = 0.679688
+midi = 38
+velocity = 0.4757
+
+[[notes]]
+member = "Mira Fern"
+time = 41.484375
+duration = 0.632812
+midi = 69
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 42.421875
+duration = 0.632812
+midi = 78
+velocity = 0.35
+
+[[notes]]
+member = "Calder Mallet"
+time = 41.953125
+duration = 0.09375
+midi = 57
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 42.65625
+duration = 0.09375
+midi = 62
+velocity = 0.4186
+
+[[notes]]
+member = "Olin Reed"
+time = 41.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 41.25
+duration = 0.15
+midi = 74
+velocity = 0.6966
+
+[[notes]]
+member = "Rook Halliday"
+time = 41.484375
+duration = 0.15
+midi = 69
+velocity = 0.6321
+
+[[notes]]
+member = "Rook Halliday"
+time = 41.71875
+duration = 0.3
+midi = 69
+velocity = 0.6966
+
+[[notes]]
+member = "Rook Halliday"
+time = 42.1875
+duration = 0.3
+midi = 66
+velocity = 0.6966
+
+[[notes]]
+member = "Rook Halliday"
+time = 42.65625
+duration = 0.3
+midi = 69
+velocity = 0.6966
+
+[[notes]]
+member = "Rook Halliday"
+time = 43.125
+duration = 0.6
+midi = 67
+velocity = 0.6966
+
+[[notes]]
+member = "Iris Current"
+time = 45.0
+duration = 0.679688
+midi = 43
+velocity = 0.4757
+
+[[notes]]
+member = "Iris Current"
+time = 46.40625
+duration = 0.239063
+midi = 59
+velocity = 0.3692
+
+[[notes]]
+member = "Mira Fern"
+time = 45.0
+duration = 0.675
+midi = 71
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 45.703125
+duration = 0.675
+midi = 74
+velocity = 0.67
+
+[[notes]]
+member = "Mira Fern"
+time = 46.40625
+duration = 0.45
+midi = 79
+velocity = 0.72
+
+[[notes]]
+member = "Calder Mallet"
+time = 45.703125
+duration = 0.09375
+midi = 59
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 46.40625
+duration = 0.09375
+midi = 62
+velocity = 0.4186
+
+[[notes]]
+member = "Iris Current"
+time = 46.875
+duration = 0.679688
+midi = 45
+velocity = 0.4757
+
+[[notes]]
+member = "Vera Rosin"
+time = 47.578125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 48.28125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 46.875
+duration = 0.45
+midi = 78
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 47.34375
+duration = 0.225
+midi = 76
+velocity = 0.67
+
+[[notes]]
+member = "Mira Fern"
+time = 47.578125
+duration = 0.675
+midi = 74
+velocity = 0.72
+
+[[notes]]
+member = "Rook Halliday"
+time = 47.578125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 48.28125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 48.75
+duration = 0.679688
+midi = 40
+velocity = 0.4757
+
+[[notes]]
+member = "Mira Fern"
+time = 48.75
+duration = 0.675
+midi = 71
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 49.453125
+duration = 0.675
+midi = 74
+velocity = 0.67
+
+[[notes]]
+member = "Mira Fern"
+time = 50.15625
+duration = 0.45
+midi = 76
+velocity = 0.72
+
+[[notes]]
+member = "Calder Mallet"
+time = 49.453125
+duration = 0.09375
+midi = 55
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 50.15625
+duration = 0.09375
+midi = 59
+velocity = 0.4186
+
+[[notes]]
+member = "Olin Reed"
+time = 49.453125
+duration = 0.440625
+midi = 59
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 49.453125
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 50.15625
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Mira Fern"
+time = 50.625
+duration = 0.45
+midi = 72
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 51.09375
+duration = 0.225
+midi = 71
+velocity = 0.67
+
+[[notes]]
+member = "Mira Fern"
+time = 51.328125
+duration = 0.225
+midi = 69
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 51.5625
+duration = 0.45
+midi = 67
+velocity = 0.67
+
+[[notes]]
+member = "Iris Current"
+time = 52.5
+duration = 0.679688
+midi = 43
+velocity = 0.4757
+
+[[notes]]
+member = "Iris Current"
+time = 53.90625
+duration = 0.239063
+midi = 59
+velocity = 0.3692
+
+[[notes]]
+member = "Calder Mallet"
+time = 52.5
+duration = 0.365625
+midi = 71
+velocity = 0.72
+
+[[notes]]
+member = "Calder Mallet"
+time = 53.203125
+duration = 0.365625
+midi = 74
+velocity = 0.6984
+
+[[notes]]
+member = "Calder Mallet"
+time = 53.90625
+duration = 0.31875
+midi = 79
+velocity = 0.6336
+
+[[notes]]
+member = "Iris Current"
+time = 54.375
+duration = 0.679688
+midi = 52
+velocity = 0.4757
+
+[[notes]]
+member = "Vera Rosin"
+time = 55.078125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 55.78125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 54.609375
+duration = 0.632812
+midi = 60
+velocity = 0.32
+
+[[notes]]
+member = "Calder Mallet"
+time = 54.375
+duration = 0.31875
+midi = 81
+velocity = 0.72
+
+[[notes]]
+member = "Calder Mallet"
+time = 54.84375
+duration = 0.159375
+midi = 79
+velocity = 0.6984
+
+[[notes]]
+member = "Calder Mallet"
+time = 55.078125
+duration = 0.365625
+midi = 76
+velocity = 0.6336
+
+[[notes]]
+member = "Calder Mallet"
+time = 55.78125
+duration = 0.31875
+midi = 72
+velocity = 0.6984
+
+[[notes]]
+member = "Rook Halliday"
+time = 55.078125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 55.78125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 56.25
+duration = 0.679688
+midi = 38
+velocity = 0.4757
+
+[[notes]]
+member = "Mira Fern"
+time = 56.484375
+duration = 0.632812
+midi = 69
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 57.421875
+duration = 0.632812
+midi = 78
+velocity = 0.35
+
+[[notes]]
+member = "Calder Mallet"
+time = 56.25
+duration = 0.159375
+midi = 74
+velocity = 0.72
+
+[[notes]]
+member = "Calder Mallet"
+time = 56.484375
+duration = 0.159375
+midi = 69
+velocity = 0.6984
+
+[[notes]]
+member = "Calder Mallet"
+time = 56.71875
+duration = 0.31875
+midi = 69
+velocity = 0.6336
+
+[[notes]]
+member = "Calder Mallet"
+time = 57.1875
+duration = 0.31875
+midi = 66
+velocity = 0.6984
+
+[[notes]]
+member = "Calder Mallet"
+time = 57.65625
+duration = 0.31875
+midi = 69
+velocity = 0.6336
+
+[[notes]]
+member = "Olin Reed"
+time = 56.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 56.953125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 57.65625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Calder Mallet"
+time = 58.125
+duration = 0.365625
+midi = 67
+velocity = 0.72
+
+[[notes]]
+member = "Iris Current"
+time = 60.0
+duration = 0.583594
+midi = 71
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 60.703125
+duration = 0.583594
+midi = 74
+velocity = 0.675
+
+[[notes]]
+member = "Iris Current"
+time = 61.40625
+duration = 0.389062
+midi = 79
+velocity = 0.64
+
+[[notes]]
+member = "Iris Current"
+time = 60.0
+duration = 0.529687
+midi = 43
+velocity = 0.4615
+
+[[notes]]
+member = "Calder Mallet"
+time = 60.703125
+duration = 0.09375
+midi = 59
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 61.40625
+duration = 0.09375
+midi = 62
+velocity = 0.4186
+
+[[notes]]
+member = "Iris Current"
+time = 61.875
+duration = 0.389062
+midi = 78
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 62.34375
+duration = 0.194531
+midi = 76
+velocity = 0.675
+
+[[notes]]
+member = "Iris Current"
+time = 62.578125
+duration = 0.583594
+midi = 74
+velocity = 0.64
+
+[[notes]]
+member = "Vera Rosin"
+time = 62.578125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 63.28125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 62.109375
+duration = 0.632812
+midi = 66
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 62.578125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 63.28125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 63.75
+duration = 0.583594
+midi = 71
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 64.453125
+duration = 0.583594
+midi = 74
+velocity = 0.675
+
+[[notes]]
+member = "Iris Current"
+time = 65.15625
+duration = 0.389062
+midi = 76
+velocity = 0.64
+
+[[notes]]
+member = "Iris Current"
+time = 63.75
+duration = 0.529687
+midi = 40
+velocity = 0.4615
+
+[[notes]]
+member = "Mira Fern"
+time = 63.984375
+duration = 0.632812
+midi = 71
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 64.921875
+duration = 0.632812
+midi = 79
+velocity = 0.35
+
+[[notes]]
+member = "Calder Mallet"
+time = 64.453125
+duration = 0.09375
+midi = 55
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 65.15625
+duration = 0.09375
+midi = 59
+velocity = 0.4186
+
+[[notes]]
+member = "Olin Reed"
+time = 64.453125
+duration = 0.440625
+midi = 59
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 64.453125
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 65.15625
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 65.625
+duration = 0.389062
+midi = 72
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 66.09375
+duration = 0.194531
+midi = 71
+velocity = 0.675
+
+[[notes]]
+member = "Iris Current"
+time = 66.328125
+duration = 0.194531
+midi = 69
+velocity = 0.64
+
+[[notes]]
+member = "Iris Current"
+time = 66.5625
+duration = 0.389062
+midi = 67
+velocity = 0.605
+
+[[notes]]
+member = "Mira Fern"
+time = 65.859375
+duration = 0.632812
+midi = 64
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 66.796875
+duration = 0.632812
+midi = 72
+velocity = 0.35
+
+[[notes]]
+member = "Iris Current"
+time = 67.5
+duration = 0.679688
+midi = 43
+velocity = 0.4757
+
+[[notes]]
+member = "Iris Current"
+time = 68.90625
+duration = 0.239063
+midi = 59
+velocity = 0.3692
+
+[[notes]]
+member = "Vera Rosin"
+time = 67.5
+duration = 0.646875
+midi = 71
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 68.203125
+duration = 0.646875
+midi = 74
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 68.90625
+duration = 0.43125
+midi = 79
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 68.203125
+duration = 0.09375
+midi = 62
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 68.90625
+duration = 0.09375
+midi = 67
+velocity = 0.4186
+
+[[notes]]
+member = "Iris Current"
+time = 69.375
+duration = 0.679688
+midi = 52
+velocity = 0.4757
+
+[[notes]]
+member = "Vera Rosin"
+time = 69.375
+duration = 0.43125
+midi = 81
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 69.84375
+duration = 0.215625
+midi = 79
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 70.078125
+duration = 0.646875
+midi = 76
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 70.78125
+duration = 0.43125
+midi = 72
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 69.609375
+duration = 0.632812
+midi = 60
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 70.078125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 70.78125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 71.25
+duration = 0.679688
+midi = 38
+velocity = 0.4757
+
+[[notes]]
+member = "Vera Rosin"
+time = 71.25
+duration = 0.215625
+midi = 74
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 71.484375
+duration = 0.215625
+midi = 69
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 71.71875
+duration = 0.43125
+midi = 69
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 72.1875
+duration = 0.43125
+midi = 66
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 72.65625
+duration = 0.43125
+midi = 69
+velocity = 0.3782
+pressure = 0.667
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 71.484375
+duration = 0.632812
+midi = 69
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 72.421875
+duration = 0.632812
+midi = 78
+velocity = 0.35
+
+[[notes]]
+member = "Calder Mallet"
+time = 71.953125
+duration = 0.09375
+midi = 57
+velocity = 0.4536
+
+[[notes]]
+member = "Calder Mallet"
+time = 72.65625
+duration = 0.09375
+midi = 62
+velocity = 0.4186
+
+[[notes]]
+member = "Olin Reed"
+time = 71.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 71.953125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 72.65625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Vera Rosin"
+time = 73.125
+duration = 0.67275
+midi = 67
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Iris Current"
+time = 75.0
+duration = 0.679688
+midi = 36
+velocity = 0.5159
+
+[[notes]]
+member = "Iris Current"
+time = 76.40625
+duration = 0.239063
+midi = 52
+velocity = 0.4004
+
+[[notes]]
+member = "Calder Mallet"
+time = 75.703125
+duration = 0.09375
+midi = 52
+velocity = 0.504
+
+[[notes]]
+member = "Calder Mallet"
+time = 76.40625
+duration = 0.09375
+midi = 55
+velocity = 0.469
+
+[[notes]]
+member = "Olin Reed"
+time = 75.0
+duration = 0.778125
+midi = 64
+velocity = 0.66
+pressure = 0.591
+
+[[notes]]
+member = "Olin Reed"
+time = 75.9375
+duration = 0.389062
+midi = 67
+velocity = 0.594
+pressure = 0.564
+
+[[notes]]
+member = "Olin Reed"
+time = 76.40625
+duration = 0.389062
+midi = 64
+velocity = 0.594
+pressure = 0.564
+
+[[notes]]
+member = "Iris Current"
+time = 76.875
+duration = 0.679688
+midi = 50
+velocity = 0.5159
+
+[[notes]]
+member = "Vera Rosin"
+time = 77.578125
+duration = 0.159375
+midi = 71
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 78.28125
+duration = 0.159375
+midi = 71
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 77.109375
+duration = 0.632812
+midi = 71
+velocity = 0.4
+
+[[notes]]
+member = "Olin Reed"
+time = 76.875
+duration = 0.389062
+midi = 62
+velocity = 0.66
+pressure = 0.591
+
+[[notes]]
+member = "Olin Reed"
+time = 77.34375
+duration = 0.194531
+midi = 59
+velocity = 0.594
+pressure = 0.564
+
+[[notes]]
+member = "Olin Reed"
+time = 77.578125
+duration = 0.194531
+midi = 57
+velocity = 0.594
+pressure = 0.564
+
+[[notes]]
+member = "Olin Reed"
+time = 77.8125
+duration = 0.778125
+midi = 55
+velocity = 0.594
+pressure = 0.564
+
+[[notes]]
+member = "Rook Halliday"
+time = 77.578125
+duration = 0.107813
+midi = 71
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 78.28125
+duration = 0.107813
+midi = 71
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 78.75
+duration = 0.679688
+midi = 38
+velocity = 0.5159
+
+[[notes]]
+member = "Mira Fern"
+time = 78.984375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 79.921875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 79.453125
+duration = 0.09375
+midi = 54
+velocity = 0.504
+
+[[notes]]
+member = "Calder Mallet"
+time = 80.15625
+duration = 0.09375
+midi = 57
+velocity = 0.469
+
+[[notes]]
+member = "Olin Reed"
+time = 78.75
+duration = 0.583594
+midi = 57
+velocity = 0.66
+pressure = 0.591
+
+[[notes]]
+member = "Olin Reed"
+time = 79.453125
+duration = 0.194531
+midi = 59
+velocity = 0.594
+pressure = 0.564
+
+[[notes]]
+member = "Olin Reed"
+time = 79.6875
+duration = 0.389062
+midi = 62
+velocity = 0.594
+pressure = 0.564
+
+[[notes]]
+member = "Olin Reed"
+time = 80.15625
+duration = 0.389062
+midi = 66
+velocity = 0.594
+pressure = 0.564
+
+[[notes]]
+member = "Rook Halliday"
+time = 79.453125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 80.15625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Mira Fern"
+time = 80.859375
+duration = 0.632812
+midi = 67
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 81.796875
+duration = 0.632812
+midi = 76
+velocity = 0.43
+
+[[notes]]
+member = "Olin Reed"
+time = 80.625
+duration = 0.778125
+midi = 64
+velocity = 0.66
+pressure = 0.591
+
+[[notes]]
+member = "Olin Reed"
+time = 81.5625
+duration = 0.389062
+midi = 59
+velocity = 0.594
+pressure = 0.564
+
+[[notes]]
+member = "Iris Current"
+time = 82.5
+duration = 0.679688
+midi = 36
+velocity = 0.5159
+
+[[notes]]
+member = "Iris Current"
+time = 83.90625
+duration = 0.239063
+midi = 52
+velocity = 0.4004
+
+[[notes]]
+member = "Calder Mallet"
+time = 83.203125
+duration = 0.09375
+midi = 55
+velocity = 0.504
+
+[[notes]]
+member = "Calder Mallet"
+time = 83.90625
+duration = 0.09375
+midi = 60
+velocity = 0.469
+
+[[notes]]
+member = "Rook Halliday"
+time = 82.5
+duration = 0.3
+midi = 72
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 82.96875
+duration = 0.3
+midi = 76
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 83.4375
+duration = 0.3
+midi = 79
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 83.90625
+duration = 0.3
+midi = 81
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 84.375
+duration = 0.679688
+midi = 52
+velocity = 0.5159
+
+[[notes]]
+member = "Vera Rosin"
+time = 85.078125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 85.78125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 84.609375
+duration = 0.632812
+midi = 60
+velocity = 0.4
+
+[[notes]]
+member = "Rook Halliday"
+time = 84.375
+duration = 0.15
+midi = 79
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 84.609375
+duration = 0.45
+midi = 76
+velocity = 0.6966
+
+[[notes]]
+member = "Rook Halliday"
+time = 85.078125
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 85.3125
+duration = 0.3
+midi = 72
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 85.78125
+duration = 0.3
+midi = 69
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 86.25
+duration = 0.679688
+midi = 38
+velocity = 0.5159
+
+[[notes]]
+member = "Mira Fern"
+time = 86.484375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 87.421875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 86.953125
+duration = 0.09375
+midi = 57
+velocity = 0.504
+
+[[notes]]
+member = "Calder Mallet"
+time = 87.65625
+duration = 0.09375
+midi = 62
+velocity = 0.469
+
+[[notes]]
+member = "Olin Reed"
+time = 86.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 86.25
+duration = 0.6
+midi = 74
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 87.1875
+duration = 0.3
+midi = 69
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 87.65625
+duration = 0.3
+midi = 66
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 88.125
+duration = 0.820312
+midi = 69
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 90.0
+duration = 0.679688
+midi = 36
+velocity = 0.5159
+
+[[notes]]
+member = "Iris Current"
+time = 91.40625
+duration = 0.239063
+midi = 52
+velocity = 0.4004
+
+[[notes]]
+member = "Mira Fern"
+time = 90.0
+duration = 0.9
+midi = 76
+velocity = 0.77
+
+[[notes]]
+member = "Mira Fern"
+time = 90.9375
+duration = 0.45
+midi = 79
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 91.40625
+duration = 0.45
+midi = 76
+velocity = 0.77
+
+[[notes]]
+member = "Calder Mallet"
+time = 90.703125
+duration = 0.09375
+midi = 52
+velocity = 0.504
+
+[[notes]]
+member = "Calder Mallet"
+time = 91.40625
+duration = 0.09375
+midi = 55
+velocity = 0.469
+
+[[notes]]
+member = "Iris Current"
+time = 91.875
+duration = 0.679688
+midi = 50
+velocity = 0.5159
+
+[[notes]]
+member = "Vera Rosin"
+time = 92.578125
+duration = 0.159375
+midi = 71
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 93.28125
+duration = 0.159375
+midi = 71
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 91.875
+duration = 0.45
+midi = 74
+velocity = 0.77
+
+[[notes]]
+member = "Mira Fern"
+time = 92.34375
+duration = 0.225
+midi = 71
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 92.578125
+duration = 0.225
+midi = 69
+velocity = 0.77
+
+[[notes]]
+member = "Mira Fern"
+time = 92.8125
+duration = 0.9
+midi = 67
+velocity = 0.72
+
+[[notes]]
+member = "Rook Halliday"
+time = 92.578125
+duration = 0.107813
+midi = 71
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 93.28125
+duration = 0.107813
+midi = 71
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 93.75
+duration = 0.679688
+midi = 38
+velocity = 0.5159
+
+[[notes]]
+member = "Mira Fern"
+time = 93.75
+duration = 0.675
+midi = 69
+velocity = 0.77
+
+[[notes]]
+member = "Mira Fern"
+time = 94.453125
+duration = 0.225
+midi = 71
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 94.6875
+duration = 0.45
+midi = 74
+velocity = 0.77
+
+[[notes]]
+member = "Mira Fern"
+time = 95.15625
+duration = 0.45
+midi = 78
+velocity = 0.72
+
+[[notes]]
+member = "Calder Mallet"
+time = 94.453125
+duration = 0.09375
+midi = 54
+velocity = 0.504
+
+[[notes]]
+member = "Calder Mallet"
+time = 95.15625
+duration = 0.09375
+midi = 57
+velocity = 0.469
+
+[[notes]]
+member = "Olin Reed"
+time = 94.453125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 94.453125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 95.15625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Mira Fern"
+time = 95.625
+duration = 0.9
+midi = 76
+velocity = 0.77
+
+[[notes]]
+member = "Mira Fern"
+time = 96.5625
+duration = 0.45
+midi = 71
+velocity = 0.72
+
+[[notes]]
+member = "Iris Current"
+time = 97.5
+duration = 0.679688
+midi = 36
+velocity = 0.5159
+
+[[notes]]
+member = "Iris Current"
+time = 98.90625
+duration = 0.239063
+midi = 52
+velocity = 0.4004
+
+[[notes]]
+member = "Calder Mallet"
+time = 97.5
+duration = 0.31875
+midi = 72
+velocity = 0.8
+
+[[notes]]
+member = "Calder Mallet"
+time = 97.96875
+duration = 0.31875
+midi = 76
+velocity = 0.776
+
+[[notes]]
+member = "Calder Mallet"
+time = 98.4375
+duration = 0.31875
+midi = 79
+velocity = 0.704
+
+[[notes]]
+member = "Calder Mallet"
+time = 98.90625
+duration = 0.31875
+midi = 81
+velocity = 0.776
+
+[[notes]]
+member = "Iris Current"
+time = 99.375
+duration = 0.679688
+midi = 52
+velocity = 0.5159
+
+[[notes]]
+member = "Vera Rosin"
+time = 100.078125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 100.78125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 99.609375
+duration = 0.632812
+midi = 60
+velocity = 0.4
+
+[[notes]]
+member = "Calder Mallet"
+time = 99.375
+duration = 0.159375
+midi = 79
+velocity = 0.8
+
+[[notes]]
+member = "Calder Mallet"
+time = 99.609375
+duration = 0.365625
+midi = 76
+velocity = 0.776
+
+[[notes]]
+member = "Calder Mallet"
+time = 100.3125
+duration = 0.31875
+midi = 72
+velocity = 0.704
+
+[[notes]]
+member = "Calder Mallet"
+time = 100.78125
+duration = 0.31875
+midi = 69
+velocity = 0.776
+
+[[notes]]
+member = "Rook Halliday"
+time = 100.078125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 100.78125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 101.25
+duration = 0.679688
+midi = 38
+velocity = 0.5159
+
+[[notes]]
+member = "Mira Fern"
+time = 101.484375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 102.421875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 101.25
+duration = 0.365625
+midi = 74
+velocity = 0.8
+
+[[notes]]
+member = "Calder Mallet"
+time = 102.1875
+duration = 0.31875
+midi = 69
+velocity = 0.776
+
+[[notes]]
+member = "Calder Mallet"
+time = 102.65625
+duration = 0.31875
+midi = 66
+velocity = 0.704
+
+[[notes]]
+member = "Olin Reed"
+time = 101.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 101.953125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 102.65625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Calder Mallet"
+time = 103.125
+duration = 0.365625
+midi = 69
+velocity = 0.8
+
+[[notes]]
+member = "Iris Current"
+time = 105.0
+duration = 0.778125
+midi = 76
+velocity = 0.77
+
+[[notes]]
+member = "Iris Current"
+time = 105.9375
+duration = 0.389062
+midi = 79
+velocity = 0.735
+
+[[notes]]
+member = "Iris Current"
+time = 106.40625
+duration = 0.389062
+midi = 76
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 105.0
+duration = 0.529687
+midi = 36
+velocity = 0.5005
+
+[[notes]]
+member = "Calder Mallet"
+time = 105.703125
+duration = 0.09375
+midi = 52
+velocity = 0.504
+
+[[notes]]
+member = "Calder Mallet"
+time = 106.40625
+duration = 0.09375
+midi = 55
+velocity = 0.469
+
+[[notes]]
+member = "Iris Current"
+time = 106.875
+duration = 0.389062
+midi = 74
+velocity = 0.77
+
+[[notes]]
+member = "Iris Current"
+time = 107.34375
+duration = 0.194531
+midi = 71
+velocity = 0.735
+
+[[notes]]
+member = "Iris Current"
+time = 107.578125
+duration = 0.194531
+midi = 69
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 107.8125
+duration = 0.778125
+midi = 67
+velocity = 0.665
+
+[[notes]]
+member = "Vera Rosin"
+time = 107.578125
+duration = 0.159375
+midi = 71
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 108.28125
+duration = 0.159375
+midi = 71
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 107.109375
+duration = 0.632812
+midi = 71
+velocity = 0.4
+
+[[notes]]
+member = "Rook Halliday"
+time = 107.578125
+duration = 0.107813
+midi = 71
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 108.28125
+duration = 0.107813
+midi = 71
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 108.75
+duration = 0.583594
+midi = 69
+velocity = 0.77
+
+[[notes]]
+member = "Iris Current"
+time = 109.453125
+duration = 0.194531
+midi = 71
+velocity = 0.735
+
+[[notes]]
+member = "Iris Current"
+time = 109.6875
+duration = 0.389062
+midi = 74
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 110.15625
+duration = 0.389062
+midi = 78
+velocity = 0.665
+
+[[notes]]
+member = "Iris Current"
+time = 108.75
+duration = 0.529687
+midi = 38
+velocity = 0.5005
+
+[[notes]]
+member = "Mira Fern"
+time = 108.984375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 109.921875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 109.453125
+duration = 0.09375
+midi = 54
+velocity = 0.504
+
+[[notes]]
+member = "Calder Mallet"
+time = 110.15625
+duration = 0.09375
+midi = 57
+velocity = 0.469
+
+[[notes]]
+member = "Olin Reed"
+time = 109.453125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 109.453125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 110.15625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 110.625
+duration = 0.778125
+midi = 76
+velocity = 0.77
+
+[[notes]]
+member = "Iris Current"
+time = 111.5625
+duration = 0.389062
+midi = 71
+velocity = 0.735
+
+[[notes]]
+member = "Mira Fern"
+time = 110.859375
+duration = 0.632812
+midi = 67
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 111.796875
+duration = 0.632812
+midi = 76
+velocity = 0.43
+
+[[notes]]
+member = "Iris Current"
+time = 112.5
+duration = 0.679688
+midi = 36
+velocity = 0.5159
+
+[[notes]]
+member = "Iris Current"
+time = 113.90625
+duration = 0.239063
+midi = 52
+velocity = 0.4004
+
+[[notes]]
+member = "Vera Rosin"
+time = 112.5
+duration = 0.43125
+midi = 72
+velocity = 0.4712
+pressure = 0.737
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 112.96875
+duration = 0.43125
+midi = 76
+velocity = 0.4278
+pressure = 0.704
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 113.4375
+duration = 0.43125
+midi = 79
+velocity = 0.4278
+pressure = 0.704
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 113.90625
+duration = 0.43125
+midi = 81
+velocity = 0.4278
+pressure = 0.704
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 113.203125
+duration = 0.09375
+midi = 55
+velocity = 0.504
+
+[[notes]]
+member = "Calder Mallet"
+time = 113.90625
+duration = 0.09375
+midi = 60
+velocity = 0.469
+
+[[notes]]
+member = "Iris Current"
+time = 114.375
+duration = 0.679688
+midi = 52
+velocity = 0.5159
+
+[[notes]]
+member = "Vera Rosin"
+time = 114.375
+duration = 0.215625
+midi = 79
+velocity = 0.4712
+pressure = 0.737
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 114.609375
+duration = 0.646875
+midi = 76
+velocity = 0.4278
+pressure = 0.704
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 115.3125
+duration = 0.43125
+midi = 72
+velocity = 0.4278
+pressure = 0.704
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 115.78125
+duration = 0.43125
+midi = 69
+velocity = 0.4278
+pressure = 0.704
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 114.609375
+duration = 0.632812
+midi = 60
+velocity = 0.4
+
+[[notes]]
+member = "Rook Halliday"
+time = 115.078125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 115.78125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 116.25
+duration = 0.679688
+midi = 38
+velocity = 0.5159
+
+[[notes]]
+member = "Vera Rosin"
+time = 116.25
+duration = 0.8625
+midi = 74
+velocity = 0.4712
+pressure = 0.737
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 117.1875
+duration = 0.43125
+midi = 69
+velocity = 0.4278
+pressure = 0.704
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 117.65625
+duration = 0.43125
+midi = 66
+velocity = 0.4278
+pressure = 0.704
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 116.484375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 117.421875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 116.953125
+duration = 0.09375
+midi = 57
+velocity = 0.504
+
+[[notes]]
+member = "Calder Mallet"
+time = 117.65625
+duration = 0.09375
+midi = 62
+velocity = 0.469
+
+[[notes]]
+member = "Olin Reed"
+time = 116.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 116.953125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 117.65625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Vera Rosin"
+time = 118.125
+duration = 1.009125
+midi = 69
+velocity = 0.4712
+pressure = 0.737
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Iris Current"
+time = 120.0
+duration = 1.59375
+midi = 40
+velocity = 0.29
+
+[[notes]]
+member = "Iris Current"
+time = 120.234375
+duration = 1.532812
+midi = 64
+velocity = 0.26
+
+[[notes]]
+member = "Vera Rosin"
+time = 120.234375
+duration = 1.40625
+midi = 67
+velocity = 0.29
+pressure = 0.516
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Olin Reed"
+time = 122.109375
+duration = 1.40625
+midi = 50
+velocity = 0.29
+pressure = 0.439
+
+[[notes]]
+member = "Mira Fern"
+time = 125.15625
+duration = 0.46875
+midi = 76
+velocity = 0.24
+
+[[notes]]
+member = "Calder Mallet"
+time = 124.453125
+duration = 0.09375
+midi = 52
+velocity = 0.2268
+
+[[notes]]
+member = "Iris Current"
+time = 125.625
+duration = 1.59375
+midi = 43
+velocity = 0.29
+
+[[notes]]
+member = "Iris Current"
+time = 125.859375
+duration = 1.532812
+midi = 67
+velocity = 0.26
+
+[[notes]]
+member = "Iris Current"
+time = 127.5
+duration = 1.59375
+midi = 45
+velocity = 0.29
+
+[[notes]]
+member = "Iris Current"
+time = 127.734375
+duration = 1.532812
+midi = 72
+velocity = 0.26
+
+[[notes]]
+member = "Vera Rosin"
+time = 127.734375
+duration = 1.40625
+midi = 72
+velocity = 0.29
+pressure = 0.516
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Olin Reed"
+time = 129.609375
+duration = 1.40625
+midi = 55
+velocity = 0.29
+pressure = 0.439
+
+[[notes]]
+member = "Mira Fern"
+time = 132.65625
+duration = 0.46875
+midi = 76
+velocity = 0.24
+
+[[notes]]
+member = "Calder Mallet"
+time = 131.953125
+duration = 0.09375
+midi = 55
+velocity = 0.2268
+
+[[notes]]
+member = "Iris Current"
+time = 133.125
+duration = 1.59375
+midi = 38
+velocity = 0.29
+
+[[notes]]
+member = "Iris Current"
+time = 133.359375
+duration = 1.532812
+midi = 66
+velocity = 0.26
+
+[[notes]]
+member = "Iris Current"
+time = 135.0
+duration = 1.59375
+midi = 40
+velocity = 0.29
+
+[[notes]]
+member = "Iris Current"
+time = 135.234375
+duration = 1.532812
+midi = 64
+velocity = 0.26
+
+[[notes]]
+member = "Vera Rosin"
+time = 135.234375
+duration = 1.40625
+midi = 67
+velocity = 0.29
+pressure = 0.516
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Iris Current"
+time = 138.28125
+duration = 0.375
+midi = 62
+velocity = 0.25
+
+[[notes]]
+member = "Olin Reed"
+time = 137.109375
+duration = 1.40625
+midi = 50
+velocity = 0.29
+pressure = 0.439
+
+[[notes]]
+member = "Iris Current"
+time = 140.15625
+duration = 0.375
+midi = 52
+velocity = 0.25
+
+[[notes]]
+member = "Mira Fern"
+time = 140.15625
+duration = 0.46875
+midi = 76
+velocity = 0.24
+
+[[notes]]
+member = "Calder Mallet"
+time = 139.453125
+duration = 0.09375
+midi = 52
+velocity = 0.2268
+
+[[notes]]
+member = "Iris Current"
+time = 140.625
+duration = 1.59375
+midi = 43
+velocity = 0.29
+
+[[notes]]
+member = "Iris Current"
+time = 140.859375
+duration = 1.532812
+midi = 67
+velocity = 0.26
+
+[[notes]]
+member = "Iris Current"
+time = 142.5
+duration = 1.59375
+midi = 45
+velocity = 0.29
+
+[[notes]]
+member = "Iris Current"
+time = 142.734375
+duration = 1.532812
+midi = 72
+velocity = 0.26
+
+[[notes]]
+member = "Vera Rosin"
+time = 142.734375
+duration = 1.40625
+midi = 72
+velocity = 0.29
+pressure = 0.516
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Iris Current"
+time = 145.78125
+duration = 0.375
+midi = 55
+velocity = 0.25
+
+[[notes]]
+member = "Olin Reed"
+time = 144.609375
+duration = 1.40625
+midi = 55
+velocity = 0.29
+pressure = 0.439
+
+[[notes]]
+member = "Iris Current"
+time = 147.65625
+duration = 0.375
+midi = 52
+velocity = 0.25
+
+[[notes]]
+member = "Mira Fern"
+time = 147.65625
+duration = 0.46875
+midi = 76
+velocity = 0.24
+
+[[notes]]
+member = "Calder Mallet"
+time = 146.953125
+duration = 0.09375
+midi = 55
+velocity = 0.2268
+
+[[notes]]
+member = "Iris Current"
+time = 148.125
+duration = 1.59375
+midi = 38
+velocity = 0.29
+
+[[notes]]
+member = "Iris Current"
+time = 148.359375
+duration = 1.532812
+midi = 66
+velocity = 0.26
+
+[[notes]]
+member = "Iris Current"
+time = 150.0
+duration = 0.679688
+midi = 43
+velocity = 0.3417
+
+[[notes]]
+member = "Iris Current"
+time = 151.40625
+duration = 0.239063
+midi = 59
+velocity = 0.2652
+
+[[notes]]
+member = "Vera Rosin"
+time = 150.0
+duration = 0.646875
+midi = 71
+velocity = 0.341
+pressure = 0.639
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 150.703125
+duration = 0.646875
+midi = 74
+velocity = 0.2976
+pressure = 0.606
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 151.40625
+duration = 0.43125
+midi = 79
+velocity = 0.2976
+pressure = 0.606
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 150.703125
+duration = 0.09375
+midi = 59
+velocity = 0.3591
+
+[[notes]]
+member = "Calder Mallet"
+time = 151.40625
+duration = 0.09375
+midi = 62
+velocity = 0.3241
+
+[[notes]]
+member = "Vera Rosin"
+time = 151.875
+duration = 0.43125
+midi = 78
+velocity = 0.341
+pressure = 0.639
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 152.34375
+duration = 0.215625
+midi = 76
+velocity = 0.2976
+pressure = 0.606
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 152.578125
+duration = 0.646875
+midi = 74
+velocity = 0.2976
+pressure = 0.606
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 152.109375
+duration = 0.632812
+midi = 66
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 152.578125
+duration = 0.107813
+midi = 66
+velocity = 0.2451
+
+[[notes]]
+member = "Rook Halliday"
+time = 153.28125
+duration = 0.107813
+midi = 66
+velocity = 0.2451
+
+[[notes]]
+member = "Iris Current"
+time = 153.75
+duration = 0.679688
+midi = 40
+velocity = 0.3417
+
+[[notes]]
+member = "Vera Rosin"
+time = 153.75
+duration = 0.646875
+midi = 71
+velocity = 0.341
+pressure = 0.639
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 154.453125
+duration = 0.646875
+midi = 74
+velocity = 0.2976
+pressure = 0.606
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 155.15625
+duration = 0.43125
+midi = 76
+velocity = 0.2976
+pressure = 0.606
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 154.453125
+duration = 0.09375
+midi = 55
+velocity = 0.3591
+
+[[notes]]
+member = "Calder Mallet"
+time = 155.15625
+duration = 0.09375
+midi = 59
+velocity = 0.3241
+
+[[notes]]
+member = "Olin Reed"
+time = 154.453125
+duration = 0.440625
+midi = 59
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 154.453125
+duration = 0.107813
+midi = 67
+velocity = 0.2451
+
+[[notes]]
+member = "Rook Halliday"
+time = 155.15625
+duration = 0.107813
+midi = 67
+velocity = 0.2451
+
+[[notes]]
+member = "Vera Rosin"
+time = 155.625
+duration = 0.43125
+midi = 72
+velocity = 0.341
+pressure = 0.639
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 156.09375
+duration = 0.215625
+midi = 71
+velocity = 0.2976
+pressure = 0.606
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 156.328125
+duration = 0.215625
+midi = 69
+velocity = 0.2976
+pressure = 0.606
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 156.5625
+duration = 0.336375
+midi = 67
+velocity = 0.2976
+pressure = 0.606
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 155.859375
+duration = 0.632812
+midi = 64
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 156.796875
+duration = 0.632812
+midi = 72
+velocity = 0.35
+
+[[notes]]
+member = "Iris Current"
+time = 157.5
+duration = 0.679688
+midi = 43
+velocity = 0.3417
+
+[[notes]]
+member = "Iris Current"
+time = 158.90625
+duration = 0.239063
+midi = 59
+velocity = 0.2652
+
+[[notes]]
+member = "Calder Mallet"
+time = 158.203125
+duration = 0.09375
+midi = 62
+velocity = 0.3591
+
+[[notes]]
+member = "Calder Mallet"
+time = 158.90625
+duration = 0.09375
+midi = 67
+velocity = 0.3241
+
+[[notes]]
+member = "Olin Reed"
+time = 157.5
+duration = 0.583594
+midi = 59
+velocity = 0.49
+pressure = 0.521
+
+[[notes]]
+member = "Olin Reed"
+time = 158.203125
+duration = 0.583594
+midi = 62
+velocity = 0.441
+pressure = 0.501
+
+[[notes]]
+member = "Olin Reed"
+time = 158.90625
+duration = 0.389062
+midi = 67
+velocity = 0.441
+pressure = 0.501
+
+[[notes]]
+member = "Vera Rosin"
+time = 160.078125
+duration = 0.159375
+midi = 72
+velocity = 0.21
+pressure = 0.526
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 160.78125
+duration = 0.159375
+midi = 72
+velocity = 0.21
+pressure = 0.526
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 159.609375
+duration = 0.632812
+midi = 60
+velocity = 0.32
+
+[[notes]]
+member = "Olin Reed"
+time = 159.375
+duration = 0.389062
+midi = 69
+velocity = 0.49
+pressure = 0.521
+
+[[notes]]
+member = "Olin Reed"
+time = 159.84375
+duration = 0.194531
+midi = 67
+velocity = 0.441
+pressure = 0.501
+
+[[notes]]
+member = "Olin Reed"
+time = 160.078125
+duration = 0.583594
+midi = 64
+velocity = 0.441
+pressure = 0.501
+
+[[notes]]
+member = "Olin Reed"
+time = 160.78125
+duration = 0.389062
+midi = 60
+velocity = 0.441
+pressure = 0.501
+
+[[notes]]
+member = "Rook Halliday"
+time = 160.078125
+duration = 0.107813
+midi = 60
+velocity = 0.2451
+
+[[notes]]
+member = "Rook Halliday"
+time = 160.78125
+duration = 0.107813
+midi = 60
+velocity = 0.2451
+
+[[notes]]
+member = "Iris Current"
+time = 161.25
+duration = 0.679688
+midi = 38
+velocity = 0.3417
+
+[[notes]]
+member = "Calder Mallet"
+time = 161.953125
+duration = 0.09375
+midi = 57
+velocity = 0.3591
+
+[[notes]]
+member = "Calder Mallet"
+time = 162.65625
+duration = 0.09375
+midi = 62
+velocity = 0.3241
+
+[[notes]]
+member = "Olin Reed"
+time = 161.25
+duration = 0.194531
+midi = 62
+velocity = 0.49
+pressure = 0.521
+
+[[notes]]
+member = "Olin Reed"
+time = 161.484375
+duration = 0.194531
+midi = 57
+velocity = 0.441
+pressure = 0.501
+
+[[notes]]
+member = "Olin Reed"
+time = 161.71875
+duration = 0.389062
+midi = 57
+velocity = 0.441
+pressure = 0.501
+
+[[notes]]
+member = "Olin Reed"
+time = 162.1875
+duration = 0.389062
+midi = 54
+velocity = 0.441
+pressure = 0.501
+
+[[notes]]
+member = "Olin Reed"
+time = 162.65625
+duration = 0.389062
+midi = 57
+velocity = 0.441
+pressure = 0.501
+
+[[notes]]
+member = "Rook Halliday"
+time = 161.953125
+duration = 0.107813
+midi = 66
+velocity = 0.2451
+
+[[notes]]
+member = "Rook Halliday"
+time = 162.65625
+duration = 0.107813
+midi = 66
+velocity = 0.2451
+
+[[notes]]
+member = "Olin Reed"
+time = 163.125
+duration = 0.778125
+midi = 55
+velocity = 0.49
+pressure = 0.521
+
+[[notes]]
+member = "Iris Current"
+time = 165.0
+duration = 0.679688
+midi = 43
+velocity = 0.3417
+
+[[notes]]
+member = "Iris Current"
+time = 166.40625
+duration = 0.239063
+midi = 59
+velocity = 0.2652
+
+[[notes]]
+member = "Calder Mallet"
+time = 165.703125
+duration = 0.09375
+midi = 59
+velocity = 0.3591
+
+[[notes]]
+member = "Calder Mallet"
+time = 166.40625
+duration = 0.09375
+midi = 62
+velocity = 0.3241
+
+[[notes]]
+member = "Rook Halliday"
+time = 165.0
+duration = 0.45
+midi = 71
+velocity = 0.5676
+
+[[notes]]
+member = "Rook Halliday"
+time = 165.46875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 165.703125
+duration = 0.45
+midi = 74
+velocity = 0.5031
+
+[[notes]]
+member = "Rook Halliday"
+time = 166.171875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 166.40625
+duration = 0.3
+midi = 79
+velocity = 0.5676
+
+[[notes]]
+member = "Vera Rosin"
+time = 167.578125
+duration = 0.159375
+midi = 66
+velocity = 0.21
+pressure = 0.526
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 168.28125
+duration = 0.159375
+midi = 66
+velocity = 0.21
+pressure = 0.526
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 167.109375
+duration = 0.632812
+midi = 66
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 166.875
+duration = 0.3
+midi = 78
+velocity = 0.5676
+
+[[notes]]
+member = "Rook Halliday"
+time = 167.34375
+duration = 0.15
+midi = 76
+velocity = 0.5676
+
+[[notes]]
+member = "Rook Halliday"
+time = 167.578125
+duration = 0.45
+midi = 74
+velocity = 0.5031
+
+[[notes]]
+member = "Iris Current"
+time = 168.75
+duration = 0.679688
+midi = 40
+velocity = 0.3417
+
+[[notes]]
+member = "Calder Mallet"
+time = 169.453125
+duration = 0.09375
+midi = 55
+velocity = 0.3591
+
+[[notes]]
+member = "Calder Mallet"
+time = 170.15625
+duration = 0.09375
+midi = 59
+velocity = 0.3241
+
+[[notes]]
+member = "Olin Reed"
+time = 169.453125
+duration = 0.440625
+midi = 59
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 168.75
+duration = 0.45
+midi = 71
+velocity = 0.5676
+
+[[notes]]
+member = "Rook Halliday"
+time = 169.21875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 169.453125
+duration = 0.45
+midi = 74
+velocity = 0.5031
+
+[[notes]]
+member = "Rook Halliday"
+time = 169.921875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 170.15625
+duration = 0.3
+midi = 76
+velocity = 0.5676
+
+[[notes]]
+member = "Mira Fern"
+time = 170.859375
+duration = 0.632812
+midi = 64
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 171.796875
+duration = 0.632812
+midi = 72
+velocity = 0.35
+
+[[notes]]
+member = "Rook Halliday"
+time = 170.625
+duration = 0.3
+midi = 72
+velocity = 0.5676
+
+[[notes]]
+member = "Rook Halliday"
+time = 171.09375
+duration = 0.15
+midi = 71
+velocity = 0.5676
+
+[[notes]]
+member = "Rook Halliday"
+time = 171.328125
+duration = 0.15
+midi = 69
+velocity = 0.5031
+
+[[notes]]
+member = "Rook Halliday"
+time = 171.5625
+duration = 0.3
+midi = 67
+velocity = 0.5676
+
+[[notes]]
+member = "Iris Current"
+time = 172.5
+duration = 0.679688
+midi = 43
+velocity = 0.3417
+
+[[notes]]
+member = "Iris Current"
+time = 173.90625
+duration = 0.239063
+midi = 59
+velocity = 0.2652
+
+[[notes]]
+member = "Mira Fern"
+time = 172.5
+duration = 0.675
+midi = 71
+velocity = 0.6
+
+[[notes]]
+member = "Mira Fern"
+time = 173.203125
+duration = 0.675
+midi = 74
+velocity = 0.55
+
+[[notes]]
+member = "Mira Fern"
+time = 173.90625
+duration = 0.45
+midi = 79
+velocity = 0.6
+
+[[notes]]
+member = "Calder Mallet"
+time = 173.203125
+duration = 0.09375
+midi = 62
+velocity = 0.3591
+
+[[notes]]
+member = "Calder Mallet"
+time = 173.90625
+duration = 0.09375
+midi = 67
+velocity = 0.3241
+
+[[notes]]
+member = "Vera Rosin"
+time = 175.078125
+duration = 0.159375
+midi = 72
+velocity = 0.21
+pressure = 0.526
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 175.78125
+duration = 0.159375
+midi = 72
+velocity = 0.21
+pressure = 0.526
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 174.375
+duration = 0.45
+midi = 81
+velocity = 0.6
+
+[[notes]]
+member = "Mira Fern"
+time = 174.84375
+duration = 0.225
+midi = 79
+velocity = 0.55
+
+[[notes]]
+member = "Mira Fern"
+time = 175.078125
+duration = 0.675
+midi = 76
+velocity = 0.6
+
+[[notes]]
+member = "Mira Fern"
+time = 175.78125
+duration = 0.45
+midi = 72
+velocity = 0.55
+
+[[notes]]
+member = "Rook Halliday"
+time = 175.078125
+duration = 0.107813
+midi = 60
+velocity = 0.2451
+
+[[notes]]
+member = "Rook Halliday"
+time = 175.78125
+duration = 0.107813
+midi = 60
+velocity = 0.2451
+
+[[notes]]
+member = "Iris Current"
+time = 176.25
+duration = 0.679688
+midi = 38
+velocity = 0.3417
+
+[[notes]]
+member = "Mira Fern"
+time = 176.25
+duration = 0.225
+midi = 74
+velocity = 0.6
+
+[[notes]]
+member = "Mira Fern"
+time = 176.484375
+duration = 0.225
+midi = 69
+velocity = 0.55
+
+[[notes]]
+member = "Mira Fern"
+time = 176.71875
+duration = 0.45
+midi = 69
+velocity = 0.6
+
+[[notes]]
+member = "Mira Fern"
+time = 177.1875
+duration = 0.45
+midi = 66
+velocity = 0.55
+
+[[notes]]
+member = "Mira Fern"
+time = 177.65625
+duration = 0.45
+midi = 69
+velocity = 0.6
+
+[[notes]]
+member = "Calder Mallet"
+time = 176.953125
+duration = 0.09375
+midi = 57
+velocity = 0.3591
+
+[[notes]]
+member = "Calder Mallet"
+time = 177.65625
+duration = 0.09375
+midi = 62
+velocity = 0.3241
+
+[[notes]]
+member = "Olin Reed"
+time = 176.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 176.953125
+duration = 0.107813
+midi = 66
+velocity = 0.2451
+
+[[notes]]
+member = "Rook Halliday"
+time = 177.65625
+duration = 0.107813
+midi = 66
+velocity = 0.2451
+
+[[notes]]
+member = "Mira Fern"
+time = 178.125
+duration = 0.9
+midi = 67
+velocity = 0.6
+
+[[notes]]
+member = "Iris Current"
+time = 180.0
+duration = 0.679688
+midi = 43
+velocity = 0.3417
+
+[[notes]]
+member = "Iris Current"
+time = 181.40625
+duration = 0.239063
+midi = 59
+velocity = 0.2652
+
+[[notes]]
+member = "Calder Mallet"
+time = 180.0
+duration = 0.365625
+midi = 71
+velocity = 0.57
+
+[[notes]]
+member = "Calder Mallet"
+time = 180.703125
+duration = 0.365625
+midi = 74
+velocity = 0.5529
+
+[[notes]]
+member = "Calder Mallet"
+time = 181.40625
+duration = 0.31875
+midi = 79
+velocity = 0.5016
+
+[[notes]]
+member = "Vera Rosin"
+time = 182.578125
+duration = 0.159375
+midi = 66
+velocity = 0.21
+pressure = 0.526
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 183.28125
+duration = 0.159375
+midi = 66
+velocity = 0.21
+pressure = 0.526
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 182.109375
+duration = 0.632812
+midi = 66
+velocity = 0.32
+
+[[notes]]
+member = "Calder Mallet"
+time = 181.875
+duration = 0.31875
+midi = 78
+velocity = 0.57
+
+[[notes]]
+member = "Calder Mallet"
+time = 182.34375
+duration = 0.159375
+midi = 76
+velocity = 0.5529
+
+[[notes]]
+member = "Calder Mallet"
+time = 182.578125
+duration = 0.365625
+midi = 74
+velocity = 0.5016
+
+[[notes]]
+member = "Rook Halliday"
+time = 182.578125
+duration = 0.107813
+midi = 66
+velocity = 0.2451
+
+[[notes]]
+member = "Rook Halliday"
+time = 183.28125
+duration = 0.107813
+midi = 66
+velocity = 0.2451
+
+[[notes]]
+member = "Iris Current"
+time = 183.75
+duration = 0.679688
+midi = 40
+velocity = 0.3417
+
+[[notes]]
+member = "Calder Mallet"
+time = 183.75
+duration = 0.365625
+midi = 71
+velocity = 0.57
+
+[[notes]]
+member = "Calder Mallet"
+time = 184.453125
+duration = 0.365625
+midi = 74
+velocity = 0.5529
+
+[[notes]]
+member = "Calder Mallet"
+time = 185.15625
+duration = 0.31875
+midi = 76
+velocity = 0.5016
+
+[[notes]]
+member = "Olin Reed"
+time = 184.453125
+duration = 0.440625
+midi = 59
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 184.453125
+duration = 0.107813
+midi = 67
+velocity = 0.2451
+
+[[notes]]
+member = "Rook Halliday"
+time = 185.15625
+duration = 0.107813
+midi = 67
+velocity = 0.2451
+
+[[notes]]
+member = "Mira Fern"
+time = 185.859375
+duration = 0.632812
+midi = 64
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 186.796875
+duration = 0.632812
+midi = 72
+velocity = 0.35
+
+[[notes]]
+member = "Calder Mallet"
+time = 185.625
+duration = 0.31875
+midi = 72
+velocity = 0.57
+
+[[notes]]
+member = "Calder Mallet"
+time = 186.09375
+duration = 0.159375
+midi = 71
+velocity = 0.5529
+
+[[notes]]
+member = "Calder Mallet"
+time = 186.328125
+duration = 0.159375
+midi = 69
+velocity = 0.5016
+
+[[notes]]
+member = "Calder Mallet"
+time = 186.5625
+duration = 0.31875
+midi = 67
+velocity = 0.5529
+
+[[notes]]
+member = "Iris Current"
+time = 187.5
+duration = 0.583594
+midi = 59
+velocity = 0.51
+
+[[notes]]
+member = "Iris Current"
+time = 188.203125
+duration = 0.583594
+midi = 62
+velocity = 0.475
+
+[[notes]]
+member = "Iris Current"
+time = 188.90625
+duration = 0.389062
+midi = 67
+velocity = 0.44
+
+[[notes]]
+member = "Iris Current"
+time = 187.5
+duration = 0.529687
+midi = 43
+velocity = 0.3315
+
+[[notes]]
+member = "Calder Mallet"
+time = 188.203125
+duration = 0.09375
+midi = 62
+velocity = 0.3591
+
+[[notes]]
+member = "Calder Mallet"
+time = 188.90625
+duration = 0.09375
+midi = 67
+velocity = 0.3241
+
+[[notes]]
+member = "Iris Current"
+time = 189.375
+duration = 0.389062
+midi = 69
+velocity = 0.51
+
+[[notes]]
+member = "Iris Current"
+time = 189.84375
+duration = 0.194531
+midi = 67
+velocity = 0.475
+
+[[notes]]
+member = "Iris Current"
+time = 190.078125
+duration = 0.583594
+midi = 64
+velocity = 0.44
+
+[[notes]]
+member = "Iris Current"
+time = 190.78125
+duration = 0.389062
+midi = 60
+velocity = 0.405
+
+[[notes]]
+member = "Vera Rosin"
+time = 190.078125
+duration = 0.159375
+midi = 72
+velocity = 0.21
+pressure = 0.526
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 190.78125
+duration = 0.159375
+midi = 72
+velocity = 0.21
+pressure = 0.526
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 189.609375
+duration = 0.632812
+midi = 60
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 190.078125
+duration = 0.107813
+midi = 60
+velocity = 0.2451
+
+[[notes]]
+member = "Rook Halliday"
+time = 190.78125
+duration = 0.107813
+midi = 60
+velocity = 0.2451
+
+[[notes]]
+member = "Iris Current"
+time = 191.25
+duration = 0.194531
+midi = 62
+velocity = 0.51
+
+[[notes]]
+member = "Iris Current"
+time = 191.484375
+duration = 0.194531
+midi = 57
+velocity = 0.475
+
+[[notes]]
+member = "Iris Current"
+time = 191.71875
+duration = 0.389062
+midi = 57
+velocity = 0.44
+
+[[notes]]
+member = "Iris Current"
+time = 192.1875
+duration = 0.389062
+midi = 54
+velocity = 0.405
+
+[[notes]]
+member = "Iris Current"
+time = 192.65625
+duration = 0.389062
+midi = 57
+velocity = 0.37
+
+[[notes]]
+member = "Iris Current"
+time = 191.25
+duration = 0.529687
+midi = 38
+velocity = 0.3315
+
+[[notes]]
+member = "Calder Mallet"
+time = 191.953125
+duration = 0.09375
+midi = 57
+velocity = 0.3591
+
+[[notes]]
+member = "Calder Mallet"
+time = 192.65625
+duration = 0.09375
+midi = 62
+velocity = 0.3241
+
+[[notes]]
+member = "Olin Reed"
+time = 191.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 191.953125
+duration = 0.107813
+midi = 66
+velocity = 0.2451
+
+[[notes]]
+member = "Rook Halliday"
+time = 192.65625
+duration = 0.107813
+midi = 66
+velocity = 0.2451
+
+[[notes]]
+member = "Iris Current"
+time = 193.125
+duration = 0.778125
+midi = 55
+velocity = 0.51
+
+[[notes]]
+member = "Iris Current"
+time = 195.0
+duration = 0.6
+midi = 40
+velocity = 0.31
+
+[[notes]]
+member = "Olin Reed"
+time = 195.0
+duration = 0.515625
+midi = 55
+velocity = 0.53
+pressure = 0.537
+
+[[notes]]
+member = "Olin Reed"
+time = 195.703125
+duration = 0.323437
+midi = 59
+velocity = 0.495
+pressure = 0.523
+
+[[notes]]
+member = "Olin Reed"
+time = 196.40625
+duration = 0.215625
+midi = 64
+velocity = 0.46
+pressure = 0.509
+
+[[notes]]
+member = "Olin Reed"
+time = 196.875
+duration = 0.515625
+midi = 54
+velocity = 0.553
+pressure = 0.547
+
+[[notes]]
+member = "Olin Reed"
+time = 197.578125
+duration = 0.323437
+midi = 50
+velocity = 0.518
+pressure = 0.532
+
+[[notes]]
+member = "Olin Reed"
+time = 198.28125
+duration = 0.215625
+midi = 47
+velocity = 0.483
+pressure = 0.518
+
+[[notes]]
+member = "Olin Reed"
+time = 198.75
+duration = 0.515625
+midi = 48
+velocity = 0.576
+pressure = 0.556
+
+[[notes]]
+member = "Olin Reed"
+time = 199.453125
+duration = 0.323437
+midi = 52
+velocity = 0.541
+pressure = 0.542
+
+[[notes]]
+member = "Olin Reed"
+time = 200.15625
+duration = 0.215625
+midi = 55
+velocity = 0.506
+pressure = 0.527
+
+[[notes]]
+member = "Olin Reed"
+time = 200.625
+duration = 0.515625
+midi = 50
+velocity = 0.599
+pressure = 0.566
+
+[[notes]]
+member = "Olin Reed"
+time = 201.328125
+duration = 0.323437
+midi = 47
+velocity = 0.564
+pressure = 0.551
+
+[[notes]]
+member = "Iris Current"
+time = 202.5
+duration = 0.6
+midi = 45
+velocity = 0.31
+
+[[notes]]
+member = "Olin Reed"
+time = 202.5
+duration = 0.515625
+midi = 48
+velocity = 0.53
+pressure = 0.537
+
+[[notes]]
+member = "Olin Reed"
+time = 203.203125
+duration = 0.323437
+midi = 52
+velocity = 0.495
+pressure = 0.523
+
+[[notes]]
+member = "Olin Reed"
+time = 203.90625
+duration = 0.215625
+midi = 48
+velocity = 0.46
+pressure = 0.509
+
+[[notes]]
+member = "Mira Fern"
+time = 205.546875
+duration = 0.632812
+midi = 67
+velocity = 0.27
+
+[[notes]]
+member = "Olin Reed"
+time = 204.375
+duration = 0.515625
+midi = 64
+velocity = 0.553
+pressure = 0.547
+
+[[notes]]
+member = "Olin Reed"
+time = 205.078125
+duration = 0.323437
+midi = 59
+velocity = 0.518
+pressure = 0.532
+
+[[notes]]
+member = "Olin Reed"
+time = 205.78125
+duration = 0.215625
+midi = 55
+velocity = 0.483
+pressure = 0.518
+
+[[notes]]
+member = "Olin Reed"
+time = 206.25
+duration = 0.515625
+midi = 55
+velocity = 0.576
+pressure = 0.556
+
+[[notes]]
+member = "Olin Reed"
+time = 206.953125
+duration = 0.323437
+midi = 60
+velocity = 0.541
+pressure = 0.542
+
+[[notes]]
+member = "Olin Reed"
+time = 207.65625
+duration = 0.215625
+midi = 55
+velocity = 0.506
+pressure = 0.527
+
+[[notes]]
+member = "Olin Reed"
+time = 208.125
+duration = 0.515625
+midi = 54
+velocity = 0.599
+pressure = 0.566
+
+[[notes]]
+member = "Iris Current"
+time = 210.0
+duration = 0.6
+midi = 40
+velocity = 0.31
+
+[[notes]]
+member = "Olin Reed"
+time = 210.0
+duration = 0.515625
+midi = 64
+velocity = 0.65
+pressure = 0.587
+
+[[notes]]
+member = "Olin Reed"
+time = 210.703125
+duration = 0.323437
+midi = 67
+velocity = 0.615
+pressure = 0.572
+
+[[notes]]
+member = "Olin Reed"
+time = 211.40625
+duration = 0.215625
+midi = 64
+velocity = 0.58
+pressure = 0.558
+
+[[notes]]
+member = "Olin Reed"
+time = 211.875
+duration = 0.515625
+midi = 54
+velocity = 0.673
+pressure = 0.596
+
+[[notes]]
+member = "Olin Reed"
+time = 212.578125
+duration = 0.323437
+midi = 59
+velocity = 0.638
+pressure = 0.582
+
+[[notes]]
+member = "Olin Reed"
+time = 213.28125
+duration = 0.215625
+midi = 50
+velocity = 0.603
+pressure = 0.567
+
+[[notes]]
+member = "Olin Reed"
+time = 213.75
+duration = 0.515625
+midi = 60
+velocity = 0.696
+pressure = 0.605
+
+[[notes]]
+member = "Olin Reed"
+time = 214.453125
+duration = 0.323437
+midi = 55
+velocity = 0.661
+pressure = 0.591
+
+[[notes]]
+member = "Olin Reed"
+time = 215.15625
+duration = 0.215625
+midi = 52
+velocity = 0.626
+pressure = 0.577
+
+[[notes]]
+member = "Olin Reed"
+time = 215.625
+duration = 0.515625
+midi = 50
+velocity = 0.719
+pressure = 0.615
+
+[[notes]]
+member = "Iris Current"
+time = 217.5
+duration = 0.6
+midi = 45
+velocity = 0.31
+
+[[notes]]
+member = "Olin Reed"
+time = 217.5
+duration = 0.515625
+midi = 45
+velocity = 0.65
+pressure = 0.587
+
+[[notes]]
+member = "Olin Reed"
+time = 218.203125
+duration = 0.323437
+midi = 52
+velocity = 0.615
+pressure = 0.572
+
+[[notes]]
+member = "Olin Reed"
+time = 218.90625
+duration = 0.215625
+midi = 57
+velocity = 0.58
+pressure = 0.558
+
+[[notes]]
+member = "Mira Fern"
+time = 220.546875
+duration = 0.632812
+midi = 67
+velocity = 0.27
+
+[[notes]]
+member = "Olin Reed"
+time = 219.375
+duration = 0.515625
+midi = 67
+velocity = 0.673
+pressure = 0.596
+
+[[notes]]
+member = "Olin Reed"
+time = 220.078125
+duration = 0.323437
+midi = 64
+velocity = 0.638
+pressure = 0.582
+
+[[notes]]
+member = "Olin Reed"
+time = 220.78125
+duration = 0.215625
+midi = 59
+velocity = 0.603
+pressure = 0.567
+
+[[notes]]
+member = "Olin Reed"
+time = 221.25
+duration = 0.515625
+midi = 52
+velocity = 0.696
+pressure = 0.605
+
+[[notes]]
+member = "Olin Reed"
+time = 221.953125
+duration = 0.323437
+midi = 55
+velocity = 0.661
+pressure = 0.591
+
+[[notes]]
+member = "Olin Reed"
+time = 222.65625
+duration = 0.215625
+midi = 60
+velocity = 0.626
+pressure = 0.577
+
+[[notes]]
+member = "Olin Reed"
+time = 223.125
+duration = 0.515625
+midi = 57
+velocity = 0.719
+pressure = 0.615
+
+[[notes]]
+member = "Olin Reed"
+time = 223.828125
+duration = 0.323437
+midi = 54
+velocity = 0.684
+pressure = 0.6
+
+[[notes]]
+member = "Iris Current"
+time = 225.0
+duration = 0.6
+midi = 40
+velocity = 0.31
+
+[[notes]]
+member = "Mira Fern"
+time = 225.234375
+duration = 0.632812
+midi = 64
+velocity = 0.58
+
+[[notes]]
+member = "Mira Fern"
+time = 225.703125
+duration = 0.632812
+midi = 67
+velocity = 0.62
+
+[[notes]]
+member = "Mira Fern"
+time = 225.9375
+duration = 0.632812
+midi = 71
+velocity = 0.58
+
+[[notes]]
+member = "Mira Fern"
+time = 226.40625
+duration = 0.46875
+midi = 76
+velocity = 0.58
+
+[[notes]]
+member = "Mira Fern"
+time = 227.109375
+duration = 0.632812
+midi = 74
+velocity = 0.59
+
+[[notes]]
+member = "Mira Fern"
+time = 227.578125
+duration = 0.632812
+midi = 71
+velocity = 0.63
+
+[[notes]]
+member = "Mira Fern"
+time = 227.8125
+duration = 0.632812
+midi = 62
+velocity = 0.59
+
+[[notes]]
+member = "Mira Fern"
+time = 228.984375
+duration = 0.632812
+midi = 64
+velocity = 0.6
+
+[[notes]]
+member = "Mira Fern"
+time = 229.453125
+duration = 0.632812
+midi = 67
+velocity = 0.64
+
+[[notes]]
+member = "Mira Fern"
+time = 229.6875
+duration = 0.632812
+midi = 76
+velocity = 0.6
+
+[[notes]]
+member = "Mira Fern"
+time = 230.15625
+duration = 0.46875
+midi = 79
+velocity = 0.6
+
+[[notes]]
+member = "Mira Fern"
+time = 230.859375
+duration = 0.632812
+midi = 79
+velocity = 0.61
+
+[[notes]]
+member = "Mira Fern"
+time = 231.328125
+duration = 0.632812
+midi = 74
+velocity = 0.65
+
+[[notes]]
+member = "Iris Current"
+time = 232.5
+duration = 0.6
+midi = 45
+velocity = 0.31
+
+[[notes]]
+member = "Mira Fern"
+time = 232.734375
+duration = 0.632812
+midi = 57
+velocity = 0.62
+
+[[notes]]
+member = "Mira Fern"
+time = 233.203125
+duration = 0.632812
+midi = 60
+velocity = 0.66
+
+[[notes]]
+member = "Mira Fern"
+time = 233.4375
+duration = 0.632812
+midi = 64
+velocity = 0.62
+
+[[notes]]
+member = "Mira Fern"
+time = 233.90625
+duration = 0.46875
+midi = 69
+velocity = 0.62
+
+[[notes]]
+member = "Mira Fern"
+time = 234.609375
+duration = 0.632812
+midi = 79
+velocity = 0.63
+
+[[notes]]
+member = "Mira Fern"
+time = 235.078125
+duration = 0.632812
+midi = 76
+velocity = 0.67
+
+[[notes]]
+member = "Mira Fern"
+time = 235.3125
+duration = 0.632812
+midi = 67
+velocity = 0.63
+
+[[notes]]
+member = "Mira Fern"
+time = 236.484375
+duration = 0.632812
+midi = 64
+velocity = 0.64
+
+[[notes]]
+member = "Mira Fern"
+time = 236.953125
+duration = 0.632812
+midi = 67
+velocity = 0.68
+
+[[notes]]
+member = "Mira Fern"
+time = 237.1875
+duration = 0.632812
+midi = 76
+velocity = 0.64
+
+[[notes]]
+member = "Mira Fern"
+time = 237.65625
+duration = 0.46875
+midi = 79
+velocity = 0.64
+
+[[notes]]
+member = "Mira Fern"
+time = 238.359375
+duration = 0.632812
+midi = 74
+velocity = 0.65
+
+[[notes]]
+member = "Mira Fern"
+time = 238.828125
+duration = 0.632812
+midi = 69
+velocity = 0.69
+
+[[notes]]
+member = "Iris Current"
+time = 240.0
+duration = 0.6
+midi = 40
+velocity = 0.31
+
+[[notes]]
+member = "Mira Fern"
+time = 240.234375
+duration = 0.632812
+midi = 76
+velocity = 0.66
+
+[[notes]]
+member = "Mira Fern"
+time = 240.703125
+duration = 0.632812
+midi = 71
+velocity = 0.7
+
+[[notes]]
+member = "Mira Fern"
+time = 240.9375
+duration = 0.632812
+midi = 67
+velocity = 0.66
+
+[[notes]]
+member = "Mira Fern"
+time = 241.40625
+duration = 0.46875
+midi = 64
+velocity = 0.66
+
+[[notes]]
+member = "Mira Fern"
+time = 242.109375
+duration = 0.632812
+midi = 62
+velocity = 0.67
+
+[[notes]]
+member = "Mira Fern"
+time = 242.578125
+duration = 0.632812
+midi = 71
+velocity = 0.71
+
+[[notes]]
+member = "Mira Fern"
+time = 242.8125
+duration = 0.632812
+midi = 74
+velocity = 0.67
+
+[[notes]]
+member = "Mira Fern"
+time = 243.984375
+duration = 0.632812
+midi = 79
+velocity = 0.68
+
+[[notes]]
+member = "Mira Fern"
+time = 244.453125
+duration = 0.632812
+midi = 76
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 244.6875
+duration = 0.632812
+midi = 67
+velocity = 0.68
+
+[[notes]]
+member = "Mira Fern"
+time = 245.15625
+duration = 0.46875
+midi = 64
+velocity = 0.68
+
+[[notes]]
+member = "Mira Fern"
+time = 245.859375
+duration = 0.632812
+midi = 74
+velocity = 0.69
+
+[[notes]]
+member = "Mira Fern"
+time = 246.328125
+duration = 0.632812
+midi = 79
+velocity = 0.73
+
+[[notes]]
+member = "Iris Current"
+time = 247.5
+duration = 0.6
+midi = 45
+velocity = 0.31
+
+[[notes]]
+member = "Mira Fern"
+time = 247.734375
+duration = 0.632812
+midi = 69
+velocity = 0.7
+
+[[notes]]
+member = "Mira Fern"
+time = 248.203125
+duration = 0.632812
+midi = 64
+velocity = 0.74
+
+[[notes]]
+member = "Mira Fern"
+time = 248.4375
+duration = 0.632812
+midi = 60
+velocity = 0.7
+
+[[notes]]
+member = "Mira Fern"
+time = 248.90625
+duration = 0.46875
+midi = 57
+velocity = 0.7
+
+[[notes]]
+member = "Mira Fern"
+time = 249.609375
+duration = 0.632812
+midi = 67
+velocity = 0.71
+
+[[notes]]
+member = "Mira Fern"
+time = 250.078125
+duration = 0.632812
+midi = 76
+velocity = 0.75
+
+[[notes]]
+member = "Mira Fern"
+time = 250.3125
+duration = 0.632812
+midi = 79
+velocity = 0.71
+
+[[notes]]
+member = "Mira Fern"
+time = 251.484375
+duration = 0.632812
+midi = 79
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 251.953125
+duration = 0.632812
+midi = 76
+velocity = 0.76
+
+[[notes]]
+member = "Mira Fern"
+time = 252.1875
+duration = 0.632812
+midi = 67
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 252.65625
+duration = 0.46875
+midi = 64
+velocity = 0.72
+
+[[notes]]
+member = "Mira Fern"
+time = 253.359375
+duration = 0.632812
+midi = 69
+velocity = 0.73
+
+[[notes]]
+member = "Mira Fern"
+time = 253.828125
+duration = 0.632812
+midi = 66
+velocity = 0.77
+
+[[notes]]
+member = "Mira Fern"
+time = 254.0625
+duration = 0.632812
+midi = 62
+velocity = 0.73
+
+[[notes]]
+member = "Iris Current"
+time = 255.0
+duration = 0.679688
+midi = 36
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 256.40625
+duration = 0.239063
+midi = 52
+velocity = 0.4472
+
+[[notes]]
+member = "Calder Mallet"
+time = 255.703125
+duration = 0.09375
+midi = 52
+velocity = 0.5418
+
+[[notes]]
+member = "Calder Mallet"
+time = 256.40625
+duration = 0.09375
+midi = 55
+velocity = 0.5068
+
+[[notes]]
+member = "Rook Halliday"
+time = 255.0
+duration = 0.6
+midi = 76
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 255.46875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 255.9375
+duration = 0.3
+midi = 79
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 256.40625
+duration = 0.3
+midi = 76
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 256.875
+duration = 0.679688
+midi = 50
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 258.28125
+duration = 0.239063
+midi = 59
+velocity = 0.4472
+
+[[notes]]
+member = "Vera Rosin"
+time = 257.578125
+duration = 0.159375
+midi = 71
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 258.28125
+duration = 0.159375
+midi = 71
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 257.109375
+duration = 0.632812
+midi = 71
+velocity = 0.4
+
+[[notes]]
+member = "Rook Halliday"
+time = 256.875
+duration = 0.3
+midi = 74
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 257.34375
+duration = 0.15
+midi = 71
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 257.578125
+duration = 0.15
+midi = 69
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 257.8125
+duration = 0.6
+midi = 67
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 258.75
+duration = 0.679688
+midi = 38
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 260.15625
+duration = 0.239063
+midi = 54
+velocity = 0.4472
+
+[[notes]]
+member = "Mira Fern"
+time = 258.984375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 259.921875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 259.453125
+duration = 0.09375
+midi = 54
+velocity = 0.5418
+
+[[notes]]
+member = "Calder Mallet"
+time = 260.15625
+duration = 0.09375
+midi = 57
+velocity = 0.5068
+
+[[notes]]
+member = "Olin Reed"
+time = 259.453125
+duration = 0.440625
+midi = 57
+velocity = 0.43
+pressure = 0.496
+
+[[notes]]
+member = "Rook Halliday"
+time = 258.75
+duration = 0.45
+midi = 69
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 259.453125
+duration = 0.15
+midi = 71
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 259.6875
+duration = 0.3
+midi = 74
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 260.15625
+duration = 0.3
+midi = 78
+velocity = 0.7
+
+[[notes]]
+member = "Mira Fern"
+time = 260.859375
+duration = 0.632812
+midi = 67
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 261.796875
+duration = 0.632812
+midi = 76
+velocity = 0.43
+
+[[notes]]
+member = "Rook Halliday"
+time = 260.625
+duration = 0.6
+midi = 76
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 261.5625
+duration = 0.3
+midi = 71
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 262.5
+duration = 0.679688
+midi = 36
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 263.90625
+duration = 0.239063
+midi = 52
+velocity = 0.4472
+
+[[notes]]
+member = "Mira Fern"
+time = 262.5
+duration = 0.45
+midi = 72
+velocity = 0.82
+
+[[notes]]
+member = "Mira Fern"
+time = 262.96875
+duration = 0.45
+midi = 76
+velocity = 0.77
+
+[[notes]]
+member = "Mira Fern"
+time = 263.4375
+duration = 0.45
+midi = 79
+velocity = 0.82
+
+[[notes]]
+member = "Mira Fern"
+time = 263.90625
+duration = 0.45
+midi = 81
+velocity = 0.77
+
+[[notes]]
+member = "Calder Mallet"
+time = 263.203125
+duration = 0.09375
+midi = 55
+velocity = 0.5418
+
+[[notes]]
+member = "Calder Mallet"
+time = 263.90625
+duration = 0.09375
+midi = 60
+velocity = 0.5068
+
+[[notes]]
+member = "Iris Current"
+time = 264.375
+duration = 0.679688
+midi = 52
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 265.78125
+duration = 0.239063
+midi = 60
+velocity = 0.4472
+
+[[notes]]
+member = "Vera Rosin"
+time = 265.078125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 265.78125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 264.375
+duration = 0.225
+midi = 79
+velocity = 0.82
+
+[[notes]]
+member = "Mira Fern"
+time = 264.609375
+duration = 0.675
+midi = 76
+velocity = 0.77
+
+[[notes]]
+member = "Mira Fern"
+time = 265.3125
+duration = 0.45
+midi = 72
+velocity = 0.82
+
+[[notes]]
+member = "Mira Fern"
+time = 265.78125
+duration = 0.45
+midi = 69
+velocity = 0.77
+
+[[notes]]
+member = "Rook Halliday"
+time = 265.078125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 265.78125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 266.25
+duration = 0.679688
+midi = 38
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 267.65625
+duration = 0.239063
+midi = 54
+velocity = 0.4472
+
+[[notes]]
+member = "Mira Fern"
+time = 266.25
+duration = 0.9
+midi = 74
+velocity = 0.82
+
+[[notes]]
+member = "Mira Fern"
+time = 267.1875
+duration = 0.45
+midi = 69
+velocity = 0.77
+
+[[notes]]
+member = "Mira Fern"
+time = 267.65625
+duration = 0.45
+midi = 66
+velocity = 0.82
+
+[[notes]]
+member = "Calder Mallet"
+time = 266.953125
+duration = 0.09375
+midi = 57
+velocity = 0.5418
+
+[[notes]]
+member = "Calder Mallet"
+time = 267.65625
+duration = 0.09375
+midi = 62
+velocity = 0.5068
+
+[[notes]]
+member = "Olin Reed"
+time = 266.953125
+duration = 0.440625
+midi = 57
+velocity = 0.43
+pressure = 0.496
+
+[[notes]]
+member = "Rook Halliday"
+time = 266.953125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 267.65625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Mira Fern"
+time = 268.125
+duration = 1.35
+midi = 69
+velocity = 0.82
+
+[[notes]]
+member = "Iris Current"
+time = 270.0
+duration = 0.679688
+midi = 36
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 271.40625
+duration = 0.239063
+midi = 52
+velocity = 0.4472
+
+[[notes]]
+member = "Calder Mallet"
+time = 270.0
+duration = 0.365625
+midi = 76
+velocity = 0.86
+
+[[notes]]
+member = "Calder Mallet"
+time = 270.9375
+duration = 0.31875
+midi = 79
+velocity = 0.8342
+
+[[notes]]
+member = "Calder Mallet"
+time = 271.40625
+duration = 0.31875
+midi = 76
+velocity = 0.7568
+
+[[notes]]
+member = "Iris Current"
+time = 271.875
+duration = 0.679688
+midi = 50
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 273.28125
+duration = 0.239063
+midi = 59
+velocity = 0.4472
+
+[[notes]]
+member = "Vera Rosin"
+time = 272.578125
+duration = 0.159375
+midi = 71
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 273.28125
+duration = 0.159375
+midi = 71
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 272.109375
+duration = 0.632812
+midi = 71
+velocity = 0.4
+
+[[notes]]
+member = "Calder Mallet"
+time = 271.875
+duration = 0.31875
+midi = 74
+velocity = 0.86
+
+[[notes]]
+member = "Calder Mallet"
+time = 272.34375
+duration = 0.159375
+midi = 71
+velocity = 0.8342
+
+[[notes]]
+member = "Calder Mallet"
+time = 272.578125
+duration = 0.159375
+midi = 69
+velocity = 0.7568
+
+[[notes]]
+member = "Calder Mallet"
+time = 272.8125
+duration = 0.365625
+midi = 67
+velocity = 0.8342
+
+[[notes]]
+member = "Rook Halliday"
+time = 272.578125
+duration = 0.107813
+midi = 71
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 273.28125
+duration = 0.107813
+midi = 71
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 273.75
+duration = 0.679688
+midi = 38
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 275.15625
+duration = 0.239063
+midi = 54
+velocity = 0.4472
+
+[[notes]]
+member = "Mira Fern"
+time = 273.984375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 274.921875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 273.75
+duration = 0.365625
+midi = 69
+velocity = 0.86
+
+[[notes]]
+member = "Calder Mallet"
+time = 274.453125
+duration = 0.159375
+midi = 71
+velocity = 0.8342
+
+[[notes]]
+member = "Calder Mallet"
+time = 274.6875
+duration = 0.31875
+midi = 74
+velocity = 0.7568
+
+[[notes]]
+member = "Calder Mallet"
+time = 275.15625
+duration = 0.31875
+midi = 78
+velocity = 0.8342
+
+[[notes]]
+member = "Olin Reed"
+time = 274.453125
+duration = 0.440625
+midi = 57
+velocity = 0.43
+pressure = 0.496
+
+[[notes]]
+member = "Rook Halliday"
+time = 274.453125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 275.15625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Mira Fern"
+time = 275.859375
+duration = 0.632812
+midi = 67
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 276.796875
+duration = 0.632812
+midi = 76
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 275.625
+duration = 0.365625
+midi = 76
+velocity = 0.86
+
+[[notes]]
+member = "Calder Mallet"
+time = 276.5625
+duration = 0.31875
+midi = 71
+velocity = 0.8342
+
+[[notes]]
+member = "Iris Current"
+time = 277.5
+duration = 0.389062
+midi = 72
+velocity = 0.86
+
+[[notes]]
+member = "Iris Current"
+time = 277.96875
+duration = 0.389062
+midi = 76
+velocity = 0.825
+
+[[notes]]
+member = "Iris Current"
+time = 278.4375
+duration = 0.389062
+midi = 79
+velocity = 0.79
+
+[[notes]]
+member = "Iris Current"
+time = 278.90625
+duration = 0.389062
+midi = 81
+velocity = 0.755
+
+[[notes]]
+member = "Iris Current"
+time = 277.5
+duration = 0.529687
+midi = 36
+velocity = 0.559
+
+[[notes]]
+member = "Calder Mallet"
+time = 278.203125
+duration = 0.09375
+midi = 55
+velocity = 0.5418
+
+[[notes]]
+member = "Calder Mallet"
+time = 278.90625
+duration = 0.09375
+midi = 60
+velocity = 0.5068
+
+[[notes]]
+member = "Iris Current"
+time = 279.375
+duration = 0.194531
+midi = 79
+velocity = 0.86
+
+[[notes]]
+member = "Iris Current"
+time = 279.609375
+duration = 0.583594
+midi = 76
+velocity = 0.825
+
+[[notes]]
+member = "Iris Current"
+time = 280.3125
+duration = 0.389062
+midi = 72
+velocity = 0.79
+
+[[notes]]
+member = "Iris Current"
+time = 280.78125
+duration = 0.389062
+midi = 69
+velocity = 0.755
+
+[[notes]]
+member = "Vera Rosin"
+time = 280.078125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 280.78125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 279.609375
+duration = 0.632812
+midi = 60
+velocity = 0.4
+
+[[notes]]
+member = "Rook Halliday"
+time = 280.078125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 280.78125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 281.25
+duration = 0.778125
+midi = 74
+velocity = 0.86
+
+[[notes]]
+member = "Iris Current"
+time = 282.1875
+duration = 0.389062
+midi = 69
+velocity = 0.825
+
+[[notes]]
+member = "Iris Current"
+time = 282.65625
+duration = 0.389062
+midi = 66
+velocity = 0.79
+
+[[notes]]
+member = "Iris Current"
+time = 281.25
+duration = 0.529687
+midi = 38
+velocity = 0.559
+
+[[notes]]
+member = "Mira Fern"
+time = 281.484375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 282.421875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 281.953125
+duration = 0.09375
+midi = 57
+velocity = 0.5418
+
+[[notes]]
+member = "Calder Mallet"
+time = 282.65625
+duration = 0.09375
+midi = 62
+velocity = 0.5068
+
+[[notes]]
+member = "Olin Reed"
+time = 281.953125
+duration = 0.440625
+midi = 57
+velocity = 0.43
+pressure = 0.496
+
+[[notes]]
+member = "Rook Halliday"
+time = 281.953125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 282.65625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 283.125
+duration = 1.167187
+midi = 69
+velocity = 0.86
+
+[[notes]]
+member = "Iris Current"
+time = 285.0
+duration = 0.679688
+midi = 36
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 286.40625
+duration = 0.239063
+midi = 52
+velocity = 0.4472
+
+[[notes]]
+member = "Vera Rosin"
+time = 285.0
+duration = 0.8625
+midi = 76
+velocity = 0.5022
+pressure = 0.761
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 285.9375
+duration = 0.43125
+midi = 79
+velocity = 0.4588
+pressure = 0.728
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 286.40625
+duration = 0.43125
+midi = 76
+velocity = 0.4588
+pressure = 0.728
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 285.703125
+duration = 0.09375
+midi = 52
+velocity = 0.5418
+
+[[notes]]
+member = "Calder Mallet"
+time = 286.40625
+duration = 0.09375
+midi = 55
+velocity = 0.5068
+
+[[notes]]
+member = "Iris Current"
+time = 286.875
+duration = 0.679688
+midi = 50
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 288.28125
+duration = 0.239063
+midi = 59
+velocity = 0.4472
+
+[[notes]]
+member = "Vera Rosin"
+time = 286.875
+duration = 0.43125
+midi = 74
+velocity = 0.5022
+pressure = 0.761
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 287.34375
+duration = 0.215625
+midi = 71
+velocity = 0.4588
+pressure = 0.728
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 287.578125
+duration = 0.215625
+midi = 69
+velocity = 0.4588
+pressure = 0.728
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 287.8125
+duration = 0.8625
+midi = 67
+velocity = 0.4588
+pressure = 0.728
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 287.109375
+duration = 0.632812
+midi = 71
+velocity = 0.4
+
+[[notes]]
+member = "Rook Halliday"
+time = 287.578125
+duration = 0.107813
+midi = 71
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 288.28125
+duration = 0.107813
+midi = 71
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 288.75
+duration = 0.679688
+midi = 38
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 290.15625
+duration = 0.239063
+midi = 54
+velocity = 0.4472
+
+[[notes]]
+member = "Vera Rosin"
+time = 288.75
+duration = 0.646875
+midi = 69
+velocity = 0.5022
+pressure = 0.761
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 289.453125
+duration = 0.215625
+midi = 71
+velocity = 0.4588
+pressure = 0.728
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 289.6875
+duration = 0.43125
+midi = 74
+velocity = 0.4588
+pressure = 0.728
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 290.15625
+duration = 0.43125
+midi = 78
+velocity = 0.4588
+pressure = 0.728
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 288.984375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 289.921875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 289.453125
+duration = 0.09375
+midi = 54
+velocity = 0.5418
+
+[[notes]]
+member = "Calder Mallet"
+time = 290.15625
+duration = 0.09375
+midi = 57
+velocity = 0.5068
+
+[[notes]]
+member = "Olin Reed"
+time = 289.453125
+duration = 0.440625
+midi = 57
+velocity = 0.43
+pressure = 0.496
+
+[[notes]]
+member = "Rook Halliday"
+time = 289.453125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 290.15625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Vera Rosin"
+time = 290.625
+duration = 0.8625
+midi = 76
+velocity = 0.5022
+pressure = 0.761
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 291.5625
+duration = 0.336375
+midi = 71
+velocity = 0.4588
+pressure = 0.728
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 290.859375
+duration = 0.632812
+midi = 67
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 291.796875
+duration = 0.632812
+midi = 76
+velocity = 0.43
+
+[[notes]]
+member = "Iris Current"
+time = 292.5
+duration = 0.679688
+midi = 36
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 293.90625
+duration = 0.239063
+midi = 52
+velocity = 0.4472
+
+[[notes]]
+member = "Calder Mallet"
+time = 293.203125
+duration = 0.09375
+midi = 55
+velocity = 0.5418
+
+[[notes]]
+member = "Calder Mallet"
+time = 293.90625
+duration = 0.09375
+midi = 60
+velocity = 0.5068
+
+[[notes]]
+member = "Olin Reed"
+time = 292.5
+duration = 0.389062
+midi = 60
+velocity = 0.74
+pressure = 0.623
+
+[[notes]]
+member = "Olin Reed"
+time = 292.96875
+duration = 0.389062
+midi = 64
+velocity = 0.666
+pressure = 0.593
+
+[[notes]]
+member = "Olin Reed"
+time = 293.4375
+duration = 0.389062
+midi = 67
+velocity = 0.666
+pressure = 0.593
+
+[[notes]]
+member = "Olin Reed"
+time = 293.90625
+duration = 0.389062
+midi = 69
+velocity = 0.666
+pressure = 0.593
+
+[[notes]]
+member = "Iris Current"
+time = 294.375
+duration = 0.679688
+midi = 52
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 295.78125
+duration = 0.239063
+midi = 60
+velocity = 0.4472
+
+[[notes]]
+member = "Vera Rosin"
+time = 295.078125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 295.78125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 294.609375
+duration = 0.632812
+midi = 60
+velocity = 0.4
+
+[[notes]]
+member = "Olin Reed"
+time = 294.375
+duration = 0.194531
+midi = 67
+velocity = 0.74
+pressure = 0.623
+
+[[notes]]
+member = "Olin Reed"
+time = 294.609375
+duration = 0.583594
+midi = 64
+velocity = 0.666
+pressure = 0.593
+
+[[notes]]
+member = "Olin Reed"
+time = 295.3125
+duration = 0.389062
+midi = 60
+velocity = 0.666
+pressure = 0.593
+
+[[notes]]
+member = "Olin Reed"
+time = 295.78125
+duration = 0.389062
+midi = 57
+velocity = 0.666
+pressure = 0.593
+
+[[notes]]
+member = "Rook Halliday"
+time = 295.078125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 295.78125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 296.25
+duration = 0.679688
+midi = 38
+velocity = 0.5762
+
+[[notes]]
+member = "Iris Current"
+time = 297.65625
+duration = 0.239063
+midi = 54
+velocity = 0.4472
+
+[[notes]]
+member = "Mira Fern"
+time = 296.484375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 297.421875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 296.953125
+duration = 0.09375
+midi = 57
+velocity = 0.5418
+
+[[notes]]
+member = "Calder Mallet"
+time = 297.65625
+duration = 0.09375
+midi = 62
+velocity = 0.5068
+
+[[notes]]
+member = "Olin Reed"
+time = 296.25
+duration = 0.778125
+midi = 62
+velocity = 0.74
+pressure = 0.623
+
+[[notes]]
+member = "Olin Reed"
+time = 297.1875
+duration = 0.389062
+midi = 57
+velocity = 0.666
+pressure = 0.593
+
+[[notes]]
+member = "Olin Reed"
+time = 297.65625
+duration = 0.389062
+midi = 54
+velocity = 0.666
+pressure = 0.593
+
+[[notes]]
+member = "Rook Halliday"
+time = 296.953125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 297.65625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Olin Reed"
+time = 298.125
+duration = 1.167187
+midi = 57
+velocity = 0.74
+pressure = 0.623
+
+[[notes]]
+member = "Iris Current"
+time = 300.0
+duration = 0.679688
+midi = 43
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 301.40625
+duration = 0.239063
+midi = 59
+velocity = 0.4056
+
+[[notes]]
+member = "Mira Fern"
+time = 300.0
+duration = 0.675
+midi = 71
+velocity = 0.78
+
+[[notes]]
+member = "Mira Fern"
+time = 300.703125
+duration = 0.675
+midi = 74
+velocity = 0.73
+
+[[notes]]
+member = "Mira Fern"
+time = 301.40625
+duration = 0.45
+midi = 79
+velocity = 0.78
+
+[[notes]]
+member = "Calder Mallet"
+time = 300.703125
+duration = 0.09375
+midi = 59
+velocity = 0.4977
+
+[[notes]]
+member = "Calder Mallet"
+time = 301.40625
+duration = 0.09375
+midi = 62
+velocity = 0.4627
+
+[[notes]]
+member = "Iris Current"
+time = 301.875
+duration = 0.679688
+midi = 45
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 303.28125
+duration = 0.239063
+midi = 54
+velocity = 0.4056
+
+[[notes]]
+member = "Vera Rosin"
+time = 302.578125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 303.28125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 301.875
+duration = 0.45
+midi = 78
+velocity = 0.78
+
+[[notes]]
+member = "Mira Fern"
+time = 302.34375
+duration = 0.225
+midi = 76
+velocity = 0.73
+
+[[notes]]
+member = "Mira Fern"
+time = 302.578125
+duration = 0.675
+midi = 74
+velocity = 0.78
+
+[[notes]]
+member = "Rook Halliday"
+time = 302.578125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 303.28125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 303.75
+duration = 0.679688
+midi = 40
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 305.15625
+duration = 0.239063
+midi = 55
+velocity = 0.4056
+
+[[notes]]
+member = "Mira Fern"
+time = 303.75
+duration = 0.675
+midi = 71
+velocity = 0.78
+
+[[notes]]
+member = "Mira Fern"
+time = 304.453125
+duration = 0.675
+midi = 74
+velocity = 0.73
+
+[[notes]]
+member = "Mira Fern"
+time = 305.15625
+duration = 0.45
+midi = 76
+velocity = 0.78
+
+[[notes]]
+member = "Calder Mallet"
+time = 304.453125
+duration = 0.09375
+midi = 55
+velocity = 0.4977
+
+[[notes]]
+member = "Calder Mallet"
+time = 305.15625
+duration = 0.09375
+midi = 59
+velocity = 0.4627
+
+[[notes]]
+member = "Olin Reed"
+time = 304.453125
+duration = 0.440625
+midi = 59
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 304.453125
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 305.15625
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Mira Fern"
+time = 305.625
+duration = 0.45
+midi = 72
+velocity = 0.78
+
+[[notes]]
+member = "Mira Fern"
+time = 306.09375
+duration = 0.225
+midi = 71
+velocity = 0.73
+
+[[notes]]
+member = "Mira Fern"
+time = 306.328125
+duration = 0.225
+midi = 69
+velocity = 0.78
+
+[[notes]]
+member = "Mira Fern"
+time = 306.5625
+duration = 0.45
+midi = 67
+velocity = 0.73
+
+[[notes]]
+member = "Iris Current"
+time = 307.5
+duration = 0.679688
+midi = 43
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 308.90625
+duration = 0.239063
+midi = 59
+velocity = 0.4056
+
+[[notes]]
+member = "Calder Mallet"
+time = 307.5
+duration = 0.365625
+midi = 71
+velocity = 0.79
+
+[[notes]]
+member = "Calder Mallet"
+time = 308.203125
+duration = 0.365625
+midi = 74
+velocity = 0.7663
+
+[[notes]]
+member = "Calder Mallet"
+time = 308.90625
+duration = 0.31875
+midi = 79
+velocity = 0.6952
+
+[[notes]]
+member = "Iris Current"
+time = 309.375
+duration = 0.679688
+midi = 52
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 310.78125
+duration = 0.239063
+midi = 60
+velocity = 0.4056
+
+[[notes]]
+member = "Vera Rosin"
+time = 310.078125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 310.78125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 309.609375
+duration = 0.632812
+midi = 60
+velocity = 0.4
+
+[[notes]]
+member = "Calder Mallet"
+time = 309.375
+duration = 0.31875
+midi = 81
+velocity = 0.79
+
+[[notes]]
+member = "Calder Mallet"
+time = 309.84375
+duration = 0.159375
+midi = 79
+velocity = 0.7663
+
+[[notes]]
+member = "Calder Mallet"
+time = 310.078125
+duration = 0.365625
+midi = 76
+velocity = 0.6952
+
+[[notes]]
+member = "Calder Mallet"
+time = 310.78125
+duration = 0.31875
+midi = 72
+velocity = 0.7663
+
+[[notes]]
+member = "Rook Halliday"
+time = 310.078125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 310.78125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 311.25
+duration = 0.679688
+midi = 38
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 312.65625
+duration = 0.239063
+midi = 54
+velocity = 0.4056
+
+[[notes]]
+member = "Mira Fern"
+time = 311.484375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 312.421875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 311.25
+duration = 0.159375
+midi = 74
+velocity = 0.79
+
+[[notes]]
+member = "Calder Mallet"
+time = 311.484375
+duration = 0.159375
+midi = 69
+velocity = 0.7663
+
+[[notes]]
+member = "Calder Mallet"
+time = 311.71875
+duration = 0.31875
+midi = 69
+velocity = 0.6952
+
+[[notes]]
+member = "Calder Mallet"
+time = 312.1875
+duration = 0.31875
+midi = 66
+velocity = 0.7663
+
+[[notes]]
+member = "Calder Mallet"
+time = 312.65625
+duration = 0.31875
+midi = 69
+velocity = 0.6952
+
+[[notes]]
+member = "Olin Reed"
+time = 311.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 311.953125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 312.65625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Calder Mallet"
+time = 313.125
+duration = 0.365625
+midi = 67
+velocity = 0.79
+
+[[notes]]
+member = "Iris Current"
+time = 315.0
+duration = 0.583594
+midi = 71
+velocity = 0.78
+
+[[notes]]
+member = "Iris Current"
+time = 315.703125
+duration = 0.583594
+midi = 74
+velocity = 0.745
+
+[[notes]]
+member = "Iris Current"
+time = 316.40625
+duration = 0.389062
+midi = 79
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 315.0
+duration = 0.529687
+midi = 43
+velocity = 0.507
+
+[[notes]]
+member = "Calder Mallet"
+time = 315.703125
+duration = 0.09375
+midi = 59
+velocity = 0.4977
+
+[[notes]]
+member = "Calder Mallet"
+time = 316.40625
+duration = 0.09375
+midi = 62
+velocity = 0.4627
+
+[[notes]]
+member = "Iris Current"
+time = 316.875
+duration = 0.389062
+midi = 78
+velocity = 0.78
+
+[[notes]]
+member = "Iris Current"
+time = 317.34375
+duration = 0.194531
+midi = 76
+velocity = 0.745
+
+[[notes]]
+member = "Iris Current"
+time = 317.578125
+duration = 0.583594
+midi = 74
+velocity = 0.71
+
+[[notes]]
+member = "Vera Rosin"
+time = 317.578125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 318.28125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 317.109375
+duration = 0.632812
+midi = 66
+velocity = 0.4
+
+[[notes]]
+member = "Rook Halliday"
+time = 317.578125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 318.28125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 318.75
+duration = 0.583594
+midi = 71
+velocity = 0.78
+
+[[notes]]
+member = "Iris Current"
+time = 319.453125
+duration = 0.583594
+midi = 74
+velocity = 0.745
+
+[[notes]]
+member = "Iris Current"
+time = 320.15625
+duration = 0.389062
+midi = 76
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 318.75
+duration = 0.529687
+midi = 40
+velocity = 0.507
+
+[[notes]]
+member = "Mira Fern"
+time = 318.984375
+duration = 0.632812
+midi = 71
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 319.921875
+duration = 0.632812
+midi = 79
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 319.453125
+duration = 0.09375
+midi = 55
+velocity = 0.4977
+
+[[notes]]
+member = "Calder Mallet"
+time = 320.15625
+duration = 0.09375
+midi = 59
+velocity = 0.4627
+
+[[notes]]
+member = "Olin Reed"
+time = 319.453125
+duration = 0.440625
+midi = 59
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 319.453125
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 320.15625
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 320.625
+duration = 0.389062
+midi = 72
+velocity = 0.78
+
+[[notes]]
+member = "Iris Current"
+time = 321.09375
+duration = 0.194531
+midi = 71
+velocity = 0.745
+
+[[notes]]
+member = "Iris Current"
+time = 321.328125
+duration = 0.194531
+midi = 69
+velocity = 0.71
+
+[[notes]]
+member = "Iris Current"
+time = 321.5625
+duration = 0.389062
+midi = 67
+velocity = 0.675
+
+[[notes]]
+member = "Mira Fern"
+time = 320.859375
+duration = 0.632812
+midi = 64
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 321.796875
+duration = 0.632812
+midi = 72
+velocity = 0.43
+
+[[notes]]
+member = "Iris Current"
+time = 322.5
+duration = 0.679688
+midi = 43
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 323.90625
+duration = 0.239063
+midi = 59
+velocity = 0.4056
+
+[[notes]]
+member = "Vera Rosin"
+time = 322.5
+duration = 0.646875
+midi = 71
+velocity = 0.465
+pressure = 0.732
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 323.203125
+duration = 0.646875
+midi = 74
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 323.90625
+duration = 0.43125
+midi = 79
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 323.203125
+duration = 0.09375
+midi = 62
+velocity = 0.4977
+
+[[notes]]
+member = "Calder Mallet"
+time = 323.90625
+duration = 0.09375
+midi = 67
+velocity = 0.4627
+
+[[notes]]
+member = "Iris Current"
+time = 324.375
+duration = 0.679688
+midi = 52
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 325.78125
+duration = 0.239063
+midi = 60
+velocity = 0.4056
+
+[[notes]]
+member = "Vera Rosin"
+time = 324.375
+duration = 0.43125
+midi = 81
+velocity = 0.465
+pressure = 0.732
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 324.84375
+duration = 0.215625
+midi = 79
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 325.078125
+duration = 0.646875
+midi = 76
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 325.78125
+duration = 0.43125
+midi = 72
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 324.609375
+duration = 0.632812
+midi = 60
+velocity = 0.4
+
+[[notes]]
+member = "Rook Halliday"
+time = 325.078125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 325.78125
+duration = 0.107813
+midi = 60
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 326.25
+duration = 0.679688
+midi = 38
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 327.65625
+duration = 0.239063
+midi = 54
+velocity = 0.4056
+
+[[notes]]
+member = "Vera Rosin"
+time = 326.25
+duration = 0.215625
+midi = 74
+velocity = 0.465
+pressure = 0.732
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 326.484375
+duration = 0.215625
+midi = 69
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 326.71875
+duration = 0.43125
+midi = 69
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 327.1875
+duration = 0.43125
+midi = 66
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 327.65625
+duration = 0.43125
+midi = 69
+velocity = 0.4216
+pressure = 0.7
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 326.484375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 327.421875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 326.953125
+duration = 0.09375
+midi = 57
+velocity = 0.4977
+
+[[notes]]
+member = "Calder Mallet"
+time = 327.65625
+duration = 0.09375
+midi = 62
+velocity = 0.4627
+
+[[notes]]
+member = "Olin Reed"
+time = 326.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 326.953125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 327.65625
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Vera Rosin"
+time = 328.125
+duration = 0.67275
+midi = 67
+velocity = 0.465
+pressure = 0.732
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Iris Current"
+time = 330.0
+duration = 0.679688
+midi = 43
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 331.40625
+duration = 0.239063
+midi = 59
+velocity = 0.4056
+
+[[notes]]
+member = "Calder Mallet"
+time = 330.703125
+duration = 0.09375
+midi = 59
+velocity = 0.4977
+
+[[notes]]
+member = "Calder Mallet"
+time = 331.40625
+duration = 0.09375
+midi = 62
+velocity = 0.4627
+
+[[notes]]
+member = "Olin Reed"
+time = 330.0
+duration = 0.583594
+midi = 59
+velocity = 0.7
+pressure = 0.607
+
+[[notes]]
+member = "Olin Reed"
+time = 330.703125
+duration = 0.583594
+midi = 62
+velocity = 0.63
+pressure = 0.578
+
+[[notes]]
+member = "Olin Reed"
+time = 331.40625
+duration = 0.389062
+midi = 67
+velocity = 0.63
+pressure = 0.578
+
+[[notes]]
+member = "Iris Current"
+time = 331.875
+duration = 0.679688
+midi = 45
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 333.28125
+duration = 0.239063
+midi = 54
+velocity = 0.4056
+
+[[notes]]
+member = "Vera Rosin"
+time = 332.578125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 333.28125
+duration = 0.159375
+midi = 66
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 332.109375
+duration = 0.632812
+midi = 66
+velocity = 0.4
+
+[[notes]]
+member = "Olin Reed"
+time = 331.875
+duration = 0.389062
+midi = 66
+velocity = 0.7
+pressure = 0.607
+
+[[notes]]
+member = "Olin Reed"
+time = 332.34375
+duration = 0.194531
+midi = 64
+velocity = 0.63
+pressure = 0.578
+
+[[notes]]
+member = "Olin Reed"
+time = 332.578125
+duration = 0.583594
+midi = 62
+velocity = 0.63
+pressure = 0.578
+
+[[notes]]
+member = "Rook Halliday"
+time = 332.578125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 333.28125
+duration = 0.107813
+midi = 66
+velocity = 0.3612
+
+[[notes]]
+member = "Iris Current"
+time = 333.75
+duration = 0.679688
+midi = 40
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 335.15625
+duration = 0.239063
+midi = 55
+velocity = 0.4056
+
+[[notes]]
+member = "Mira Fern"
+time = 333.984375
+duration = 0.632812
+midi = 71
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 334.921875
+duration = 0.632812
+midi = 79
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 334.453125
+duration = 0.09375
+midi = 55
+velocity = 0.4977
+
+[[notes]]
+member = "Calder Mallet"
+time = 335.15625
+duration = 0.09375
+midi = 59
+velocity = 0.4627
+
+[[notes]]
+member = "Olin Reed"
+time = 333.75
+duration = 0.583594
+midi = 59
+velocity = 0.7
+pressure = 0.607
+
+[[notes]]
+member = "Olin Reed"
+time = 334.453125
+duration = 0.583594
+midi = 62
+velocity = 0.63
+pressure = 0.578
+
+[[notes]]
+member = "Olin Reed"
+time = 335.15625
+duration = 0.389062
+midi = 64
+velocity = 0.63
+pressure = 0.578
+
+[[notes]]
+member = "Rook Halliday"
+time = 334.453125
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Rook Halliday"
+time = 335.15625
+duration = 0.107813
+midi = 67
+velocity = 0.3612
+
+[[notes]]
+member = "Mira Fern"
+time = 335.859375
+duration = 0.632812
+midi = 64
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 336.796875
+duration = 0.632812
+midi = 72
+velocity = 0.43
+
+[[notes]]
+member = "Olin Reed"
+time = 335.625
+duration = 0.389062
+midi = 60
+velocity = 0.7
+pressure = 0.607
+
+[[notes]]
+member = "Olin Reed"
+time = 336.09375
+duration = 0.194531
+midi = 59
+velocity = 0.63
+pressure = 0.578
+
+[[notes]]
+member = "Olin Reed"
+time = 336.328125
+duration = 0.194531
+midi = 57
+velocity = 0.63
+pressure = 0.578
+
+[[notes]]
+member = "Olin Reed"
+time = 336.5625
+duration = 0.389062
+midi = 55
+velocity = 0.63
+pressure = 0.578
+
+[[notes]]
+member = "Iris Current"
+time = 337.5
+duration = 0.679688
+midi = 43
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 338.90625
+duration = 0.239063
+midi = 59
+velocity = 0.4056
+
+[[notes]]
+member = "Calder Mallet"
+time = 338.203125
+duration = 0.09375
+midi = 62
+velocity = 0.4977
+
+[[notes]]
+member = "Calder Mallet"
+time = 338.90625
+duration = 0.09375
+midi = 67
+velocity = 0.4627
+
+[[notes]]
+member = "Rook Halliday"
+time = 337.5
+duration = 0.45
+midi = 71
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 337.96875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 338.203125
+duration = 0.45
+midi = 74
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 338.671875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 338.90625
+duration = 0.3
+midi = 79
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 339.375
+duration = 0.679688
+midi = 52
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 340.78125
+duration = 0.239063
+midi = 60
+velocity = 0.4056
+
+[[notes]]
+member = "Vera Rosin"
+time = 340.078125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Vera Rosin"
+time = 340.78125
+duration = 0.159375
+midi = 72
+velocity = 0.2418
+pressure = 0.563
+vibrato_depth = 0
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 339.609375
+duration = 0.632812
+midi = 60
+velocity = 0.4
+
+[[notes]]
+member = "Rook Halliday"
+time = 339.375
+duration = 0.3
+midi = 81
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 339.84375
+duration = 0.15
+midi = 79
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 340.078125
+duration = 0.45
+midi = 76
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 340.546875
+duration = 0.159375
+midi = 67
+velocity = 0.2967
+
+[[notes]]
+member = "Rook Halliday"
+time = 340.78125
+duration = 0.3
+midi = 72
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 341.25
+duration = 0.679688
+midi = 38
+velocity = 0.5226
+
+[[notes]]
+member = "Iris Current"
+time = 342.65625
+duration = 0.239063
+midi = 54
+velocity = 0.4056
+
+[[notes]]
+member = "Mira Fern"
+time = 341.484375
+duration = 0.632812
+midi = 69
+velocity = 0.4
+
+[[notes]]
+member = "Mira Fern"
+time = 342.421875
+duration = 0.632812
+midi = 78
+velocity = 0.43
+
+[[notes]]
+member = "Calder Mallet"
+time = 341.953125
+duration = 0.09375
+midi = 57
+velocity = 0.4977
+
+[[notes]]
+member = "Calder Mallet"
+time = 342.65625
+duration = 0.09375
+midi = 62
+velocity = 0.4627
+
+[[notes]]
+member = "Olin Reed"
+time = 341.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 341.25
+duration = 0.15
+midi = 74
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 341.484375
+duration = 0.15
+midi = 69
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 341.71875
+duration = 0.3
+midi = 69
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 342.1875
+duration = 0.3
+midi = 66
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 342.65625
+duration = 0.3
+midi = 69
+velocity = 0.7
+
+[[notes]]
+member = "Rook Halliday"
+time = 343.125
+duration = 0.6
+midi = 67
+velocity = 0.7
+
+[[notes]]
+member = "Iris Current"
+time = 345.0
+duration = 0.73125
+midi = 43
+velocity = 0.4212
+
+[[notes]]
+member = "Iris Current"
+time = 345.0
+duration = 0.407813
+midi = 67
+velocity = 0.54
+
+[[notes]]
+member = "Iris Current"
+time = 345.703125
+duration = 0.407813
+midi = 71
+velocity = 0.505
+
+[[notes]]
+member = "Iris Current"
+time = 346.40625
+duration = 0.407813
+midi = 74
+velocity = 0.47
+
+[[notes]]
+member = "Iris Current"
+time = 346.875
+duration = 0.73125
+midi = 38
+velocity = 0.40755
+
+[[notes]]
+member = "Iris Current"
+time = 346.875
+duration = 0.407813
+midi = 69
+velocity = 0.5225
+
+[[notes]]
+member = "Iris Current"
+time = 347.578125
+duration = 0.407813
+midi = 62
+velocity = 0.4875
+
+[[notes]]
+member = "Iris Current"
+time = 348.28125
+duration = 0.407813
+midi = 57
+velocity = 0.4525
+
+[[notes]]
+member = "Mira Fern"
+time = 347.109375
+duration = 0.632812
+midi = 66
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 347.578125
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 348.28125
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 348.75
+duration = 0.73125
+midi = 40
+velocity = 0.3939
+
+[[notes]]
+member = "Iris Current"
+time = 348.75
+duration = 0.407813
+midi = 64
+velocity = 0.505
+
+[[notes]]
+member = "Iris Current"
+time = 349.453125
+duration = 0.407813
+midi = 67
+velocity = 0.47
+
+[[notes]]
+member = "Iris Current"
+time = 350.15625
+duration = 0.407813
+midi = 71
+velocity = 0.435
+
+[[notes]]
+member = "Vera Rosin"
+time = 349.21875
+duration = 1.289062
+midi = 71
+velocity = 0.37
+pressure = 0.554
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 349.453125
+duration = 0.09375
+midi = 55
+velocity = 0.2961
+
+[[notes]]
+member = "Calder Mallet"
+time = 350.15625
+duration = 0.09375
+midi = 59
+velocity = 0.2611
+
+[[notes]]
+member = "Rook Halliday"
+time = 349.453125
+duration = 0.107813
+midi = 67
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 350.15625
+duration = 0.107813
+midi = 67
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 350.625
+duration = 0.73125
+midi = 36
+velocity = 0.38025
+
+[[notes]]
+member = "Iris Current"
+time = 350.625
+duration = 0.407813
+midi = 67
+velocity = 0.4875
+
+[[notes]]
+member = "Iris Current"
+time = 351.328125
+duration = 0.407813
+midi = 60
+velocity = 0.4525
+
+[[notes]]
+member = "Iris Current"
+time = 352.03125
+duration = 0.407813
+midi = 55
+velocity = 0.4175
+
+[[notes]]
+member = "Mira Fern"
+time = 350.859375
+duration = 0.632812
+midi = 64
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 351.796875
+duration = 0.632812
+midi = 72
+velocity = 0.35
+
+[[notes]]
+member = "Iris Current"
+time = 352.5
+duration = 0.73125
+midi = 43
+velocity = 0.3666
+
+[[notes]]
+member = "Iris Current"
+time = 352.5
+duration = 0.407813
+midi = 67
+velocity = 0.47
+
+[[notes]]
+member = "Iris Current"
+time = 353.203125
+duration = 0.407813
+midi = 71
+velocity = 0.435
+
+[[notes]]
+member = "Iris Current"
+time = 353.90625
+duration = 0.407813
+midi = 74
+velocity = 0.4
+
+[[notes]]
+member = "Iris Current"
+time = 354.375
+duration = 0.73125
+midi = 45
+velocity = 0.35295
+
+[[notes]]
+member = "Iris Current"
+time = 354.375
+duration = 0.407813
+midi = 76
+velocity = 0.4525
+
+[[notes]]
+member = "Iris Current"
+time = 355.078125
+duration = 0.407813
+midi = 69
+velocity = 0.4175
+
+[[notes]]
+member = "Iris Current"
+time = 355.78125
+duration = 0.407813
+midi = 64
+velocity = 0.3825
+
+[[notes]]
+member = "Mira Fern"
+time = 354.609375
+duration = 0.632812
+midi = 60
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 355.078125
+duration = 0.107813
+midi = 60
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 355.78125
+duration = 0.107813
+midi = 60
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 356.25
+duration = 0.73125
+midi = 38
+velocity = 0.3393
+
+[[notes]]
+member = "Iris Current"
+time = 356.25
+duration = 0.407813
+midi = 62
+velocity = 0.435
+
+[[notes]]
+member = "Iris Current"
+time = 356.953125
+duration = 0.407813
+midi = 66
+velocity = 0.4
+
+[[notes]]
+member = "Iris Current"
+time = 357.65625
+duration = 0.407813
+midi = 69
+velocity = 0.365
+
+[[notes]]
+member = "Vera Rosin"
+time = 356.71875
+duration = 1.289062
+midi = 69
+velocity = 0.37
+pressure = 0.554
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 356.953125
+duration = 0.09375
+midi = 57
+velocity = 0.2961
+
+[[notes]]
+member = "Calder Mallet"
+time = 357.65625
+duration = 0.09375
+midi = 62
+velocity = 0.2611
+
+[[notes]]
+member = "Rook Halliday"
+time = 356.953125
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 357.65625
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 358.125
+duration = 0.73125
+midi = 43
+velocity = 0.32565
+
+[[notes]]
+member = "Iris Current"
+time = 358.125
+duration = 0.407813
+midi = 74
+velocity = 0.4175
+
+[[notes]]
+member = "Iris Current"
+time = 358.828125
+duration = 0.407813
+midi = 67
+velocity = 0.3825
+
+[[notes]]
+member = "Iris Current"
+time = 359.53125
+duration = 0.407813
+midi = 62
+velocity = 0.3475
+
+[[notes]]
+member = "Iris Current"
+time = 360.0
+duration = 0.73125
+midi = 43
+velocity = 0.312
+
+[[notes]]
+member = "Iris Current"
+time = 360.0
+duration = 0.407813
+midi = 67
+velocity = 0.4
+
+[[notes]]
+member = "Iris Current"
+time = 360.703125
+duration = 0.407813
+midi = 71
+velocity = 0.365
+
+[[notes]]
+member = "Iris Current"
+time = 361.40625
+duration = 0.407813
+midi = 74
+velocity = 0.33
+
+[[notes]]
+member = "Iris Current"
+time = 361.875
+duration = 0.73125
+midi = 38
+velocity = 0.29835
+
+[[notes]]
+member = "Iris Current"
+time = 361.875
+duration = 0.407813
+midi = 69
+velocity = 0.3825
+
+[[notes]]
+member = "Iris Current"
+time = 362.578125
+duration = 0.407813
+midi = 62
+velocity = 0.3475
+
+[[notes]]
+member = "Iris Current"
+time = 363.28125
+duration = 0.407813
+midi = 57
+velocity = 0.3125
+
+[[notes]]
+member = "Mira Fern"
+time = 362.109375
+duration = 0.632812
+midi = 66
+velocity = 0.32
+
+[[notes]]
+member = "Rook Halliday"
+time = 362.578125
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 363.28125
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 363.75
+duration = 0.73125
+midi = 40
+velocity = 0.2847
+
+[[notes]]
+member = "Iris Current"
+time = 363.75
+duration = 0.407813
+midi = 64
+velocity = 0.365
+
+[[notes]]
+member = "Iris Current"
+time = 364.453125
+duration = 0.407813
+midi = 67
+velocity = 0.33
+
+[[notes]]
+member = "Iris Current"
+time = 365.15625
+duration = 0.407813
+midi = 71
+velocity = 0.295
+
+[[notes]]
+member = "Vera Rosin"
+time = 364.21875
+duration = 1.289062
+midi = 71
+velocity = 0.37
+pressure = 0.554
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Calder Mallet"
+time = 364.453125
+duration = 0.09375
+midi = 55
+velocity = 0.2961
+
+[[notes]]
+member = "Calder Mallet"
+time = 365.15625
+duration = 0.09375
+midi = 59
+velocity = 0.2611
+
+[[notes]]
+member = "Olin Reed"
+time = 364.453125
+duration = 0.440625
+midi = 59
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 364.453125
+duration = 0.107813
+midi = 67
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 365.15625
+duration = 0.107813
+midi = 67
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 365.625
+duration = 0.73125
+midi = 36
+velocity = 0.27105
+
+[[notes]]
+member = "Iris Current"
+time = 365.625
+duration = 0.407813
+midi = 67
+velocity = 0.3475
+
+[[notes]]
+member = "Mira Fern"
+time = 365.859375
+duration = 0.632812
+midi = 64
+velocity = 0.32
+
+[[notes]]
+member = "Mira Fern"
+time = 366.796875
+duration = 0.632812
+midi = 72
+velocity = 0.35
+
+[[notes]]
+member = "Iris Current"
+time = 367.5
+duration = 0.73125
+midi = 43
+velocity = 0.2574
+
+[[notes]]
+member = "Iris Current"
+time = 367.5
+duration = 0.407813
+midi = 67
+velocity = 0.33
+
+[[notes]]
+member = "Iris Current"
+time = 369.375
+duration = 0.73125
+midi = 45
+velocity = 0.24375
+
+[[notes]]
+member = "Iris Current"
+time = 369.375
+duration = 0.407813
+midi = 76
+velocity = 0.3125
+
+[[notes]]
+member = "Rook Halliday"
+time = 370.078125
+duration = 0.107813
+midi = 60
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 370.78125
+duration = 0.107813
+midi = 60
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 371.25
+duration = 0.73125
+midi = 38
+velocity = 0.2301
+
+[[notes]]
+member = "Iris Current"
+time = 371.25
+duration = 0.407813
+midi = 62
+velocity = 0.295
+
+[[notes]]
+member = "Calder Mallet"
+time = 371.953125
+duration = 0.09375
+midi = 57
+velocity = 0.2961
+
+[[notes]]
+member = "Calder Mallet"
+time = 372.65625
+duration = 0.09375
+midi = 62
+velocity = 0.2611
+
+[[notes]]
+member = "Olin Reed"
+time = 371.953125
+duration = 0.440625
+midi = 57
+velocity = 0.35
+pressure = 0.464
+
+[[notes]]
+member = "Rook Halliday"
+time = 371.953125
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Rook Halliday"
+time = 372.65625
+duration = 0.107813
+midi = 66
+velocity = 0.19
+
+[[notes]]
+member = "Iris Current"
+time = 373.125
+duration = 1.70625
+midi = 43
+velocity = 0.31
+
+[[notes]]
+member = "Iris Current"
+time = 373.125
+duration = 1.70625
+midi = 55
+velocity = 0.31
+
+[[notes]]
+member = "Iris Current"
+time = 373.125
+duration = 1.70625
+midi = 71
+velocity = 0.31
+
+[[notes]]
+member = "Iris Current"
+time = 373.125
+duration = 1.70625
+midi = 74
+velocity = 0.31
+
+[[notes]]
+member = "Vera Rosin"
+time = 373.125
+duration = 1.55625
+midi = 74
+velocity = 0.35
+pressure = 0.544
+vibrato_depth = 0.14
+vibrato_rate = 5.7
+vibrato_delay = 0.21
+
+[[notes]]
+member = "Mira Fern"
+time = 373.125
+duration = 1.875
+midi = 79
+velocity = 0.36
+
+[[notes]]
+member = "Calder Mallet"
+time = 373.125
+duration = 0.421875
+midi = 67
+velocity = 0.36
+
+[[notes]]
+member = "Olin Reed"
+time = 373.125
+duration = 0.75
+midi = 43
+velocity = 0.32
+pressure = 0.451
+
+[[notes]]
+member = "Rook Halliday"
+time = 373.125
+duration = 0.9375
+midi = 74
+velocity = 0.24

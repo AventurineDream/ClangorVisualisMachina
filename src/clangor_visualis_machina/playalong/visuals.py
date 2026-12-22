@@ -5,7 +5,8 @@ Seance's house visuals (V-01) throw orbital rings and bowed ribbons, Drowning
 Collective's (V-02) raise pressure bodies with ripples, Nurse Log's (V-03) release
 spores and grow stems, Quiet Machinery's (V-04) open apertures on measuring traces,
 Softtrail Cartography (V-05) draws map trails at constant light, and Hourglass
-Bloom (V-06) opens wordless windows whose mirrored petals unfold. A note's
+Bloom (V-06) opens wordless windows whose mirrored petals unfold. The
+Carbon Parade (V-07) lifts folded wings off their carbon prints. A note's
 pitch class sets its column, so the screen reads like the keyboard, and its
 register sets its height. Colors come from the movement's palette, one per
 instrument.
@@ -54,6 +55,7 @@ FAMILY_GROUPS: dict[str, str] = {
     "dusk": "V-04",
     "velvet_acacia": "V-05",
     "tin_pail_hepcats": "V-06",
+    "the_spare_keys": "V-07",
 }
 LOOKS: dict[str, str] = {
     "V-01": "orbit",
@@ -62,6 +64,7 @@ LOOKS: dict[str, str] = {
     "V-04": "trace",
     "V-05": "trail",
     "V-06": "bloom",
+    "V-07": "carbon",
 }
 _LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 _FAST_CAP = 0.06
@@ -649,6 +652,25 @@ class LiveVisuals:
                 self._line(slot, gx, gy, note.env * folded)
             tint = self._tint(slot)
             self._soft(grid, glow, cx, cy, half * 1.6, half * 1.2, tint, note.env * 0.4)
+
+    def _draw_carbon(self, grid: Surface, glow: np.ndarray) -> None:
+        """Lift a pleated paper wing from its offset carbon impression."""
+        for note in self._notes.values():
+            x, y = self._place(grid, note)
+            size = 0.09 + 0.11 * note.velocity
+            opening = 1 - math.exp(-4 * note.age)
+            lift = 0.0
+            if note.released_age is not None:
+                lift = 1 - math.exp(-2 * (note.age - note.released_age))
+            # The print stays pinned while the original peels up at release.
+            for copy in (True, False):
+                dx = -0.055 if copy else 0.14 * lift
+                dy = 0.045 if copy else -0.22 * lift
+                tip = 0.35 if copy else 0.45 + 0.55 * opening
+                xs = x + dx + size * np.array([-1, -0.18, 1, 0.22, -1, 1])
+                ys = y + dy + size * np.array([0, -0.4, -tip, 0.48, 0, -tip])
+                self._line(note.slot, xs, ys, note.env * (0.54 if copy else 1.0))
+            self._soft(grid, glow, x, y, size, size * 0.7, self._tint(note.slot), note.env * 0.4)
 
     def _draw_halo(self, grid: Surface, glow: np.ndarray) -> None:
         """Any other scene: a widening ring and a soft halo per note."""
