@@ -70,6 +70,37 @@ the audit. The default directory is `rendered/` inside the album. Use
 `--output` to render into another new directory. Repeat renders of the same
 input with the same dependency and FFmpeg versions produce identical files.
 
+## Rehearse a handoff
+
+`cvm handoff` plays the two bars before and the two starting at a change of
+player. You name the roles. Either part may rest or continue as accompaniment.
+The [optional school companion](../prompts/school-companion.md) includes short
+prompts for deciding what to try next.
+
+For Olin’s entrance in “Gum Stone Switchback” use a fresh output path.
+
+```bash
+uv run cvm handoff albums/B-05-*/A-01-*/performance/04.toml \
+  --rig bands/rigs/B-05-*.toml --from "Neri Coil" --to "Olin Reed" \
+  --bar 17 --pair --output /tmp/gum-handoff
+```
+
+- `mix.wav` plays the ensemble. `--pair` adds `pair.wav`, a separate render of
+  those players with the same boundaries. Loop either in a player. The two
+  views share a loudness target when measurable. Removing other parts can
+  change the room and bus processing. Use the full mix to judge balance.
+- `handoff.json` lists absolute track seconds, one-based rehearsal bars,
+  zero-based indices, attacks, held pitches and rests. Here bars 15–18 run
+  from 32.308 to 41.538 seconds. Olin enters 0.302 seconds after the cue.
+  The outgoing gate end is the latest held end among notes starting before
+  the change and reaching the window. The incoming attack is the first one
+  at or after the cue within the window. Missing events are null. A gate end
+  excludes the decay. Listen for ringing strings and room sound.
+- Replace `--pair` with `--cues-only` for timing without audio or FFmpeg.
+  The score's tempo curve drives the bar clock. The window shortens at track
+  edges. Audio follows the Studio audition range of 0.5 to 30 seconds.
+  Respiratory performances can require rendering the entire score.
+
 ## Kit auditions
 
 Run `cvm audition` with FFmpeg installed to hear four bars of drums on their own

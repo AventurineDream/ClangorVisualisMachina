@@ -130,6 +130,10 @@ def _synth_lead(score):
     )
 
 
+class EmptyPassageError(ValueError):
+    """No events or tails can reach the audition window."""
+
+
 def passage(
     score: PerformanceScore,
     start: float,
@@ -190,7 +194,7 @@ def passage(
             duration = note.duration
         notes.append(replace(note, time=offset, microtiming=0, duration=duration))
     if not notes:
-        raise ValueError("no notes in the selected passage")
+        raise EmptyPassageError("no notes in the selected passage")
     clip = replace(
         score,
         notes=tuple(notes),

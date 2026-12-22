@@ -145,6 +145,7 @@ def _make_parser() -> argparse.ArgumentParser:
             "render",
             "mix",
             "audition",
+            "handoff",
             "preset",
             "commission",
         ),
@@ -523,6 +524,10 @@ def main(argv: list[str] | None = None) -> int:
         return score(args_list[1:])
     if args_list and args_list[0] == "preset":
         from clangor_visualis_machina.studio.presets import command
+
+        return command(args_list[1:])
+    if args_list and args_list[0] == "handoff":
+        from clangor_visualis_machina.studio.handoff import command
 
         return command(args_list[1:])
     if args_list and args_list[0] == "audition":

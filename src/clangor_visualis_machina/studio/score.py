@@ -382,6 +382,17 @@ class PerformanceScore:
         audition_preset: tuple[str, str] | None = None,
     ) -> PerformanceScore:
         """Read a TOML score whose events are specified as [[notes]] tables."""
+        return cls.load_with_clock(path, rig, audition_preset=audition_preset)[0]
+
+    @classmethod
+    def load_with_clock(
+        cls,
+        path: Path,
+        rig: BandRig | None = None,
+        *,
+        audition_preset: tuple[str, str] | None = None,
+    ) -> tuple[PerformanceScore, Clock]:
+        """Keep the same beat clock used to compile the score for rehearsal cues."""
         try:
             with path.open("rb") as source:
                 data = tomllib.load(source)
@@ -430,6 +441,6 @@ class PerformanceScore:
                 + tuple(drums(data.pop("drums", []), clock, resolve, seed))
                 + tuple(expand(phrases, clock, gestures, resolve, seed))
             )
-            return cls(notes=notes, **data)
+            return cls(notes=notes, **data), clock
         except (KeyError, TypeError, ValueError) as exc:
             raise ValueError(f"{path}: {exc}") from exc
