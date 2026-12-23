@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ..playalong.keys import parse_key
-from . import additive, clarinet, sax, subtractive, vector, winds
+from . import additive, clarinet, grand, sax, subtractive, vector, winds
 from .arrangement import Clock, drums
 from .parts import BY_KEY, validate_parts
 from .performance import Line, check_play, expand
@@ -22,6 +22,7 @@ KITS = ("studio", "felt", "chrome")
 INSTRUMENTS = frozenset(
     [
         "piano",
+        "grand-piano",
         "wavetable",
         "subtractive",
         "vector",
@@ -167,6 +168,7 @@ class Note:
             raise ValueError(f"split a {self.instrument} note longer than 32 seconds")
         if self.synth is not None:
             if self.instrument not in (
+                "grand-piano",
                 "wavetable",
                 "subtractive",
                 "vector",
@@ -176,7 +178,8 @@ class Note:
                 *winds.NEW,
             ):
                 raise ValueError(
-                    "synth requires wavetable, subtractive, vector, additive, sax or blackthorn"
+                    "synth requires wavetable, subtractive, vector, additive, "
+                    "a physical wind instrument (including sax or blackthorn) or grand-piano"
                 )
             {
                 "subtractive": subtractive.validate,
@@ -186,6 +189,7 @@ class Note:
                 "sax": sax.validate,
                 "blackthorn": clarinet.validate,
                 "wavetable": validate_synth,
+                "grand-piano": grand.validate,
             }[self.instrument](self.synth)
         if self.play is not None:
             if self.instrument not in (
@@ -292,6 +296,8 @@ class Note:
                     reed.check_key(self.synth, key)
         if self.instrument in winds.NEW:
             winds.check_keys(self)
+        if self.instrument == "grand-piano":
+            grand.check_key(self)
         if self.sounding_midi > 127:
             raise ValueError("harmonic target exceeds the MIDI pitch range")
 
@@ -336,6 +342,7 @@ class PerformanceScore:
     scene: str = ""
     key: str = ""
     players: dict = field(default_factory=dict, hash=False)
+    pedals: dict = field(default_factory=dict, hash=False)
 
     def __post_init__(self) -> None:
         """Validate track metadata and note bounds."""
@@ -372,6 +379,7 @@ class PerformanceScore:
         from .winds.session import validate_players
 
         validate_players(self)
+        grand.validate_score(self)
 
     @classmethod
     def load(

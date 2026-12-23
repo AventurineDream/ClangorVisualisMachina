@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Play Vesper and Vincent’s [88-key grand](docs/studio.md#vesper-grand-piano) in Studio with a shared soundboard, sympathetic strings, continuous half-pedaling and two editable demonstrations. Existing piano scores retain their sound.
+
 - Rehearse a change of player with `cvm handoff` and the optional [school companion](prompts/school-companion.md).
 
 - Join Kite Socket on *Thumbprint Relay* for four tracks with Wrong Foot’s animated jackrabbit and three new play-along instruments.

@@ -209,6 +209,8 @@ def _tail(note: Note) -> float:
 
 def noise_frames(note: Note) -> int:
     """Size the shared noise draw even when a solo skips this voice."""
+    if note.instrument == "grand-piano":
+        return 0
     tail = _tail(note)
     return round((note.gate + tail) * RATE)
 
@@ -220,6 +222,12 @@ def synthesize(
     noise = rng.standard_normal(noise_frames(note))
     from .winds import NEW
 
+    if note.instrument == "grand-piano":
+        from dataclasses import replace
+
+        from .grand import render
+
+        return render([replace(note, time=0, microtiming=0)], [], note.gate + 1, RATE)
     if note.instrument in NEW:
         from .winds.session import single
 

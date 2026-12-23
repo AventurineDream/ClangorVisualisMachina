@@ -3,6 +3,7 @@
 from collections import OrderedDict
 from dataclasses import replace
 
+from . import grand
 from .instruments import noise_frames
 
 
@@ -44,6 +45,18 @@ class VoiceCache:
             self.hits += 1
             return self.voices[key]
         voice = synth(note, rng, phrase, tempo=tempo)
+        return self._store(key, voice)
+
+    def piano(self, notes, points, duration, rate):
+        """Reuse a piano take only with the same strikes, pedal and setup."""
+        key = ("grand-piano", tuple(notes), repr(notes[0].synth), repr(points), duration, rate)
+        if key in self.voices:
+            self.hits += 1
+            self.voices.move_to_end(key)
+            return self.voices[key]
+        return self._store(key, grand.render(notes, points, duration, rate))
+
+    def _store(self, key, voice):
         if voice.nbytes <= self.limit:
             while self.voices and (
                 self.bytes + voice.nbytes > self.limit or len(self.voices) >= 512

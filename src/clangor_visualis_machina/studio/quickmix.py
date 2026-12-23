@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 
+from . import grand, winds
 from .instruments import RATE
 from .mix import master, mix
 from .rig import BandRig
@@ -36,11 +37,16 @@ def command(argv: list[str]) -> int:
             notes = tuple(n for n in score.notes if n.onset < args.seconds)
             if not notes:
                 raise ValueError("no events in the selected time")
-            score = replace(
-                score,
-                notes=notes,
-                duration=max(args.seconds, max(n.onset + n.duration for n in notes)),
-            )
+            # Keep pedal ramps whose next point lies beyond the cut.
+            if score.pedals:
+                if not score.players and not any(n.instrument in winds.NEW for n in score.notes):
+                    score = grand.prefix(score, args.seconds)
+            else:
+                score = replace(
+                    score,
+                    notes=notes,
+                    duration=max(args.seconds, max(n.onset + n.duration for n in notes)),
+                )
         audio, levels = mix(score)
         if args.seconds is not None and round(args.seconds * RATE) < len(audio):
             audio = audio[: round(args.seconds * RATE)].copy()

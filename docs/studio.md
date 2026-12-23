@@ -70,6 +70,78 @@ the audit. The default directory is `rendered/` inside the album. Use
 `--output` to render into another new directory. Repeat renders of the same
 input with the same dependency and FFmpeg versions produce identical files.
 
+## Vesper grand piano
+
+Choose `grand-piano` for an offline, physically modeled 88-key grand by Vesper
+with Vincent. The original `piano` and `piano-memory` sounds keep their existing
+voices. Studio builds the packaged C++17 source once per rendering process
+using `c++` on PATH and a temporary directory that allows shared libraries.
+Playing the finished audio needs no compiler. Expect slower than real-time
+rendering since all 88 keys resonate, including the ones you never touch.
+
+Try the [exposed keys](../tools/grand/performance/01.toml) and the
+[trio](../tools/grand/performance/02.toml) from a checkout with FFmpeg.
+Use fresh output directories.
+
+```sh
+uv run cvm render tools/grand --output /tmp/grand
+uv run cvm audition tools/grand/performance/01.toml --member Keys --mode solo \
+  --seconds 2.5 --synth hardness=0.65 --output /tmp/grand-touch
+```
+
+In the first take, listen for the pedal catching the fourth A after key-up.
+A0 answers, the run climbs to C8, then ten keys land at 5.25 seconds.
+In the second, both hands share the same cabinet through a change of harmony.
+
+### A playable score
+
+```toml
+title = "Catch"
+duration = 3.5
+tempo = 120
+
+[pedals]
+Keys = [[0.26,0], [0.29,1], [1.5,0.5], [2.2,0.5], [2.35,0]]
+
+[[phrases]]
+member = "Keys"
+instrument = "grand-piano"
+pitches = [[45,52,60,64], 71, 69, 69]
+beats = [0.5, 0.5, 0.5, 1]
+velocity = [0.53, 0.64, 0.37, 0.72]
+synth = { hardness=0.83, spread=1.1, bridge=0.265, gain=0.94, seed=1909 }
+```
+
+- Write sounding integer MIDI keys 21–108 in `[[notes]]` or `[[phrases]]`.
+  Use key-down duration, velocity and timing for touch. Staccato and muted
+  shorten the gate. Use overlapping keys or the pedal to join attacks.
+  A repeat replaces the prior key-up without resetting the vibrating wires.
+  One key cannot be struck twice on the same 48 kHz sample.
+- Give each pianist one `[pedals]` lane of increasing `[seconds, lift]` pairs.
+  Times are absolute even with a tempo curve. Lift is zero before the first
+  point, linear between points, then held. Use 0 to seat the dampers, 1 to
+  free them, and intermediate lift for partial damping. Held keys stay free.
+  F♯6 through C8 ring without dampers. Leave time after the last strike
+  for the tail, including any pedal release.
+- Keep one synth setup, pan and room send per pianist. Use the same member
+  for both hands or separate members for independent pianos. A member rig
+  can set `instrument = "grand-piano"` and its own `synth` table. A named
+  preset can replace that setup for the take. The score owns the footwork.
+- The kernel runs at 48 kHz and returns stereo through Studio at 44.1 kHz.
+  The stage gets the key gates and the score sidecar carries the separate
+  pedal lanes. Pedal markings are not exported to MusicXML.
+
+| Optional synth field | Range | Default | What to listen for |
+| --- | --- | --- | --- |
+| `hardness` | 0.5–1.65 | 1 | Felt stiffness and the front of the attack |
+| `spread` | 0–2 | 1 | Beating between wires of a single key |
+| `bridge` | 0–1 | 0.265 | Exchange of energy with unplayed strings |
+| `gain` | 0.01–2 | 0.94 | Level into the mixer |
+| `seed` | Unsigned 32-bit integer | 1909 | Reproducible differences between keys and cabinet responses |
+
+The [original study](../experiments/piano-vesper/README.md) retains its
+selected 18 keys and matched comparisons. It shares the packaged solver.
+
 ## Rehearse a handoff
 
 `cvm handoff` plays the two bars before and the two starting at a change of

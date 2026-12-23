@@ -16,6 +16,7 @@ from .instruments import RATE
 from .mix import TARGET_LUFS, _measure, mix
 from .rig import BandRig
 from .score import PerformanceScore
+from .takes import VoiceCache
 
 
 def cues(score, clock, bar, outgoing, incoming):
@@ -113,13 +114,19 @@ def _audio(score, report, pair):
     except EmptyPassageError:
         silence = np.zeros((round(seconds * RATE), 2))
         return {"mix": silence, "pair": silence} if pair else {"mix": silence}
-    views = {"mix": _excerpt(mix(clip)[0], first, last)}
+    cache = VoiceCache()
+    views = {"mix": _excerpt(mix(clip, cache=cache)[0], first, last)}
     if pair:
         names = {report["outgoing"], report["incoming"]}
         notes = tuple(n for n in clip.notes if n.member in names)
         players = {k: v for k, v in clip.players.items() if k in names}
+        pedals = {k: v for k, v in clip.pedals.items() if k in names}
         views["pair"] = (
-            _excerpt(mix(replace(clip, notes=notes, players=players))[0], first, last)
+            _excerpt(
+                mix(replace(clip, notes=notes, players=players, pedals=pedals), cache=cache)[0],
+                first,
+                last,
+            )
             if notes
             else np.zeros_like(views["mix"])
         )

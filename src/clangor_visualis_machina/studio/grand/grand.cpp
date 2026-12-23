@@ -1,4 +1,4 @@
-// Experimental grand, #109. No samples or Studio dependencies.
+// Vesper with Vincent, CVM #109. Shared by the original study and Studio.
 // The two state coordinates are sqrt(modal mass) times velocity and
 // angular frequency times displacement. Thus a rotation preserves energy.
 #include <algorithm>
@@ -53,7 +53,8 @@ struct Key {
     // The same felt patch spans more of a shorter speaking length.
     const double footprint = .00023 + .006 * treble;
     stiffness = hardness * 400 * std::exp2(.98 * reg);
-    release = std::clamp(19 + 4.5 * reg, 10., 37.);
+    // The top courses on the full keyboard ring without dampers.
+    release = midi >= 90 ? 0 : std::clamp(19 + 4.5 * reg, 10., 37.);
     // Different damper heights and inertia make a shallow pedal change
     // clear the bass and skim the upper courses at different times.
     clearance = .86 + .028 * reg + .012 * character;
@@ -146,7 +147,7 @@ struct Key {
 };
 } // namespace
 
-// Arrays are constructed and bounded in study.py. All study keys, including
+// Arrays are constructed and bounded by the Python score adapters. All study keys, including
 // unstruck ones, participate in the same bridge from the first sample.
 extern "C" void play(int frames, int count, const int *midi,
                      const double *variation, int events, const int *strikes,

@@ -12,7 +12,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import ndimage, signal
 
-from . import modal
+from . import grand, modal
 from .drums import sympathetic
 from .instruments import RATE, noise_frames, synthesize
 from .score import Note, PerformanceScore
@@ -109,6 +109,7 @@ def mix(
     from .winds.session import performances
 
     wind = performances(score, notes, solo)
+    pianos = grand.groups(notes)
     # A pedal closes only the same drummer's open hi-hats, including overlapping ones.
     coupled = defaultdict(list)
     closures: dict[str, int] = {}
@@ -130,7 +131,14 @@ def mix(
             # Preserve the exact noise stream without rendering inaudible voices.
             rng.standard_normal(noise_frames(note))
             continue
-        if index in wind:
+        if note.instrument == "grand-piano":
+            # A single stereo take includes every attack and the pedal tail.
+            part = pianos.pop(note.member, None)
+            if not part:
+                continue
+            start = 0
+            voice = cache.piano(part, score.pedals.get(note.member, []), score.duration, RATE)
+        elif index in wind:
             # The complete session, including previous notes, determines the
             # pressure. A note-only cache cannot represent its history.
             rng.standard_normal(noise_frames(note))

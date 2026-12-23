@@ -146,7 +146,8 @@ def _presets(rows: list[dict]) -> dict[str, MemberRig]:
         ):
             raise ValueError(f"{name}: alternate voices must name supported instruments")
         low, high = row.pop("velocity")
-        if name in result or not controls <= MODULATION or not row.keys() <= CORE:
+        core = CORE | {"synth"} if instrument == "grand-piano" else CORE
+        if name in result or not controls <= MODULATION or not row.keys() <= core:
             raise ValueError(f"{name}: duplicate preset or unknown control/core parameter")
         if (
             not all(type(value) in (int, float) for value in (low, high))

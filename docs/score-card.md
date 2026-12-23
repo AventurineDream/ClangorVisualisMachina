@@ -8,6 +8,7 @@ Copy the whole lab before editing. A rig named `lab/rigs/probe.toml` reads its m
 | Choose sounds | Under `[presets]` set `Bass = "Maw"`, `Keys = "Gill"`, `Player = "Live room"`. Override with `preset` on an individual table. |
 | Write a line | `[[phrases]]` with `member = "Bass"`, `beat = 0`, `pitches = [38, 45, 38]`, `beats = [1, 0.5, 2.5]` and `velocity = [0.9, 0.5, 0.8]`. MIDI numbers, beat lengths and velocity in (0, 1]. A single length or velocity repeats. |
 | Play chords | `pitches = [[57,60,64], [55,59,62]]`. Each group is one step. Use equal voice counts for `legato = true`. Optional `glide = 0.08` is in seconds. |
+| Play the [grand](studio.md#vesper-grand-piano) | Use `instrument = "grand-piano"` with MIDI keys 21–108. Both hands share a member. Under `[pedals]` write `Keys = [[0,1],[1.6,0.5],[2,0]]` for that member's lift in seconds. |
 | Place drums | `[[drums]]` with `member = "Player"`, `beat = 4`, `at = [0,1,2,3]`, `midi = [36,38,36,38]`. Offsets are beats from the lane start. Gate length `beats` defaults to 0.25. Use one velocity or articulation per hit or one for the lane. |
 | Shape time | Add `timing = [0,12,-5]` for three steps or `humanize = 8` for seeded variation in milliseconds. A top-level `tempo_curve = [[8,104],[16,92]]` ramps from the starting tempo. |
 | Shape sound | `play.hunger = [0,0.8,0.1]` interpolates over the phrase. For a change inside a held key use `grid.hunger = [[0,0.1],[0.5,1],[0.75,0]]` instead. |

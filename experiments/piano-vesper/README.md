@@ -26,9 +26,9 @@ hold the last value. Zero seats the dampers, one frees them. Held keys override 
 depends on register, partial and direction of travel. A late catch saves only surviving motion.
 `tail` runs from the last scheduled key-up. Edit the foot in `sill.toml` and alternatives in `comparisons.toml`.
 
-**Scope** · 18 selected keys from A1 to E6. Offline, independent of Studio, no samples.
+**Scope** · 18 selected keys from A1 to E6. Offline, no samples. This study shares the [Studio grand](../../docs/studio.md#vesper-grand-piano) solver.
 `felt.toml` sets contact hardness, unison spread, bridge coupling, seed and fixed output gain.
 Synthetic case, sparse board and approximate felt. All study keys have dampers, including E6.
-Astra owns integration and final listening. Pedal notation is provisional pending #90 and #102.
+The study keeps its original input format. Studio accepts all 88 keys and a separate pedal lane per pianist.
 
 **Check** · `uv run pytest experiments/piano-vesper` · [Measurements and model](NOTES.md).

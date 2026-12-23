@@ -51,7 +51,11 @@ def score_payload(score: PerformanceScore) -> dict:
     track = {"events": events, "bpm": score.tempo, "duration": score.duration}
     if score.key:
         track["key"] = score.key
-    return {**normalize_track("studio", track), "title": score.title, "scene": score.scene}
+    payload = {**normalize_track("studio", track), "title": score.title, "scene": score.scene}
+    if score.pedals:
+        # A key release and the end of audible sustain are different events.
+        payload["pedals"] = score.pedals
+    return payload
 
 
 def _audit_audio(audio: np.ndarray, member_rms: dict[str, float]) -> float:

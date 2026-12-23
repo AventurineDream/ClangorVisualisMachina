@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 
-from . import additive, clarinet, sax, subtractive, vector, winds
+from . import additive, clarinet, grand, sax, subtractive, vector, winds
 from .drums import length
 from .instruments import RATE
 from .mix import TARGET_LUFS, _measure, mix
@@ -99,6 +99,8 @@ def demo() -> PerformanceScore:
 def _release(n: Note, tempo: float) -> float:
     """Include long synth releases in the bounded audition lead-in."""
     p = n.synth or {}
+    if n.instrument == "grand-piano":
+        return math.inf  # Key-up alone cannot bound a pedaled tail.
     if n.instrument == "blackthorn":
         return p.get("release", clarinet.RELEASE)
     if n.instrument == "sax":
@@ -154,6 +156,8 @@ def passage(
     # inhalations. Slice the performed signal, never restart a player's body.
     if score.players or any(n.instrument in winds.NEW for n in score.notes):
         return score, round(start * RATE), round(end * RATE)
+    if any(n.instrument == "grand-piano" for n in score.notes):
+        return grand.prefix(score, end), round(start * RATE), round(end * RATE)
     natural = natural or any(n.part or n.uses_technique for n in score.notes)
     # Align comparisons even when only one of the takes has natural decay.
     origin = max(
@@ -502,11 +506,12 @@ def command(argv: list[str]) -> int:
                     "additive",
                     "sax",
                     "blackthorn",
+                    "grand-piano",
                     *winds.NEW,
                 )
                 for n in base.notes
             ):
-                raise ValueError("select a Studio synth or physical wind member")
+                raise ValueError("select a Studio synth, physical wind or grand-piano member")
             preset_scores[label] = base
             updated = tuple(
                 replace(
@@ -523,6 +528,7 @@ def command(argv: list[str]) -> int:
                     "additive",
                     "sax",
                     "blackthorn",
+                    "grand-piano",
                     *winds.NEW,
                 )
                 else n

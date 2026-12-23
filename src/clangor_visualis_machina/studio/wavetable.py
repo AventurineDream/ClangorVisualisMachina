@@ -154,7 +154,7 @@ def parse_synth(settings: list[str], *, partial: bool = False) -> dict:
             patch[key] = value
         else:
             patch[key] = (
-                int(value) if key in ("voices", "grain_seed", "body_seed") else float(value)
+                int(value) if key in ("voices", "grain_seed", "body_seed", "seed") else float(value)
             )
     if not partial:
         validate_synth(patch)
@@ -223,10 +223,19 @@ def synth_edits(args, rig=None, member=None) -> dict:
 def edit_synth(base: dict | None, edits: dict, instrument="wavetable") -> dict:
     """Replace both halves of an imported table when switching sources."""
     result = dict(base or {})
-    if instrument in ("subtractive", "vector", "additive", "sax", "blackthorn", *winds.NEW):
-        from . import additive, clarinet, sax, subtractive, vector
+    if instrument in (
+        "subtractive",
+        "vector",
+        "additive",
+        "sax",
+        "blackthorn",
+        "grand-piano",
+        *winds.NEW,
+    ):
+        from . import additive, clarinet, grand, sax, subtractive, vector
 
         validate = {
+            "grand-piano": grand.validate,
             "vector": vector.validate,
             "subtractive": subtractive.validate,
             "additive": additive.validate,

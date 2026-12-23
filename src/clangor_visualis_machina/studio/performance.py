@@ -173,6 +173,10 @@ def _phrase(row, clock, gestures, resolve, calls, seed):
         if velocities[i] is not None:
             attrs["velocity"] = velocities[i]
         n = resolve(attrs, connected=legato)
+        if n.instrument == "grand-piano":
+            if legato:
+                raise ValueError("use separate grand-piano strikes and [pedals] instead of legato")
+            return n
         if n.instrument not in (
             "wavetable",
             "subtractive",
@@ -182,7 +186,9 @@ def _phrase(row, clock, gestures, resolve, calls, seed):
             "blackthorn",
             *NEW,
         ):
-            raise ValueError("phrases require a Studio synth or physical wind instrument")
+            raise ValueError(
+                "phrases require a Studio synth, physical wind instrument or grand-piano"
+            )
         if n.instrument in ("sax", "blackthorn", *NEW) and len(chords[i]) != 1:
             raise ValueError(
                 f"use one pitch per {n.instrument} step and separate members for a section"
@@ -199,4 +205,9 @@ def _phrase(row, clock, gestures, resolve, calls, seed):
     else:
         for i, keys in enumerate(chords):
             for key in keys:
-                yield replace(make(i, key), line=Line(positions[i], total))
+                note = make(i, key)
+                yield (
+                    note
+                    if note.instrument == "grand-piano"
+                    else replace(note, line=Line(positions[i], total))
+                )
