@@ -1,0 +1,61 @@
+version = 1
+band = "B-10"
+name = "Last Lamp Service"
+
+[[instruments]]
+name = "Switchboard"
+engine = "mallet"
+summary = "Tap a two-note reply on a short wooden tongue."
+range = [55, 91]
+octave = 5
+level = 0.54
+room = 0.20
+release = 0.19
+brightness = 0.37
+voices = 4
+[instruments.params]
+ratios = [1.0, 3.92, 8.1]
+decay = 0.54
+damping = 1.15
+hardness = 0.37
+
+[[instruments]]
+name = "Night Ferry"
+engine = "reed"
+summary = "A low single reed. Hold one note as the chords change."
+range = [45, 76]
+octave = 3
+level = 0.62
+room = 0.31
+attack = 0.07
+release = 0.29
+brightness = 0.33
+vibrato_depth = 0.08
+vibrato_rate = 4.35
+voices = 1
+glide = 0.043
+[instruments.params]
+tilt = 1.46
+partials = 15
+odd = 0.78
+bloom = 0.76
+scoop = 0.17
+noise = 0.1
+
+[[instruments]]
+name = "Guy Wire"
+engine = "pluck"
+summary = "A bright wire harp. Let a broken chord hang in the air."
+range = [57, 93]
+octave = 4
+level = 0.41
+room = 0.36
+release = 0.71
+brightness = 0.59
+voices = 6
+[instruments.params]
+decay = 2.8
+damping = 0.49
+position = 0.24
+stiffness = 0.09
+noise = 0.09

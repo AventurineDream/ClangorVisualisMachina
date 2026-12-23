@@ -1,0 +1,30 @@
+version = 1
+band = "B-10"
+room_seconds = 1.26
+room_seed = 10371
+
+[[members]]
+name = "Neri Low"
+instrument = "electric-bass"
+pan = 0
+room_send = 0.11
+microtiming = 0.005
+brightness = 0.48
+pressure = 0.60
+bite = 0.4
+velocity = [0.04, 0.95]
+controls = ["articulation", "bite_to", "glide_from", "glide_seconds"]
+alternate_voices = {kit="drums"}
+
+[[members]]
+name = "Osa Fen"
+instrument = "tine-keys"
+pan = -0.17
+room_send = 0.28
+microtiming = 0.003
+brightness = 0.41
+pressure = 0.32
+bite = 0.18
+velocity = [0.035, 0.88]
+controls = ["pan", "articulation", "brightness", "vibrato_depth", "vibrato_rate", "vibrato_delay", "glide_from", "glide_seconds"]
+alternate_voices = {theremin="theremin"}

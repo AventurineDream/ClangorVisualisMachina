@@ -24,6 +24,7 @@ _FAMILIES = frozenset(
         "the_spare_keys",
         "kite_socket",
         "spare_leaf",
+        "last_lamp_service",
     )
 )
 
