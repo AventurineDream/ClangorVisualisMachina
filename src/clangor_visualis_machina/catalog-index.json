@@ -1034,6 +1034,46 @@
         "size": 171363
       },
       "source_sha256": "4760d03ef39ed33e052f54417232f6f3c3d46af8fc1f1b5b65ebceaf1f52358b"
+    },
+    {
+      "band_id": "B-05",
+      "album_id": "A-02",
+      "visual_group_id": "V-05",
+      "version": 1,
+      "band": "Velvet Acacia",
+      "title": "The Second Breath",
+      "duration_s": 1240.0,
+      "blurb": "Velvet Acacia breathes: neo-soul pocket, bass clarinet on real air, rests where the refill happens, sticky cosmic trail.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Breath Before the Gate",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Low Water, Full Lungs",
+          "start_s": 397.0
+        },
+        {
+          "number": 3,
+          "title": "Switchback Air",
+          "start_s": 815.0
+        }
+      ],
+      "bundle": {
+        "filename": "velvet-acacia-the-second-breath.html.gz",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/cvm-b-05-a-02-v1/velvet-acacia-the-second-breath.html.gz",
+        "sha256": "2cad755ae60c2fad2cb1ef163e08ed12b4c23dc181e30c7e85a7aa94334ef546",
+        "size": 29215476
+      },
+      "cover": {
+        "filename": "velvet-acacia-the-second-breath.jpg",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/cvm-b-05-a-02-v1/velvet-acacia-the-second-breath.jpg",
+        "sha256": "9c76bae7a0ee296329f31554b22c5b5fa8d26ee9c7349b304022f9efb14ee47f",
+        "size": 710541
+      },
+      "source_sha256": "f880fb3da6713849524c6c0e3eaf19d26dbe4645632346dc2eea73013d16d25c"
     }
   ]
 }
