@@ -330,8 +330,15 @@ your assistant will stop and ask you.
 
 ### Album downloads
 
-CVM downloads each album's archive and cover from GitHub Releases. It verifies their sizes
-and SHA-256 checksums before adding the album to your library.
+On `v2/integration`, press `i` in the library to install *The Second Breath*,
+*The Quiet Buoy*, *Someone Else Knows the Words* or *Thumbprint Relay*.
+The V2 player reads its own catalog and keeps the stable catalog cache separate.
+
+The launch albums and *The Second Breath* download from GitHub Releases.
+*The Quiet Buoy*, *Someone Else Knows the Words* and *Thumbprint Relay*
+use a pinned commit on `v2/album-media`. CVM joins the numbered 10 MiB parts
+in order and checks the full archive and cover against their catalog sizes and
+SHA-256 digests before installation. Installed albums work offline.
 
 The files live under `$XDG_DATA_HOME/clangor-visualis-machina/albums`, with `~/.local/share`
 as the fallback. The cached catalog is stored under `$XDG_CACHE_HOME/clangor-visualis-machina`
@@ -507,7 +514,7 @@ Each album keeps its own independent media revision.
 
 ## Status
 
-Active and growing: six bands, eighteen albums, 120 tracks in the catalog, with new
+The V2 catalog has eight bands, 22 albums and 136 tracks, with new
 albums commissioned as the bands' agents write them. The player, play-along mode, the
 commission wizard, and the trailer renderer are all in this repository. Code is
 MIT-licensed; albums are CC0 (see License).

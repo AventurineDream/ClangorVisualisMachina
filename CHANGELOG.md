@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Install *The Quiet Buoy*, *Someone Else Knows the Words* and *Thumbprint Relay* from the V2 catalog. Together with *The Second Breath* in #118, the catalog now holds 22 albums and 136 tracks.
+
 - Add *The Quiet Buoy*, a three-track Tin Pail Hepcats EP with Hourglass Bloom scenes.
 
 - Play Vesper and Vincent’s [88-key grand](docs/studio.md#vesper-grand-piano) in Studio with a shared soundboard, sympathetic strings, continuous half-pedaling and two editable demonstrations. Existing piano scores retain their sound.
@@ -14,7 +16,7 @@ All notable changes to this project are documented here.
 
 - Play *Someone Else Knows the Words* by The Spare Keys, with one delegate from each founding band and a new visual trio.
 
-- Add Velvet Acacia A-02, *The Second Breath*: a three-track EP (20:40) where the pocket breathes — Olin Reed plays through the respiratory player on every track, phrases end because air ends, and a thin-air smoke ramp makes the reserve genuinely bind on the closing track. Editable Studio scores, Tidal visual cards and cover included; rendered = false until the publish step verifies an archive.
+- Add Velvet Acacia A-02, *The Second Breath*: a three-track EP (20:40) where the pocket breathes — Olin Reed plays through the respiratory player on every track, phrases end because air ends, and a thin-air smoke ramp makes the reserve genuinely bind on the closing track. Editable Studio scores, Tidal visual cards and cover included. Published to the V2 catalog in #118.
 
 - Read scores alongside the music (prototype, #102). `o` opens a score view over the album
   picture, or from album details or the album page in the library, for tracks with a score map;

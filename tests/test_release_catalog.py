@@ -107,3 +107,77 @@ def test_uninstall_removes_only_the_albums_extracted_media_and_analysis(tmp_path
     )
     assert uninstall_album(state, asset, entries=())
     assert list(cache.iterdir()) == [unrelated]
+
+
+def test_v2_download_joins_only_verified_parts(tmp_path, monkeypatch):
+    payload, original = _sample()
+    monkeypatch.setattr(releases, "_PART_BYTES", 5)
+    base = releases._RAW + "a" * 40 + "/media/" + original.bundle.filename
+    parts = {
+        f"{base}.part{i:03}": payload[k : k + 5] for i, k in enumerate(range(0, len(payload), 5))
+    }
+    record = original.record | {"bundle": original.record["bundle"] | {"url": base + ".part000"}}
+    album = releases.ReleaseAlbum.parse(record)
+    root = tmp_path / "albums"
+
+    def fetch(url, **_kwargs):
+        return io.BytesIO(parts[url])
+
+    middle = base + ".part001"
+    saved = parts[middle]
+    for bad in (b"", saved + b"x", b"X" * len(saved)):
+        parts[middle] = bad
+        with pytest.raises(releases.ReleaseError):
+            releases.install(album, root=root, fetch=fetch)
+        assert not list(root.iterdir())
+    parts[middle] = saved
+    releases.install(album, root=root, fetch=fetch)
+    assert (root / album.bundle.filename / album.bundle.filename).read_bytes() == payload
+    assert releases.installed_catalog(root) == {album.bundle.filename: album}
+
+
+def test_v2_rejects_unpinned_or_foreign_assets():
+    _, original = _sample()
+    name = original.bundle.filename
+    url = releases._RAW + "b" * 40 + "/media/" + name + ".part000"
+    for bad in (
+        url.replace("b" * 40, "main"),
+        url.replace("AventurineDream", "other"),
+        url.replace("/media/", "/other/"),
+        url[:-1] + "1",
+        url + "?url=other",
+    ):
+        with pytest.raises(releases.ReleaseError, match="unexpected release URL"):
+            releases.Asset.parse(original.record["bundle"] | {"url": bad}, ".html.gz")
+
+
+def test_v2_catalog_and_native_playback(tmp_path, monkeypatch):
+    """Open every V2 fixture as an installed album when CI has staged the media."""
+    import os
+
+    from clangor_visualis_machina import native
+
+    entries = releases.parse_index((ROOT / "catalog-index.json").read_bytes())
+    expected = {
+        ("B-05", "A-02"): ("The Second Breath", "velvet_acacia", 3),
+        ("B-06", "A-02"): ("The Quiet Buoy", "tin_pail_hepcats", 3),
+        ("B-07", "A-01"): ("Someone Else Knows the Words", "the_spare_keys", 6),
+        ("B-08", "A-01"): ("Thumbprint Relay", "kite_socket", 4),
+    }
+    staged = os.environ.get("CVM_TEST_ALBUMS")
+    if staged:
+        monkeypatch.setattr(releases, "data_root", lambda: Path(staged))
+    for (band, album), (title, family, count) in expected.items():
+        (entry,) = [
+            item
+            for item in entries.values()
+            if (item.record["band_id"], item.record["album_id"]) == (band, album)
+        ]
+        assert entry.album.title == title and len(entry.album.tracks) == count
+        if staged and entry.bundle.url.endswith(".part000"):
+            installed = native.extract_album(entry.bundle.filename, cache_home=tmp_path)
+            assert installed.family == family and len(installed.tracks) == count
+            assert [t.score["title"] for t in installed.tracks] == [
+                t.title for t in entry.album.tracks
+            ]
+            assert all(t.audio.stat().st_size and t.scene for t in installed.tracks)

@@ -1074,6 +1074,146 @@
         "size": 710541
       },
       "source_sha256": "f880fb3da6713849524c6c0e3eaf19d26dbe4645632346dc2eea73013d16d25c"
+    },
+    {
+      "band_id": "B-06",
+      "album_id": "A-02",
+      "visual_group_id": "V-06",
+      "version": 1,
+      "band": "Tin Pail Hepcats",
+      "title": "The Quiet Buoy",
+      "duration_s": 1219,
+      "blurb": "A quiet fishing-game journey in swing, waltz and seven eighths, with banjo, piano, guitar and close porch percussion.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Pin on the Water",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Folded Shore Waltz",
+          "start_s": 415.0
+        },
+        {
+          "number": 3,
+          "title": "Seven Steps to the Bank",
+          "start_s": 812.0
+        }
+      ],
+      "bundle": {
+        "filename": "tin-pail-hepcats-the-quiet-buoy.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/tin-pail-hepcats-the-quiet-buoy.html.gz.part000",
+        "sha256": "06a88a8bd73e15e23cc0ace633bbe570e4675fad15a8232b78e45e5081a14bb1",
+        "size": 29354074
+      },
+      "cover": {
+        "filename": "tin-pail-hepcats-the-quiet-buoy.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/tin-pail-hepcats-the-quiet-buoy.jpg",
+        "sha256": "0c41591033ecea7cf662be6a299fb0ca89c1c7d0709a574fc28921006a8dc4a3",
+        "size": 175322
+      },
+      "source_sha256": "fb4aa6d81c8ffd8cb0c6219e11c71c5ae644c72fd57c6d25ce4ea1a8e31ad81c"
+    },
+    {
+      "band_id": "B-07",
+      "album_id": "A-01",
+      "visual_group_id": "V-07",
+      "version": 1,
+      "band": "The Spare Keys",
+      "title": "Someone Else Knows the Words",
+      "duration_s": 2266,
+      "blurb": "Six players pass a tune every four bars. Catch the waltz, count the missed downbeat and clap the last answer yourself.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Ticket Stub",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Running Upstairs",
+          "start_s": 377.0
+        },
+        {
+          "number": 3,
+          "title": "One Umbrella",
+          "start_s": 758.0
+        },
+        {
+          "number": 4,
+          "title": "Wrong Platform",
+          "start_s": 1120.0
+        },
+        {
+          "number": 5,
+          "title": "Spare Change",
+          "start_s": 1500.0
+        },
+        {
+          "number": 6,
+          "title": "Everybody Gets a Key",
+          "start_s": 1882.0
+        }
+      ],
+      "bundle": {
+        "filename": "the-spare-keys-someone-else-knows-the-words.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/the-spare-keys-someone-else-knows-the-words.html.gz.part000",
+        "sha256": "924ffded7c91271c4b8dd5c994f16825cfd5c4969b61c62a8996e34d6cabab3e",
+        "size": 54145555
+      },
+      "cover": {
+        "filename": "the-spare-keys-someone-else-knows-the-words.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/the-spare-keys-someone-else-knows-the-words.jpg",
+        "sha256": "30683e7a456f51fecf17f46b2cb1c2264d1e95a11a44f2a2b91ff84ba52ebd83",
+        "size": 1623103
+      },
+      "source_sha256": "dee1f2ee33d8d3c4232f737166c2b6810dc968a23a3b76a341bf31f03ddd8d80"
+    },
+    {
+      "band_id": "B-08",
+      "album_id": "A-01",
+      "visual_group_id": "V-08",
+      "version": 1,
+      "band": "Kite Socket",
+      "title": "Thumbprint Relay",
+      "duration_s": 1230,
+      "blurb": "Tap twice a bar while Kite Socket races through popping bass octaves, a glass waltz and a runaway hi-hat counting to five.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "The Long Button",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Rabbit Brake",
+          "start_s": 302.0
+        },
+        {
+          "number": 3,
+          "title": "A Pond in the Lift",
+          "start_s": 616.0
+        },
+        {
+          "number": 4,
+          "title": "Both Thumbs Home",
+          "start_s": 918.0
+        }
+      ],
+      "bundle": {
+        "filename": "kite-socket-thumbprint-relay.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/kite-socket-thumbprint-relay.html.gz.part000",
+        "sha256": "7295484807eb807c56fe67ba2a05b6ce0bb75a4a5d5f20b7ca3792e137f7e417",
+        "size": 29394829
+      },
+      "cover": {
+        "filename": "kite-socket-thumbprint-relay.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/kite-socket-thumbprint-relay.jpg",
+        "sha256": "08928ddffabdf9ea54728439ef1bdc090e70f55bdb7881eca10ac41cfc06b052",
+        "size": 434910
+      },
+      "source_sha256": "89a584fa0ad12ab35d6da6ba943ed108a0dbfcaa82867810a9e6f103bdd1d40b"
     }
   ]
 }

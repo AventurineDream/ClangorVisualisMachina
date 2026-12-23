@@ -22,6 +22,8 @@ def main() -> None:
         "quiet-machinery-instruments-for-measuring-dusk.html.gz",
         "coupon-seance-antiphons-for-heavy-shoes.html.gz",
     }
+    # Exercise the V2 catalog's multipart transport before native playback tests.
+    fixed.update(name for name, row in index.items() if row.bundle.url.endswith(".part000"))
     for asset in sorted(fixed):
         install(index[asset], root=output)
 
