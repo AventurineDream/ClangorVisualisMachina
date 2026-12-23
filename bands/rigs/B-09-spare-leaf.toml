@@ -1,0 +1,30 @@
+version = 1
+band = "B-09"
+room_seconds = 0.86
+room_seed = 912
+
+[[members]]
+name = "Kit Vell"
+instrument = "piano"
+alternate_voices = { reed = "clarinet" }
+pan = -0.24
+room_send = 0.32
+microtiming = 0.003
+brightness = 0.43
+pressure = 0.45
+bite = 0.065
+velocity = [0.07, 0.84]
+controls = ["articulation", "pressure", "vibrato_depth", "pan"]
+
+[[members]]
+name = "Orri Fenn"
+instrument = "drums"
+alternate_voices = { bass = "upright-bass" }
+pan = 0.06
+room_send = 0.16
+microtiming = 0
+brightness = 0.44
+pressure = 0.50
+bite = 0.075
+velocity = [0.08, 0.91]
+controls = ["articulation", "pan"]

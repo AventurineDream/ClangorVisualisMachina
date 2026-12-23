@@ -20,3 +20,4 @@ One page per album made under the [band and album spec](../spec/band-album-spec.
 | [The Quiet Buoy](B-06-A-02-the-quiet-buoy.md) | Tin Pail Hepcats A-02 | Hourglass Bloom | 0 |
 | [Someone Else Knows the Words](B-07-A-01-someone-else-knows-the-words.md) | The Spare Keys A-01 | The Carbon Parade | not recorded |
 | [Thumbprint Relay](B-08-A-01-thumbprint-relay.md) | Kite Socket A-01 | Wrong Foot | not recorded |
+| [Mind the Gravy](B-09-A-01-mind-the-gravy.md) | Spare Leaf A-01 | Loose Rivet | 3 |
