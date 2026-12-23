@@ -190,6 +190,46 @@ CHAPTERS = (
         ("lantern", "stars", "trotline"),
     ),
 )
+# The Quiet Buoy follows the same wire cat through three longer, distinct crossings.
+CHAPTERS += (
+    _chapter(
+        "pin-on-the-water",
+        ("#123c45", "#3f6f73", "#d2c3a1", "#22306e", "#a070c8", "#c3d94e"),
+        "horizontal",
+        1,
+        4,
+        6,
+        0.19,
+        0.18,
+        (-0.48, 1),
+        ("trotline", "fish"),
+    ),
+    _chapter(
+        "folded-shore-waltz",
+        ("#183b43", "#486a68", "#d0c09e", "#273568", "#9972b9", "#c7d45d"),
+        "orbital",
+        1,
+        5,
+        8,
+        0.24,
+        0.31,
+        (0.22, -1),
+        ("heron", "shop"),
+    ),
+    _chapter(
+        "seven-steps-to-the-bank",
+        ("#143b42", "#42675d", "#cbbb99", "#293471", "#946bb5", "#c2d75d"),
+        "vertical",
+        1,
+        7,
+        7,
+        0.23,
+        0.24,
+        (-0.35, 1),
+        ("bigtoad", "toads"),
+    ),
+)
+
 SCENES = tuple(chapter.slug for chapter in CHAPTERS)
 
 

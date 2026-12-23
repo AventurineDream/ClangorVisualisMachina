@@ -112,6 +112,7 @@ Tab opens play-along while any Tin Pail Hepcats album plays; keys 1 to 5 choose 
 | ID | Title | Year | Length | Tracks | Made with |
 |---|---|---|---|---|---|
 | A-01 | Trotline Purridise | 2026 | 48:49 | 12 | anthropic/claude-opus-5-5 |
+| A-02 | The Quiet Buoy | 2026 | 20:19 | 3 | openai/gpt-6-luna |
 
 ## Provenance
 

@@ -17,5 +17,6 @@ One page per album made under the [band and album spec](../spec/band-album-spec.
 | [Every Path Leans Closer](B-05-A-01-every-path-leans-closer.md) | Velvet Acacia A-01 | Softtrail Cartography | not recorded |
 | [The Second Breath](B-05-A-02-the-second-breath.md) | Velvet Acacia A-02 | Softtrail Cartography | 2 |
 | [Trotline Purridise](B-06-A-01-trotline-purridise.md) | Tin Pail Hepcats A-01 | Hourglass Bloom | not recorded |
+| [The Quiet Buoy](B-06-A-02-the-quiet-buoy.md) | Tin Pail Hepcats A-02 | Hourglass Bloom | 0 |
 | [Someone Else Knows the Words](B-07-A-01-someone-else-knows-the-words.md) | The Spare Keys A-01 | The Carbon Parade | not recorded |
 | [Thumbprint Relay](B-08-A-01-thumbprint-relay.md) | Kite Socket A-01 | Wrong Foot | not recorded |

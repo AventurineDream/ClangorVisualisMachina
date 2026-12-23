@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add *The Quiet Buoy*, a three-track Tin Pail Hepcats EP with Hourglass Bloom scenes.
+
 - Play Vesper and Vincent’s [88-key grand](docs/studio.md#vesper-grand-piano) in Studio with a shared soundboard, sympathetic strings, continuous half-pedaling and two editable demonstrations. Existing piano scores retain their sound.
 
 - Rehearse a change of player with `cvm handoff` and the optional [school companion](prompts/school-companion.md).
