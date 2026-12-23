@@ -14,7 +14,7 @@ Status: Aven's five answers are in; the scripts themselves await Aven's edits or
 | When do these go out? | Some before V2 is on `main`, some after. | Every ad comes in **two versions**, identical except for one end-card line: `COMING IN V2` for posts before the merge, `OUT NOW IN V2` for posts after. Until the merge, the README install gives V1, without these instruments. |
 | Which fonts? | Either works. | **Big Shoulders Display** for headlines, **Bricolage Grotesque** for captions, in every ad. |
 | What shape? | Vertical. | 1080×1920, with all text inside the center 4:5 area in case the feed crops it. |
-| Who built the instruments? | Astra 6.3, with moderate direction from Aven. | The same credit on every end card. |
+| Who built the instruments? | Astra 6.3, with moderate direction from Aven. | The same credit on every end card. Carbon, a Gemini model, started the flute but left it far from finished. |
 
 ## Lineup
 
@@ -273,7 +273,7 @@ The list is the overview trailer's 20 instruments plus the grand piano, which jo
 
 **The music has to show:** One take from breath noise into pitch with no edit; a slurred octave; a fade back to air.
 
-**Keeping it honest:** Pitch follows the written score; the breath-to-tone moment has to come from the model in one take, not from an edit.
+**Keeping it honest:** Pitch follows the written score; the breath-to-tone moment has to come from the model in one take, not from an edit. Carbon, a Gemini model, started this flute; Astra 6.3 built the finished one.
 
 ### 11. Trumpet: Same Horn, Different Lungs
 
