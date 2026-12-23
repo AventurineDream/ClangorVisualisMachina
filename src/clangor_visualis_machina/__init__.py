@@ -12,6 +12,6 @@ Bare ``play`` opens the album library: Enter plays a movement in the
 terminal. ``demo`` is the visual reel.
 """
 
-VERSION_LABEL = "V1.0.02"
+VERSION_LABEL = "V1.0.03"
 # Keep Python package metadata and the existing 1.0.0 media cache on numeric versions.
 __version__ = ".".join(str(int(field)) for field in VERSION_LABEL[1:].split("."))

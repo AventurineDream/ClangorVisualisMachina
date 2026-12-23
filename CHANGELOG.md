@@ -4,10 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Install *Mind the Gravy* and *Until All the Windows Go Dark* from the V2 catalog. The two debuts bring the library to 24 albums and 146 tracks across ten bands (#117).
 - Add Spare Leaf’s debut *Mind the Gravy* with 6 Studio scores, native scenes and three play-along instruments (#117).
 - Add Last Lamp Service’s debut *Until All the Windows Go Dark* with 4 Studio scores, native scenes and three play-along instruments (#117).
 
-- Install *The Quiet Buoy*, *Someone Else Knows the Words* and *Thumbprint Relay* from the V2 catalog. Together with *The Second Breath* in #118, the catalog now holds 22 albums and 136 tracks.
+- Install *The Quiet Buoy*, *Someone Else Knows the Words* and *Thumbprint Relay* from the V2 catalog alongside *The Second Breath* in #118.
 
 - Add *The Quiet Buoy*, a three-track Tin Pail Hepcats EP with Hourglass Bloom scenes.
 

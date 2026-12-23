@@ -1214,6 +1214,106 @@
         "size": 434910
       },
       "source_sha256": "89a584fa0ad12ab35d6da6ba943ed108a0dbfcaa82867810a9e6f103bdd1d40b"
+    },
+    {
+      "band_id": "B-09",
+      "album_id": "A-01",
+      "visual_group_id": "V-09",
+      "version": 1,
+      "band": "Spare Leaf",
+      "title": "Mind the Gravy",
+      "duration_s": 1646.0,
+      "blurb": "Six dances for a crowded table. Pass the tune from clarinet to upright bass and count how many feet grow under the furniture.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "One More Elbow",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Two Bites of a Pear",
+          "start_s": 274.0
+        },
+        {
+          "number": 3,
+          "title": "Late Fee",
+          "start_s": 543.0
+        },
+        {
+          "number": 4,
+          "title": "The Long Way to G",
+          "start_s": 820.0
+        },
+        {
+          "number": 5,
+          "title": "Six Peas on a Knife",
+          "start_s": 1091.0
+        },
+        {
+          "number": 6,
+          "title": "Who Taught the Drums",
+          "start_s": 1367.0
+        }
+      ],
+      "bundle": {
+        "filename": "spare-leaf-mind-the-gravy.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/0e005020dc59de4a607f3723bbce3b47a55205d5/media/spare-leaf-mind-the-gravy.html.gz.part000",
+        "sha256": "a5a506e5655056b6605dcd7832f716fe8b195f7ef2b8c43849ae016019568d02",
+        "size": 38743908
+      },
+      "cover": {
+        "filename": "spare-leaf-mind-the-gravy.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/0e005020dc59de4a607f3723bbce3b47a55205d5/media/spare-leaf-mind-the-gravy.jpg",
+        "sha256": "0e90d097c8e255af465f8f257d0f2207c14d60bb299c1494bb994803d742a6cc",
+        "size": 2087179
+      },
+      "source_sha256": "cdf80af4cedb51ffcee070a53cbabcb4323e1f75bbd308228de6af46cb980bba"
+    },
+    {
+      "band_id": "B-10",
+      "album_id": "A-01",
+      "visual_group_id": "V-10",
+      "version": 1,
+      "band": "Last Lamp Service",
+      "title": "Until All the Windows Go Dark",
+      "duration_s": 3216.0,
+      "blurb": "Four identical slots on the night shift. A three-note call travels from an aerial to a ferry, through orbit and into a kitchen.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Roof Access After Midnight",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Last Car on the Ferry",
+          "start_s": 804.0
+        },
+        {
+          "number": 3,
+          "title": "Transfer Window",
+          "start_s": 1608.0
+        },
+        {
+          "number": 4,
+          "title": "A Spoon Against a Cup",
+          "start_s": 2412.0
+        }
+      ],
+      "bundle": {
+        "filename": "last-lamp-service-until-all-the-windows-go-dark.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/1921c8de2166ddaf8bd7e84e0e45f2e5476981d9/media/last-lamp-service-until-all-the-windows-go-dark.html.gz.part000",
+        "sha256": "88f6726937e6a3d22b449bf641832c69258ac4ada9c9704389eb6e2f84e39349",
+        "size": 76811360
+      },
+      "cover": {
+        "filename": "last-lamp-service-until-all-the-windows-go-dark.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/1921c8de2166ddaf8bd7e84e0e45f2e5476981d9/media/last-lamp-service-until-all-the-windows-go-dark.jpg",
+        "sha256": "58d6ae60457b24753bf761619536929924a4efa052a2a300e4a20e64903f245d",
+        "size": 1284833
+      },
+      "source_sha256": "5a27283532a930584d2c40c6f05b0b92a7eafc524ab15e8a511e2cad1b9d0253"
     }
   ]
 }
