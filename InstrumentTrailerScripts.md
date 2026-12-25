@@ -2,7 +2,7 @@
 
 **CVM V2 · 21 instruments · 21 ads for X · 32 to 38 seconds each**
 
-Status: Aven's five answers are in; the scripts themselves await Aven's edits or go-ahead. Nothing has been composed or rendered for these ads.
+Status: approved by Aven. All 21 soundtracks are finished and the pictures are in production. Where a finished score moved the tempo by a few BPM so that cuts land on beats, the score is right and the figure below is the original plan. One line changed after approval, for accuracy: the cello's lift is a setting, not a drawn curve, so its voice-over now says that Claude Sonnet "set all four".
 
 **To revise:** edit anything in place. Headlines and voice-over are final wording, so what you change is what ships. Picture notes are direction, so a few words are enough. Delete a script to drop it; if you drop or add any, I'll rebalance the models.
 
@@ -387,8 +387,8 @@ The list is the overview trailer's 20 instruments plus the grand piano, which jo
 | Time | Headline | Voice-over and caption | Picture |
 |---|---|---|---|
 | 0:00–0:03 | **DEAR CELLO,** | Dear cello. About that note. | A slashed tango accent throws ink across the page on frame 1. |
-| 0:03–0:13 | **ONE NOTE, FOUR CURVES** | You started slowly. You leaned in at the middle. You shook a little, and then you didn't. | The line swells, thickens, trembles, smooths, following one long note. |
-| 0:13–0:23 | **SPEED · WEIGHT · VIBRATO · LIFT** | Speed, weight, vibrato, lift. Claude Sonnet drew a curve for each, inside a single note. | Four colored curves lift off the handwriting and hover. |
+| 0:03–0:13 | **ONE NOTE, FOUR CONTROLS** | You started slowly. You leaned in at the middle. You shook a little, and then you didn't. | The line swells, thickens, trembles, smooths, following one long note. |
+| 0:13–0:23 | **SPEED · WEIGHT · VIBRATO · LIFT** | Speed, weight, vibrato, lift. Claude Sonnet set all four inside a single note. | Three colored curves and a lift mark rise off the handwriting and hover. |
 | 0:23–0:34 | **P.S.** | Postscript. I saw you with the whole section. | The page fills with parallel lines; full section tango, signature on the last chop. |
 | 0:34–0:38 | *End card* | CVM V2. Let 'em jam! | Shared layout |
 
