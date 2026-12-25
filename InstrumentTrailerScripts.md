@@ -2,7 +2,7 @@
 
 **CVM V2 · 21 instruments · 21 ads for X · 32 to 38 seconds each**
 
-Status: approved by Aven. All 21 soundtracks are finished and the pictures are in production. Where a finished score moved the tempo by a few BPM so that cuts land on beats, the score is right and the figure below is the original plan. One line changed after approval, for accuracy: the cello's lift is a setting, not a drawn curve, so its voice-over now says that Claude Sonnet "set all four".
+Status: approved by Aven, and all 21 ads are finished. Some long headlines appear in parts on screen, and a few picture details differ from the direction below. Where a finished score moved the tempo by a few BPM so that cuts land on beats, the score is right and the figure below is the original plan. One line changed after approval, for accuracy: the cello's lift is a setting, not a drawn curve, so its voice-over now says that Claude Sonnet "set all four".
 
 **To revise:** edit anything in place. Headlines and voice-over are final wording, so what you change is what ships. Picture notes are direction, so a few words are enough. Delete a script to drop it; if you drop or add any, I'll rebalance the models.
 
