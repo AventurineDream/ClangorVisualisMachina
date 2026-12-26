@@ -37,6 +37,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from clangor_visualis_machina.viz import PLAYBACK_FPS
 from clangor_visualis_machina.viz import color as colors
 from clangor_visualis_machina.viz.draw import points, segments
 from clangor_visualis_machina.viz.fx import blur
@@ -304,7 +305,7 @@ class LiveVisuals:
         speed = 1.0 if motion == "full" else _REDUCED_SPEED
         light = 1.0 if motion == "full" else _REDUCED_LIGHT
         # The first frame ever counts as one frame long, so a first note shows at once.
-        raw_dt = 1 / 30 if self._last is None else min(0.1, max(0.0, now - self._last))
+        raw_dt = 1 / PLAYBACK_FPS if self._last is None else min(0.1, max(0.0, now - self._last))
         self._last = now
         dt = raw_dt * speed
         grid = self._layout(surface)

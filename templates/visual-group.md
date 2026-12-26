@@ -54,7 +54,7 @@ Description paragraph.
 
 - **Motifs:** The forms this group returns to.
 - **Palette:** Color families for background, midground, primary, secondary, accent, and highlight roles.
-- **Motion:** How sound and score move the picture; audio moves geometry, never flashes light.
+- **Motion:** How sound and score shape movement, timing and any pulses of light at 24 fps.
 - **Play-along:** How the group answers a listener's played notes over its scenes, as shapes
   under the player's flash caps.
 - **Avoid:** What this group does not draw.

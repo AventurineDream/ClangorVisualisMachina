@@ -64,6 +64,7 @@ def test_bench_reports_individual_pipeline_times(capsys):
     preview._bench(_source(), _args("--bench"))
     report = json.loads(capsys.readouterr().out)
     assert report["frames"] == 120
+    assert report["target_fps"] == 24
     for key in ("render_ms", "fit_ms", "encode_ms", "total_ms"):
         assert report[key] > 0
 
@@ -89,11 +90,18 @@ def test_safety_streams_entire_duration_with_real_signal_samples(monkeypatch, ca
     monkeypatch.setattr(safety, "FlashMeter", Meter)
     source = replace(_source(0.15), features=Features())
     report = preview._safety(source, _args("--safety", "--color", "256"))
+    assert report["fps"] == 30
     assert report["passed"]
     assert times[0] == 0 and times[-1] == 0.15
     assert np.all(np.diff(times) > 0)
     assert samples == times
     assert "not WCAG certification" in capsys.readouterr().out
+
+    times.clear()
+    samples.clear()
+    assert preview._audit([source], _args("--audit")) == 0
+    np.testing.assert_allclose(times, [0, 1 / 24, 2 / 24, 3 / 24, 0.15])
+    assert samples == times
 
 
 def test_safety_rejects_silent_fallback():

@@ -165,8 +165,8 @@ Mastery notes.
 ## Visuals
 
 <!-- The visual group gets the finished, mastered track and runs the same loop in the album's
-visual orders. Audio moves geometry, never flashes light; every scene reads in full, reduced and
-still motion and without color. -->
+visual orders. Full motion at 24 fps can include fast movement and beat-synced light pulses.
+Check reduced, still and no-color views and run the flash audit. -->
 
 ### Round 1
 

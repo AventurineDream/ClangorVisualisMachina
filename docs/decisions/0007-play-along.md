@@ -18,8 +18,8 @@ listener plays. The roadmap had MIDI in mind; MIDI stays a later option (below).
 
 Three things make this hard in a terminal. Most terminals report key presses but not releases, and
 auto-repeat only the newest key. The render loop holds Python's interpreter lock for most of each
-frame, so audio synthesized in-process would stutter. And the project's light rule (audio moves
-geometry, not light) has to hold when a listener hammers keys at 15 notes a second.
+frame, so audio synthesized in-process would stutter. And the play-along overlay's light caps
+have to hold when a listener hammers keys at 15 notes a second.
 
 ## Decision
 
@@ -105,7 +105,7 @@ Studio album's scores to carry each track's key when the player can read it.
 - Chords need the kitty keyboard protocol or the sustain latch.
 - A new band needs an instruments file and a new visual group a look (or `halo`); a new scene family
   needs an entry in `FAMILY_GROUPS`, or its play-along falls back to `halo`.
-- While the layer is visible the loop renders at 30 fps even when paused, which costs CPU a held
+- While the layer is visible the loop renders at 24 fps even when paused, which costs CPU a held
   picture otherwise saves.
 - Verified in tests: key mapping and controls, release inference, key lock, settings, the strip at
   every size (pyte), each look against the flash meter in dark and light palettes, held pictures,

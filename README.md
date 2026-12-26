@@ -20,8 +20,8 @@ commission one too, from inside the player.
   The mouse works everywhere, and `?` explains every control in plain words.
 - **Six themes, one key.** Press `T` to switch between steampunk, psychedelic, botanical,
   plain terminal, gaudy and dollhouse. Each theme restyles every page and the timeline.
-- **Gentle by design.** The pictures move with the music but never strobe to the beat.
-  Calmer and still modes are one key away.
+- **Motion at 24 fps.** Artists can choreograph fast movement, beat-synced light
+  pulses and long holds. Choose full, reduced or still motion to suit you.
 - **Play along.** Press `Tab` during any movement and improvise with the band on your
   keyboard, with instruments chosen for each band and a key lock that keeps you in tune.
 - **Commission your own.** A guided wizard in the player turns a few plain-language
@@ -169,8 +169,8 @@ How the speeds behave:
   filter.
 - **Rewind:** rewind is silent. The timeline runs back, and the sound resumes from there
   when you press `l` or reach the start of the movement.
-- **The picture:** it keeps its normal pace at every speed, so fast playback never makes it
-  flash or move faster.
+- **The picture:** the animation clock keeps its normal pace during shuttle. Cues tied to
+  the score follow the music position.
 - **New movements:** speed returns to 1× when the movement changes.
 
 ## Playing along
@@ -293,7 +293,7 @@ band, album and track number.
   notes. Press `Tab` or `Esc` to stop playing along.
 - **Stuck on a screen.** Press `?` for help, `Esc` to go back, or `q` to leave.
 
-The pictures follow the music's shape rather than flashing on the beat. The built-in flash
+Full motion can include rapid movement and rhythmic changes in light. The built-in flash
 check is a cautious internal safeguard, not a certification of flash safety, so use reduced
 or still motion if you are sensitive to flicker.
 
@@ -351,7 +351,7 @@ or `~/.cache`. The bundled index lets a fresh offline install browse the catalog
   (the default) honours `AAV_GLYPHS`; otherwise it chooses octants for kitty, ASCII for
   Linux consoles and dumb terminals, and half-blocks elsewhere.
 - **Frame rate:** large canvases lower their sampling resolution to bound the work. Playback
-  targets 30 fps, and paused or still pictures update the transport 5 times a second. Slow
+  targets 24 fps, and paused or still pictures update the transport 5 times a second. Slow
   frames are dropped rather than queued.
 - **Reduced motion:** uses 0.22× picture time and gentler reactivity.
 - **No colour:** `--no-color` keeps the geometry with ordered monochrome dithering. Cursor

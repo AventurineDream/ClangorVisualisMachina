@@ -47,13 +47,13 @@ roles color transport. Scenes are seeded and remain composed without signals.
 
 ## Performance and measurement
 
-Target 30 fps while playing and five transport updates per second while held.
+Target 24 fps while playing and five transport updates per second while held.
 Deadlines start fresh each frame: expensive work drops frames instead of queuing
 catch-up. The prototype demonstrated feasibility, not a guarantee for every scene
 or machine. Preview benchmarks separate rendering, fitting, and encoding costs;
 integration review must report actual measurements and inspect rendered frames.
 
-Audio should move geometry rather than flash illumination. The displayed-cell
+Full motion allows rapid movement and beat-synced light pulses. The displayed-cell
 regional meter checks luminance reversals, saturated-red reversals, and a
 whole-canvas guard with explicit spatial/viewing assumptions. It is a conservative
 regression heuristic, **not WCAG certification, a clinical assessment, or a

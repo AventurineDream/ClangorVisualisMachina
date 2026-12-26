@@ -26,6 +26,7 @@ import numpy as np
 from clangor_visualis_machina.catalog import ALBUMS, movement_duration_s
 from clangor_visualis_machina.native import NativeError, extract_album, movement_signals
 
+from . import PLAYBACK_FPS
 from .audio import AudioError, Features, Segment, load_features
 from .caps import budget_tier, cell_aspect, detect_tier
 from .encode import SYNC_BEGIN, SYNC_END, displayed_cells
@@ -35,7 +36,8 @@ from .scene import Movement
 from .score import Score
 from .stage import Stage
 
-_FPS = 30.0
+# A second sampling cadence complements the playback-rate audit.
+_SAFETY_FPS = 30
 _RATES = {"full": 1.0, "reduced": 0.22, "still": 0.0}
 # Positional: each name matches the ALBUMS entry at the same index. Append only.
 _FAMILIES = (
@@ -235,10 +237,10 @@ def _warm(source: _Source, args: argparse.Namespace, at: float) -> Stage:
         stage.frame(at, 0.0, motion="still")
         return stage
     start = max(0.0, at - 3.0)
-    steps = math.floor((at - start) * _FPS)
+    steps = math.floor((at - start) * PLAYBACK_FPS)
     rate = _RATES[args.motion]
     for step in range(steps + 1):
-        t = start + step / _FPS
+        t = start + step / PLAYBACK_FPS
         stage.frame(t, t * rate, motion=args.motion)
     # Fractional requested instants must not get rounded down to the warm-up grid.
     stage.frame(at, at * rate, motion=args.motion)
@@ -296,8 +298,8 @@ def _bench(source: _Source, args: argparse.Namespace) -> None:
     byte_count = 0
     start = time.perf_counter()
     for index in range(len(timings)):
-        t = min(source.movement.duration_s, at + (index + 1) / _FPS)
-        tau = (at + (index + 1) / _FPS) * _RATES[args.motion]
+        t = min(source.movement.duration_s, at + (index + 1) / PLAYBACK_FPS)
+        tau = (at + (index + 1) / PLAYBACK_FPS) * _RATES[args.motion]
         byte_count += len(stage.frame(t, tau, motion=args.motion))
         timings[index] = stage.timings
     elapsed = time.perf_counter() - start
@@ -305,6 +307,7 @@ def _bench(source: _Source, args: argparse.Namespace) -> None:
         json.dumps(
             {
                 "frames": len(timings),
+                "target_fps": PLAYBACK_FPS,
                 "tier": stage.tier,
                 "size": args.size,
                 "render_ms": float(timings[:, 0].mean() * 1000),
@@ -327,15 +330,15 @@ def _safety(source: _Source, args: argparse.Namespace) -> dict:
     stage = _stage(source, args)
     meter = FlashMeter()
     duration = source.movement.duration_s
-    for index in range(math.ceil(duration * _FPS) + 1):
-        t = min(index / _FPS, duration)
+    for index in range(math.ceil(duration * _SAFETY_FPS) + 1):
+        t = min(index / _SAFETY_FPS, duration)
         stage.frame(t, t * _RATES[args.motion], motion=args.motion)
         meter.push(t, _raster(stage, safety=True))
     report = meter.report()
     report.update(
         {
             "duration_s": duration,
-            "fps": _FPS,
+            "fps": _SAFETY_FPS,
             "motion": args.motion,
             "tier": stage.tier,
             "color": args.color,
@@ -361,8 +364,8 @@ def _audit(sources, args: argparse.Namespace) -> int:
         variety = VisualAudit()
         meter = FlashMeter()
         duration = source.movement.duration_s
-        for index in range(math.ceil(duration * _FPS) + 1):
-            t = min(index / _FPS, duration)
+        for index in range(math.ceil(duration * PLAYBACK_FPS) + 1):
+            t = min(index / PLAYBACK_FPS, duration)
             stage.frame(t, t * _RATES[args.motion], motion=args.motion)
             pixels = _raster(stage, safety=True)
             meter.push(t, pixels)
@@ -379,7 +382,11 @@ def _audit(sources, args: argparse.Namespace) -> int:
         for i, left in enumerate(descriptors)
         for j, right in enumerate(descriptors[i + 1 :], i + 1)
     ]
-    print(json.dumps({"tracks": reports, "cross_track_distances": distances}, indent=2))
+    print(
+        json.dumps(
+            {"fps": PLAYBACK_FPS, "tracks": reports, "cross_track_distances": distances}, indent=2
+        )
+    )
     return int(not all(result["flash"]["passed"] for result in reports))
 
 
@@ -414,7 +421,10 @@ def _live(source: _Source, args: argparse.Namespace) -> None:
             if t >= source.movement.duration_s:
                 break
             ready = select.select(
-                [sys.stdin], [], [], max(0.0, 1 / _FPS - (time.monotonic() - started - elapsed))
+                [sys.stdin],
+                [],
+                [],
+                max(0.0, 1 / PLAYBACK_FPS - (time.monotonic() - started - elapsed)),
             )[0]
             if ready and sys.stdin.read(1) in ("q", "\x1b"):
                 break

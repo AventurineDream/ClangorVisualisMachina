@@ -1714,7 +1714,7 @@ def test_section_and_rail_are_visible_in_transport(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(
     ("motion", "cost_s", "expected_s"),
-    [("full", 0.01, 1 / 30 - 0.01), ("still", 0.01, 0.19), ("full", 0.1, 0)],
+    [("full", 0.01, 1 / 24 - 0.01), ("still", 0.01, 0.19), ("full", 0.1, 0)],
 )
 def test_frame_deadlines_drop_slow_work_without_queued_catchup(
     tmp_path: Path,

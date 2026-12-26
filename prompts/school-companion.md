@@ -67,6 +67,10 @@ that help it. Leave earlier albums' designs open to question.
 > moves, what resists and what is left afterwards. What happens if the action
 > starts earlier or waits for the answer?
 
+> At 24 fps, try a burst of motion or let the light pulse with a player.
+> Where does the gesture peak? Try a different attack or decay. Which feels
+> better with the music? Check the flash audit and soften it in reduced mode.
+
 > Now skip forward to the return or the ending. What can I see there that
 > I couldn't have guessed from the first few seconds?
 

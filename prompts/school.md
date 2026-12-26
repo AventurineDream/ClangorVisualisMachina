@@ -248,8 +248,13 @@ revisit the timing or the musical source.
   it. Compare that to closing on the pickup. Which makes the rest more audible?
 - Use the actual score events, form or measured audio. Check the names in the
   rendered score and isolate a source to see what it really moves. Keep a composed
-  picture through silence and missing analysis. Never fake a signal. Audio moves
-  geometry, never beat-synchronized flashes or full-screen brightness changes.
+  picture through silence and missing analysis. Never fake a signal.
+- **Full motion at 24 fps.** Choose the energy the music deserves. Try a rush of
+  movement or a beat-synced light pulse. Shape its attack, reach and decay. What
+  happens if the light runs ahead of a dancer, or a whole pattern turns on a snare?
+  A deliberate pause can make the next burst count. Respect the group's own choices.
+  Soften both travel and pulses in reduced mode. If the flash audit flags a passage,
+  adjust the offending area, contrast or timing and replay it. Keep the energy elsewhere.
 
 The next artist picks after each block. Skip the maker at the turn between rounds.
 The group picks the last block of round 2, then chooses one take per member from
@@ -265,7 +270,8 @@ scene slug, preserving older records.
 
 - [Tidal canvas](../tools/tidal/CANVAS.md) offers paths, jointed symbols, repeat
   delays, keyed poses and score cues. [Lights and artwork](../tools/tidal/LIGHTS.md)
-  offers laser fans, fractals, mandalas and reusable symbols. Try
+  offers laser fans, fractals, mandalas and reusable symbols. On a light layer,
+  try `gain=0.45, drive="low", pulse=0.6` for a bass swell. Browse with
   `uv run python tools/tidal/show.py --presets`. Keep editable cards and imports.
   Tidal runs separately. Its PNG and a style override cannot verify native playback.
 - For [native scenes](../docs/visuals.md), check the registered family and scene
@@ -369,7 +375,9 @@ undisturbed. Use one album per branch. Preview in an isolated XDG data and cache
    uv run python -m clangor_visualis_machina.viz.preview FAMILY all --rendered DIR --audit --size 80x24 --tier octant
    ```
 
-   Repeat the audit with `--tier half`. Check `--motion reduced` across the cue too.
+   Repeat the 24 fps audit with `--tier half`. For pulsing scenes also run each
+   movement by number with `--safety` in place of `--audit` for a 30 fps cross-check.
+   Check `--motion reduced` across the cue too.
    For a separate style study add `--style visual-groups/styles/<V-NN>.toml` to the
    preview. Remove it to check the registered painter.
 
@@ -910,7 +918,7 @@ Description paragraph.
 
 - **Motifs:** The forms this group returns to.
 - **Palette:** Color families for background, midground, primary, secondary, accent, and highlight roles.
-- **Motion:** How sound and score move the picture; audio moves geometry, never flashes light.
+- **Motion:** How sound and score shape movement, timing and any pulses of light at 24 fps.
 - **Play-along:** How the group answers a listener's played notes over its scenes, as shapes
   under the player's flash caps.
 - **Avoid:** What this group does not draw.
@@ -1207,8 +1215,8 @@ Mastery notes.
 ## Visuals
 
 <!-- The visual group gets the finished, mastered track and runs the same loop in the album's
-visual orders. Audio moves geometry, never flashes light; every scene reads in full, reduced and
-still motion and without color. -->
+visual orders. Full motion at 24 fps can include fast movement and beat-synced light pulses.
+Check reduced, still and no-color views and run the flash audit. -->
 
 ### Round 1
 

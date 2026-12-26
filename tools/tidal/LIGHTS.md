@@ -41,11 +41,12 @@ Rows draw in order, so a character after a beam can block it. Place up to 16 lig
 | scale, spread | Scale up to 5. Spread from 0 to 1 controls opening, branching angle or field travel. |
 | rate, offset | Animation speed from −3 to 3 and phase offset in seconds. Offset leaves written keyframes on the scene clock. |
 | drive, amount | Choose low, mid, air or a score member. Amount runs from 0 to 1 and scales the motion response. |
+| pulse | Optional intensity response to drive, −1 to 1. Zero keeps the written gain. |
 | gain, glow | Exposure and halo from 0 to 1. Gain accepts a number or eased time points. Keep changes gradual. |
 | detail | 3–24 spokes or rays, 3–12 branching arms or 10–56 field iterations. |
 | depth, width | 1–6 rings, branch levels or projectors and 0.35–3 stroke multiplier. Omit both on julia and coast. |
 
-Position, turn, scale and spread take [canvas motion controls](CANVAS.md), including keyed paths and periodic or music-driven offsets. Gain uses scene time. The audio bands move geometry. Use `--motion reduced`, `--motion still` or `--mono` as needed. Review new combinations at the actual playback size. The flash meter is a regression check with viewing assumptions.
+Position, turn, scale and spread take [canvas motion controls](CANVAS.md), including keyed paths and periodic or music-driven offsets. Gain uses scene time. Use `amount` for geometry and `pulse` for light. For example, `{light="silk",drive="low",amount=0,gain=0.45,pulse=0.6}` raises gain from 0.45 to 0.72 at peak bass. Negative values dip on the beat. The renderer multiplies the written gain by `1 + pulse × signal` and clips to 0–1, so a fade to zero stays dark. Leave headroom below 1 for a positive pulse. Check the busiest passage for overlapping light changes. Use `--motion reduced`, `--motion still` or `--mono` as needed. Review new combinations at the actual playback size. The flash meter is a regression check with viewing assumptions.
 
 ## Bring a character into another scene
 

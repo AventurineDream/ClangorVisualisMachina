@@ -10,3 +10,6 @@ analyzed once from the decoded movement (`audio`), and the album's own
 scored notes and sections (`score`). Motion modes and the no-color renderer
 are honored here, not by callers. numpy is the only runtime dependency.
 """
+
+# Shared by native playback, the overlay, preview and the displayed-frame audit.
+PLAYBACK_FPS = 24

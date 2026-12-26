@@ -97,6 +97,9 @@ def test_linked_and_frozen(tmp_path):
 @pytest.mark.parametrize(
     ("row", "error"),
     [
+        ('light="silk",pulse=1.1', "pulse"),
+        ('light="silk",pulse=-1.1', "pulse"),
+        ('light="silk",pulse=true', "pulse"),
         ('light="bogus"', "unknown light"),
         ('light="lotus",use="fin"', "unknown light property"),
         ('light="coral",depth=7', "depth"),
@@ -141,3 +144,24 @@ def test_offset_keeps_cue_on_time(tmp_path):
         return Plates(Card.load(f)).paint(4, [0, 0, 0], 120, 40).tobytes()
 
     assert sample(-4) == sample(0)
+
+
+def test_pulse_changes_light_independently_of_geometry(tmp_path):
+    """Compare visible output with a fixed light and the same written exposure."""
+    path = tmp_path / "pulse.toml"
+
+    def draw(gain, pulse="", bass=1, mode="full"):
+        path.write_text(
+            'scene="canvas"\npalette="ion"\nlayers=[{light="silk",drive="low",'
+            f"amount=0,rate=0,gain={gain}{pulse}}}]"
+        )
+        return Plates(Card.load(path)).paint(0, [bass, 0, 0], 160, 45, mode).tobytes()
+
+    base = draw(0.5)
+    assert base == draw(0.5, bass=0) == draw(0.5, ",pulse=0.5", bass=0)
+    assert draw(0.5, ",pulse=0.5") == draw(0.75) != base
+    assert draw(0.5, ",pulse=-0.5") == draw(0.25) != base
+    assert draw(0.5, ",pulse=0.5", mode="reduced") == draw(0.56)
+    assert draw(0.5, ",pulse=0.5", mode="still") == base
+    assert draw(0, ",pulse=1") == draw(0)
+    assert draw(0.8, ",pulse=1") == draw(1)

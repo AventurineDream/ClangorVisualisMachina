@@ -248,6 +248,13 @@ The album accent is the cover's dominant vivid hue, so Dusk reads amber and *The
 
 ## Display and motion
 
+Full motion lets each group choose the pace. Fast cuts, sweeps, rhythmic light pulses
+and quiet holds can all follow the score. For a light pulse, shape the rise, area,
+intensity and decay. Rehearse dense passages where pulses overlap. In reduced mode,
+ease travel and soften the light response. Keep still mode exact. Check the fitted
+cells with the 24 fps playback audit and use the separate 30 fps safety scan as
+a second sampling cadence. Keep the existing flash limits in both.
+
 `aav play --glyphs auto` detects the terminal. `AAV_GLYPHS` overrides auto; an
 explicit `--glyphs octant|sextant|quadrant|half|braille|ascii` wins over it. Use `g`
 to cycle if a font lacks a glyph. Large mosaics step down resolution to bound
@@ -257,7 +264,7 @@ controls are still emitted. The UI theme colors transport text; the album accent
 `--motion reduced` uses 0.22× picture time and reduced reactive gain. `--motion
 still` holds a complete composition; `m` holds/releases during playback. Pause
 also retains exact pixels, while transport can update. Seeks and movement changes
-refresh the composition. Playback targets 30 fps; held transport targets 5 fps.
+refresh the composition. Playback targets 24 fps; held transport targets 5 fps.
 
 ## Play-along layer
 

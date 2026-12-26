@@ -141,8 +141,9 @@ system, and every doc records enough of the process that a reader can see whethe
 - The visual group receives the finished, mastered music and runs the same loop: in `visual_round1_order`,
   each member makes three takes of the track's scene and the next member picks; round 2 runs in reverse;
   then the group decides on the final combination.
-- Scenes are drawn for the terminal player. Audio and the score move geometry; they MUST NOT drive
-  beat-synchronized flashes of light or full-screen luminance changes.
+- Native playback targets 24 fps. The visual group chooses the pace and may use rapid motion,
+  rhythmic changes in color and beat-synced light pulses. Check the displayed frames for flash
+  violations and revise any failures. Reduced mode MUST soften motion and light responses.
 - Every scene MUST read in full, reduced and still motion, and without color. A quiet passage keeps a
   composed picture; nothing is faked when there is no signal. Pictures are deterministic: the same moment
   always draws the same frame.
