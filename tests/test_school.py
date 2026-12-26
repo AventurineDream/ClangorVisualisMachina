@@ -172,6 +172,37 @@ def test_memory_stays_in_its_own_fence_without_band_docs() -> None:
     assert prompt.index("REMEMBERED") < prompt.index("Nothing below this line")
 
 
+@pytest.mark.parametrize("scope", ["EP", "test"])
+def test_visual_rehearsal_in_commission_matches_native_preview(scope: str) -> None:
+    """The pasted brief should lead from a study to the same instant in the player."""
+    import shlex
+
+    from clangor_visualis_machina.viz.preview import _parser
+
+    template = (ROOT / "prompts" / "school.md").read_text(encoding="utf-8")
+    request = Commission("B-06", "V-06", "A-03", scope, "Codex", "")
+    prompt = build_prompt(template, request)
+    directions = prompt.split("### 2.5 Visuals", 1)[1].split("### 2.6", 1)[0]
+    assert directions.index("visual_round1_order") < directions.index("visual_round2_order")
+    commands = [
+        shlex.split(line) for line in prompt.splitlines() if line.lstrip().startswith("uv run ")
+    ]
+    study = next(cmd for cmd in commands if "tools/tidal/show.py" in cmd and "--frame" in cmd)
+    cue = float(study[study.index("--start") + 1]) + float(study[study.index("--frame") + 1])
+    native = [
+        _parser().parse_args(cmd[5:])
+        for cmd in commands
+        if cmd[:5] == ["uv", "run", "python", "-m", "clangor_visualis_machina.viz.preview"]
+    ]
+    assert any(
+        cue in args.at and args.rendered and not args.style and not args.sheet and not args.audit
+        for args in native
+    )
+    assert any(args.sheet and args.movement.isdigit() for args in native)
+    assert any(args.color == "none" and args.motion == "still" for args in native)
+    assert any(args.audit and args.movement == "all" for args in native)
+
+
 def test_prompt_gives_members_a_say_they_can_leave_unused() -> None:
     prompt = (ROOT / "prompts" / "school.md").read_text(encoding="utf-8")
     assert "### 2.10 The school's say" in prompt

@@ -202,29 +202,92 @@ control permission, repair it and replay the same window. Keep the musical inten
 
 ### 2.5 Visuals
 
-- The visual group receives each mastered track and runs the same loop: three takes per member in
-  `visual_round1_order`, each block picked by the next member (the last block of round 2 by
-  `the group`); round 2 in `visual_round2_order`; then the group decision; then the scene.
-- Scenes are drawn in a terminal player. Audio and the score move geometry: shapes, positions,
-  traces, density. They never drive beat-synchronized flashes or full-screen brightness changes.
-- Every scene reads in full, reduced and still motion, and without color. A quiet passage keeps a
-  composed picture, and the same moment always draws the same frame.
-- Give every scene a unique slug, an upper-case label and the six palette roles in
-  the track template. Pick a readable still, then decide what two musical events will
-  change in it. Check the quietest passage, the densest one and a seek back to the first.
-- For native playback use the group's style in `visual-groups/styles/` or the appropriate
-  painter. See [visuals](../docs/visuals.md). Keep the play-along layer legible.
-- For editable scene studies try [Tidal canvas](../tools/tidal/CANVAS.md) and
-  [lights and shared artwork](../tools/tidal/LIGHTS.md). Use
-  `uv run python tools/tidal/show.py --presets` to find laser fans, fractals and mandalas.
-  Reuse a credited symbol, change its behavior, and include imported cards. Preview with
-  `uv run python tools/tidal/show.py CARD --frame 2 --png STILL.png`. A Tidal card runs
-  separately. Deliver the native scene and audit as well for a player-ready album.
+**Give the visual group the master and the room to direct it.** On each track, start
+with the finished music, its score, the visual commission, the group's own card and
+memory. Before opening earlier painters, example scenes or presets, ask each artist
+what they want to make with their medium. Which part of the card would a stranger
+recognize in a silent frame? What can this track change about the group's practice?
+Returning groups can keep their cast and change the entire staging.
 
-- Listeners can play along over every scene. The player draws their notes over it in the visual
-  group's look (its card's `playalong`), composited after the scene, so a scene needs no play-along
-  code. A repo-capable agent that adds a new scene family maps it to the album's visual group in
-  `FAMILY_GROUPS` in `src/clangor_visualis_machina/playalong/visuals.py`.
+**Find the moment.** Listen through a change you want someone to see twice. Mark
+the time, what leads up to it and what lingers. Singling out a rest, a wrong-footed
+pickup or the last return can be more telling than following the loudest sound.
+Sketch what the eye follows at the start, at that change and at the end. Decide
+what stays still. A sustained composition can make a tiny displacement enormous.
+
+**Round 1 · Compose the frame.** In `visual_round1_order`, each member makes three
+takes of their contribution. Start with thumbnails, a few poses or timed sketches.
+Stage the same cue in genuinely different ways. Try moving the viewer, changing
+the scale relationship or reversing figure and ground. A new palette on the same
+layout still leaves the staging question open.
+
+- With a renderer, draw at least two competing studies and put the actual images
+  side by side at terminal size before settling on a composition. Hide the labels.
+  Where does the eye land, where does it go next, and what rewards a second look?
+  Squint or remove color. If the main shapes merge, change their spacing,
+  overlap or values before adding detail.
+- Give the chosen shapes a material or a rule of their own. A cut can expose the
+  layer below. Two currents can leave a third shape in the gap. A beam can disappear
+  behind a foreground edge. Use the group's own invention. Test the detail that
+  makes it convincing and take away anything competing with it.
+- Work at two scales. From across the room, the strongest shapes should carry
+  the picture. Up close, reward attention with a deliberate edge, an unexpected
+  alignment, a texture that follows the form or another detail of your choosing.
+  Protect the empty spaces that give those decisions weight.
+
+**Round 2 · Direct the movement.** In `visual_round2_order`, each member makes three
+new takes against the first round's choices. Render a short moving study when
+equipped. Watch the approach, the instant of change and the recovery together.
+Try changing when the response starts, how it travels and where it comes to rest.
+Then watch a whole phrase and its return. What changes over minutes that a looping
+excerpt would miss? If the same motion fits an unrelated passage just as well,
+revisit the timing or the musical source.
+
+- For instance, let an early pickup pull two edges almost together. The expected
+  downbeat is missing. Hold the sliver of space until the answering player closes
+  it. Compare that to closing on the pickup. Which makes the rest more audible?
+- Use the actual score events, form or measured audio. Check the names in the
+  rendered score and isolate a source to see what it really moves. Keep a composed
+  picture through silence and missing analysis. Never fake a signal. Audio moves
+  geometry, never beat-synchronized flashes or full-screen brightness changes.
+
+The next artist picks after each block. Skip the maker at the turn between rounds.
+The group picks the last block of round 2, then chooses one take per member from
+either round. Give a visible reason at a specific cue. If the studies disappoint,
+invite another pass. Describe the chosen work in `### Scene` using 3.10. Keep
+working comparisons private. With text alone, give distinct spatial and timed
+directions and flag the unviewed choices under 1.
+
+**Make it work in the player.** Prove one scene in the native player before building
+the rest around it. Choose tools after sketching the idea. Credit reused art. If an
+existing painter loses the composition, write a dedicated painter or extend it by
+scene slug, preserving older records.
+
+- [Tidal canvas](../tools/tidal/CANVAS.md) offers paths, jointed symbols, repeat
+  delays, keyed poses and score cues. [Lights and artwork](../tools/tidal/LIGHTS.md)
+  offers laser fans, fractals, mandalas and reusable symbols. Try
+  `uv run python tools/tidal/show.py --presets`. Keep editable cards and imports.
+  Tidal runs separately. Its PNG and a style override cannot verify native playback.
+- For [native scenes](../docs/visuals.md), check the registered family and scene
+  slug. Map new families in `FAMILY_GROUPS` in
+  `src/clangor_visualis_machina/playalong/visuals.py`. Leave space for the player's
+  own play-along layer. Check it with a held note and a release.
+- Compare the selected study and the native frame at the same track time. Play
+  through the cue, seek back and pause. Check the actual library view with its
+  cover and controls as well as full screen. If a gesture vanishes, redraw for the
+  available cells or restage it. Show the group the revision and check again.
+  Keep full, reduced, still and no-color views legible. Pause must hold exactly.
+  Seeking back to the same instant must reproduce the same picture.
+- Give the art a finishing pass. Pick an earlier study for its craft, even one
+  far from your style. The [Tidal studies](../tools/tidal/README.md) are one
+  place to look. Compare both at the same cell size. Where does the earlier image
+  make better use of contrast, depth, rhythm or empty space? Pick one weakness in
+  your frame. Rework the drawing or motion, then compare before and after. Keep
+  the version the group prefers.
+- Lay out one unlabeled frame per track in sequence. Can you tell which music goes
+  where? Look for a repeated viewpoint, pose or loop under different props. Let the
+  group decide what earns repetition and give the weakest scene another pass.
+  Keep a deliberate long hold or recurring image when its meaning changes.
 
 ### 2.6 Names, cover, credits
 
@@ -251,11 +314,11 @@ control permission, repair it and replay the same window. Keep the musical inten
 
 - Write the way the members would talk in the studio: concrete musical decisions, not adjectives.
   "Plays the B section an octave down and leaves bars 21–24 empty" beats "a moody, evocative take".
-- Every take, pick and decision names something a listener could hear.
+- Ground musical choices in what someone can hear and visual choices in what someone can see.
 - Fit the band: its sound, its Keep and Avoid bullets, its meters and textures, and what the reviews
   ask for. Don't reuse an album title from the discography.
 - Heads are memorable and playable: 8 to 16 bars each, in rhythms you can count.
-- Scenes speak the visual group's language and say which part moves what.
+- Check the visual group’s choices against the frames and motion a listener actually gets.
 
 ### 2.9 Render, verify, then ask: local preview or PR
 
@@ -285,20 +348,45 @@ undisturbed. Use one album per branch. Preview in an isolated XDG data and cache
    `uv run python -m clangor_visualis_machina.school`, which writes the members' memory and the
    album's who-did-what page from the docs (skip it for scope `test`); the render's
    `audio-qa.json` passes for every movement; preview sheets render for **every** movement; the
-   visual audit passes for every movement (full-duration flash scan, no violations); eyeball at
-   least one representative sheet per album. Select the same painter route the listener will use.
-   For a native painter, run
-   `uv run python -m clangor_visualis_machina.viz.preview FAMILY all --rendered DIR --audit --size 80x24`.
-   A style override replaces the native painter. To check that route use
-   `uv run python -m clangor_visualis_machina.viz.preview <family> all --rendered <dir> --audit --style visual-groups/styles/<V-NN>.toml`.
-4. Verify the player can actually see it, not only that `cvm tracks` enumerates it. Refresh a stale
-   catalog cache (`~/.cache/clangor-visualis-machina/catalog-index.json` has a one-day TTL), install the album into the player data root (`~/.local/share/clangor-visualis-machina/albums/` or
+   visual audit passes for every movement (full-duration flash scan, no violations).
+   Inspect **every** movement's sheet. Sample quiet and dense passages and watch the
+   transition the group chose in 2.5. A passing flash scan says nothing about staging.
+   If viewing is unavailable, hand off the images and exact moments still needing review.
+
+   Replace FAMILY, DIR, CARD and AUDIO with the native family, Studio render folder,
+   optional Tidal card and its track audio.
+   Run from the repo root. Use fresh output paths for each pass.
+   Example for movement 1, four seconds into an excerpt starting at 12 seconds, hence
+   **16 seconds** on the track. Substitute each movement's own number, times and filenames.
+
+   ```sh
+   # Optional Tidal study. --frame counts from --start.
+   uv run python tools/tidal/show.py CARD AUDIO --start 12 --seconds 8 --frame 4 --png ../study.png
+   # Native Stage. --at counts from the beginning of the track.
+   uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --at 15,16,17 --size 80x24 --tier octant --out ../cue.png
+   uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --sheet 9 --size 80x24 --tier half --out ../sheet.png
+   uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --at 16 --size 40x16 --color none --motion still --out ../small.png
+   uv run python -m clangor_visualis_machina.viz.preview FAMILY all --rendered DIR --audit --size 80x24 --tier octant
+   ```
+
+   Repeat the audit with `--tier half`. Check `--motion reduced` across the cue too.
+   For a separate style study add `--style visual-groups/styles/<V-NN>.toml` to the
+   preview. Remove it to check the registered painter.
+
+4. Verify the player can actually see it. Neither a `catalog-index.json` entry nor
+   `cvm tracks` proves visibility. Refresh a stale V2 cache
+   (`$XDG_CACHE_HOME/clangor-visualis-machina/catalog-index-v2.json`, one-day TTL), then install
+   the album into the player data root (`~/.local/share/clangor-visualis-machina/albums/` or
    `$XDG_DATA_HOME/clangor-visualis-machina/albums/`) through the player's install path, reopen the
    library, and confirm the title is visible/installed. For a not-yet-published Studio album, use a
    local preview install with
    `uv run python tools/preview_studio_album.py ALBUM_DIR --rendered DIR --root PREVIEW_ALBUMS`.
    Report the install path and whether you saw the title in the reopened library.
-5. Report the title, tracks, paths, render hashes and audit results. List any unfinished
+   Play each track there and complete the comparisons in 2.5. After a revision,
+   repeat the affected checks and verify the updated build in a fresh preview root.
+5. Report the title, tracks, paths, render hashes and audit results. Include a private
+   comparison for each track with the cue time, size, glyph tier and what survived or
+   needed redrawing. Distinguish captured player views from studies. List any unfinished
    check and its exact blocker. A private preview ends with the local handoff. Otherwise
    after verification ask **"Would you like to preview it locally, or should I open a PR?"**
    and wait for the answer.
@@ -548,6 +636,7 @@ A take block is exactly four bullets:
    Check the head against the chart and hear or inspect a return, a transition and
    the ending. Confirm a muted member leaves the intended space. Write down one
    timestamp where the arrangement changed because of another player's choice.
+   Take the mastered track through 2.5 and review its native scene before scaling up.
 3. Complete the other tracks. Compare the forms side by side. If each solo, break
    and return lands in the same place, decide whether the pattern earns its repeats.
    Change at least one important relationship each time.
@@ -1266,6 +1355,6 @@ Track
     Motion covering full, reduced and still, and a Source | Visual behavior table with at least two
     rows. Verify the group owners, layers and axes against 3.10.
 26. Repo-capable agents: performance score per track, cover, painters/styles, deterministic
-    double render, registry, audio QA, every-movement sheets/audits, representative sheet eyeballed,
+    double render, registry, audio QA, every-movement sheets/audits and visual comparisons,
     isolated install and visibility verified, delivery boundary in 2.9 observed. Chat-only agents state not rendered and
     list the commands still needed.

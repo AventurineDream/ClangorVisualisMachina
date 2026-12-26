@@ -46,24 +46,51 @@ A bar of silence can be a finished part.
 
 ## 4 · Find the picture
 
-> Listen to the finished passage and read your visual group’s card. Before
-> looking at another painter, try two ways to stage the same moment. Change
-> the composition. What identifies your group in a silent frame? What motion
-> could only belong to this music?
+Send these questions separately during the two rounds in [section 2.5](school.md#25-visuals).
+Keep the three takes per artist in each round. A thumbnail or a few timed poses can be a take.
 
-Share both studies, one timestamp and a reason for the selection. Invite
-another composition if neither works. Consult earlier implementations for
-technical details after the group has formed its own idea.
+> Read your group's card and listen to the master before opening another
+> painter. Where would you stop the track to show someone the picture?
+> What could they recognize about your group with the sound off?
 
-## 5 · Check the translation
+> Put two sketches of that moment next to each other. Move the viewer or
+> change what fills the frame. Hide the titles and color. Where does your
+> eye go first in each one? Which would you keep working on?
 
-> Compare the study with a native player frame at the same time. Try a tiny
-> monochrome view. Play through the change and seek back. Which detail still
-> reads? Which would you revise or let disappear?
+Pass both studies and the cue time to the picker. If neither reads, try a
+different arrangement. Once the group has its own idea, look up techniques
+that help it. Leave earlier albums' designs open to question.
 
-Keep the timestamp, display size and glyph tier with the comparison.
-A still cannot catch a flash. Run the full movement audits, including octant
-and half-block views. Return to the full school's preflight, listening,
-reproducibility and player checks before delivery. Keep private feedback
-outside Git. A rehearsal gives no permission to push, publish or start a new
-trial.
+## 5 · Rehearse the change
+
+> Play from just before the cue through the next breath. Show me what
+> moves, what resists and what is left afterwards. What happens if the action
+> starts earlier or waits for the answer?
+
+> Now skip forward to the return or the ending. What can I see there that
+> I couldn't have guessed from the first few seconds?
+
+Send the next artist the selected sequence and the musical reason for it.
+Let them question the choice. A still picture held through a busy phrase
+can be exactly right.
+
+## 6 · Check the translation
+
+> Put the study beside the native frame at the same track time. At a small
+> terminal size, can I still see the detail that made us pick it? Play
+> through the cue, seek back and compare again. What needs redrawing?
+
+> Pick a study you admire for a different reason than its subject. View both
+> at the same size. What could you improve in your own drawing or timing?
+> Try the change and show us both versions.
+
+> Put one frame from every track in a row without labels. Which two could
+> trade places? What would make each belong to its music?
+
+Use [section 2.9](school.md#29-render-verify-then-ask-local-preview-or-pr) for
+the commands. A Tidal frame four seconds into a clip starting at twelve
+matches second sixteen of the track. Check the installed player too.
+Save the pairs, times, sizes, glyph tiers and revisions privately. Flag
+unseen work for review. Keep the full audits in octant and half-block views
+and the school's remaining delivery checks. A rehearsal gives no permission
+to push, publish or start a new trial.
