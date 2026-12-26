@@ -243,6 +243,13 @@ Then watch a whole phrase and its return. What changes over minutes that a loopi
 excerpt would miss? If the same motion fits an unrelated passage just as well,
 revisit the timing or the musical source.
 
+**Watch the whole track.** Lay out a frame from each musical section. Compare
+the returns in sequence, including the longest stretch between highlights.
+Where could the same few seconds stand in for a whole verse? Try staging that
+passage another way and watch through the next entrance. Keep a repeated view
+when the music gives it a new meaning. The [companion](school-companion.md#watch-the-whole-track)
+offers short prompts for this pass.
+
 - For instance, let an early pickup pull two edges almost together. The expected
   downbeat is missing. Hold the sliver of space until the answering player closes
   it. Compare that to closing on the pickup. Which makes the rest more audible?

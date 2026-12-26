@@ -203,6 +203,22 @@ def test_visual_rehearsal_in_commission_matches_native_preview(scope: str) -> No
     assert any(args.audit and args.movement == "all" for args in native)
 
 
+def test_whole_track_rehearsal_is_available_with_the_installed_brief() -> None:
+    """Follow the visual rehearsal link using only the packaged prompt files."""
+    import tomllib
+
+    metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    data = metadata["tool"]["setuptools"]["data-files"]
+    prompts = data["share/clangor-visualis-machina/prompts"]
+    files = {p.name: p for pattern in prompts for p in ROOT.glob(pattern)}
+    template = files["school.md"].read_text(encoding="utf-8")
+    request = Commission("B-08", "V-08", "A-02", "test", "Codex", "")
+    prompt = build_prompt(template, request)
+    companion = files["school-companion.md"].read_text(encoding="utf-8")
+    assert "(school-companion.md#watch-the-whole-track)" in prompt
+    assert "### Watch the whole track" in companion
+
+
 def test_prompt_gives_members_a_say_they_can_leave_unused() -> None:
     prompt = (ROOT / "prompts" / "school.md").read_text(encoding="utf-8")
     assert "### 2.10 The school's say" in prompt

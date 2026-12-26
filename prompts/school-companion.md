@@ -71,8 +71,23 @@ that help it. Leave earlier albums' designs open to question.
 > Where does the gesture peak? Try a different attack or decay. Which feels
 > better with the music? Check the flash audit and soften it in reduced mode.
 
-> Now skip forward to the return or the ending. What can I see there that
-> I couldn't have guessed from the first few seconds?
+### Watch the whole track
+
+> Mark the sections on the master. What is the audience following in each
+> one? At the first return, what has changed because of the section between?
+
+> Put a frame from each section in a row. Add the moments just before and
+> after the biggest change. Hide the times. Can another artist put the
+> returns in order? Ask them where the picture first starts repeating.
+
+> Replay the longest stretch that looks alike. Try another way to stage
+> the middle of it. Let something escape the frame, bring a background
+> detail forward or change who leads the action. What does that do to the
+> next musical entrance?
+
+> Watch the revised track from start to finish. Which repetition now has
+> a payoff? If a long hold or a familiar view is doing work, keep it.
+> Tell the next artist where to look and why.
 
 Send the next artist the selected sequence and the musical reason for it.
 Let them question the choice. A still picture held through a busy phrase

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Include the optional school companion with installed prompts. Its new
+  [whole-track rehearsal](prompts/school-companion.md#watch-the-whole-track)
+  helps artists spot unintentional repetition between musical sections.
+
 - Target 24 fps for native playback and live scene previews. Schools can choreograph
   fast motion and beat-synced light pulses. Tidal light layers accept an optional
   [pulse control](tools/tidal/LIGHTS.md). Reduced and still modes remain available.
