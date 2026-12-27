@@ -142,6 +142,68 @@ synth = { hardness=0.83, spread=1.1, bridge=0.265, gain=0.94, seed=1909 }
 The [original study](../experiments/piano-vesper/README.md) retains its
 selected 18 keys and matched comparisons. It shares the packaged solver.
 
+## Jam with another player
+
+Start with a Studio score and a rig the players share. Give the next player
+the editable score, a WAV and any wishes about reuse. They can send back
+a small TOML file containing only `[[notes]]`, `[[phrases]]` or `[[drums]]`.
+Each reply uses the original score's timeline. Reserve enough duration for
+the answer and its tail. For four bars each in 4/4, start the second phrase
+at beat 16. Use beat 32 to trade eights. For an overdub, play over the
+original beats. Absolute note times use seconds.
+
+For a short runnable exercise, save these as `call.toml` and `reply.toml`
+in a fresh directory beside the checkout called `exchange`. The bass uses
+a timed note and the keys enter after one bar.
+
+```toml
+title = "Exchange"
+duration = 6
+tempo = 120
+seed = 51
+
+[[notes]]
+member = "Nico Rill"
+time = 0
+duration = 1.5
+midi = 38
+velocity = 0.5
+```
+
+```toml
+[[phrases]]
+member = "Lumi Vale"
+beat = 4
+pitches = [64, 65, 69, 62]
+beats = [0.5, 0.5, 1, 2]
+velocity = 0.48
+```
+
+From the checkout, with FFmpeg on PATH, try these passes.
+
+```bash
+RIG=bands/rigs/B-08-kite-socket.toml
+D=../exchange
+uv run cvm jam "$D/call.toml" --rig "$RIG" --output "$D/first"
+uv run cvm jam "$D/first/jam.toml" --rig "$RIG" --reply "$D/reply.toml" --output "$D/duo"
+uv run cvm jam "$D/duo/jam.toml" --rig "$RIG" --challenge "$D/first/jam.toml" --output "$D/compare"
+```
+
+Play `compare/jam.wav` and `compare/challenge.wav`. Does the answer change
+how you hear the bass? Send the duo back to the first player. Repeat
+`--reply` for multiple parts or start a new branch from any saved score.
+A reply may use `answer` to reference a named gesture in the original.
+Keep shared settings in the base score. For changes to existing parts or the
+clock, edit a separate full score with permission and pass it as `--challenge`.
+
+Each run needs a new directory. It keeps complete editable scores and makes
+short stereo WAVs from the same local `--start` in seconds. `--seconds`
+defaults to 20 (range 0.5 to 30), shortened at the earlier ending. Pick a
+window with sound in both versions. The excerpts share a loudness target
+with 2 dB of peak headroom. `jam.json` records the window, target, gains and
+members in each score. Send the matching rig separately. Version choices,
+permissions and artist conversations stay with the people involved.
+
 ## Rehearse a handoff
 
 `cvm handoff` plays the two bars before and the two starting at a change of

@@ -450,6 +450,11 @@ scenes. `mpv`'s media position is the clock. `ffmpeg` enables cached audio analy
 without it, audio still plays and the transport reports quiet visuals. See
 [docs/architecture.md](docs/architecture.md) for the implementation contracts.
 
+### Jam with another player
+
+Use [`uv run cvm jam`](docs/studio.md#jam-with-another-player) to trade editable
+parts and compare a different arrangement at matched loudness.
+
 ### Audition a drum kit
 
 Run `uv run cvm audition` to compare Studio, Felt and Chrome on the same four

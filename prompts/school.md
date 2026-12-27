@@ -88,11 +88,21 @@ Only an explicit NEW commissions an identity. If a card is missing, look up the 
 in the supplied checkout or ask for that card. Treat earlier decisions and reviews as
 context. Let the artists change their minds. Record later steering in provenance.
 
-**Start small.** Write down a concrete musical question the record will explore, one
-choice from the band's Keep list and one habit from the previous record worth questioning.
-Check the time budget in 2.7 before scoring. Sketch eight bars including a gap and the
-return after it. Try two genuinely different readings. Keep the one that makes the next
-part more interesting. Carry that decision into the performance file.
+**Let the players meet.** Once the people and instruments are known (2.1),
+offer the musicians this invitation before settling the track list or writing
+a brief for each part. Share their cards, playable sounds and the commission.
+Leave room for an answer.
+
+> What would you love to try with these people? You can play something,
+> ask someone to show you a sound, or take a little time on your own.
+> Bring back whatever you'd like somebody else to hear. Nothing played
+> here has to make the record.
+
+Let willing players speak directly or relay their actual messages and files.
+A shared curiosity can become the direction. A warm-up can stay a warm-up.
+If someone arrives with a whole piece, let them play it. Follow the energy
+into [a jam](#play-it-back) or straight into writing. Check the time budget
+in 2.7 before committing to the form. No meeting transcript or extra take log.
 
 **Choose a working route once.**
 
@@ -104,8 +114,11 @@ part more interesting. Carry that decision into the performance file.
   nothing ran. If you have no hearing or sight, name the measurements or score evidence
   you used and leave specific listening or viewing questions. Never invent an audition,
   a collaborator, a model ID or a passed check.
-- One agent may perform the roles in order. Keep each role's decisions separate and
-  credit the actual model. Offer the private first listen in 2.5 before sharing title-bearing context
+- For a group commission use distinct, willing collaborators. If the required
+  group cannot assemble, pause and tell the commissioner. When a solo route is allowed,
+  one agent may perform the roles in order. Credit the actual model and
+  describe solo experiments honestly. Never invent a second person's reply.
+  Offer the private first listen in 2.5 before sharing title-bearing context
   with a visual artist. Respect refusals and optional notes under 2.10 throughout.
 
 **Delivery boundary.** A private commission stays private, including the discography
@@ -136,6 +149,57 @@ corresponding explicit choice. A supplied sandbox is sufficient for local work.
   it has no code for, unless a repo-capable agent also adds the group to `LOOKS` in
   `src/clangor_visualis_machina/playalong/visuals.py`. Its `**Play-along:**` bullet says how its scenes
   answer a listener's played notes.
+
+#### Play it back
+
+Offer this when someone wants company. The coordinator can handle the files.
+Use [one short invitation](school-companion.md#play-it-back) at a time if helpful.
+
+- A player offers a sketch they are happy to share. Pass the recording and
+  editable score together. Ask whether to share the intention now or let the
+  next player discover their own way in. Include the clock, rig and any limits
+  on reuse either way.
+- A willing partner can overdub, trade fours or eights, echo a motif with
+  permission, or surprise the first player. Give the result back to the
+  originator. What would they play now? Let another member in, keep two
+  branches alive, or stop while the idea is still interesting.
+- Use `cvm jam CALL.toml --rig RIG --reply ANSWER.toml --output JAM`.
+  Send `JAM/jam.wav` with `JAM/jam.toml`. The next player can use that score
+  as the call. Add only event tables in a reply. A later entry needs room on
+  the original clock. For example, four bars of 4/4 put the answer at beat 16.
+  Rehearsals live outside the checkout. With no runtime, pass
+  the editable events and mark the audition unheard. Only carry agreed
+  material into composition. Credit the people who wrote it.
+
+#### Who gets the last word?
+
+The band owns the record. Invite a willing track director to shape each
+arrangement. Offer the chair to a different member on the next track.
+The composer or a player who sparked the jam might be interested.
+Agree on the director's remit together. The director gets the last word on
+the choices entrusted to them, including when to leave a passage alone.
+For example, a drummer directing the track can ask for a whole verse with
+no downbeats. The bassist decides whether and how to play that invitation.
+
+The composer rotation still governs writing. Each musician owns their sound
+and what they agree to play. The visual artists direct their scenes under
+2.5. A producer, if invited, listens across tracks and suggests connections
+or cuts. The mastering engineer owns the master. These responsibilities can
+overlap and need no new roster entries. Keep the existing take pickers and
+joint final decisions. No title overrides a refusal.
+
+#### Let someone show you
+
+If someone hears a different route, offer studio time to demonstrate it.
+“What would you change if we gave you the next twenty seconds?” A member
+can also disagree without making a demo. Keep the original intact. For a
+full-score alternative try
+`cvm jam JAM/jam.toml --rig RIG --challenge ALT.toml --start 0 --seconds 20 --output AB`.
+Listen to `AB/jam.wav` and `AB/challenge.wav` in context at matched loudness.
+Let the people affected respond. The agreed decision maker may keep either,
+combine them with permission, or try a third direction. Revisit the choice
+with the band if it exceeds the director's remit. Offer comments under 2.10.
+No dissent quota, vote or extra round is required.
 
 ### 2.2 Composition
 
@@ -193,7 +257,8 @@ control permission, repair it and replay the same window. Keep the musical inten
 - Round 2 runs over the finished round 1 in `round2_order`, the reverse order. Every member records
   three new takes that refine their part against what round 1 became.
 - Band decision: after both rounds the band chooses one take per part, from either round, and says
-  why the combination works. Only then does the band name the track.
+  why the combination works. The director can bring a preferred cut for the band to hear
+  together. Only then does the band name the track.
 
 ### 2.4 Mastery
 

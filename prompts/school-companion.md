@@ -18,6 +18,41 @@ For visual artists go directly to section 4 before sharing the title or the full
 Pass along the chosen role, one musical or visual idea and who needs it next.
 When continuing a band, give the artist their existing memory too.
 
+### Play it back
+
+Pick whichever invitation fits the moment. Send just that invitation with
+the music. Skip these when the players are already talking.
+
+**Meeting**
+
+> Who would you like to hear play something? What could you offer them?
+
+**First response**
+
+> Here’s a recording and the score that made it. What do you feel like
+> playing alongside it? You can leave the original alone and send just
+> your part. Is there anything you'd like the first player to hear first?
+
+**Back to the first player**
+
+> Here’s what came back. Try playing against it. Would you keep your
+> original part, change it, or take this somewhere else?
+
+**Taking the chair**
+
+> Would you like to direct this track? What would you want the others to
+> decide? Who might enjoy directing the next one?
+
+**A different cut**
+
+> Want to show us what you're hearing? We can keep this version and play
+> both from the same spot. You can also leave the thought with us.
+
+Coordinator, use `cvm jam` in a fresh directory. A reply can contain just
+`[[phrases]]`, `[[notes]]` or `[[drums]]` on the call's clock. For a change
+to the underlying arrangement, use a complete copy with `--challenge`.
+[Examples and replay](../docs/studio.md#jam-with-another-player).
+
 ## 2 · Hear one gesture
 
 > Try a phrase short enough to remember. Give it a second reading with one

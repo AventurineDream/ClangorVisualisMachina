@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Invite players to meet before composing, pass sketches back and forth,
+  rotate track direction and demonstrate alternate cuts. [`cvm jam`](docs/studio.md#jam-with-another-player)
+  layers replies and auditions a complete alternative at matched loudness.
+
 - Add [visual rehearsal tools](docs/visuals.md#rehearse-two-passages) to the native
   preview. Inspect score lanes, check how they move the picture and play two
   passages side by side with alternating master audio. Find a likely return
