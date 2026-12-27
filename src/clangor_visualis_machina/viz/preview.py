@@ -229,7 +229,19 @@ def _parser() -> argparse.ArgumentParser:
         metavar=("A", "B"),
         help="compare two start times in one MP4, hearing each in turn",
     )
-    parser.add_argument("--seconds", type=float, help="seconds per rehearsal passage (default 5)")
+    modes.add_argument(
+        "--return-pair",
+        action="store_true",
+        help="find a musical return and rehearse it alongside its first passage",
+    )
+    modes.add_argument(
+        "--flash-check",
+        action="store_true",
+        help="sample half and octant at 24 and 30 fps during sketching",
+    )
+    parser.add_argument(
+        "--seconds", type=float, help="seconds per passage (5 for movies, 3 for spot checks)"
+    )
     parser.add_argument(
         "--require-lane",
         action="append",
@@ -490,11 +502,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.lane_sheet and not args.probe_lanes:
         parser.error("--lane-sheet requires --probe-lanes")
-    if args.at and (args.rehearse or args.lanes):
-        parser.error("use --at with --probe-lanes for specific cue times")
-    if args.seconds is not None and args.rehearse is None:
-        parser.error("--seconds requires --rehearse")
-    if args.sheet is not None and (args.lanes or args.probe_lanes or args.rehearse):
+    if args.at and (args.rehearse or args.lanes or args.return_pair):
+        parser.error("use --at with --probe-lanes or --flash-check for specific cue times")
+    if args.seconds is not None and not (args.rehearse or args.return_pair or args.flash_check):
+        parser.error("--seconds requires --rehearse, --return-pair or --flash-check")
+    if args.sheet is not None and (
+        args.lanes or args.probe_lanes or args.rehearse or args.return_pair or args.flash_check
+    ):
         parser.error("--sheet cannot be combined with rehearsal modes")
     if args.sheet is not None and args.sheet < 1:
         parser.error("--sheet must be positive")
@@ -525,6 +539,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.lanes or args.probe_lanes:
             print(json.dumps(rehearsal.report(source, args), indent=2, ensure_ascii=False))
             return 0
+        if args.flash_check:
+            result = rehearsal.flash_check(source, args)
+            print(json.dumps(result, indent=2))
+            return 1 if result["warning"] else 0
+        if args.return_pair:
+            a, b, reason = rehearsal.return_pair(source, args)
+            args.rehearse = [a, b]
+            print(f"{reason} · --rehearse {a:.6f} {b:.6f}", flush=True)
         if args.rehearse:
             rehearsal.movie(source, args)
             return 0

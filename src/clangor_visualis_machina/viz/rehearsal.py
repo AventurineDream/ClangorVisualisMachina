@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from collections.abc import Mapping
+from copy import copy
 from dataclasses import replace
 from difflib import get_close_matches
 from pathlib import Path
@@ -279,3 +282,128 @@ def movie(source, args):
                 raise ValueError("FFmpeg failed to encode the rehearsal")
         os.link(path, args.out)
     print(f"{args.out}  {frames} frames per pass at {PLAYBACK_FPS} fps. Audio A then B.")
+
+
+def return_pair(source, args):
+    """Prefer named reprises, then search for similar attacks on the beat grid."""
+    score = source.score
+    length = 5 if args.seconds is None else args.seconds
+    duration = source.movement.duration_s
+    if (
+        not math.isfinite(length)
+        or length <= 0
+        or length > duration
+        or round(length * PLAYBACK_FPS) < 1
+    ):
+        raise ValueError("choose a positive passage length of at least one frame within the track")
+    length = round(length * PLAYBACK_FPS) / PLAYBACK_FPS
+    start = args.start
+    if start + 2 * length > duration:
+        raise ValueError("leave room for two complete passages after --from")
+
+    def key(name):
+        return re.sub(
+            r"[\s_-]*(?:\d+|reprise|return|[\u2032']+)$", "", name.strip().casefold()
+        ).strip()
+
+    sections = [
+        s
+        for s in score.sections
+        if s.start_s >= start and s.start_s + length <= min(s.end_s, duration) and key(s.name)
+    ]
+    for a in sections:
+        for b in reversed(sections):
+            if b.start_s >= a.start_s + length and key(a.name) == key(b.name):
+                return a.start_s, b.start_s, f"Section labels {a.name} / {b.name}"
+    bpm = score.bpm or source.movement.bpm
+    if not bpm or not math.isfinite(bpm) or not 1 <= bpm <= 1000:
+        raise ValueError("no matching sections or usable tempo. Choose --rehearse A B")
+    beat = 60 / bpm
+    # A sparse multiset retains simultaneous notes and ignores dynamics. Round
+    # from one shared origin so tiny float errors do not drop downbeat notes.
+    bins = Counter()
+    width = max(1, round(length * 8 / beat))
+    for lane, notes in score.notes.items():
+        for n in notes:
+            tick = round((float(n["onset"]) - start) * 8 / beat)
+            if tick >= 0:
+                bins[tick, lane, round(float(n["midi"]))] += 1
+    counts = Counter()
+    for (tick, _, _), v in bins.items():
+        counts[tick] += v
+    last = math.floor((duration - start - length) / beat)
+    # Without a cue, try up to nine places across the first third. Prefer
+    # distant matches rather than the immediately following loop.
+    stride = max(1, math.ceil(last / 24))
+    anchors = [0] if start else range(0, last // 3 + 1, stride)
+    best = None
+    for origin in anchors:
+        left = origin * 8
+        anchor = {k: v for k, v in bins.items() if left <= k[0] < left + width}
+        total = sum(anchor.values())
+        if total < 3:
+            continue
+        for i in range(origin + math.ceil(length / beat), last + 1):
+            offset = (i - origin) * 8
+            shared = sum(
+                min(v, bins[offset + t, lane, note]) for (t, lane, note), v in anchor.items()
+            )
+            if shared < 3:
+                continue
+            other = sum(counts[t] for t in range(i * 8, i * 8 + width))
+            ratio = 2 * shared / (total + other)
+            if ratio < 0.5:
+                continue
+            candidate = ((i - origin) * beat >= duration / 3, ratio, i - origin, -origin)
+            if best is None or candidate > best:
+                best = candidate
+    if best:
+        _, ratio, gap, negative_origin = best
+        first = start - negative_origin * beat
+        return first, first + gap * beat, f"Possible return ({ratio:.0%} score overlap)"
+    raise ValueError("no clear return here. Try another --from time or choose --rehearse A B")
+
+
+def flash_check(source, args):
+    """Spot-check displayed pixels with independent meters per window and tier."""
+    from . import preview
+    from .safety import FlashMeter
+
+    if source.features is None:
+        raise ValueError("--flash-check requires real audio analysis")
+    duration = source.movement.duration_s
+    length = min(3, duration) if args.seconds is None else args.seconds
+    if not math.isfinite(length) or length < 1 or length > duration:
+        raise ValueError("choose a flash window of at least one second within the movement")
+    if args.at and args.start:
+        raise ValueError("choose --at or --from for flash checks")
+    last = duration - length
+    starts = args.at or ([args.start] if args.start else [0, last / 2, last])
+    if any(t > last for t in starts):
+        raise ValueError("every flash window must fit inside the movement")
+    results = []
+    for start in dict.fromkeys(starts):
+        for tier in ("half", "octant"):
+            for fps in (PLAYBACK_FPS, preview._SAFETY_FPS):
+                options = copy(args)
+                options.tier = tier
+                view = preview._warm(source, options, start)
+                if view.tier != tier:
+                    raise ValueError("smaller --size needed to check both tiers. Try 80x24")
+                meter = FlashMeter()
+                for i in range(math.ceil(length * fps) + 1):
+                    t = start + min(i / fps, length)
+                    if i:
+                        view.frame(t, t * preview._RATES[args.motion], motion=args.motion)
+                    meter.push(t, preview._raster(view, safety=True))
+                report = meter.report()
+                for hit in report["violations"]:
+                    hit["start_s"] = max(start, hit["start_s"])
+                results.append(
+                    dict(start_s=start, end_s=start + length, tier=tier, fps=fps, **report)
+                )
+    return dict(
+        warning=any(not r["passed"] for r in results),
+        scope="Sampled windows only. Run full --audit and --safety separately.",
+        windows=results,
+    )

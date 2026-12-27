@@ -126,3 +126,64 @@ def test_movie_uses_shared_mix_offset_and_switches_sound(tmp_path):
     assert frames[12, 37, :320].mean() < frames[12, 37, 324:].mean()
     with pytest.raises(ValueError, match="new --out"):
         rehearsal.movie(src, args)
+
+
+def test_return_labels_and_cli(monkeypatch, capsys):
+    sections = [
+        dict(name=name, start=i * 4, end=i * 4 + 4)
+        for i, name in enumerate(("A", "B", "A2", "A reprise"))
+    ]
+    src = replace(_source(16), score=Score.from_payload(dict(sections=sections)))
+    monkeypatch.setattr(preview, "_load", lambda *_: src)
+    calls = []
+    monkeypatch.setattr(rehearsal, "movie", lambda s, a: calls.append(a.rehearse))
+    assert preview.main(["guest", "1", "--return-pair", "--seconds", "4"]) == 0
+    assert calls == [[0, 12]]
+    assert "A reprise" in capsys.readouterr().out
+
+
+def test_return_without_sections_and_no_match():
+    notes = [[base + i * 0.25, 0.1, 60 + i, 1, 0, 0, 0] for base in (1, 3, 13) for i in range(4)]
+    src = replace(_source(16), score=Score.from_payload(dict(events={"keys": notes})))
+    assert rehearsal.return_pair(src, _args("--from", "1", "--seconds", "2"))[:2] == (1, 13)
+    assert rehearsal.return_pair(src, _args("--seconds", "2"))[1] >= 12
+    with pytest.raises(ValueError, match="no clear"):
+        rehearsal.return_pair(_source(16), _args())
+    with pytest.raises(ValueError, match="two complete"):
+        rehearsal.return_pair(src, _args("--from", "12"))
+
+
+def test_flash_spot_windows(monkeypatch, capsys):
+    src = replace(_source(), features=object())
+    monkeypatch.setattr(preview, "_load", lambda *_: src)
+
+    class FakeStage:
+        def __init__(self, tier, start):
+            self.tier = tier
+            self.t = start
+
+        def frame(self, t, *args, **kwargs):
+            self.t = t
+
+    monkeypatch.setattr(preview, "_warm", lambda s, a, t: FakeStage(a.tier, t))
+
+    def pixels(view, **kw):
+        flash = view.tier == "octant" and int(view.t * 12) % 2
+        return np.full((6, 12, 3), 255 if flash else 0, dtype=np.uint8)
+
+    monkeypatch.setattr(preview, "_raster", pixels)
+    assert preview.main(["guest", "1", "--flash-check", "--at", "1,1", "--seconds", "1.5"]) == 1
+    data = json.loads(capsys.readouterr().out)
+    assert data["warning"]
+    assert [(r["tier"], r["fps"], r["passed"]) for r in data["windows"]] == [
+        ("half", 24, True),
+        ("half", 30, True),
+        ("octant", 24, False),
+        ("octant", 30, False),
+    ]
+    assert all(1 <= v["end_s"] <= 2.5 for r in data["windows"] for v in r["violations"])
+    with pytest.raises(ValueError, match="real audio"):
+        rehearsal.flash_check(_source(), _args())
+    with pytest.raises(ValueError, match="fit"):
+        rehearsal.flash_check(src, _args("--at", "3"))
+    assert len(rehearsal.flash_check(src, _args())["windows"]) == 12

@@ -6,7 +6,8 @@ All notable changes to this project are documented here.
 
 - Add [visual rehearsal tools](docs/visuals.md#rehearse-two-passages) to the native
   preview. Inspect score lanes, check how they move the picture and play two
-  passages side by side with alternating master audio.
+  passages side by side with alternating master audio. Find a likely return
+  automatically and spot-check sketches for flicker in both terminal views.
 
 - Offer visual artists a private first listen, optional title reveal and a choice
   of solo or collaborative direction. Support one-person visual groups and

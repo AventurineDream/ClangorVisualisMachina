@@ -91,7 +91,8 @@ whether either study belongs in a take.
 > the music returns? If you love the repetition, let us feel why.
 
 Coordinator, offer [two passages](../docs/visuals.md#rehearse-two-passages)
-with the artist’s chosen times. Use `--lanes` and `--probe-lanes` to help with
+with the artist’s chosen times or offer a musical return with `--return-pair`.
+Try `--flash-check` for early warnings on a sketch. Use `--lanes` and `--probe-lanes` to help with
 a missing gesture. Share only the relevant cue or clip.
 
 Restore the original materials and review the whole performance.

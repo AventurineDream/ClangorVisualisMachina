@@ -327,6 +327,8 @@ Movement numbers are positions in the sorted sidecars. Times are local seconds.
 uv run python -m clangor_visualis_machina.viz.preview "Low Water Ward" 1 --lanes
 uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --probe-lanes --at 4,12,20 --size 80x24 --tier octant --lane-sheet ../lanes.png
 uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --rehearse 12 48 --seconds 5 --size 80x24 --tier octant --out ../pair.mp4
+uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --return-pair --size 80x24 --out ../return.mp4
+uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --flash-check --at 0,48 --seconds 3 --size 80x24
 ```
 
 - `--lanes` lists actual lane keys, event counts, first onsets, voices, kinds and
@@ -352,6 +354,24 @@ uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --
   passage defaults to five seconds, rounded to the nearest frame at 24 fps.
   Both must fit the movement. A shared album mix uses the track’s media offset.
   A rehearsal is optional. Complete the full-track checks separately.
+- `--return-pair` makes the same movie and prints the chosen times. It looks for
+  repeated section names such as A and A2 or Chorus and Chorus reprise. With
+  no label match it tries up to nine cues in the first third, looking for a
+  later phrase with similar attacks. A positive `--from S` skips earlier
+  sections and sets the starting cue for the score search. This assumes a
+  steady tempo. It compares lane and pitch on an eighth-of-a-beat grid,
+  counting shared attacks twice over both totals. It needs three matches
+  and 50% overlap, preferring returns at least a third of a track apart.
+  A loop can resemble a reprise. Use `--rehearse A B` for your own pairing.
+- `--flash-check` samples three seconds at the opening, middle and end,
+  or use `--at` for specific window starts and `--seconds` for length.
+  Each window checks displayed half-block and octant output independently
+  at 24 and 30 fps with real audio analysis. Exit 1 flags a warning. Inspect
+  the JSON for tier, time and kind. Regional hits give one worst rectangle
+  as `region_xywh` (left, top, width, height as fractions of the screen).
+  Mean luminance warnings apply to the whole frame. Try changing just the
+  affected threads, edges or timing. A clear sample says nothing about the
+  rest of the song. Keep the full `--audit` and `--safety` runs.
 
 The regional flash meter is a conservative regression heuristic over displayed
 cells, with assumed region size and viewing geometry. It checks luminance and

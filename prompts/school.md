@@ -262,6 +262,8 @@ Offer the [rehearsal tools](../docs/visuals.md#rehearse-two-passages) when usefu
 In the preview commands below, use `--lanes` to find exact score keys and voices,
 `--probe-lanes --at 4,12,20 --lane-sheet ../lanes.png` to see which parts change the picture, or
 `--rehearse 12 48 --seconds 5 --out ../pair.mp4` for a moving comparison.
+Try `--return-pair --out ../return.mp4` to discover a reprise. Use
+`--flash-check --at 0,12 --size 80x24` for early feedback while sketching.
 Substitute the artist's cue times. Keep these options with the coordinator. Check
 silence and missing analysis. In full motion at 24 fps, rapid motion and beat-synced
 pulses are welcome. Soften travel and pulses in reduced mode. For a flash warning,
