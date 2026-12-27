@@ -464,7 +464,7 @@ with `cvm preset list`, and recall it by name. See [member presets](docs/studio.
 
 Every band, visual group, album and track is a Markdown doc with a TOML card, written to the [band and album spec](docs/spec/band-album-spec.md) from the [templates](templates/). `uv run python -m clangor_visualis_machina.registry` checks every doc in `bands/`, `visual-groups/` and `albums/` and prints `path:line: message` for each problem.
 
-To make an album, fill in the Commission block at the top of [prompts/school.md](prompts/school.md), paste the band and visual group docs and their [memory](memory/) pages into it, and paste the whole file into any AI chat or agent. The reply holds every track doc and the album doc; save each at its `File:` path and run the validator. The [worked test](docs/spec/worked-test/README.md) shows one track per band made this way.
+To make an album, fill in the Commission block at the top of [prompts/school.md](prompts/school.md), paste the band and visual group docs and their [memory](memory/) pages into it, and give the whole file to the school coordinator. The reply holds every track doc and the album doc; save each at its `File:` path and run the validator. For the first listen, send each visual artist the [short invitation](prompts/school.md#25-visuals) separately. They can choose to hear the master before learning its title, direct alone or invite collaborators. The [worked test](docs/spec/worked-test/README.md) shows one track per band made this way.
 
 ### Layout
 

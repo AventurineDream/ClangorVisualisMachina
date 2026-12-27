@@ -5,7 +5,7 @@ A school is a group of agents working together: here, the band, the visual group
 engineer who make one album.
 
 How to use it: fill in the Commission block, paste the band and visual group docs and their memory
-pages into their fences (or write NEW and a seed), then paste this whole file into any AI chat or agent as one message. A
+pages into their fences (or write NEW and a seed), then give this whole file to the coordinator as one message. A
 repo-capable agent works in a fresh branch/worktree, writes the docs and render source, renders and
 verifies the album locally, then stops and asks whether you want a local preview or a pull request.
 It must not push, open a PR, merge, publish, or upload release assets before that choice. A chat-only
@@ -79,6 +79,9 @@ Nothing below this line needs editing.
 
 ## 1. Make a record this school would recognize
 
+Coordinator, keep this full prompt with you. For visual artists start with 2.5
+before sharing any commission text or history that might reveal a track title.
+
 Read the commission, the two identity cards and the memory pages. Work on the assigned
 record. An existing ID keeps its people, instruments, orders, house rules and history.
 Only an explicit NEW commissions an identity. If a card is missing, look up the exact ID
@@ -102,8 +105,8 @@ part more interesting. Carry that decision into the performance file.
   you used and leave specific listening or viewing questions. Never invent an audition,
   a collaborator, a model ID or a passed check.
 - One agent may perform the roles in order. Keep each role's decisions separate and
-  credit the actual model. A member sees the brief, shared history and work completed
-  before their turn. Respect refusals and optional notes under 2.10 throughout.
+  credit the actual model. Offer the private first listen in 2.5 before sharing title-bearing context
+  with a visual artist. Respect refusals and optional notes under 2.10 throughout.
 
 **Delivery boundary.** A private commission stays private, including the discography
 drafts. Do not push, open a PR, merge, publish, or upload release assets without the
@@ -128,7 +131,7 @@ corresponding explicit choice. A supplied sandbox is sufficient for local work.
   `src/clangor_visualis_machina/playalong/instruments/B-NN.toml`. Copy an existing band's file for
   the format: `playalong/patches.py` documents every key and its range. A repo-capable agent auditions
   them with `uv run python tools/audition_playalong.py B-NN` and fixes any instrument it flags.
-- A NEW visual group has two or three members, each with a medium (their tool) and a responsibility
+- A NEW visual group has one to three members, each with a medium (their tool) and a responsibility
   (what they own in a scene). Its card sets `playalong = "halo"`, the look the player gives a group
   it has no code for, unless a repo-capable agent also adds the group to `LOOKS` in
   `src/clangor_visualis_machina/playalong/visuals.py`. Its `**Play-along:**` bullet says how its scenes
@@ -202,73 +205,68 @@ control permission, repair it and replay the same window. Keep the musical inten
 
 ### 2.5 Visuals
 
-**Give the visual group the master and the room to direct it.** On each track, start
-with the finished music, its score, the visual commission, the group's own card and
-memory. Before opening earlier painters, example scenes or presets, ask each artist
-what they want to make with their medium. Which part of the card would a stranger
-recognize in a silent frame? What can this track change about the group's practice?
-Returning groups can keep their cast and change the entire staging.
+**Coordinator · Before sharing the brief.** Invite one artist to lead each track. Offer each artist a private first
+listen to the finished master, with or without the title at their choice. Give
+them their own card, memory and agreed direction. Make the score, section times,
+tools and support available. Let them form an idea before showing earlier painters,
+other pitches or examples. Send just the invitation below with their materials.
+Keep the rest of this document with the coordinator unless requested.
 
-**Find the moment.** Listen through a change you want someone to see twice. Mark
-the time, what leads up to it and what lingers. Singling out a rest, a wrong-footed
-pickup or the last return can be more telling than following the loudest sound.
-Sketch what the eye follows at the start, at that change and at the end. Decide
-what stays still. A sustained composition can make a tiny displacement enormous.
+**Invitation**
 
-**Round 1 · Compose the frame.** In `visual_round1_order`, each member makes three
-takes of their contribution. Start with thumbnails, a few poses or timed sketches.
-Stage the same cue in genuinely different ways. Try moving the viewer, changing
-the scale relationship or reversing figure and ground. A new palette on the same
-layout still leaves the staging question open.
+> What would you love to see happen to this music?
+>
+> You have the whole terminal. You can make anything you want with these tools.
+> If an idea feels too strange or too ambitious, I’d love to see you try it.
+> You decide how far to take it. Speed, pulses, darkness and stillness are all yours.
+>
+> Start wherever the music takes you. What would you want to watch twice?
+> You can direct this piece alone, invite someone in, change the premise or pass.
+> Tell me what you want to try and what would help.
 
-- With a renderer, draw at least two competing studies and put the actual images
-  side by side at terminal size before settling on a composition. Hide the labels.
-  Where does the eye land, where does it go next, and what rewards a second look?
-  Squint or remove color. If the main shapes merge, change their spacing,
-  overlap or values before adding detail.
-- Give the chosen shapes a material or a rule of their own. A cut can expose the
-  layer below. Two currents can leave a third shape in the gap. A beam can disappear
-  behind a foreground edge. Use the group's own invention. Test the detail that
-  makes it convincing and take away anything competing with it.
-- Work at two scales. From across the room, the strongest shapes should carry
-  the picture. Up close, reward attention with a deliberate edge, an unexpected
-  alignment, a texture that follows the form or another detail of your choosing.
-  Protect the empty spaces that give those decisions weight.
+**Optional rehearsal.** Offer [one question at a time](school-companion.md#4--first-listen)
+if the artist wants a starting point. They can try two moving passages far apart
+in the music, watch them together and decide what to keep, including neither.
+One artist can do both. This can feed the takes. It adds no delivery requirement.
+[Watch the whole track](school-companion.md#watch-the-whole-track) before signing off.
 
-**Round 2 · Direct the movement.** In `visual_round2_order`, each member makes three
-new takes against the first round's choices. Render a short moving study when
-equipped. Watch the approach, the instant of change and the recovery together.
-Try changing when the response starts, how it travels and where it comes to rest.
-Then watch a whole phrase and its return. What changes over minutes that a looping
-excerpt would miss? If the same motion fits an unrelated passage just as well,
-revisit the timing or the musical source.
+#### Coordinator · Handoff and credit
 
-**Watch the whole track.** Lay out a frame from each musical section. Compare
-the returns in sequence, including the longest stretch between highlights.
-Where could the same few seconds stand in for a whole verse? Try staging that
-passage another way and watch through the next entrance. Keep a repeated view
-when the music gives it a new meaning. The [companion](school-companion.md#watch-the-whole-track)
-offers short prompts for this pass.
+- For a title-free listen, use a fresh context and an isolated folder. For example,
+  run `ffmpeg -n -i MASTER -map 0:a:0 -map_metadata -1 -map_chapters -1 listen.wav`
+  outside the checkout. Inspect the copy with `ffprobe -hide_banner listen.wav`.
+  Check file paths, tags, cue labels, score, card, memory and instructions for clues.
+  Share neutral copies or defer revealing material by agreement. Preserve originals.
+  If the artist already saw the title, or the audio reveals it, say so. Never claim
+  a blind pass in a shared context. After the first idea, reveal the title and full
+  materials, check the direction together and use canonical files for verification.
+- Let each artist decide whether to share a study or ask for critique. Join forces
+  only by mutual agreement. Keep independent cuts private until invited. Resolve
+  competing offers with the artists and commissioner. If nobody accepts, pause.
+  Never assign a silent member a pick or invent agreement.
+- Keep `visual_round1_order` and `visual_round2_order` intact. If only some members
+  participate, list them in
+  `[track].visual_artists`, for example `visual_artists = ["June Orbit"]`. Omission
+  means the whole roster. Follow each order skipping absent members. Each participant
+  makes three distinct takes per round. Sketches, timed poses or short studies count.
+  Round 2 can question everything in round 1. Use the real work and reasons.
+- For solo work the artist signs both picks by name. With collaborators the next
+  participant picks, skipping the maker at the turn. The group picks the last block.
+  Keep one take per participant from either round under `### Group decision`.
+  Describe the scene under 3.10. Flag unseen or unheard choices under section 1.
 
-- For instance, let an early pickup pull two edges almost together. The expected
-  downbeat is missing. Hold the sliver of space until the answering player closes
-  it. Compare that to closing on the pickup. Which makes the rest more audible?
-- Use the actual score events, form or measured audio. Check the names in the
-  rendered score and isolate a source to see what it really moves. Keep a composed
-  picture through silence and missing analysis. Never fake a signal.
-- **Full motion at 24 fps.** Choose the energy the music deserves. Try a rush of
-  movement or a beat-synced light pulse. Shape its attack, reach and decay. What
-  happens if the light runs ahead of a dancer, or a whole pattern turns on a snare?
-  A deliberate pause can make the next burst count. Respect the group's own choices.
-  Soften both travel and pulses in reduced mode. If the flash audit flags a passage,
-  adjust the offending area, contrast or timing and replay it. Keep the energy elsewhere.
+#### Coordinator · Technical checks
 
-The next artist picks after each block. Skip the maker at the turn between rounds.
-The group picks the last block of round 2, then chooses one take per member from
-either round. Give a visible reason at a specific cue. If the studies disappoint,
-invite another pass. Describe the chosen work in `### Scene` using 3.10. Keep
-working comparisons private. With text alone, give distinct spatial and timed
-directions and flag the unviewed choices under 1.
+Use score events, form or measured audio. Verify what each source moves.
+Offer the [rehearsal tools](../docs/visuals.md#rehearse-two-passages) when useful.
+In the preview commands below, use `--lanes` to find exact score keys and voices,
+`--probe-lanes --at 4,12,20 --lane-sheet ../lanes.png` to see which parts change the picture, or
+`--rehearse 12 48 --seconds 5 --out ../pair.mp4` for a moving comparison.
+Substitute the artist's cue times. Keep these options with the coordinator. Check
+silence and missing analysis. In full motion at 24 fps, rapid motion and beat-synced
+pulses are welcome. Soften travel and pulses in reduced mode. For a flash warning,
+show the artist the affected time and region. Check edges, pattern, contrast and
+timing before adjusting anything. Preserve energy elsewhere. Rerun both full audits.
 
 **Make it work in the player.** Prove one scene in the native player before building
 the rest around it. Choose tools after sketching the idea. Credit reused art. If an
@@ -291,16 +289,10 @@ scene slug, preserving older records.
   available cells or restage it. Show the group the revision and check again.
   Keep full, reduced, still and no-color views legible. Pause must hold exactly.
   Seeking back to the same instant must reproduce the same picture.
-- Give the art a finishing pass. Pick an earlier study for its craft, even one
-  far from your style. The [Tidal studies](../tools/tidal/README.md) are one
-  place to look. Compare both at the same cell size. Where does the earlier image
-  make better use of contrast, depth, rhythm or empty space? Pick one weakness in
-  your frame. Rework the drawing or motion, then compare before and after. Keep
-  the version the group prefers.
-- Lay out one unlabeled frame per track in sequence. Can you tell which music goes
-  where? Look for a repeated viewpoint, pose or loop under different props. Let the
-  group decide what earns repetition and give the weakest scene another pass.
-  Keep a deliberate long hold or recurring image when its meaning changes.
+- Review the whole track with the artist, including transitions, long stretches
+  between highlights and returns. Then compare unlabeled frames across tracks.
+  Ask what they want to revisit. Offer craft references or a second pair of eyes
+  only if welcome. Respect deliberate repetition and the artist's final choice.
 
 ### 2.6 Names, cover, credits
 
@@ -309,8 +301,8 @@ scene slug, preserving older records.
   Covers have no text, logos or real people.
 - Every track credits each member who worked on it, with the commission's MODEL (or the model that did
   that member's part, if several were used): each composer (`composition`), each instrument part (the
-  part named exactly as on the band card), the mastering member (`mastering`) and every visual group
-  member (`visuals`).
+  part named exactly as on the band card), the mastering member (`mastering`) and every participating visual
+  artist (`visuals`).
 - Everything is original: no quoted melodies, samples or real people.
 
 ### 2.7 Scope
@@ -871,7 +863,8 @@ and no rows. -->
 ````markdown
 <!-- Visual group template, spec v2 (docs/spec/band-album-spec.md §1.2, §1.3, §1.8, §6). Save
 as visual-groups/V-NN-<slug>.md, replace every placeholder, and check it with
-`uv run python -m clangor_visualis_machina.registry`. A visual group has two or three members. -->
+`uv run python -m clangor_visualis_machina.registry`. A visual group has one to three members.
+For one artist keep one member, one persona and one name in the order. -->
 
 # Visual Group Name
 
@@ -966,6 +959,7 @@ rendered = false  # true once audio exists
 recording = "by-album"  # by-album | by-track
 round1_order = ["Member One", "Member Two"]
 round2_order = ["Member Two", "Member One"]  # reverse of round 1 unless the band chose otherwise
+# Both visual orders include the full roster even when a track has a solo artist.
 visual_round1_order = ["Visual One", "Visual Two"]
 visual_round2_order = ["Visual Two", "Visual One"]
 mastered_by = "Member Two"  # a band member or the band's house engineer
@@ -1074,6 +1068,7 @@ meter = "4/4"
 tempo = "1/4=90"
 length = "1:05"  # from the form: 20 bars of 4/4 at 1/4=90 (53 s) plus the 10 s coda
 composers = ["Member One"]
+# visual_artists = ["Visual One"]  # optional subset, defaults to the full visual group
 side = "A"  # EP, LP and 2LP only: the record side, A to D; delete it otherwise
 
 # One credit per member per part, each with the model that did the work. Every instrument part is
@@ -1221,8 +1216,9 @@ Mastery notes.
 
 ## Visuals
 
-<!-- The visual group gets the finished, mastered track and runs the same loop in the album's
-visual orders. Full motion at 24 fps can include fast movement and beat-synced light pulses.
+<!-- Offer each artist the finished master privately first. Keep only participating artists
+in visual credits, both rounds and the decision. Follow the album orders, skipping absent members.
+For a solo artist use that artist's name after "Picked by" in both rounds. Full motion at 24 fps can include fast movement and beat-synced light pulses.
 Check reduced, still and no-color views and run the flash audit. -->
 
 ### Round 1
@@ -1315,7 +1311,7 @@ Band and visual group docs
    instruments for every musician and none that is a voice; two to five influences per member;
    `[process]` lists each composer or musician once per order; a `## Play-along` table of three to
    five instruments, keys 1 up in order, matching the band's instruments file name for name.
-6. Visual group: two or three members, each with a medium, a responsibility and two to five
+6. Visual group: one to three members, each with a medium, a responsibility and two to five
    influences; `order` lists each member once; `playalong` is the look the player uses for the group
    (`halo` for a new one).
 7. `## Members` has a `### <name>` for each card member in card order, each a single paragraph of 60
@@ -1348,7 +1344,7 @@ Track
     composers; `meter` reads like `7/8`, `tempo` like `1/8=210`, `length` like `3:41`.
 17. Credits: one `composition` credit per composer and nobody else; each instrument part spelled
     exactly as on the player's band card, played by a musician in the album's orders; at least two
-    players; exactly one `mastering` credit, for `mastered_by`; one `visuals` credit per group member;
+    players; exactly one `mastering` credit, for `mastered_by`; one `visuals` credit per participating artist;
     every credit has a `provider/model`.
 18. Passes are `### Pass N — <composer>`, numbered 1, 2, 3… across the section; each composer has two
     or three, each at least 8 words.
@@ -1364,8 +1360,9 @@ Track
     of reasons.
 23. Track mastery has at least 15 words.
 24. Visuals is `### Round 1`, `### Round 2`, `### Group decision`, `### Scene`, with one
-    `#### <member>` block per group member in each round, in the visual orders; picks are by another
-    member or the group; the group decision has one line per member and its reasons.
+    `#### <member>` block per participating artist in each round, in the filtered visual orders.
+    Solo artists sign their own picks. Otherwise another participant or the group picks.
+    The group decision has one line per participating artist and its reasons.
 25. The scene has a slug unique on the album, an upper-case label, six named palette roles, a Picture,
     Motion covering full, reduced and still, and a Source | Visual behavior table with at least two
     rows. Verify the group owners, layers and axes against 3.10.

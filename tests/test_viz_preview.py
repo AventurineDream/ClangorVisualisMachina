@@ -1,6 +1,7 @@
 """Cover deterministic real-pipeline previews, sequential safety, and TTY restoration."""
 
 from dataclasses import replace
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -156,6 +157,8 @@ def test_load_uses_native_extract_score_palette_and_one_based_movement(monkeypat
     score = Score.from_payload({"bpm": 123, "meter": [7, 8]})
     tracks = tuple(
         SimpleNamespace(
+            audio=Path("mix.mp3"),
+            offset_s=index * 30.0,
             scene=f"scene-{index}",
             scene_label="Label",
             score={"duration": 30, "palette": ["#010203", "#aabbcc"]},
@@ -174,6 +177,8 @@ def test_load_uses_native_extract_score_palette_and_one_based_movement(monkeypat
     monkeypatch.setattr(preview, "movement_signals", signals)
     source = preview._load("forest", "6")
     assert requested == [5]
+    assert source.audio == Path("mix.mp3")
+    assert source.offset_s == 150
     assert source.movement.index == 5
     assert source.movement.scene == "scene-5"
     assert source.movement.duration_s == 30

@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add [visual rehearsal tools](docs/visuals.md#rehearse-two-passages) to the native
+  preview. Inspect score lanes, check how they move the picture and play two
+  passages side by side with alternating master audio.
+
+- Offer visual artists a private first listen, optional title reveal and a choice
+  of solo or collaborative direction. Support one-person visual groups and
+  optional `visual_artists` on each track. Existing tracks default to the full roster.
+
 - Include the optional school companion with installed prompts. Its new
   [whole-track rehearsal](prompts/school-companion.md#watch-the-whole-track)
   helps artists spot unintentional repetition between musical sections.
@@ -12,7 +20,7 @@ All notable changes to this project are documented here.
   fast motion and beat-synced light pulses. Tidal light layers accept an optional
   [pulse control](tools/tidal/LIGHTS.md). Reduced and still modes remain available.
 
-- Give visual artists separate composition and motion studies in the [school prompt](prompts/school.md) and [short rehearsals](prompts/school-companion.md). Compare each chosen study with the native player at the same musical cue.
+- Offer visual artists optional two-passage studies in the [school prompt](prompts/school.md) and [short rehearsals](prompts/school-companion.md). Compare each chosen study with the native player at the same musical cue.
 
 - Install *Mind the Gravy* and *Until All the Windows Go Dark* from the V2 catalog. The two debuts bring the library to 24 albums and 146 tracks across ten bands (#117).
 - Add Spare Leaf’s debut *Mind the Gravy* with 6 Studio scores, native scenes and three play-along instruments (#117).

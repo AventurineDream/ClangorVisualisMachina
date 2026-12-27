@@ -456,8 +456,8 @@ _ALBUM_FIELDS = {
     "recording": _Field("str", choices=("by-album", "by-track")),
     "round1_order": _Field("list", count=(2, 99)),
     "round2_order": _Field("list", count=(2, 99)),
-    "visual_round1_order": _Field("list", count=(2, 3)),
-    "visual_round2_order": _Field("list", count=(2, 3)),
+    "visual_round1_order": _Field("list", count=(1, 3)),
+    "visual_round2_order": _Field("list", count=(1, 3)),
     "mastered_by": _Field("str"),
     "made_with": _Field("list", count=(1, 99)),
     "harness": _Field("str", required=False),
@@ -490,6 +490,7 @@ _TRACK_FIELDS = {
     "tempo": _Field("str"),
     "length": _Field("str"),
     "composers": _Field("list", count=(1, 99)),
+    "visual_artists": _Field("list", required=False, count=(1, 3)),
     "side": _Field("str", required=False, pattern=_SIDE),
 }
 _CREDIT_FIELDS = {
@@ -932,8 +933,8 @@ def _check_group(doc: _Doc, ctx: _Context) -> None:
             ctx, doc, card.get("visual_group", {}), "[visual_group]", _GROUP_FIELDS
         )
         names = _check_members(ctx, doc, _dicts(card.get("members")), _GROUP_MEMBER_FIELDS)
-        if not 2 <= len(names) <= 3:
-            ctx.add(doc, doc.card_line, "a visual group has two or three members (spec §1.2)")
+        if not 1 <= len(names) <= 3:
+            ctx.add(doc, doc.card_line, "a visual group has one to three members (spec §1.2)")
         process = card.get("process")
         if process is not None:
             process = _check_fields(ctx, doc, process, "[process]", _GROUP_PROCESS_FIELDS)
@@ -1352,7 +1353,7 @@ def _check_track(
     if len(by_part["mastering"]) != 1:
         ctx.add(doc, doc.card_line, "a track has exactly one `mastering` credit")
     visual_members = by_part["visuals"]
-    if not 2 <= len(set(visual_members)) == len(visual_members) <= 3:
+    if not 1 <= len(set(visual_members)) == len(visual_members) <= 3:
         ctx.add(doc, doc.card_line, "credit each visual group member once with part `visuals`")
     if scope is not None:
         _check_track_against_album(ctx, doc, track, scope, slots, by_part, number)
@@ -1394,7 +1395,7 @@ def _check_track(
     visuals = doc.section("Visuals")
     _check_children(ctx, doc, visuals, _VISUALS)
     group_slots = [(member, "") for member in visual_members]
-    group_pool = set(scope.group_members) if scope else None
+    group_pool = set(visual_members)
     scene, motion_axis = "", ""
     if visuals is not None:
         for title, key in (("Round 1", "visual_round1_order"), ("Round 2", "visual_round2_order")):
@@ -1471,8 +1472,14 @@ def _check_track_against_album(
     for member in by_part["mastering"]:
         if member != _str(album, "mastered_by"):
             ctx.add(doc, doc.card_line, f"mastering credit must be {_str(album, 'mastered_by')}")
-    if sorted(by_part["visuals"]) != sorted(scope.group_members):
-        ctx.add(doc, doc.card_line, "every visual group member needs a `visuals` credit")
+    if "visual_artists" in track:
+        artists = _strs(track, "visual_artists")
+        if len(set(artists)) != len(artists) or not set(artists).issubset(scope.group_members):
+            ctx.add(doc, doc.card_line, "visual_artists must name distinct visual group members")
+        if sorted(by_part["visuals"]) != sorted(artists):
+            ctx.add(doc, doc.card_line, "visuals credits must match visual_artists exactly")
+    elif sorted(by_part["visuals"]) != sorted(scope.group_members):
+        ctx.add(doc, doc.card_line, "credit each visual group member once with part `visuals`")
 
 
 def _check_passes(ctx: _Context, doc: _Doc, composers: list[str]) -> None:
@@ -1648,7 +1655,10 @@ def _check_takes(
         ctx.add(doc, line, "expected '- Picked by <member>: Take N — <reason>'")
         return
     who = pick.group("who").strip()
-    if who == member:
+    if collective == "the group" and pool == {member}:
+        if who != member:
+            ctx.add(doc, line, f"solo visual pick must name the artist: {member}")
+    elif who == member:
         ctx.add(doc, line, f"{member} cannot pick their own take; the next member does")
     elif who.lower() != collective and pool is not None and who not in pool:
         ctx.add(doc, line, f"{who} is not a member who can pick ({collective} or a member)")

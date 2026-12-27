@@ -317,6 +317,42 @@ need no pixel terminal protocol. Benchmarks report local costs; they do not
 establish a universal frame rate. The live preview follows wall time without
 playing audio.
 
+### Rehearse two passages
+
+Start with a lane list when you need the spelling of a score key. Use the album and
+movement arguments above, or supply the family and a Studio render directory.
+Movement numbers are positions in the sorted sidecars. Times are local seconds.
+
+```bash
+uv run python -m clangor_visualis_machina.viz.preview "Low Water Ward" 1 --lanes
+uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --probe-lanes --at 4,12,20 --size 80x24 --tier octant --lane-sheet ../lanes.png
+uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --rehearse 12 48 --seconds 5 --size 80x24 --tier octant --out ../pair.mp4
+```
+
+- `--lanes` lists actual lane keys, event counts, first onsets, voices, kinds and
+  section times as JSON. It works with Studio score sidecars alone. A voice can
+  belong to a differently named lane. For example, try
+  `score.level("drums", t, voice="Pip Orra")` when the report shows that pairing.
+  Add `--require-lane drums` to any preview to reject a missing or empty key.
+  Repeat the flag for more keys. Playback still tolerates missing signals.
+- `--probe-lanes` compares the displayed picture with each lane emptied in turn.
+  The audio analysis stays intact. The default is 24 independent seeks across the
+  movement. Use `--at` to sample your own cues. The report counts changed frames
+  and gives the time and affected fraction of the strongest sampled response. A zero can mean a rest, a quiet
+  effect, an audio-driven scene or a missed cue. Try a known attack. Full motion
+  also reports unknown keys actually queried during those samples. Some painters
+  intentionally check optional lanes. Add `--lane-sheet ../lanes.png` to see
+  each lane’s strongest sampled frame, the same frame without those events and
+  a gold mask marking exactly which pixels changed. The displayed percentage
+  measures area. A tiny response can still be the focal point. A lane with
+  no detected change shows the first sample and an empty mask.
+- `--rehearse A B` plays both pictures together twice, hearing A and then B.
+  The mint line marks the audible panel. Each starts with the native preview
+  warm-up. Choose a new MP4 path. FFmpeg with libx264 and AAC is needed. Each
+  passage defaults to five seconds, rounded to the nearest frame at 24 fps.
+  Both must fit the movement. A shared album mix uses the track’s media offset.
+  A rehearsal is optional. Complete the full-track checks separately.
+
 The regional flash meter is a conservative regression heuristic over displayed
 cells, with assumed region size and viewing geometry. It checks luminance and
 saturated-red reversals plus a whole-canvas guard; it is **not WCAG certification

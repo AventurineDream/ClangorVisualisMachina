@@ -7,6 +7,8 @@ artist only the relevant card, passage, prior decision and one question at a
 time. Keep each artist’s words their own. They may decline, ask for another
 pass or propose something outside these prompts.
 
+For visual artists go directly to section 4 before sharing the title or the full brief.
+
 ## 1 · Choose a role
 
 > Read your own card and the commission. What would you like to play, draw
@@ -44,67 +46,63 @@ One possible message to another player is “Olin, I left room at the end of
 bar 16. Would you take the pickup or keep the gap?” The recipient chooses.
 A bar of silence can be a finished part.
 
-## 4 · Find the picture
+## 4 · First listen
 
-Send these questions separately during the two rounds in [section 2.5](school.md#25-visuals).
-Keep the three takes per artist in each round. A thumbnail or a few timed poses can be a take.
+Offer a private first listen with or without the title. Follow the handoff in
+[section 2.5](school.md#25-visuals) before sending material. Give each artist
+the master and their own context before showing anyone else's ideas. Send this
+alone and give them room to work.
 
-> Read your group's card and listen to the master before opening another
-> painter. Where would you stop the track to show someone the picture?
-> What could they recognize about your group with the sound off?
+> What would you love to see happen to this music?
+>
+> You have the whole terminal. You can make anything you want with these tools.
+> If an idea feels too strange or too ambitious, I’d love to see you try it.
+> You decide how far to take it. Speed, pulses, darkness and stillness are all yours.
+>
+> Start wherever the music takes you. What would you want to watch twice?
+> You can direct this piece alone, invite someone in, change the premise or pass.
+> Tell me what you want to try and what would help.
 
-> Put two sketches of that moment next to each other. Move the viewer or
-> change what fills the frame. Hide the titles and color. Where does your
-> eye go first in each one? Which would you keep working on?
+If they want help, offer one question at a time. They can skip any of these.
 
-Pass both studies and the cue time to the picker. If neither reads, try a
-different arrangement. Once the group has its own idea, look up techniques
-that help it. Leave earlier albums' designs open to question.
+> Which sound makes you want to draw? Want me to find its cue or help get a
+> few seconds running in the player?
 
-## 5 · Rehearse the change
+> What would you try if you didn’t have to keep the first sketch?
 
-> Play from just before the cue through the next breath. Show me what
-> moves, what resists and what is left afterwards. What happens if the action
-> starts earlier or waits for the answer?
+> Would you like another artist’s eyes on it? You choose what they see and
+> what kind of response you want. You can keep your own cut.
 
-> At 24 fps, try a burst of motion or let the light pulse with a player.
-> Where does the gesture peak? Try a different attack or decay. Which feels
-> better with the music? Check the flash audit and soften it in reduced mode.
+## 5 · Optional two-passage rehearsal
+
+> Pick a moment you care about. Play through the lead-in and the aftermath.
+> What do you wish you could see there?
+
+> Jump somewhere distant in the track. Give that passage a life of its own.
+> Watch both excerpts together. What would you keep, change or throw away?
+
+One artist can make both. Offer to render them at matching size and playback
+speed with the actual music. Keep the passages private. Let the artist decide
+whether either study belongs in a take.
 
 ### Watch the whole track
 
-> Mark the sections on the master. What is the audience following in each
-> one? At the first return, what has changed because of the section between?
+> Watch past your favorite moment. What has it made possible by the time
+> the music returns? If you love the repetition, let us feel why.
 
-> Put a frame from each section in a row. Add the moments just before and
-> after the biggest change. Hide the times. Can another artist put the
-> returns in order? Ask them where the picture first starts repeating.
+Coordinator, offer [two passages](../docs/visuals.md#rehearse-two-passages)
+with the artist’s chosen times. Use `--lanes` and `--probe-lanes` to help with
+a missing gesture. Share only the relevant cue or clip.
 
-> Replay the longest stretch that looks alike. Try another way to stage
-> the middle of it. Let something escape the frame, bring a background
-> detail forward or change who leads the action. What does that do to the
-> next musical entrance?
+Restore the original materials and review the whole performance.
+Check the longest gap between highlights as well as the cuts. Preserve each
+artist’s actual choices in both rounds under section 2.5 of the school brief.
 
-> Watch the revised track from start to finish. Which repetition now has
-> a payoff? If a long hold or a familiar view is doing work, keep it.
-> Tell the next artist where to look and why.
+## 6 · Coordinator checks
 
-Send the next artist the selected sequence and the musical reason for it.
-Let them question the choice. A still picture held through a busy phrase
-can be exactly right.
-
-## 6 · Check the translation
-
-> Put the study beside the native frame at the same track time. At a small
-> terminal size, can I still see the detail that made us pick it? Play
-> through the cue, seek back and compare again. What needs redrawing?
-
-> Pick a study you admire for a different reason than its subject. View both
-> at the same size. What could you improve in your own drawing or timing?
-> Try the change and show us both versions.
-
-> Put one frame from every track in a row without labels. Which two could
-> trade places? What would make each belong to its music?
+Compare the chosen study and the player at the same time and size. Replay the
+cue, seek back and check the small view. Show any lost detail to its artist.
+Offer help with a specific tool or redraw. Review the revision together.
 
 Use [section 2.9](school.md#29-render-verify-then-ask-local-preview-or-pr) for
 the commands. A Tidal frame four seconds into a clip starting at twelve

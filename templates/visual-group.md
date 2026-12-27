@@ -1,6 +1,7 @@
 <!-- Visual group template, spec v2 (docs/spec/band-album-spec.md §1.2, §1.3, §1.8, §6). Save
 as visual-groups/V-NN-<slug>.md, replace every placeholder, and check it with
-`uv run python -m clangor_visualis_machina.registry`. A visual group has two or three members. -->
+`uv run python -m clangor_visualis_machina.registry`. A visual group has one to three members.
+For one artist keep one member, one persona and one name in the order. -->
 
 # Visual Group Name
 

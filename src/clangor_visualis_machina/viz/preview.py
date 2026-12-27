@@ -24,6 +24,7 @@ from pathlib import Path
 import numpy as np
 
 from clangor_visualis_machina.catalog import ALBUMS, movement_duration_s
+from clangor_visualis_machina.library import AlbumError
 from clangor_visualis_machina.native import NativeError, extract_album, movement_signals
 
 from . import PLAYBACK_FPS
@@ -65,9 +66,11 @@ class _Source:
     movement: Movement
     features: Features | None
     score: Score
+    audio: Path | None = None
+    offset_s: float = 0.0
 
 
-def _load(album_name: str, movement_name: str) -> _Source:
+def _load(album_name: str, movement_name: str, *, score_only: bool = False) -> _Source:
     key = album_name.casefold()
     albums = [
         (i, album)
@@ -97,8 +100,11 @@ def _load(album_name: str, movement_name: str) -> _Source:
         raise ValueError(f"movement must be 1..{len(album.tracks)} or an exact title/scene")
     index = candidates[0]
     track, data = album.tracks[index], native.tracks[index]
-    features, score = movement_signals(native, index)
-    if features is None:
+    if score_only:
+        features, score = None, Score.from_payload(data.score)
+    else:
+        features, score = movement_signals(native, index)
+    if not score_only and features is None:
         print("warning: audio analysis unavailable; rendering silent signals", file=sys.stderr)
     duration = float(data.score.get("duration") or movement_duration_s(album, track))
     palette = tuple(data.score.get("palette") or ())
@@ -116,10 +122,12 @@ def _load(album_name: str, movement_name: str) -> _Source:
         score.meter,
         seed,
     )
-    return _Source(movement, features, score)
+    return _Source(movement, features, score, data.audio, data.offset_s)
 
 
-def _load_rendered(path: Path, family: str, movement_name: str) -> list[_Source]:
+def _load_rendered(
+    path: Path, family: str, movement_name: str, *, score_only: bool = False
+) -> list[_Source]:
     """Preview new scores in the Studio output directory through the native Stage."""
     files = sorted(path.glob("*.score.json"))
     if not files:
@@ -146,7 +154,9 @@ def _load_rendered(path: Path, family: str, movement_name: str) -> list[_Source]
         seed = int.from_bytes(hashlib.sha256(stem.encode()).digest()[:8], "big")
         audio = path / f"{stem}.mp3"
         try:
-            features = load_features(audio, [Segment(0, duration, score.bpm)])
+            features = (
+                None if score_only else load_features(audio, [Segment(0, duration, score.bpm)])
+            )
         except AudioError as error:
             raise ValueError(f"{audio}: {error}") from error
         movement = Movement(
@@ -162,7 +172,7 @@ def _load_rendered(path: Path, family: str, movement_name: str) -> list[_Source]
             score.meter,
             seed,
         )
-        sources.append(_Source(movement, features, score))
+        sources.append(_Source(movement, features, score, audio))
     return sources
 
 
@@ -190,7 +200,7 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("album", help="family, album title, artist, or 1-based catalog number")
     parser.add_argument("movement", help="1-based movement number, title, or scene key")
-    parser.add_argument("--at", type=_times, default=[0.0], help="comma-separated seconds")
+    parser.add_argument("--at", type=_times, help="comma-separated seconds")
     parser.add_argument(
         "--sheet", type=int, metavar="N", help="N evenly spaced pictures in one PNG"
     )
@@ -200,6 +210,33 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--motion", choices=tuple(_RATES), default="full")
     parser.add_argument("--out", type=Path, default=Path("preview.png"))
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--lanes", action="store_true", help="list score keys, voices and cues as JSON"
+    )
+    modes.add_argument(
+        "--probe-lanes", action="store_true", help="measure each lane's effect on displayed cells"
+    )
+    parser.add_argument(
+        "--lane-sheet",
+        type=Path,
+        metavar="FILE.png",
+        help="show the strongest sampled change per lane with --probe-lanes",
+    )
+    modes.add_argument(
+        "--rehearse",
+        type=float,
+        nargs=2,
+        metavar=("A", "B"),
+        help="compare two start times in one MP4, hearing each in turn",
+    )
+    parser.add_argument("--seconds", type=float, help="seconds per rehearsal passage (default 5)")
+    parser.add_argument(
+        "--require-lane",
+        action="append",
+        default=[],
+        metavar="KEY",
+        help="check an exact score lane before preview (repeatable)",
+    )
     modes.add_argument("--live", action="store_true", help="wall-clock TTY preview without audio")
     modes.add_argument("--bench", action="store_true", help="time 120 sequential frames")
     modes.add_argument("--audit", action="store_true", help="scan visual variety and flash safety")
@@ -263,7 +300,9 @@ def _raster(stage: Stage, *, safety: bool = False) -> np.ndarray:
 
 def _snapshots(source: _Source, args: argparse.Namespace) -> None:
     times = (
-        np.linspace(0.0, source.movement.duration_s, args.sheet).tolist() if args.sheet else args.at
+        np.linspace(0.0, source.movement.duration_s, args.sheet).tolist()
+        if args.sheet
+        else (args.at or [0.0])
     )
     images = []
     for index, at in enumerate(times):
@@ -292,7 +331,7 @@ def _snapshots(source: _Source, args: argparse.Namespace) -> None:
 
 
 def _bench(source: _Source, args: argparse.Namespace) -> None:
-    at = min(args.at[0], source.movement.duration_s)
+    at = min((args.at or [0.0])[0], source.movement.duration_s)
     stage = _warm(source, args, at)
     timings = np.empty((120, 3), dtype=np.float64)
     byte_count = 0
@@ -449,30 +488,46 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = _parser()
     args = parser.parse_args(argv)
+    if args.lane_sheet and not args.probe_lanes:
+        parser.error("--lane-sheet requires --probe-lanes")
+    if args.at and (args.rehearse or args.lanes):
+        parser.error("use --at with --probe-lanes for specific cue times")
+    if args.seconds is not None and args.rehearse is None:
+        parser.error("--seconds requires --rehearse")
+    if args.sheet is not None and (args.lanes or args.probe_lanes or args.rehearse):
+        parser.error("--sheet cannot be combined with rehearsal modes")
     if args.sheet is not None and args.sheet < 1:
         parser.error("--sheet must be positive")
     if not math.isfinite(args.start) or args.start < 0:
         parser.error("--from must be finite and nonnegative")
     try:
+        from . import rehearsal
+
         if args.rendered:
             if args.movement == "all" and not args.audit:
                 parser.error("all movements requires --audit")
-            sources = _load_rendered(args.rendered, args.album, args.movement)
-            if args.audit:
-                return _audit(sources, args)
-            source = sources[0]
-        elif args.audit:
-            if args.movement == "all":
-                first = _load(args.album, "1")
-                sources = [first]
-                sources.extend(
-                    _load(args.album, str(i)) for i in range(2, first.movement.count + 1)
-                )
-            else:
-                sources = [_load(args.album, args.movement)]
-            return _audit(sources, args)
+            sources = _load_rendered(
+                args.rendered, args.album, args.movement, score_only=args.lanes
+            )
+        elif args.lanes:
+            sources = [_load(args.album, args.movement, score_only=True)]
+        elif args.audit and args.movement == "all":
+            first = _load(args.album, "1")
+            sources = [first]
+            sources.extend(_load(args.album, str(i)) for i in range(2, first.movement.count + 1))
         else:
-            source = _load(args.album, args.movement)
+            sources = [_load(args.album, args.movement)]
+        for source in sources:
+            rehearsal.require(source.score, args.require_lane)
+        if args.audit:
+            return _audit(sources, args)
+        source = sources[0]
+        if args.lanes or args.probe_lanes:
+            print(json.dumps(rehearsal.report(source, args), indent=2, ensure_ascii=False))
+            return 0
+        if args.rehearse:
+            rehearsal.movie(source, args)
+            return 0
         args.start = min(args.start, source.movement.duration_s)
         if args.live:
             _live(source, args)
@@ -482,7 +537,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if _safety(source, args)["passed"] else 1
         else:
             _snapshots(source, args)
-    except (ValueError, NativeError, OSError) as error:
+    except (ValueError, AlbumError, NativeError, OSError) as error:
         parser.error(str(error))
     except KeyboardInterrupt:
         return 130
