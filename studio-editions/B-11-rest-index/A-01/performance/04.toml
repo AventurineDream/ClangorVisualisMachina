@@ -1,0 +1,6234 @@
+title = "The Last Seam"
+duration = 310
+tempo = 96
+beats_per_bar = 3
+seed = 1104
+room_seconds = 1.25
+room_seed = 1101
+scene = "return-fan"
+key = "D dorian"
+
+[[notes]]
+member = "Ada Quill"
+time = 0.05
+duration = 0.70625
+midi = 50
+velocity = 0.46
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 0.5125
+duration = 0.15
+midi = 57
+velocity = 0.39
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 0.99375
+duration = 1.34375
+midi = 53
+velocity = 0.49
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 2.40625
+duration = 0.19375
+midi = 60
+velocity = 0.46
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 2.6125
+duration = 0.65625
+midi = 52
+velocity = 0.44
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 3.3375
+duration = 0.175
+midi = 64
+velocity = 0.4
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 3.55625
+duration = 1.96875
+midi = 57
+velocity = 0.53
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 5.6375
+duration = 0.1875
+midi = 57
+velocity = 0.48
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 5.95
+duration = 1.125
+midi = 60
+velocity = 0.47
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 7.21875
+duration = 0.175
+midi = 60
+velocity = 0.37
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 7.575
+duration = 1.4375
+midi = 57
+velocity = 0.474
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 7.96875
+duration = 0.15625
+midi = 60
+velocity = 0.404
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 9.0875
+duration = 0.18125
+midi = 57
+velocity = 0.474
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 9.33125
+duration = 0.69375
+midi = 55
+velocity = 0.504
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 10.0625
+duration = 0.16875
+midi = 53
+velocity = 0.414
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 10.35
+duration = 1.46875
+midi = 53
+velocity = 0.454
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 11.9
+duration = 0.18125
+midi = 60
+velocity = 0.494
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 12.1625
+duration = 0.75
+midi = 52
+velocity = 0.544
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 12.95
+duration = 0.1625
+midi = 57
+velocity = 0.384
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 13.28125
+duration = 1.21875
+midi = 50
+velocity = 0.484
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 14.675
+duration = 0.1625
+midi = 50
+velocity = 0.354
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 15.05
+duration = 0.70625
+midi = 50
+velocity = 0.485
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 15.5125
+duration = 0.15
+midi = 57
+velocity = 0.415
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 15.99375
+duration = 1.34375
+midi = 53
+velocity = 0.515
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 17.40625
+duration = 0.19375
+midi = 60
+velocity = 0.485
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 17.6125
+duration = 0.65625
+midi = 52
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 18.3375
+duration = 0.175
+midi = 64
+velocity = 0.425
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 18.55625
+duration = 1.96875
+midi = 57
+velocity = 0.555
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 20.6375
+duration = 0.1875
+midi = 57
+velocity = 0.505
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 20.95
+duration = 1.125
+midi = 60
+velocity = 0.495
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 22.21875
+duration = 0.175
+midi = 60
+velocity = 0.395
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 22.5625
+duration = 0.7
+midi = 62
+velocity = 0.47
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 22.96875
+duration = 0.175
+midi = 69
+velocity = 0.4
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 23.525
+duration = 1.33125
+midi = 64
+velocity = 0.5
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 24.9375
+duration = 0.16875
+midi = 64
+velocity = 0.47
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 25.1625
+duration = 0.71875
+midi = 65
+velocity = 0.45
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 25.925
+duration = 0.1625
+midi = 67
+velocity = 0.41
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 26.2125
+duration = 1.6875
+midi = 64
+velocity = 0.54
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 28.0625
+duration = 0.1875
+midi = 69
+velocity = 0.49
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 28.26875
+duration = 1.1875
+midi = 60
+velocity = 0.48
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 29.7
+duration = 0.16875
+midi = 64
+velocity = 0.38
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 30.075
+duration = 1.4375
+midi = 57
+velocity = 0.442
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 30.46875
+duration = 0.15625
+midi = 60
+velocity = 0.372
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 31.5875
+duration = 0.18125
+midi = 57
+velocity = 0.442
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 31.83125
+duration = 0.69375
+midi = 55
+velocity = 0.472
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 32.5625
+duration = 0.16875
+midi = 53
+velocity = 0.382
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 32.85
+duration = 1.46875
+midi = 53
+velocity = 0.422
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 34.4
+duration = 0.18125
+midi = 60
+velocity = 0.462
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 34.6625
+duration = 0.75
+midi = 52
+velocity = 0.512
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 35.45
+duration = 0.1625
+midi = 57
+velocity = 0.352
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 35.78125
+duration = 1.21875
+midi = 50
+velocity = 0.452
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 37.175
+duration = 0.1625
+midi = 50
+velocity = 0.322
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 37.6
+duration = 0.7
+midi = 57
+velocity = 0.435
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 38.28125
+duration = 0.16875
+midi = 64
+velocity = 0.365
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 38.54375
+duration = 0.7125
+midi = 60
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 39.3875
+duration = 0.16875
+midi = 69
+velocity = 0.435
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 39.56875
+duration = 1.41875
+midi = 62
+velocity = 0.415
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 41.1125
+duration = 0.1625
+midi = 60
+velocity = 0.375
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 41.375
+duration = 0.6875
+midi = 60
+velocity = 0.505
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 42.15
+duration = 0.1625
+midi = 65
+velocity = 0.455
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 42.375
+duration = 2.1125
+midi = 57
+velocity = 0.445
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 44.68125
+duration = 0.16875
+midi = 62
+velocity = 0.345
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 45.0625
+duration = 0.7
+midi = 62
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 45.46875
+duration = 0.175
+midi = 69
+velocity = 0.395
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 46.025
+duration = 1.33125
+midi = 64
+velocity = 0.495
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 47.4375
+duration = 0.16875
+midi = 64
+velocity = 0.465
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 47.6625
+duration = 0.71875
+midi = 65
+velocity = 0.445
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 48.425
+duration = 0.1625
+midi = 67
+velocity = 0.405
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 48.7125
+duration = 1.6875
+midi = 64
+velocity = 0.535
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 50.5625
+duration = 0.1875
+midi = 69
+velocity = 0.485
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 50.76875
+duration = 1.1875
+midi = 60
+velocity = 0.475
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 52.2
+duration = 0.16875
+midi = 64
+velocity = 0.375
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 52.5875
+duration = 1.44375
+midi = 65
+velocity = 0.48
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 52.96875
+duration = 0.175
+midi = 69
+velocity = 0.41
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 54.08125
+duration = 0.16875
+midi = 65
+velocity = 0.48
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 54.3375
+duration = 1.4
+midi = 64
+velocity = 0.51
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 55.925
+duration = 0.1625
+midi = 64
+velocity = 0.42
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 56.125
+duration = 0.775
+midi = 62
+velocity = 0.46
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 57.03125
+duration = 0.16875
+midi = 62
+velocity = 0.5
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 57.2625
+duration = 2.2125
+midi = 57
+velocity = 0.55
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 59.675
+duration = 0.175
+midi = 57
+velocity = 0.39
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 60.0625
+duration = 0.7
+midi = 62
+velocity = 0.46
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 60.46875
+duration = 0.175
+midi = 69
+velocity = 0.39
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 61.025
+duration = 1.33125
+midi = 64
+velocity = 0.49
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 62.4375
+duration = 0.16875
+midi = 64
+velocity = 0.46
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 62.6625
+duration = 0.71875
+midi = 65
+velocity = 0.44
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 63.425
+duration = 0.1625
+midi = 67
+velocity = 0.4
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 63.7125
+duration = 1.6875
+midi = 64
+velocity = 0.53
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 65.5625
+duration = 0.1875
+midi = 69
+velocity = 0.48
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 65.76875
+duration = 1.1875
+midi = 60
+velocity = 0.47
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 67.2
+duration = 0.16875
+midi = 64
+velocity = 0.37
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 67.625
+duration = 1.5875
+midi = 64
+velocity = 0.474
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 68.4375
+duration = 0.16875
+midi = 69
+velocity = 0.404
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 69.31875
+duration = 0.1625
+midi = 64
+velocity = 0.474
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 69.54375
+duration = 1.36875
+midi = 62
+velocity = 0.504
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 71.03125
+duration = 0.175
+midi = 62
+velocity = 0.414
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 71.3
+duration = 0.725
+midi = 60
+velocity = 0.454
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 72.1125
+duration = 0.1625
+midi = 60
+velocity = 0.494
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 72.39375
+duration = 2.03125
+midi = 57
+velocity = 0.544
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 74.68125
+duration = 0.18125
+midi = 57
+velocity = 0.384
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 75.0875
+duration = 1.44375
+midi = 65
+velocity = 0.485
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 75.46875
+duration = 0.175
+midi = 69
+velocity = 0.415
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 76.58125
+duration = 0.16875
+midi = 65
+velocity = 0.485
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 76.8375
+duration = 1.4
+midi = 64
+velocity = 0.515
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 78.425
+duration = 0.1625
+midi = 64
+velocity = 0.425
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 78.625
+duration = 0.775
+midi = 62
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 79.53125
+duration = 0.16875
+midi = 62
+velocity = 0.505
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 79.7625
+duration = 2.2125
+midi = 57
+velocity = 0.555
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 82.175
+duration = 0.175
+midi = 57
+velocity = 0.395
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 82.5625
+duration = 0.7
+midi = 62
+velocity = 0.47
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 82.96875
+duration = 0.175
+midi = 69
+velocity = 0.4
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 83.525
+duration = 1.33125
+midi = 64
+velocity = 0.5
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 84.9375
+duration = 0.16875
+midi = 64
+velocity = 0.47
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 85.1625
+duration = 0.71875
+midi = 65
+velocity = 0.45
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 85.925
+duration = 0.1625
+midi = 67
+velocity = 0.41
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 86.2125
+duration = 1.6875
+midi = 64
+velocity = 0.54
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 88.0625
+duration = 0.1875
+midi = 69
+velocity = 0.49
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 88.26875
+duration = 1.1875
+midi = 60
+velocity = 0.48
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 89.7
+duration = 0.16875
+midi = 64
+velocity = 0.38
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 90.2
+duration = 2.15625
+midi = 53
+velocity = 0.442
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 90.93125
+duration = 0.175
+midi = 57
+velocity = 0.372
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 92.45
+duration = 0.18125
+midi = 60
+velocity = 0.442
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 92.74375
+duration = 0.73125
+midi = 52
+velocity = 0.472
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Ada Quill"
+time = 93.85
+duration = 2.85625
+midi = 50
+velocity = 0.422
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 97.14375
+duration = 0.1875
+midi = 57
+velocity = 0.462
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 97.65
+duration = 0.7125
+midi = 52
+velocity = 0.435
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 98.41875
+duration = 0.1625
+midi = 57
+velocity = 0.365
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 98.59375
+duration = 1.65625
+midi = 53
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 100.325
+duration = 0.16875
+midi = 60
+velocity = 0.435
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 100.6125
+duration = 1.3625
+midi = 52
+velocity = 0.415
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 102.0875
+duration = 0.16875
+midi = 53
+velocity = 0.375
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 102.3625
+duration = 2.15
+midi = 50
+velocity = 0.505
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 103.4375
+duration = 0.16875
+midi = 57
+velocity = 0.455
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 104.70625
+duration = 0.15625
+midi = 50
+velocity = 0.345
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 105.2
+duration = 2.15625
+midi = 53
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 105.93125
+duration = 0.175
+midi = 57
+velocity = 0.395
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 107.45
+duration = 0.18125
+midi = 60
+velocity = 0.465
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 107.74375
+duration = 0.73125
+midi = 52
+velocity = 0.495
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Ada Quill"
+time = 108.85
+duration = 2.85625
+midi = 50
+velocity = 0.445
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 112.14375
+duration = 0.1875
+midi = 57
+velocity = 0.485
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 112.55
+duration = 0.70625
+midi = 50
+velocity = 0.48
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 113.0125
+duration = 0.15
+midi = 57
+velocity = 0.41
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 113.49375
+duration = 1.34375
+midi = 53
+velocity = 0.51
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 114.90625
+duration = 0.19375
+midi = 60
+velocity = 0.48
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 115.1125
+duration = 0.65625
+midi = 52
+velocity = 0.46
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 115.8375
+duration = 0.175
+midi = 64
+velocity = 0.42
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 116.05625
+duration = 1.96875
+midi = 57
+velocity = 0.55
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 118.1375
+duration = 0.1875
+midi = 57
+velocity = 0.5
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 118.45
+duration = 1.125
+midi = 60
+velocity = 0.49
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 119.71875
+duration = 0.175
+midi = 60
+velocity = 0.39
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 120.1
+duration = 0.7
+midi = 57
+velocity = 0.46
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 120.78125
+duration = 0.16875
+midi = 64
+velocity = 0.39
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 121.04375
+duration = 0.7125
+midi = 60
+velocity = 0.49
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 121.8875
+duration = 0.16875
+midi = 69
+velocity = 0.46
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 122.06875
+duration = 1.41875
+midi = 62
+velocity = 0.44
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 123.6125
+duration = 0.1625
+midi = 60
+velocity = 0.4
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 123.875
+duration = 0.6875
+midi = 60
+velocity = 0.53
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 124.65
+duration = 0.1625
+midi = 65
+velocity = 0.48
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 124.875
+duration = 2.1125
+midi = 57
+velocity = 0.47
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 127.18125
+duration = 0.16875
+midi = 62
+velocity = 0.37
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 127.575
+duration = 1.4375
+midi = 57
+velocity = 0.474
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 127.96875
+duration = 0.15625
+midi = 60
+velocity = 0.404
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 129.0875
+duration = 0.18125
+midi = 57
+velocity = 0.474
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 129.33125
+duration = 0.69375
+midi = 55
+velocity = 0.504
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 130.0625
+duration = 0.16875
+midi = 53
+velocity = 0.414
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 130.35
+duration = 1.46875
+midi = 53
+velocity = 0.454
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 131.9
+duration = 0.18125
+midi = 60
+velocity = 0.494
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 132.1625
+duration = 0.75
+midi = 52
+velocity = 0.544
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 132.95
+duration = 0.1625
+midi = 57
+velocity = 0.384
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 133.28125
+duration = 1.21875
+midi = 50
+velocity = 0.484
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 134.675
+duration = 0.1625
+midi = 50
+velocity = 0.354
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 135.0625
+duration = 0.7
+midi = 62
+velocity = 0.485
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 135.46875
+duration = 0.175
+midi = 69
+velocity = 0.415
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 136.025
+duration = 1.33125
+midi = 64
+velocity = 0.515
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 137.4375
+duration = 0.16875
+midi = 64
+velocity = 0.485
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 137.6625
+duration = 0.71875
+midi = 65
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 138.425
+duration = 0.1625
+midi = 67
+velocity = 0.425
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 138.7125
+duration = 1.6875
+midi = 64
+velocity = 0.555
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 140.5625
+duration = 0.1875
+midi = 69
+velocity = 0.505
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 140.76875
+duration = 1.1875
+midi = 60
+velocity = 0.495
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 142.2
+duration = 0.16875
+midi = 64
+velocity = 0.395
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 142.5875
+duration = 1.44375
+midi = 65
+velocity = 0.47
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 142.96875
+duration = 0.175
+midi = 69
+velocity = 0.4
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 144.08125
+duration = 0.16875
+midi = 65
+velocity = 0.47
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 144.3375
+duration = 1.4
+midi = 64
+velocity = 0.5
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 145.925
+duration = 0.1625
+midi = 64
+velocity = 0.41
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 146.125
+duration = 0.775
+midi = 62
+velocity = 0.45
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 147.03125
+duration = 0.16875
+midi = 62
+velocity = 0.49
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 147.2625
+duration = 2.2125
+midi = 57
+velocity = 0.54
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 149.675
+duration = 0.175
+midi = 57
+velocity = 0.38
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 150.1
+duration = 0.7
+midi = 57
+velocity = 0.442
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 150.78125
+duration = 0.16875
+midi = 64
+velocity = 0.372
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 151.04375
+duration = 0.7125
+midi = 60
+velocity = 0.472
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 151.8875
+duration = 0.16875
+midi = 69
+velocity = 0.442
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 152.06875
+duration = 1.41875
+midi = 62
+velocity = 0.422
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 153.6125
+duration = 0.1625
+midi = 60
+velocity = 0.382
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 153.875
+duration = 0.6875
+midi = 60
+velocity = 0.512
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 154.65
+duration = 0.1625
+midi = 65
+velocity = 0.462
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 154.875
+duration = 2.1125
+midi = 57
+velocity = 0.452
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 157.18125
+duration = 0.16875
+midi = 62
+velocity = 0.352
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 157.5625
+duration = 0.7
+midi = 62
+velocity = 0.435
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 157.96875
+duration = 0.175
+midi = 69
+velocity = 0.365
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 158.525
+duration = 1.33125
+midi = 64
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 159.9375
+duration = 0.16875
+midi = 64
+velocity = 0.435
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 160.1625
+duration = 0.71875
+midi = 65
+velocity = 0.415
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 160.925
+duration = 0.1625
+midi = 67
+velocity = 0.375
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 161.2125
+duration = 1.6875
+midi = 64
+velocity = 0.505
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 163.0625
+duration = 0.1875
+midi = 69
+velocity = 0.455
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 163.26875
+duration = 1.1875
+midi = 60
+velocity = 0.445
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 164.7
+duration = 0.16875
+midi = 64
+velocity = 0.345
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 165.125
+duration = 1.5875
+midi = 64
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 165.9375
+duration = 0.16875
+midi = 69
+velocity = 0.395
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 166.81875
+duration = 0.1625
+midi = 64
+velocity = 0.465
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 167.04375
+duration = 1.36875
+midi = 62
+velocity = 0.495
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 168.53125
+duration = 0.175
+midi = 62
+velocity = 0.405
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 168.8
+duration = 0.725
+midi = 60
+velocity = 0.445
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 169.6125
+duration = 0.1625
+midi = 60
+velocity = 0.485
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 169.89375
+duration = 2.03125
+midi = 57
+velocity = 0.535
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 172.18125
+duration = 0.18125
+midi = 57
+velocity = 0.375
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 172.5875
+duration = 1.44375
+midi = 65
+velocity = 0.48
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 172.96875
+duration = 0.175
+midi = 69
+velocity = 0.41
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 174.08125
+duration = 0.16875
+midi = 65
+velocity = 0.48
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 174.3375
+duration = 1.4
+midi = 64
+velocity = 0.51
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 175.925
+duration = 0.1625
+midi = 64
+velocity = 0.42
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 176.125
+duration = 0.775
+midi = 62
+velocity = 0.46
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 177.03125
+duration = 0.16875
+midi = 62
+velocity = 0.5
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 177.2625
+duration = 2.2125
+midi = 57
+velocity = 0.55
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 179.675
+duration = 0.175
+midi = 57
+velocity = 0.39
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 180.075
+duration = 1.4375
+midi = 57
+velocity = 0.46
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 180.46875
+duration = 0.15625
+midi = 60
+velocity = 0.39
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 181.5875
+duration = 0.18125
+midi = 57
+velocity = 0.46
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 181.83125
+duration = 0.69375
+midi = 55
+velocity = 0.49
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 182.5625
+duration = 0.16875
+midi = 53
+velocity = 0.4
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 182.85
+duration = 1.46875
+midi = 53
+velocity = 0.44
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 184.4
+duration = 0.18125
+midi = 60
+velocity = 0.48
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 184.6625
+duration = 0.75
+midi = 52
+velocity = 0.53
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 185.45
+duration = 0.1625
+midi = 57
+velocity = 0.37
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 185.78125
+duration = 1.21875
+midi = 50
+velocity = 0.47
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 187.175
+duration = 0.1625
+midi = 50
+velocity = 0.34
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 187.5875
+duration = 1.44375
+midi = 65
+velocity = 0.474
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 187.96875
+duration = 0.175
+midi = 69
+velocity = 0.404
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 189.08125
+duration = 0.16875
+midi = 65
+velocity = 0.474
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 189.3375
+duration = 1.4
+midi = 64
+velocity = 0.504
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 190.925
+duration = 0.1625
+midi = 64
+velocity = 0.414
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 191.125
+duration = 0.775
+midi = 62
+velocity = 0.454
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 192.03125
+duration = 0.16875
+midi = 62
+velocity = 0.494
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 192.2625
+duration = 2.2125
+midi = 57
+velocity = 0.544
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 194.675
+duration = 0.175
+midi = 57
+velocity = 0.384
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 195.2
+duration = 2.15625
+midi = 53
+velocity = 0.485
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 195.93125
+duration = 0.175
+midi = 57
+velocity = 0.415
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 197.45
+duration = 0.18125
+midi = 60
+velocity = 0.485
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 197.74375
+duration = 0.73125
+midi = 52
+velocity = 0.515
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Ada Quill"
+time = 198.85
+duration = 2.85625
+midi = 50
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 202.14375
+duration = 0.1875
+midi = 57
+velocity = 0.505
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 202.65
+duration = 0.7125
+midi = 52
+velocity = 0.47
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 203.41875
+duration = 0.1625
+midi = 57
+velocity = 0.4
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 203.59375
+duration = 1.65625
+midi = 53
+velocity = 0.5
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 205.325
+duration = 0.16875
+midi = 60
+velocity = 0.47
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 205.6125
+duration = 1.3625
+midi = 52
+velocity = 0.45
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 207.0875
+duration = 0.16875
+midi = 53
+velocity = 0.41
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 207.3625
+duration = 2.15
+midi = 50
+velocity = 0.54
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 208.4375
+duration = 0.16875
+midi = 57
+velocity = 0.49
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 209.70625
+duration = 0.15625
+midi = 50
+velocity = 0.38
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 210.15
+duration = 0.7125
+midi = 52
+velocity = 0.442
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 210.91875
+duration = 0.1625
+midi = 57
+velocity = 0.372
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 211.09375
+duration = 1.65625
+midi = 53
+velocity = 0.472
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 212.825
+duration = 0.16875
+midi = 60
+velocity = 0.442
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 213.1125
+duration = 1.3625
+midi = 52
+velocity = 0.422
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 214.5875
+duration = 0.16875
+midi = 53
+velocity = 0.382
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 214.8625
+duration = 2.15
+midi = 50
+velocity = 0.512
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 215.9375
+duration = 0.16875
+midi = 57
+velocity = 0.462
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 217.20625
+duration = 0.15625
+midi = 50
+velocity = 0.352
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 217.7
+duration = 2.15625
+midi = 53
+velocity = 0.435
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 218.43125
+duration = 0.175
+midi = 57
+velocity = 0.365
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 219.95
+duration = 0.18125
+midi = 60
+velocity = 0.435
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 220.24375
+duration = 0.73125
+midi = 52
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Ada Quill"
+time = 221.35
+duration = 2.85625
+midi = 50
+velocity = 0.415
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 224.64375
+duration = 0.1875
+midi = 57
+velocity = 0.455
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 225.05
+duration = 0.70625
+midi = 50
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 225.5125
+duration = 0.15
+midi = 57
+velocity = 0.395
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 225.99375
+duration = 1.34375
+midi = 53
+velocity = 0.495
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 227.40625
+duration = 0.19375
+midi = 60
+velocity = 0.465
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 227.6125
+duration = 0.65625
+midi = 52
+velocity = 0.445
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 228.3375
+duration = 0.175
+midi = 64
+velocity = 0.405
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 228.55625
+duration = 1.96875
+midi = 57
+velocity = 0.535
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 230.6375
+duration = 0.1875
+midi = 57
+velocity = 0.485
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 230.95
+duration = 1.125
+midi = 60
+velocity = 0.475
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 232.21875
+duration = 0.175
+midi = 60
+velocity = 0.375
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 232.65
+duration = 0.7125
+midi = 52
+velocity = 0.48
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 233.41875
+duration = 0.1625
+midi = 57
+velocity = 0.41
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 233.59375
+duration = 1.65625
+midi = 53
+velocity = 0.51
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 235.325
+duration = 0.16875
+midi = 60
+velocity = 0.48
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 235.6125
+duration = 1.3625
+midi = 52
+velocity = 0.46
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 237.0875
+duration = 0.16875
+midi = 53
+velocity = 0.42
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 237.3625
+duration = 2.15
+midi = 50
+velocity = 0.55
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 238.4375
+duration = 0.16875
+midi = 57
+velocity = 0.5
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 239.70625
+duration = 0.15625
+midi = 50
+velocity = 0.39
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 240.075
+duration = 1.4375
+midi = 57
+velocity = 0.46
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 240.46875
+duration = 0.15625
+midi = 60
+velocity = 0.39
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 241.5875
+duration = 0.18125
+midi = 57
+velocity = 0.46
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 241.83125
+duration = 0.69375
+midi = 55
+velocity = 0.49
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 242.5625
+duration = 0.16875
+midi = 53
+velocity = 0.4
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 242.85
+duration = 1.46875
+midi = 53
+velocity = 0.44
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 244.4
+duration = 0.18125
+midi = 60
+velocity = 0.48
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 244.6625
+duration = 0.75
+midi = 52
+velocity = 0.53
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 245.45
+duration = 0.1625
+midi = 57
+velocity = 0.37
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 245.78125
+duration = 1.21875
+midi = 50
+velocity = 0.47
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 247.175
+duration = 0.1625
+midi = 50
+velocity = 0.34
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 247.5875
+duration = 1.44375
+midi = 65
+velocity = 0.474
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 247.96875
+duration = 0.175
+midi = 69
+velocity = 0.404
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 249.08125
+duration = 0.16875
+midi = 65
+velocity = 0.474
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 249.3375
+duration = 1.4
+midi = 64
+velocity = 0.504
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 250.925
+duration = 0.1625
+midi = 64
+velocity = 0.414
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 251.125
+duration = 0.775
+midi = 62
+velocity = 0.454
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 252.03125
+duration = 0.16875
+midi = 62
+velocity = 0.494
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 252.2625
+duration = 2.2125
+midi = 57
+velocity = 0.544
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 254.675
+duration = 0.175
+midi = 57
+velocity = 0.384
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 255.0625
+duration = 0.7
+midi = 62
+velocity = 0.485
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 255.46875
+duration = 0.175
+midi = 69
+velocity = 0.415
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 256.025
+duration = 1.33125
+midi = 64
+velocity = 0.515
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 257.4375
+duration = 0.16875
+midi = 64
+velocity = 0.485
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 257.6625
+duration = 0.71875
+midi = 65
+velocity = 0.465
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 258.425
+duration = 0.1625
+midi = 67
+velocity = 0.425
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 258.7125
+duration = 1.6875
+midi = 64
+velocity = 0.555
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 260.5625
+duration = 0.1875
+midi = 69
+velocity = 0.505
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 260.76875
+duration = 1.1875
+midi = 60
+velocity = 0.495
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 262.2
+duration = 0.16875
+midi = 64
+velocity = 0.395
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 262.65
+duration = 0.7125
+midi = 52
+velocity = 0.47
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 263.41875
+duration = 0.1625
+midi = 57
+velocity = 0.4
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 263.59375
+duration = 1.65625
+midi = 53
+velocity = 0.5
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 265.325
+duration = 0.16875
+midi = 60
+velocity = 0.47
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 265.6125
+duration = 1.3625
+midi = 52
+velocity = 0.45
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 267.0875
+duration = 0.16875
+midi = 53
+velocity = 0.41
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 267.3625
+duration = 2.15
+midi = 50
+velocity = 0.54
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 268.4375
+duration = 0.16875
+midi = 57
+velocity = 0.49
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 269.70625
+duration = 0.15625
+midi = 50
+velocity = 0.38
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 270.05
+duration = 0.70625
+midi = 50
+velocity = 0.442
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 270.5125
+duration = 0.15
+midi = 57
+velocity = 0.372
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 270.99375
+duration = 1.34375
+midi = 53
+velocity = 0.472
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 272.40625
+duration = 0.19375
+midi = 60
+velocity = 0.442
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 272.6125
+duration = 0.65625
+midi = 52
+velocity = 0.422
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 273.3375
+duration = 0.175
+midi = 64
+velocity = 0.382
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 273.55625
+duration = 1.96875
+midi = 57
+velocity = 0.512
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 275.6375
+duration = 0.1875
+midi = 57
+velocity = 0.462
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 275.95
+duration = 1.125
+midi = 60
+velocity = 0.452
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 277.21875
+duration = 0.175
+midi = 60
+velocity = 0.352
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 277.575
+duration = 1.4375
+midi = 57
+velocity = 0.417
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 277.96875
+duration = 0.15625
+midi = 60
+velocity = 0.347
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 279.0875
+duration = 0.18125
+midi = 57
+velocity = 0.417
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 279.33125
+duration = 0.69375
+midi = 55
+velocity = 0.447
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 280.0625
+duration = 0.16875
+midi = 53
+velocity = 0.357
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 280.35
+duration = 1.46875
+midi = 53
+velocity = 0.397
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 281.9
+duration = 0.18125
+midi = 60
+velocity = 0.437
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 282.1625
+duration = 0.75
+midi = 52
+velocity = 0.487
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 282.95
+duration = 0.1625
+midi = 57
+velocity = 0.327
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 283.28125
+duration = 1.21875
+midi = 50
+velocity = 0.427
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 284.675
+duration = 0.1625
+midi = 50
+velocity = 0.297
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 285.0625
+duration = 0.7
+midi = 62
+velocity = 0.447
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 285.46875
+duration = 0.175
+midi = 69
+velocity = 0.377
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 286.025
+duration = 1.33125
+midi = 64
+velocity = 0.477
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 287.4375
+duration = 0.16875
+midi = 64
+velocity = 0.447
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 287.6625
+duration = 0.71875
+midi = 65
+velocity = 0.427
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 288.425
+duration = 0.1625
+midi = 67
+velocity = 0.387
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 288.7125
+duration = 1.6875
+midi = 64
+velocity = 0.517
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 290.5625
+duration = 0.1875
+midi = 69
+velocity = 0.467
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 290.76875
+duration = 1.1875
+midi = 60
+velocity = 0.457
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 292.2
+duration = 0.16875
+midi = 64
+velocity = 0.357
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 292.65
+duration = 0.7125
+midi = 52
+velocity = 0.462
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 293.41875
+duration = 0.1625
+midi = 57
+velocity = 0.392
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 293.59375
+duration = 1.65625
+midi = 53
+velocity = 0.492
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 295.325
+duration = 0.16875
+midi = 60
+velocity = 0.462
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 295.6125
+duration = 1.3625
+midi = 52
+velocity = 0.442
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 297.0875
+duration = 0.16875
+midi = 53
+velocity = 0.402
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 297.3625
+duration = 2.15
+midi = 50
+velocity = 0.532
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.445
+pressure = 0.58
+bite = 0.075
+bite_to = 0.14
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 298.4375
+duration = 0.16875
+midi = 57
+velocity = 0.482
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Neri Vell"
+time = 299.70625
+duration = 0.15625
+midi = 50
+velocity = 0.372
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 300.05
+duration = 1.5125
+midi = 53
+velocity = 0.42
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Ada Quill"
+time = 301.96875
+duration = 1.5625
+midi = 52
+velocity = 0.4
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+time = 303.65
+duration = 0.18125
+midi = 57
+velocity = 0.32
+instrument = "vibraphone"
+voice = "incision"
+pan = -0.24
+room_send = 0.22
+brightness = 0.48
+pedal = true
+articulation = "normal"
+
+[[notes]]
+member = "Ada Quill"
+time = 303.9125
+duration = 3.375
+midi = 50
+velocity = 0.36
+instrument = "bass-clarinet"
+voice = "breath"
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.075
+bite_to = 0.09
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"

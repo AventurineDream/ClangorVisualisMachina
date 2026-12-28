@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add Rest Index’s four-track EP *Room for the Release* with native scenes by Mira Venn of Silt Ledger.
+
 - Install *Mind the Gravy* and *Until All the Windows Go Dark* from the V2 catalog. The two debuts bring the library to 24 albums and 146 tracks across ten bands (#117).
 - Add Spare Leaf’s debut *Mind the Gravy* with 6 Studio scores, native scenes and three play-along instruments (#117).
 - Add Last Lamp Service’s debut *Until All the Windows Go Dark* with 4 Studio scores, native scenes and three play-along instruments (#117).

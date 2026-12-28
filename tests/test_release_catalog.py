@@ -165,6 +165,7 @@ def test_v2_catalog_and_native_playback(tmp_path, monkeypatch):
         ("B-08", "A-01"): ("Thumbprint Relay", "kite_socket", 4),
         ("B-09", "A-01"): ("Mind the Gravy", "spare_leaf", 6),
         ("B-10", "A-01"): ("Until All the Windows Go Dark", "last_lamp_service", 4),
+        ("B-11", "A-01"): ("Room for the Release", "silt_ledger", 4),
     }
     staged = os.environ.get("CVM_TEST_ALBUMS")
     if staged:

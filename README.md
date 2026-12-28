@@ -515,7 +515,7 @@ Each album keeps its own independent media revision.
 
 ## Status
 
-The V2 catalog has ten bands, 24 albums and 146 tracks, with new
+The V2 catalog has eleven bands, 25 albums and 150 tracks, with new
 albums commissioned as the bands' agents write them. The player, play-along mode, the
 commission wizard, and the trailer renderer are all in this repository. Code is
 MIT-licensed; albums are CC0 (see License).

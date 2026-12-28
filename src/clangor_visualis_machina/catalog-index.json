@@ -1314,6 +1314,50 @@
         "size": 1284833
       },
       "source_sha256": "5a27283532a930584d2c40c6f05b0b92a7eafc524ab15e8a511e2cad1b9d0253"
+    },
+    {
+      "band_id": "B-11",
+      "album_id": "A-01",
+      "visual_group_id": "V-11",
+      "version": 1,
+      "band": "Rest Index",
+      "title": "Room for the Release",
+      "duration_s": 1240.0,
+      "blurb": "Vibraphone and bass clarinet trade phrases across four shifting meters. Silt Ledger engraves each strike in moving ink.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "The Third Group",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Measure Held Open",
+          "start_s": 310.0
+        },
+        {
+          "number": 3,
+          "title": "Weight of a Rest",
+          "start_s": 620.0
+        },
+        {
+          "number": 4,
+          "title": "The Last Seam",
+          "start_s": 930.0
+        }
+      ],
+      "bundle": {
+        "filename": "rest-index-room-for-the-release.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/rest-index-room-for-the-release.html.gz.part000",
+        "sha256": "e4220c3eb5e9407ba9c8e42ed76d0b3963def2396a2631c42cfca1aab2094723",
+        "size": 28223044
+      },
+      "cover": {
+        "filename": "rest-index-room-for-the-release.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/rest-index-room-for-the-release.jpg",
+        "sha256": "91b68b3a6e847d66e27eab38b2cbb3f4dbc7c2505d2997e0d7bce5ea3ed2fb77",
+        "size": 1406741
+      }
     }
   ]
 }
