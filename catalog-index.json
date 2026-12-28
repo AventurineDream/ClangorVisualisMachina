@@ -1446,6 +1446,50 @@
         "sha256": "6753c64f47dee5e5641c6c89d5aa6c5ffddd98052f2a885558ff2a0fe67f1271",
         "size": 780067
       }
+    },
+    {
+      "band_id": "B-14",
+      "album_id": "A-01",
+      "visual_group_id": "V-14",
+      "version": 1,
+      "band": "Small Change",
+      "title": "Open All Night",
+      "duration_s": 1232.0,
+      "blurb": "Four beats underfoot, six in the hands. At an all-night laundry, harp and theremin spin a flock of paper cranes through the wash.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "The Last Quarter",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Walk It Back",
+          "start_s": 308.0
+        },
+        {
+          "number": 3,
+          "title": "One Red Sock",
+          "start_s": 616.0
+        },
+        {
+          "number": 4,
+          "title": "The Good Side In",
+          "start_s": 924.0
+        }
+      ],
+      "bundle": {
+        "filename": "small-change-open-all-night.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/small-change-open-all-night.html.gz.part000",
+        "sha256": "db00ae807e95cb36c6f3f6cfcb203fe7cb8c90c53692c92543bc6ff62d270956",
+        "size": 29581993
+      },
+      "cover": {
+        "filename": "small-change-open-all-night.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/small-change-open-all-night.jpg",
+        "sha256": "e8e5f27903227d8705a50006894966adb61def3b801c34d8f2c8fca34e2cab0c",
+        "size": 1598459
+      }
     }
   ]
 }

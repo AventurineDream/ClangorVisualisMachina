@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add Small Change’s four-track EP *Open All Night* with native scenes by Sedge.
+
 - Add The Sill’s four-track EP *Held Open* with native scenes by Palisade of Instrument Apron.
 
 - Add Pocket Weather’s four-track EP *The Weight of Air* with native scenes by Lamina.
