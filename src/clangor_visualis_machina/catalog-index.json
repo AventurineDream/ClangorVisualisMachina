@@ -1402,6 +1402,50 @@
         "sha256": "521f27a2fa1c43dadfa84a7b1c2905834c8641385c4818596ff1a3ab10903db6",
         "size": 300914
       }
+    },
+    {
+      "band_id": "B-13",
+      "album_id": "A-01",
+      "visual_group_id": "V-13",
+      "version": 1,
+      "band": "The Sill",
+      "title": "Held Open",
+      "duration_s": 1248.1,
+      "blurb": "A latch sets the rhythm. Bass clarinet, vibraphone and upright bass explore the space between two rooms in four moving prints by Instrument Apron.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Latch Test",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Vestibule",
+          "start_s": 309.5
+        },
+        {
+          "number": 3,
+          "title": "Pressure Equalizes",
+          "start_s": 619.5
+        },
+        {
+          "number": 4,
+          "title": "Weatherstrip",
+          "start_s": 933.5
+        }
+      ],
+      "bundle": {
+        "filename": "the-sill-held-open.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/the-sill-held-open.html.gz.part000",
+        "sha256": "c68e3dd52874794abcf858ac3d21b4d2dadf94fe571d8300a5bb2ff47a3f53cb",
+        "size": 28947196
+      },
+      "cover": {
+        "filename": "the-sill-held-open.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/the-sill-held-open.jpg",
+        "sha256": "6753c64f47dee5e5641c6c89d5aa6c5ffddd98052f2a885558ff2a0fe67f1271",
+        "size": 780067
+      }
     }
   ]
 }

@@ -1,0 +1,10453 @@
+title = "Latch Test"
+scene = "latch"
+duration = 309.5
+tempo = 100
+beats_per_bar = 4
+key = "E major"
+seed = 1701
+room_seconds = 0.42
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 0
+duration = 0.2500
+midi = 64
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 0.9210
+duration = 0.2500
+midi = 63
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 1.5227
+duration = 0.3800
+midi = 59
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 2.4167
+duration = 0.2500
+midi = 64
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 3.3247
+duration = 0.2500
+midi = 66
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 3.9100
+duration = 0.3800
+midi = 63
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 4.4861
+duration = 0.2500
+midi = 59
+velocity = 0.3021
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 4.8248
+duration = 0.2500
+midi = 59
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 6.2922
+duration = 0.3800
+midi = 63
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 7.5204
+duration = 0.2500
+midi = 63
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 8.0988
+duration = 0.2500
+midi = 64
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 8.9783
+duration = 0.2500
+midi = 66
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 7.2227
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 8.1147
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 9.6055
+duration = 0.2500
+midi = 64
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 10.4824
+duration = 0.2500
+midi = 63
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 11.0755
+duration = 0.3800
+midi = 59
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 9.6056
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 10.5325
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 11.9878
+duration = 0.2500
+midi = 64
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 12.8750
+duration = 0.2500
+midi = 66
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 13.4852
+duration = 0.3800
+midi = 63
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 14.1090
+duration = 0.2500
+midi = 59
+velocity = 0.3021
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 12.0018
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 12.9388
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 14.3764
+duration = 0.2500
+midi = 59
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 15.9024
+duration = 0.3800
+midi = 63
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 14.4147
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 15.3278
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 17.0770
+duration = 0.2500
+midi = 63
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 17.6957
+duration = 0.2500
+midi = 64
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 18.6184
+duration = 0.2500
+midi = 66
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 16.8325
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 17.7097
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 19.1893
+duration = 0.2500
+midi = 64
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 20.1132
+duration = 0.2500
+midi = 66
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 20.7250
+duration = 0.3800
+midi = 63
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 21.3138
+duration = 0.2500
+midi = 59
+velocity = 0.3021
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 19.2388
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 20.1010
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 21.6071
+duration = 0.2500
+midi = 59
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 22.2240
+duration = 0.2500
+midi = 64
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 23.1189
+duration = 0.3800
+midi = 63
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 21.6278
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 22.5098
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 24.3213
+duration = 0.2500
+midi = 63
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 25.8031
+duration = 0.2500
+midi = 66
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 24.0097
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 24.9280
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 26.4246
+duration = 0.2500
+midi = 64
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 27.3096
+duration = 0.2500
+midi = 63
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 27.8858
+duration = 0.3800
+midi = 71
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 26.4010
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 27.3388
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 28.8154
+duration = 0.2500
+midi = 64
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 29.6918
+duration = 0.2500
+midi = 66
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 30.2757
+duration = 0.3800
+midi = 63
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 30.8820
+duration = 0.2500
+midi = 59
+velocity = 0.3021
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 28.8098
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 29.7324
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 31.1984
+duration = 0.2500
+midi = 59
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 31.7781
+duration = 0.2500
+midi = 64
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 32.6780
+duration = 0.3800
+midi = 63
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 31.2280
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 32.1145
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 33.8821
+duration = 0.2500
+midi = 63
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 35.3915
+duration = 0.2500
+midi = 66
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 33.6388
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 34.5017
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 35.9750
+duration = 0.2500
+midi = 64
+velocity = 0.5088
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 36.8855
+duration = 0.2500
+midi = 63
+velocity = 0.4399
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 37.5094
+duration = 0.3800
+midi = 71
+velocity = 0.3710
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 36.0324
+duration = 0.1800
+midi = 36
+velocity = 0.3392
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 36.9057
+duration = 0.1800
+midi = 37
+velocity = 0.2544
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 38.3806
+duration = 0.2500
+midi = 64
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 39.3028
+duration = 0.2500
+midi = 66
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 39.9224
+duration = 0.3800
+midi = 63
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 40.5214
+duration = 0.2500
+midi = 59
+velocity = 0.3477
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 38.4145
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 39.3228
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 39.9359
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 38.4500
+duration = 1.7200
+midi = 40
+velocity = 0.4758
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 40.7961
+duration = 0.2500
+midi = 59
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 41.4187
+duration = 0.2500
+midi = 64
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 42.3241
+duration = 0.3800
+midi = 63
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 40.8017
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 41.7373
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 42.3198
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 42.0100
+duration = 0.2200
+midi = 73
+velocity = 0.2013
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 43.5136
+duration = 0.2500
+midi = 63
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 44.1250
+duration = 0.2500
+midi = 64
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 45.0134
+duration = 0.2500
+midi = 66
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 43.2057
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 44.1359
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 44.7039
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 43.2500
+duration = 1.7200
+midi = 40
+velocity = 0.4758
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 45.6241
+duration = 0.2500
+midi = 64
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 46.5186
+duration = 0.2500
+midi = 63
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 47.0960
+duration = 0.3800
+midi = 71
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 45.6228
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 46.5198
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 47.1028
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 46.8100
+duration = 0.2200
+midi = 73
+velocity = 0.2013
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 48.0224
+duration = 0.2500
+midi = 64
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 48.9027
+duration = 0.2500
+midi = 66
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 49.4805
+duration = 0.3800
+midi = 63
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 50.0763
+duration = 0.2500
+midi = 59
+velocity = 0.3477
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 48.0373
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 48.9039
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 49.5175
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 48.0500
+duration = 1.7200
+midi = 47
+velocity = 0.4758
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 50.4092
+duration = 0.2500
+midi = 59
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 50.9854
+duration = 0.2500
+midi = 64
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 51.8750
+duration = 0.3800
+midi = 63
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 50.4359
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 51.3028
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 51.9345
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 51.6100
+duration = 0.2200
+midi = 73
+velocity = 0.2013
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 53.0914
+duration = 0.2500
+midi = 63
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 53.6756
+duration = 0.2500
+midi = 64
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 54.5822
+duration = 0.2500
+midi = 66
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 52.8198
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 53.7175
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 54.3382
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 52.8500
+duration = 1.7200
+midi = 47
+velocity = 0.4758
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 55.1779
+duration = 0.2500
+midi = 64
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 56.0782
+duration = 0.2500
+midi = 63
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 56.6985
+duration = 0.3800
+midi = 71
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 55.2039
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 56.1345
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 56.7251
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 56.4100
+duration = 0.2200
+midi = 73
+velocity = 0.2013
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 57.5757
+duration = 0.2500
+midi = 59
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 58.1919
+duration = 0.2500
+midi = 64
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 59.1155
+duration = 0.3800
+midi = 63
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 57.6028
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 58.5382
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 59.1074
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 57.6500
+duration = 1.7200
+midi = 45
+velocity = 0.4758
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 60.2859
+duration = 0.2500
+midi = 63
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 60.9097
+duration = 0.2500
+midi = 64
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 61.8246
+duration = 0.2500
+midi = 66
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 60.0175
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 60.9251
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 61.5012
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 61.2100
+duration = 0.2200
+midi = 73
+velocity = 0.2013
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 62.4033
+duration = 0.2500
+midi = 64
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 63.3226
+duration = 0.2500
+midi = 63
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 63.9212
+duration = 0.3800
+midi = 71
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 62.4345
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 63.3074
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 63.9123
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 62.4500
+duration = 1.7200
+midi = 45
+velocity = 0.4758
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 64.8190
+duration = 0.2500
+midi = 68
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 65.7240
+duration = 0.2500
+midi = 66
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 66.0069
+duration = 0.2500
+midi = 64
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 66.5835
+duration = 0.2500
+midi = 63
+velocity = 0.3477
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 64.8382
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 65.7012
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 66.3305
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 66.0100
+duration = 0.2200
+midi = 73
+velocity = 0.2013
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 67.2250
+duration = 0.2500
+midi = 59
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 67.8131
+duration = 0.2500
+midi = 64
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 68.6892
+duration = 0.3800
+midi = 63
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 67.2251
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 68.1123
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 68.7390
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 67.2500
+duration = 1.7200
+midi = 42
+velocity = 0.4758
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 69.9183
+duration = 0.2500
+midi = 63
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 70.4956
+duration = 0.2500
+midi = 64
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 71.3769
+duration = 0.2500
+midi = 66
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 69.6074
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 70.5305
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 71.1301
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 70.8100
+duration = 0.2200
+midi = 73
+velocity = 0.2013
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 72.0023
+duration = 0.2500
+midi = 64
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 72.8803
+duration = 0.2500
+midi = 63
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 73.4764
+duration = 0.3800
+midi = 71
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 72.0012
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 72.9390
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 73.5119
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 72.0500
+duration = 1.7200
+midi = 42
+velocity = 0.4758
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 74.3851
+duration = 0.2500
+midi = 68
+velocity = 0.5856
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 75.2751
+duration = 0.2500
+midi = 66
+velocity = 0.5063
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 75.5880
+duration = 0.2500
+midi = 64
+velocity = 0.4270
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 76.2119
+duration = 0.2500
+midi = 63
+velocity = 0.3477
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 74.4123
+duration = 0.1800
+midi = 36
+velocity = 0.3904
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 75.3301
+duration = 0.1800
+midi = 37
+velocity = 0.2928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 75.9012
+duration = 0.1800
+midi = 38
+velocity = 0.2867
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 75.6100
+duration = 0.2200
+midi = 73
+velocity = 0.2013
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 76.7755
+duration = 0.2500
+midi = 59
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 77.3825
+duration = 0.2500
+midi = 64
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 78.3056
+duration = 0.3800
+midi = 63
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 76.8305
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 77.7119
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 78.3078
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 76.8500
+duration = 1.7200
+midi = 47
+velocity = 0.6006
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 78.8900
+duration = 0.6200
+midi = 54
+velocity = 0.4158
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 79.4784
+duration = 0.2500
+midi = 63
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 80.0989
+duration = 0.2500
+midi = 64
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 81.0204
+duration = 0.2500
+midi = 66
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 79.2390
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 80.1012
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 80.7256
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 80.4100
+duration = 0.2200
+midi = 73
+velocity = 0.2541
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 81.5923
+duration = 0.2500
+midi = 64
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 82.5159
+duration = 0.2500
+midi = 63
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 83.1248
+duration = 0.3800
+midi = 71
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 81.6301
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 82.5078
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 83.1383
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 81.6500
+duration = 1.7200
+midi = 47
+velocity = 0.6006
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 83.6900
+duration = 0.6200
+midi = 54
+velocity = 0.4158
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 84.0101
+duration = 0.2500
+midi = 68
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 84.9247
+duration = 0.2500
+midi = 66
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 85.2166
+duration = 0.2500
+midi = 64
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 85.7932
+duration = 0.2500
+midi = 63
+velocity = 0.4389
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 84.0119
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 84.9256
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 85.5342
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 85.2100
+duration = 0.2200
+midi = 73
+velocity = 0.2541
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 86.4228
+duration = 0.2500
+midi = 59
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 87.0210
+duration = 0.2500
+midi = 64
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 87.8999
+duration = 0.3800
+midi = 63
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 86.4012
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 87.3383
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 87.9170
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 86.4500
+duration = 1.7200
+midi = 45
+velocity = 0.6006
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 88.4900
+duration = 0.6200
+midi = 52
+velocity = 0.4158
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 89.1238
+duration = 0.2500
+midi = 63
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 89.7065
+duration = 0.2500
+midi = 64
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 90.5832
+duration = 0.2500
+midi = 66
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 88.8078
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 89.7342
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 90.3026
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 90.0100
+duration = 0.2200
+midi = 73
+velocity = 0.2541
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 91.2127
+duration = 0.2500
+midi = 64
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 92.0888
+duration = 0.2500
+midi = 63
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 92.6751
+duration = 0.3800
+midi = 71
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 91.2256
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 92.1170
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 92.7042
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 91.2500
+duration = 1.7200
+midi = 45
+velocity = 0.6006
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 93.2900
+duration = 0.6200
+midi = 52
+velocity = 0.4158
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 93.5951
+duration = 0.2500
+midi = 68
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 94.4767
+duration = 0.2500
+midi = 66
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 94.7797
+duration = 0.2500
+midi = 64
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 95.4014
+duration = 0.2500
+midi = 63
+velocity = 0.4389
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 93.6383
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 94.5026
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 95.1203
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 94.8100
+duration = 0.2200
+midi = 73
+velocity = 0.2541
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 96.2800
+duration = 0.2500
+midi = 63
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 96.8766
+duration = 0.2500
+midi = 64
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 97.7946
+duration = 0.2500
+midi = 66
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 96.0342
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 96.9042
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 97.5362
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 96.0500
+duration = 1.7200
+midi = 42
+velocity = 0.6006
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 98.0900
+duration = 0.6200
+midi = 49
+velocity = 0.4158
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 98.3751
+duration = 0.2500
+midi = 64
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 99.2883
+duration = 0.2500
+midi = 63
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 99.9123
+duration = 0.3800
+midi = 71
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 98.4170
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 99.3203
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 99.9371
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 99.6100
+duration = 0.2200
+midi = 73
+velocity = 0.2541
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 100.7829
+duration = 0.2500
+midi = 68
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 101.7060
+duration = 0.2500
+midi = 66
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 102.0237
+duration = 0.2500
+midi = 64
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 102.6195
+duration = 0.2500
+midi = 63
+velocity = 0.4389
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 100.8026
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 101.7362
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 102.3223
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 100.8500
+duration = 1.7200
+midi = 42
+velocity = 0.6006
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 102.8900
+duration = 0.6200
+midi = 49
+velocity = 0.4158
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 103.1994
+duration = 0.2500
+midi = 71
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 104.1207
+duration = 0.2500
+midi = 70
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 104.7230
+duration = 0.3800
+midi = 66
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 103.2042
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 104.1371
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 104.7054
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 104.4100
+duration = 0.2200
+midi = 73
+velocity = 0.2541
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 105.9162
+duration = 0.2500
+midi = 63
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 106.5248
+duration = 0.2500
+midi = 64
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 107.4106
+duration = 0.2500
+midi = 66
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 105.6203
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 106.5223
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 107.1019
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 105.6500
+duration = 1.7200
+midi = 40
+velocity = 0.6006
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 107.6900
+duration = 0.6200
+midi = 47
+velocity = 0.4158
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 108.0248
+duration = 0.2500
+midi = 64
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 108.9162
+duration = 0.2500
+midi = 63
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 109.4928
+duration = 0.3800
+midi = 71
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 108.0362
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 108.9054
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 109.5150
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 109.2100
+duration = 0.2200
+midi = 73
+velocity = 0.2541
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 110.4207
+duration = 0.2500
+midi = 68
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 111.2994
+duration = 0.2500
+midi = 66
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 111.5787
+duration = 0.2500
+midi = 64
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 112.1775
+duration = 0.2500
+midi = 63
+velocity = 0.4389
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 110.4371
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 111.3019
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 111.9327
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 110.4500
+duration = 1.7200
+midi = 40
+velocity = 0.6006
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 112.4900
+duration = 0.6200
+midi = 47
+velocity = 0.4158
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 112.8061
+duration = 0.2500
+midi = 71
+velocity = 0.7392
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 113.6829
+duration = 0.2500
+midi = 70
+velocity = 0.6391
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 114.2754
+duration = 0.3800
+midi = 66
+velocity = 0.5390
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 112.8223
+duration = 0.1800
+midi = 36
+velocity = 0.4928
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 113.7150
+duration = 0.1800
+midi = 37
+velocity = 0.3696
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 114.3387
+duration = 0.1800
+midi = 38
+velocity = 0.3619
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 114.0100
+duration = 0.2200
+midi = 73
+velocity = 0.2541
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 115.4884
+duration = 0.2500
+midi = 63
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 116.0751
+duration = 0.2500
+midi = 64
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 116.9847
+duration = 0.2500
+midi = 66
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 115.2054
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 116.1327
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 116.7275
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 115.2500
+duration = 1.7200
+midi = 45
+velocity = 0.4602
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 115.8400
+duration = 2.0400
+midi = 59
+velocity = 0.3717
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 117.5766
+duration = 0.2500
+midi = 64
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 118.4800
+duration = 0.2500
+midi = 63
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 119.1018
+duration = 0.3800
+midi = 71
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 117.6019
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 118.5387
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 119.1094
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 118.8100
+duration = 0.2200
+midi = 73
+velocity = 0.1947
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 119.9767
+duration = 0.2500
+midi = 68
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 120.8951
+duration = 0.2500
+midi = 66
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 121.2179
+duration = 0.2500
+midi = 64
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 121.8243
+duration = 0.2500
+midi = 63
+velocity = 0.3363
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 120.0150
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 120.9275
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 121.5010
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 120.0500
+duration = 1.7200
+midi = 45
+velocity = 0.4602
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 120.6400
+duration = 2.0400
+midi = 59
+velocity = 0.3717
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 122.3887
+duration = 0.2500
+midi = 71
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 123.3127
+duration = 0.2500
+midi = 70
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 123.9250
+duration = 0.3800
+midi = 66
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 122.4327
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 123.3094
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 123.9101
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 123.6100
+duration = 0.2200
+midi = 73
+velocity = 0.1947
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 125.1064
+duration = 0.2500
+midi = 63
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 125.7238
+duration = 0.2500
+midi = 64
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 126.6193
+duration = 0.2500
+midi = 66
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 124.8387
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 125.7010
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 126.3283
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 124.8500
+duration = 1.7200
+midi = 42
+velocity = 0.4602
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 125.4400
+duration = 2.0400
+midi = 66
+velocity = 0.3717
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 127.2209
+duration = 0.2500
+midi = 64
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 128.1228
+duration = 0.2500
+midi = 63
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 128.7038
+duration = 0.3800
+midi = 71
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 127.2275
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 128.1101
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 128.7389
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 128.4100
+duration = 0.2200
+midi = 73
+velocity = 0.1947
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 129.6247
+duration = 0.2500
+midi = 68
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 130.5102
+duration = 0.2500
+midi = 66
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 130.7863
+duration = 0.2500
+midi = 64
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 131.3750
+duration = 0.2500
+midi = 63
+velocity = 0.3363
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 129.6094
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 130.5283
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 131.1321
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 129.6500
+duration = 1.7200
+midi = 42
+velocity = 0.4602
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 130.2400
+duration = 2.0400
+midi = 66
+velocity = 0.3717
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 132.0159
+duration = 0.2500
+midi = 71
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 132.8924
+duration = 0.2500
+midi = 70
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 133.4758
+duration = 0.3800
+midi = 66
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 132.0010
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 132.9389
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 133.5142
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 133.2100
+duration = 0.2200
+midi = 73
+velocity = 0.1947
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 134.3990
+duration = 0.2500
+midi = 64
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 135.2784
+duration = 0.2500
+midi = 63
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 135.8777
+duration = 0.3800
+midi = 71
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 134.4101
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 135.3321
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 135.9016
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 134.4500
+duration = 1.7200
+midi = 40
+velocity = 0.4602
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 135.0400
+duration = 2.0400
+midi = 63
+velocity = 0.3717
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 136.7826
+duration = 0.2500
+midi = 68
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 137.6755
+duration = 0.2500
+midi = 66
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 137.9909
+duration = 0.2500
+midi = 64
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 138.6147
+duration = 0.2500
+midi = 63
+velocity = 0.3363
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 136.8283
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 137.7142
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 138.3060
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 138.0100
+duration = 0.2200
+midi = 73
+velocity = 0.1947
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 139.1751
+duration = 0.2500
+midi = 71
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 140.0850
+duration = 0.2500
+midi = 70
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 140.7088
+duration = 0.3800
+midi = 66
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 139.2389
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 140.1016
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 140.7232
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 139.2500
+duration = 1.7200
+midi = 40
+velocity = 0.4602
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 139.8400
+duration = 2.0400
+midi = 63
+velocity = 0.3717
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 141.8802
+duration = 0.2500
+midi = 63
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 142.5022
+duration = 0.2500
+midi = 59
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 143.1221
+duration = 0.3800
+midi = 64
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 141.6321
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 142.5060
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 143.1375
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 142.8100
+duration = 0.2200
+midi = 73
+velocity = 0.1947
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 143.9955
+duration = 0.2500
+midi = 64
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 144.9182
+duration = 0.2500
+midi = 63
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 145.5242
+duration = 0.3800
+midi = 71
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 144.0142
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 144.9232
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 145.5357
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 144.0500
+duration = 1.7200
+midi = 47
+velocity = 0.4602
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 144.6400
+duration = 2.0400
+midi = 64
+velocity = 0.3717
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 146.4130
+duration = 0.2500
+midi = 68
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 147.3250
+duration = 0.2500
+midi = 66
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 147.6140
+duration = 0.2500
+midi = 64
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 148.1901
+duration = 0.2500
+midi = 63
+velocity = 0.3363
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 146.4016
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 147.3375
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 147.9195
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 147.6100
+duration = 0.2200
+midi = 73
+velocity = 0.1947
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 148.8239
+duration = 0.2500
+midi = 71
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 149.7190
+duration = 0.2500
+midi = 70
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 150.2966
+duration = 0.3800
+midi = 66
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 148.8060
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 149.7357
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 150.3037
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 148.8500
+duration = 1.7200
+midi = 47
+velocity = 0.4602
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 149.4400
+duration = 2.0400
+midi = 64
+velocity = 0.3717
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 151.5227
+duration = 0.2500
+midi = 63
+velocity = 0.5664
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 152.1033
+duration = 0.2500
+midi = 59
+velocity = 0.4897
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 152.6810
+duration = 0.3800
+midi = 64
+velocity = 0.4130
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 151.2232
+duration = 0.1800
+midi = 36
+velocity = 0.3776
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 152.1195
+duration = 0.1800
+midi = 37
+velocity = 0.2832
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 152.7029
+duration = 0.1800
+midi = 38
+velocity = 0.2773
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 152.4100
+duration = 0.2200
+midi = 73
+velocity = 0.1947
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 153.6098
+duration = 0.2500
+midi = 64
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 154.4860
+duration = 0.2500
+midi = 75
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 155.0750
+duration = 0.3800
+midi = 71
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 153.6375
+duration = 0.1800
+midi = 36
+velocity = 0.3520
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 154.5037
+duration = 0.1800
+midi = 37
+velocity = 0.2640
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 155.1178
+duration = 0.1800
+midi = 38
+velocity = 0.2585
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 154.2400
+duration = 2.0400
+midi = 59
+velocity = 0.3465
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 155.1800
+duration = 1.3300
+midi = 71
+velocity = 0.2420
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 155.9920
+duration = 0.2500
+midi = 68
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 156.8757
+duration = 0.2500
+midi = 78
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 157.1818
+duration = 0.2500
+midi = 64
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 157.8046
+duration = 0.2500
+midi = 75
+velocity = 0.3135
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 158.3782
+duration = 0.2500
+midi = 71
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 159.8979
+duration = 0.3800
+midi = 66
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 158.4195
+duration = 0.1800
+midi = 36
+velocity = 0.3520
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 159.3178
+duration = 0.1800
+midi = 37
+velocity = 0.2640
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 159.9381
+duration = 0.1800
+midi = 38
+velocity = 0.2585
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 159.0400
+duration = 2.0400
+midi = 59
+velocity = 0.3465
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 159.9800
+duration = 1.3300
+midi = 71
+velocity = 0.2420
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 161.0756
+duration = 0.2500
+midi = 63
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 161.6913
+duration = 0.2500
+midi = 71
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 162.3150
+duration = 0.3800
+midi = 64
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 163.1854
+duration = 0.2500
+midi = 64
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 164.1091
+duration = 0.2500
+midi = 75
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 164.7245
+duration = 0.3800
+midi = 71
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 163.2029
+duration = 0.1800
+midi = 36
+velocity = 0.3520
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 164.1381
+duration = 0.1800
+midi = 37
+velocity = 0.2640
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 164.7071
+duration = 0.1800
+midi = 38
+velocity = 0.2585
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 163.8400
+duration = 2.0400
+midi = 66
+velocity = 0.3465
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 164.7800
+duration = 1.3300
+midi = 78
+velocity = 0.2420
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 165.6026
+duration = 0.2500
+midi = 68
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 166.5223
+duration = 0.2500
+midi = 78
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 166.8215
+duration = 0.2500
+midi = 64
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 167.4009
+duration = 0.2500
+midi = 75
+velocity = 0.3135
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 168.0185
+duration = 0.2500
+midi = 71
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 169.5076
+duration = 0.3800
+midi = 66
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 168.0347
+duration = 0.1800
+midi = 36
+velocity = 0.3520
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 168.9071
+duration = 0.1800
+midi = 37
+velocity = 0.2640
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 169.5126
+duration = 0.1800
+midi = 38
+velocity = 0.2585
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 168.6400
+duration = 2.0400
+midi = 66
+velocity = 0.3465
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 169.5800
+duration = 1.3300
+midi = 78
+velocity = 0.2420
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 170.7250
+duration = 0.2500
+midi = 63
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 171.3136
+duration = 0.2500
+midi = 71
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 171.8897
+duration = 0.3800
+midi = 64
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 172.8187
+duration = 0.2500
+midi = 68
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 173.6962
+duration = 0.2500
+midi = 78
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 173.9772
+duration = 0.2500
+midi = 64
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 174.5791
+duration = 0.2500
+midi = 75
+velocity = 0.3135
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 172.8248
+duration = 0.1800
+midi = 36
+velocity = 0.3520
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 173.7126
+duration = 0.1800
+midi = 37
+velocity = 0.2640
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 174.3390
+duration = 0.1800
+midi = 38
+velocity = 0.2585
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 173.4400
+duration = 2.0400
+midi = 63
+velocity = 0.3465
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 174.3800
+duration = 1.3300
+midi = 75
+velocity = 0.2420
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 175.2029
+duration = 0.2500
+midi = 71
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 176.0807
+duration = 0.2500
+midi = 82
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 176.6762
+duration = 0.3800
+midi = 66
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 177.8856
+duration = 0.2500
+midi = 63
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 179.0874
+duration = 0.3800
+midi = 64
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 177.6013
+duration = 0.1800
+midi = 36
+velocity = 0.3520
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 178.5390
+duration = 0.1800
+midi = 37
+velocity = 0.2640
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 179.1116
+duration = 0.1800
+midi = 38
+velocity = 0.2585
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 178.2400
+duration = 2.0400
+midi = 63
+velocity = 0.3465
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 179.1800
+duration = 1.3300
+midi = 75
+velocity = 0.2420
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 179.9756
+duration = 0.2500
+midi = 64
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 180.8821
+duration = 0.2500
+midi = 75
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 181.5050
+duration = 0.3800
+midi = 59
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 182.3781
+duration = 0.2500
+midi = 68
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 183.2983
+duration = 0.2500
+midi = 78
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 183.6201
+duration = 0.2500
+midi = 64
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 184.2234
+duration = 0.2500
+midi = 75
+velocity = 0.3135
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 182.4308
+duration = 0.1800
+midi = 36
+velocity = 0.3520
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 183.3116
+duration = 0.1800
+midi = 37
+velocity = 0.2640
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 183.9080
+duration = 0.1800
+midi = 38
+velocity = 0.2585
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 183.0400
+duration = 2.0400
+midi = 64
+velocity = 0.3465
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 183.9800
+duration = 1.3300
+midi = 76
+velocity = 0.2420
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 184.7917
+duration = 0.2500
+midi = 71
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 185.7154
+duration = 0.2500
+midi = 82
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 186.3249
+duration = 0.3800
+midi = 66
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 187.5095
+duration = 0.2500
+midi = 63
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 188.7170
+duration = 0.3800
+midi = 64
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 187.2298
+duration = 0.1800
+midi = 36
+velocity = 0.3520
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 188.1080
+duration = 0.1800
+midi = 37
+velocity = 0.2640
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 188.7384
+duration = 0.1800
+midi = 38
+velocity = 0.2585
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 187.8400
+duration = 2.0400
+midi = 64
+velocity = 0.3465
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 188.7800
+duration = 1.3300
+midi = 76
+velocity = 0.2420
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 189.6225
+duration = 0.2500
+midi = 64
+velocity = 0.5280
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 190.5213
+duration = 0.2500
+midi = 75
+velocity = 0.4565
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 191.1005
+duration = 0.3800
+midi = 59
+velocity = 0.3850
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 192.0240
+duration = 0.2500
+midi = 68
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 192.9072
+duration = 0.2500
+midi = 78
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 193.1837
+duration = 0.2500
+midi = 64
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 193.7752
+duration = 0.2500
+midi = 75
+velocity = 0.4560
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 192.0011
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 192.9384
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 193.5167
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 192.0500
+duration = 1.7200
+midi = 40
+velocity = 0.6240
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 194.0900
+duration = 0.6200
+midi = 47
+velocity = 0.4320
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 194.4133
+duration = 0.2500
+midi = 71
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 195.2894
+duration = 0.2500
+midi = 82
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 195.8752
+duration = 0.3800
+midi = 66
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 194.4080
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 195.3339
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 195.9025
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 195.6100
+duration = 0.2200
+midi = 73
+velocity = 0.2640
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 197.0958
+duration = 0.2500
+midi = 63
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 197.6770
+duration = 0.2500
+midi = 71
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 198.2794
+duration = 0.3800
+midi = 64
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 196.8260
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 197.7167
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 198.3044
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 196.8500
+duration = 1.7200
+midi = 40
+velocity = 0.6240
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 198.8900
+duration = 0.6200
+midi = 47
+velocity = 0.4320
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 199.1804
+duration = 0.2500
+midi = 64
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 200.0763
+duration = 0.2500
+midi = 75
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 200.6940
+duration = 0.3800
+midi = 59
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 199.2384
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 200.1025
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 200.7207
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 200.4100
+duration = 0.2200
+midi = 73
+velocity = 0.2640
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 201.5750
+duration = 0.2500
+midi = 68
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 202.4878
+duration = 0.2500
+midi = 78
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 202.8117
+duration = 0.2500
+midi = 64
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 203.4249
+duration = 0.2500
+midi = 75
+velocity = 0.4560
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 201.6339
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 202.5044
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 203.1363
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 201.6500
+duration = 1.7200
+midi = 47
+velocity = 0.6240
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 203.6900
+duration = 0.6200
+midi = 54
+velocity = 0.4320
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 203.9824
+duration = 0.2500
+midi = 71
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 204.9054
+duration = 0.2500
+midi = 82
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 205.5235
+duration = 0.3800
+midi = 66
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 204.0167
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 204.9207
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 205.5370
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 205.2100
+duration = 0.2200
+midi = 73
+velocity = 0.2640
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 206.6987
+duration = 0.2500
+midi = 63
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 207.3203
+duration = 0.2500
+midi = 71
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 207.9232
+duration = 0.3800
+midi = 64
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 206.4025
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 207.3363
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 207.9220
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 206.4500
+duration = 1.7200
+midi = 47
+velocity = 0.6240
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 208.4900
+duration = 0.6200
+midi = 54
+velocity = 0.4320
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 208.8157
+duration = 0.2500
+midi = 64
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 209.7249
+duration = 0.2500
+midi = 75
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 210.3112
+duration = 0.3800
+midi = 59
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 208.8044
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 209.7370
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 210.3052
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 210.0100
+duration = 0.2200
+midi = 73
+velocity = 0.2640
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 211.2247
+duration = 0.2500
+midi = 71
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 212.1167
+duration = 0.2500
+midi = 82
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 212.6934
+duration = 0.3800
+midi = 66
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 211.2207
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 212.1220
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 212.7020
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 211.2500
+duration = 1.7200
+midi = 45
+velocity = 0.6240
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 213.2900
+duration = 0.6200
+midi = 52
+velocity = 0.4320
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 213.9211
+duration = 0.2500
+midi = 63
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 214.5001
+duration = 0.2500
+midi = 71
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 215.0790
+duration = 0.3800
+midi = 64
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 213.6363
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 214.5052
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 215.1153
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 214.8100
+duration = 0.2200
+midi = 73
+velocity = 0.2640
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 216.0068
+duration = 0.2500
+midi = 64
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 216.8834
+duration = 0.2500
+midi = 75
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 217.4753
+duration = 0.3800
+midi = 59
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 216.0370
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 216.9020
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 217.5330
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 216.0500
+duration = 1.7200
+midi = 45
+velocity = 0.6240
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 218.0900
+duration = 0.6200
+midi = 52
+velocity = 0.4320
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 218.3890
+duration = 0.2500
+midi = 64
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 219.2752
+duration = 0.2500
+midi = 78
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 219.8842
+duration = 0.3800
+midi = 63
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 220.5077
+duration = 0.2500
+midi = 71
+velocity = 0.4560
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 218.4220
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 219.3153
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 219.9387
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 219.6100
+duration = 0.2200
+midi = 73
+velocity = 0.2640
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 220.7768
+duration = 0.2500
+midi = 71
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 221.6796
+duration = 0.2500
+midi = 82
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 222.3011
+duration = 0.3800
+midi = 66
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 220.8052
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 221.7330
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 222.3272
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 220.8500
+duration = 1.7200
+midi = 42
+velocity = 0.6240
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 222.8900
+duration = 0.6200
+midi = 49
+velocity = 0.4320
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 223.4765
+duration = 0.2500
+midi = 63
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 224.0944
+duration = 0.2500
+midi = 71
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 224.7175
+duration = 0.3800
+midi = 64
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 223.2020
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 224.1387
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 224.7091
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 224.4100
+duration = 0.2200
+midi = 73
+velocity = 0.2640
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 225.5881
+duration = 0.2500
+midi = 64
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 226.5121
+duration = 0.2500
+midi = 75
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 227.1249
+duration = 0.3800
+midi = 59
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 225.6153
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 226.5272
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 227.1010
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 225.6500
+duration = 1.7200
+midi = 42
+velocity = 0.6240
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 227.6900
+duration = 0.6200
+midi = 49
+velocity = 0.4320
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 228.0058
+duration = 0.2500
+midi = 64
+velocity = 0.7680
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 228.9236
+duration = 0.2500
+midi = 78
+velocity = 0.6640
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 229.5197
+duration = 0.3800
+midi = 63
+velocity = 0.5600
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 230.0977
+duration = 0.2500
+midi = 71
+velocity = 0.4560
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 228.0330
+duration = 0.1800
+midi = 36
+velocity = 0.5120
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 228.9091
+duration = 0.1800
+midi = 37
+velocity = 0.3840
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 229.5104
+duration = 0.1800
+midi = 38
+velocity = 0.3760
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 229.2100
+duration = 0.2200
+midi = 73
+velocity = 0.2640
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 230.4206
+duration = 0.2500
+midi = 71
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 231.3231
+duration = 0.2500
+midi = 70
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 231.9044
+duration = 0.3800
+midi = 66
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 230.4387
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 231.3010
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 231.9286
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 230.4500
+duration = 1.7200
+midi = 47
+velocity = 0.5304
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 232.4900
+duration = 0.6200
+midi = 54
+velocity = 0.3672
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 231.0400
+duration = 2.0400
+midi = 59
+velocity = 0.4284
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 231.9800
+duration = 1.3300
+midi = 71
+velocity = 0.2992
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 233.1248
+duration = 0.2500
+midi = 63
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 233.7108
+duration = 0.2500
+midi = 59
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 234.2869
+duration = 0.3800
+midi = 64
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 232.8272
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 233.7104
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 234.3389
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 234.0100
+duration = 0.2200
+midi = 73
+velocity = 0.2244
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 235.2164
+duration = 0.2500
+midi = 64
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 236.0930
+duration = 0.2500
+midi = 63
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 236.6760
+duration = 0.3800
+midi = 59
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 235.2091
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 236.1286
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 236.7318
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 235.2500
+duration = 1.7200
+midi = 47
+velocity = 0.5304
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 237.2900
+duration = 0.6200
+midi = 54
+velocity = 0.3672
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 235.8400
+duration = 2.0400
+midi = 59
+velocity = 0.4284
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 236.7800
+duration = 1.3300
+midi = 71
+velocity = 0.2992
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 237.5997
+duration = 0.2500
+midi = 64
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 238.4788
+duration = 0.2500
+midi = 66
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 239.0774
+duration = 0.3800
+midi = 63
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 239.6968
+duration = 0.2500
+midi = 59
+velocity = 0.3876
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 237.6010
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 238.5389
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 239.1139
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 238.8100
+duration = 0.2200
+midi = 73
+velocity = 0.2244
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 239.9831
+duration = 0.2500
+midi = 71
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 240.8754
+duration = 0.2500
+midi = 70
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 241.4903
+duration = 0.3800
+midi = 66
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 240.0104
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 240.9318
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 241.5016
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 240.0500
+duration = 1.7200
+midi = 45
+velocity = 0.5304
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 242.0900
+duration = 0.6200
+midi = 52
+velocity = 0.3672
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 240.6400
+duration = 2.0400
+midi = 66
+velocity = 0.4284
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 241.5800
+duration = 1.3300
+midi = 78
+velocity = 0.2992
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 242.6751
+duration = 0.2500
+midi = 63
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 243.2845
+duration = 0.2500
+midi = 59
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 243.9081
+duration = 0.3800
+midi = 64
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 242.4286
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 243.3139
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 243.9062
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 243.6100
+duration = 0.2200
+midi = 73
+velocity = 0.2244
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 244.7798
+duration = 0.2500
+midi = 64
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 245.7015
+duration = 0.2500
+midi = 63
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 246.3218
+duration = 0.3800
+midi = 59
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 244.8389
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 245.7016
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 246.3235
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 244.8500
+duration = 1.7200
+midi = 45
+velocity = 0.5304
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 246.8900
+duration = 0.6200
+midi = 52
+velocity = 0.3672
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 245.4400
+duration = 2.0400
+midi = 66
+velocity = 0.4284
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 246.3800
+duration = 1.3300
+midi = 78
+velocity = 0.2992
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 247.1948
+duration = 0.2500
+midi = 64
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 248.1178
+duration = 0.2500
+midi = 66
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 248.7244
+duration = 0.3800
+midi = 63
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 249.3086
+duration = 0.2500
+midi = 59
+velocity = 0.3876
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 247.2318
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 248.1062
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 248.7376
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 248.4100
+duration = 0.2200
+midi = 73
+velocity = 0.2244
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 249.9125
+duration = 0.2500
+midi = 63
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 250.5250
+duration = 0.2500
+midi = 59
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 251.1145
+duration = 0.3800
+midi = 64
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 249.6139
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 250.5235
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 251.1355
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 249.6500
+duration = 1.7200
+midi = 42
+velocity = 0.5304
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 251.6900
+duration = 0.6200
+midi = 49
+velocity = 0.3672
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 250.2400
+duration = 2.0400
+midi = 63
+velocity = 0.4284
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 251.1800
+duration = 1.3300
+midi = 75
+velocity = 0.2992
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 252.0237
+duration = 0.2500
+midi = 64
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 252.9194
+duration = 0.2500
+midi = 63
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 253.4973
+duration = 0.3800
+midi = 59
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 252.0016
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 252.9376
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 253.5192
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 253.2100
+duration = 0.2200
+midi = 73
+velocity = 0.2244
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 254.4229
+duration = 0.2500
+midi = 64
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 255.3040
+duration = 0.2500
+midi = 66
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 255.8814
+duration = 0.3800
+midi = 63
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 256.4759
+duration = 0.2500
+midi = 59
+velocity = 0.3876
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 254.4062
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 255.3355
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 255.9036
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 254.4500
+duration = 1.7200
+midi = 42
+velocity = 0.5304
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 256.4900
+duration = 0.6200
+midi = 49
+velocity = 0.3672
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 255.0400
+duration = 2.0400
+midi = 63
+velocity = 0.4284
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 255.9800
+duration = 1.3300
+midi = 75
+velocity = 0.2992
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 256.8104
+duration = 0.2500
+midi = 59
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 257.3865
+duration = 0.2500
+midi = 64
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 258.2750
+duration = 0.3800
+midi = 63
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 256.8235
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 257.7192
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 258.3031
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 258.0100
+duration = 0.2200
+midi = 73
+velocity = 0.2244
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 259.4926
+duration = 0.2500
+midi = 63
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 260.0759
+duration = 0.2500
+midi = 59
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 260.6814
+duration = 0.3800
+midi = 64
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 259.2376
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 260.1036
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 260.7182
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 259.2500
+duration = 1.7200
+midi = 40
+velocity = 0.5304
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 261.2900
+duration = 0.6200
+midi = 47
+velocity = 0.3672
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 259.8400
+duration = 2.0400
+midi = 64
+velocity = 0.4284
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 260.7800
+duration = 1.3300
+midi = 76
+velocity = 0.2992
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 261.5786
+duration = 0.2500
+midi = 64
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 262.4776
+duration = 0.2500
+midi = 63
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 263.0972
+duration = 0.3800
+midi = 59
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 261.6355
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 262.5031
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 263.1349
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 262.8100
+duration = 0.2200
+midi = 73
+velocity = 0.2244
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 263.9754
+duration = 0.2500
+midi = 64
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 264.8907
+duration = 0.2500
+midi = 66
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 265.5145
+duration = 0.3800
+midi = 63
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 266.1250
+duration = 0.2500
+midi = 59
+velocity = 0.3876
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 264.0192
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 264.9182
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 265.5380
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 264.0500
+duration = 1.7200
+midi = 40
+velocity = 0.5304
+voice = "weight"
+pan = 0.0800
+room_send = 0.0400
+brightness = 0.2300
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 266.0900
+duration = 0.6200
+midi = 47
+velocity = 0.3672
+voice = "weight"
+pan = 0.0800
+room_send = 0.0500
+brightness = 0.2700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 264.6400
+duration = 2.0400
+midi = 64
+velocity = 0.4284
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 265.5800
+duration = 1.3300
+midi = 76
+velocity = 0.2992
+voice = "plate"
+pan = -0.3800
+room_send = 0.2600
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 266.3848
+duration = 0.2500
+midi = 59
+velocity = 0.6528
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 267.0085
+duration = 0.2500
+midi = 64
+velocity = 0.5644
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 267.9244
+duration = 0.3800
+midi = 63
+velocity = 0.4760
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 266.4036
+duration = 0.1800
+midi = 36
+velocity = 0.4352
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 267.3349
+duration = 0.1800
+midi = 37
+velocity = 0.3264
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 267.9245
+duration = 0.1800
+midi = 38
+velocity = 0.3196
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "washboard"
+time = 267.6100
+duration = 0.2200
+midi = 73
+velocity = 0.2244
+voice = "slide"
+pan = 0.4100
+room_send = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 269.1020
+duration = 0.2500
+midi = 63
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 269.7220
+duration = 0.2500
+midi = 59
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 270.3218
+duration = 0.3800
+midi = 64
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 268.8031
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 270.3069
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 269.4400
+duration = 2.0400
+midi = 59
+velocity = 0.3024
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 271.2181
+duration = 0.2500
+midi = 64
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 272.1243
+duration = 0.2500
+midi = 63
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 272.7082
+duration = 0.3800
+midi = 59
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 271.2182
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 272.7013
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 273.6250
+duration = 0.2500
+midi = 64
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 275.0903
+duration = 0.3800
+midi = 63
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 275.6754
+duration = 0.2500
+midi = 59
+velocity = 0.2736
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 273.6349
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 275.1129
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 274.2400
+duration = 2.0400
+midi = 59
+velocity = 0.3024
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 276.0192
+duration = 0.2500
+midi = 59
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 276.5968
+duration = 0.2500
+midi = 64
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 277.4774
+duration = 0.3800
+midi = 63
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 276.0380
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 277.5310
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 278.7036
+duration = 0.2500
+midi = 63
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 279.2811
+duration = 0.2500
+midi = 59
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 279.8760
+duration = 0.3800
+midi = 64
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 278.4245
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 279.9390
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 279.0400
+duration = 2.0400
+midi = 66
+velocity = 0.3024
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 280.7862
+duration = 0.2500
+midi = 64
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 281.6750
+duration = 0.2500
+midi = 63
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 282.2868
+duration = 0.3800
+midi = 59
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 280.8069
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 282.3295
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 283.1758
+duration = 0.2500
+midi = 64
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 284.7044
+duration = 0.3800
+midi = 63
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 285.3231
+duration = 0.2500
+midi = 59
+velocity = 0.2736
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 283.2013
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 284.7113
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 283.8400
+duration = 2.0400
+midi = 66
+velocity = 0.3024
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 285.5778
+duration = 0.2500
+midi = 59
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 286.1976
+duration = 0.2500
+midi = 64
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 287.1197
+duration = 0.3800
+midi = 63
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 285.6129
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 287.1011
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 287.9911
+duration = 0.2500
+midi = 64
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 288.9148
+duration = 0.2500
+midi = 63
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 289.5249
+duration = 0.3800
+midi = 59
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 288.0310
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 289.5083
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 288.6400
+duration = 2.0400
+midi = 63
+velocity = 0.3024
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 290.4089
+duration = 0.2500
+midi = 64
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 291.3245
+duration = 0.2500
+midi = 66
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 291.9175
+duration = 0.3800
+midi = 63
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 292.4945
+duration = 0.2500
+midi = 59
+velocity = 0.2736
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 290.4390
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 291.9263
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 292.8222
+duration = 0.2500
+midi = 59
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 294.3012
+duration = 0.3800
+midi = 63
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 292.8295
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 294.3385
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 293.4400
+duration = 2.0400
+midi = 63
+velocity = 0.3024
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 295.5242
+duration = 0.2500
+midi = 63
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 296.1078
+duration = 0.2500
+midi = 64
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 296.9842
+duration = 0.2500
+midi = 66
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 295.2113
+duration = 0.1800
+midi = 36
+velocity = 0.3072
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+time = 296.7337
+duration = 0.1800
+midi = 38
+velocity = 0.2256
+voice = "spring"
+pan = 0.1900
+brightness = 0.5000
+room_send = 0.0700
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 297.6138
+duration = 0.2500
+midi = 64
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 298.4899
+duration = 0.2500
+midi = 63
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 299.0753
+duration = 0.3800
+midi = 59
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 298.2400
+duration = 2.0400
+midi = 64
+velocity = 0.3024
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 299.9964
+duration = 0.2500
+midi = 64
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 300.8772
+duration = 0.2500
+midi = 66
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 301.4790
+duration = 0.3800
+midi = 63
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 302.1001
+duration = 0.2500
+midi = 59
+velocity = 0.2736
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 302.3808
+duration = 0.2500
+midi = 59
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 303.8934
+duration = 0.3800
+midi = 63
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 303.0400
+duration = 2.0400
+midi = 64
+velocity = 0.3024
+voice = "plate"
+pan = 0.3400
+room_send = 0.2700
+brightness = 0.3400
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 305.0750
+duration = 0.2500
+midi = 63
+velocity = 0.4608
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 305.6872
+duration = 0.2500
+midi = 64
+velocity = 0.3984
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.4400
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 306.6111
+duration = 0.2500
+midi = 66
+velocity = 0.3360
+voice = "keyway"
+pan = -0.2400
+room_send = 0.1100
+brightness = 0.2800
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 307.0300
+duration = 1.5500
+midi = 64
+velocity = 0.3600
+voice = "plate"
+pan = 0.1900
+room_send = 0.2500
+brightness = 0.2700
+pedal = true

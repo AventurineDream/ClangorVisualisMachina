@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add The Sill’s four-track EP *Held Open* with native scenes by Palisade of Instrument Apron.
+
 - Add Pocket Weather’s four-track EP *The Weight of Air* with native scenes by Lamina.
 
 - Add Rest Index’s four-track EP *Room for the Release* with native scenes by Mira Venn of Silt Ledger.

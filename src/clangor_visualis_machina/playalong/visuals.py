@@ -62,6 +62,7 @@ FAMILY_GROUPS: dict[str, str] = {
     "kite_socket": "V-08",
     "spare_leaf": "V-09",
     "last_lamp_service": "V-10",
+    "held_open": "V-13",
     "lamina": "V-12",
     "silt_ledger": "V-11",
 }
