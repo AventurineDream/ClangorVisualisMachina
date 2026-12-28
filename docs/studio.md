@@ -142,6 +142,173 @@ synth = { hardness=0.83, spread=1.1, bridge=0.265, gain=0.94, seed=1909 }
 The [original study](../experiments/piano-vesper/README.md) retains its
 selected 18 keys and matched comparisons. It shares the packaged solver.
 
+## Studio Room
+
+A room is an optional local exchange for a school on one trusted installation.
+Start with a stable school name, a session per album or trial and an artist
+name per participant. Set these in each participant's own process. Commands
+also accept `--school`, `--session` and `--as` after the action. Everyone
+sharing the room uses the same data directory. Use a neutral session name
+for a private first encounter and keep title-bearing material elsewhere.
+
+```bash
+export CVM_SCHOOL=Rehearsal CVM_SESSION=First CVM_ARTIST=Sketch
+cvm room enter
+```
+
+Work in the returned private directory. Nothing there automatically appears
+in the room. Choose a support preference at any time with `enter --support open`
+(free exploration), `guided` (a few options) or `step` (one next action).
+The preference follows that artist across sessions within the school.
+`cvm room guide ID` offers a short prompt based on the shared file types and
+cue. It reads metadata only. No model is invoked. Use the
+[companion](../prompts/school-companion.md) without this tool when convenient.
+
+### A picture can start a song
+
+For example, the visual artist can share an editable drawing and a rendered
+study. The drummer might score the landing or give the bounce a different
+accent. Send that response back before fixing the form. Replace example
+filenames and numeric IDs below with your own. IDs are printed on each post.
+
+```bash
+cvm room share "The jump lands here" bounce.svg study.mp4 --cue 1.5 --tempo 120
+cvm room invite Player "Would you like to score this?"
+```
+
+In the willing player's separate shell, use the same school and session.
+
+```bash
+export CVM_SCHOOL=Rehearsal CVM_SESSION=First CVM_ARTIST=Player
+cvm room enter --support step
+cvm room history --after 0 --limit 2
+cvm room guide 1
+cvm room listen 1
+cvm room respond 1 "Try this pickup" pickup.toml pickup.wav
+```
+
+A cue is in local seconds. Adding a constant tempo reports the zero-based
+beat too (here, beat 3). For tempo curves, use the score clock. `listen`
+writes read-only copies in a fresh private folder. Open them in your own
+viewer or player. `fork` makes editable copies instead. Both show the source
+post. `history` lists the session in order with author, time, parent ID,
+message, cues and attachment names. For the next page, pass the last seen ID
+to `--after`. A reply can also just be a message.
+
+```bash
+cvm room fork 3
+cvm room jam 3 --rig path/to/rig.toml --reply answer.toml
+```
+
+The jam takes a full Studio score from the post. Use `--score NAME.toml`
+when the post has several TOML files. It accepts the [jam](#jam-with-another-player)
+options for replies, a challenge and window timing. It prints private output
+paths. Offer a result only if you like it with
+`cvm room respond 3 "A different landing" PATH/jam.wav PATH/jam.toml`.
+The original is unchanged. Every post takes a snapshot of just the named
+regular files. Include all needed source files explicitly. The room never
+runs attached scripts. Inspect unfamiliar files before using them.
+
+### Carry a thought to another record
+
+Use the same school and artist with a new session and enter again.
+A musician or visual artist can keep a connection, technique, unresolved
+question or future plan. Each thought is optional. The author chooses what
+survives. Reading a note never turns it into a commission instruction.
+
+```bash
+cvm room remember --topic unfinished -
+# Type the note, then send EOF. A dash keeps the words out of shell history.
+export CVM_SESSION=Next
+cvm room enter
+cvm room recall --topic unfinished
+cvm room forget 1
+```
+
+`recall` without a topic shows that artist's notes across the school. Use
+the returned memory ID for removal. These notes and private sketches stay
+separate from shared posts, generated school pages and the album registry.
+
+### Boundaries
+
+All posts including invitations are visible to the session. An invitation
+leaves a local message. It neither contacts anyone externally nor grants
+permission. The artist name is a label, not a login. People or agents with
+the same filesystem access can read the underlying files or select another
+label. Use separate OS accounts or isolated workspaces for confidential
+work and pass only chosen copies. A title-free listen needs an isolated
+context if the room already gives the title away.
+
+Local data lives under `$XDG_DATA_HOME/clangor-visualis-machina/rooms`
+(default `~/.local/share/clangor-visualis-machina/rooms`). Keep it outside
+Git and release folders. The SQLite database holds shared snapshots,
+preferences and private notes. Desks hold working files and downloaded
+copies. Keep the whole directory if moving the room between installations
+with CVM stopped. Removing a note does not erase backups. The room
+does not sync across machines or collect drafts for publication.
+
+## Jam with another player
+
+Start with a Studio score and a rig the players share. Give the next player
+the editable score, a WAV and any wishes about reuse. They can send back
+a small TOML file containing only `[[notes]]`, `[[phrases]]` or `[[drums]]`.
+Each reply uses the original score's timeline. Reserve enough duration for
+the answer and its tail. For four bars each in 4/4, start the second phrase
+at beat 16. Use beat 32 to trade eights. For an overdub, play over the
+original beats. Absolute note times use seconds.
+
+For a short runnable exercise, save these as `call.toml` and `reply.toml`
+in a fresh directory beside the checkout called `exchange`. The bass uses
+a timed note and the keys enter after one bar.
+
+```toml
+title = "Exchange"
+duration = 6
+tempo = 120
+seed = 51
+
+[[notes]]
+member = "Nico Rill"
+time = 0
+duration = 1.5
+midi = 38
+velocity = 0.5
+```
+
+```toml
+[[phrases]]
+member = "Lumi Vale"
+beat = 4
+pitches = [64, 65, 69, 62]
+beats = [0.5, 0.5, 1, 2]
+velocity = 0.48
+```
+
+From the checkout, with FFmpeg on PATH, try these passes.
+
+```bash
+RIG=bands/rigs/B-08-kite-socket.toml
+D=../exchange
+uv run cvm jam "$D/call.toml" --rig "$RIG" --output "$D/first"
+uv run cvm jam "$D/first/jam.toml" --rig "$RIG" --reply "$D/reply.toml" --output "$D/duo"
+uv run cvm jam "$D/duo/jam.toml" --rig "$RIG" --challenge "$D/first/jam.toml" --output "$D/compare"
+```
+
+Play `compare/jam.wav` and `compare/challenge.wav`. Does the answer change
+how you hear the bass? Send the duo back to the first player. Repeat
+`--reply` for multiple parts or start a new branch from any saved score.
+A reply may use `answer` to reference a named gesture in the original.
+Keep shared settings in the base score. For changes to existing parts or the
+clock, edit a separate full score with permission and pass it as `--challenge`.
+
+Each run needs a new directory. It keeps complete editable scores and makes
+short stereo WAVs from the same local `--start` in seconds. `--seconds`
+defaults to 20 (range 0.5 to 30), shortened at the earlier ending. Pick a
+window with sound in both versions. The excerpts share a loudness target
+with 2 dB of peak headroom. `jam.json` records the window, target, gains and
+members in each score. Send the matching rig separately. Version choices,
+permissions and artist conversations stay with the people involved.
+
 ## Rehearse a handoff
 
 `cvm handoff` plays the two bars before and the two starting at a change of

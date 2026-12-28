@@ -17,6 +17,7 @@ meter = "4/4"
 tempo = "1/4=90"
 length = "1:05"  # from the form: 20 bars of 4/4 at 1/4=90 (53 s) plus the 10 s coda
 composers = ["Member One"]
+# visual_artists = ["Visual One"]  # optional subset, defaults to the full visual group
 side = "A"  # EP, LP and 2LP only: the record side, A to D; delete it otherwise
 
 # One credit per member per part, each with the model that did the work. Every instrument part is
@@ -164,9 +165,11 @@ Mastery notes.
 
 ## Visuals
 
-<!-- The visual group gets the finished, mastered track and runs the same loop in the album's
-visual orders. Audio moves geometry, never flashes light; every scene reads in full, reduced and
-still motion and without color. -->
+<!-- Offer an early visual exchange or a private first listen. Revisit the finished master.
+Keep only participating artists
+in visual credits, both rounds and the decision. Follow the album orders, skipping absent members.
+For a solo artist use that artist's name after "Picked by" in both rounds. Full motion at 24 fps can include fast movement and beat-synced light pulses.
+Check reduced, still and no-color views and run the flash audit. -->
 
 ### Round 1
 

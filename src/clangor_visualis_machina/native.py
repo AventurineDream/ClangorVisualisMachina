@@ -83,6 +83,7 @@ from clangor_visualis_machina.tty import (
     _on_sigterm,
     _size,
 )
+from clangor_visualis_machina.viz import PLAYBACK_FPS
 from clangor_visualis_machina.viz.audio import AudioError, Features, Segment, load_features
 from clangor_visualis_machina.viz.caps import budget_tier, cell_aspect, detect_tier
 from clangor_visualis_machina.viz.cover import ArtworkError, cover_accent, load_cover, prepare_cover
@@ -1560,7 +1561,7 @@ def play_native(
                 )
             scores_view.publish(entries[index], elapsed, playing=playing, speed=speed)
             # Play-along keeps the strip and the listener's notes at full frame rate.
-            period = 0.2 if held and not (along.active or lively) else 1.0 / 30.0
+            period = 0.2 if held and not (along.active or lively) else 1.0 / PLAYBACK_FPS
             if scores_view.active and not along.active:
                 period = 0.1
             # Each deadline begins with this frame; slow draws drop frames, never catch up.

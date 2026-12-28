@@ -81,7 +81,7 @@ even if progress/signals change. Seek and movement changes update the picture;
 leaving still for full rejoins audio time. A named 25 ms visual lead compensates
 render latency while transport keeps the actual media clock.
 
-Playing targets 30 fps, held transport 5 fps. Each frame has a fresh deadline,
+Playing targets 24 fps, held transport 5 fps. Each frame has a fresh deadline,
 so slow rendering drops frames without a catch-up queue. Stage emits absolute
 cursor writes and skips unchanged rows. Native adds progress/status and one
 `CSI ? 2026 h/l` synchronized wrapper in a single write, never a per-frame clear.
@@ -151,7 +151,7 @@ process. Its parts are pure where they can be:
   `nowplaying.playback_layout(reserve=)` gives the strip its rows; in full screen it covers the
   stage's bottom rows instead.
 
-While the layer is live the loop renders at 30 fps even when the music is paused, and it still
+While the layer is live the loop renders at 24 fps even when the music is paused, and it still
 writes once per frame inside the synchronized-update wrapper. Leaving play-along releases held notes,
 pops the keyboard flags and saves settings; the album never stops. Opening it closes the `?`
 controls guide, whose keys would mean notes; the status row's `tab` hint is clickable like the

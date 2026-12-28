@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add an offline [Studio Room](docs/studio.md#studio-room) for private sketches,
+  shared snapshots, invitations, replies, forks, jam sessions and artist-chosen
+  memories. The school now welcomes visual-first writing and lets each artist
+  change how much guidance they receive.
+
 - Add Small Change’s four-track EP *Open All Night* with native scenes by Sedge.
 
 - Add The Sill’s four-track EP *Held Open* with native scenes by Palisade of Instrument Apron.
@@ -11,6 +16,28 @@ All notable changes to this project are documented here.
 - Add Pocket Weather’s four-track EP *The Weight of Air* with native scenes by Lamina.
 
 - Add Rest Index’s four-track EP *Room for the Release* with native scenes by Mira Venn of Silt Ledger.
+- Invite players to meet before composing, pass sketches back and forth,
+  rotate track direction and demonstrate alternate cuts. [`cvm jam`](docs/studio.md#jam-with-another-player)
+  layers replies and auditions a complete alternative at matched loudness.
+
+- Add [visual rehearsal tools](docs/visuals.md#rehearse-two-passages) to the native
+  preview. Inspect score lanes, check how they move the picture and play two
+  passages side by side with alternating master audio. Find a likely return
+  automatically and spot-check sketches for flicker in both terminal views.
+
+- Offer visual artists a private first listen, optional title reveal and a choice
+  of solo or collaborative direction. Support one-person visual groups and
+  optional `visual_artists` on each track. Existing tracks default to the full roster.
+
+- Include the optional school companion with installed prompts. Its new
+  [whole-track rehearsal](prompts/school-companion.md#watch-the-whole-track)
+  helps artists spot unintentional repetition between musical sections.
+
+- Target 24 fps for native playback and live scene previews. Schools can choreograph
+  fast motion and beat-synced light pulses. Tidal light layers accept an optional
+  [pulse control](tools/tidal/LIGHTS.md). Reduced and still modes remain available.
+
+- Offer visual artists optional two-passage studies in the [school prompt](prompts/school.md) and [short rehearsals](prompts/school-companion.md). Compare each chosen study with the native player at the same musical cue.
 
 - Install *Mind the Gravy* and *Until All the Windows Go Dark* from the V2 catalog. The two debuts bring the library to 24 albums and 146 tracks across ten bands (#117).
 - Add Spare Leaf’s debut *Mind the Gravy* with 6 Studio scores, native scenes and three play-along instruments (#117).

@@ -248,6 +248,13 @@ The album accent is the cover's dominant vivid hue, so Dusk reads amber and *The
 
 ## Display and motion
 
+Full motion lets each group choose the pace. Fast cuts, sweeps, rhythmic light pulses
+and quiet holds can all follow the score. For a light pulse, shape the rise, area,
+intensity and decay. Rehearse dense passages where pulses overlap. In reduced mode,
+ease travel and soften the light response. Keep still mode exact. Check the fitted
+cells with the 24 fps playback audit and use the separate 30 fps safety scan as
+a second sampling cadence. Keep the existing flash limits in both.
+
 `aav play --glyphs auto` detects the terminal. `AAV_GLYPHS` overrides auto; an
 explicit `--glyphs octant|sextant|quadrant|half|braille|ascii` wins over it. Use `g`
 to cycle if a font lacks a glyph. Large mosaics step down resolution to bound
@@ -257,7 +264,7 @@ controls are still emitted. The UI theme colors transport text; the album accent
 `--motion reduced` uses 0.22× picture time and reduced reactive gain. `--motion
 still` holds a complete composition; `m` holds/releases during playback. Pause
 also retains exact pixels, while transport can update. Seeks and movement changes
-refresh the composition. Playback targets 30 fps; held transport targets 5 fps.
+refresh the composition. Playback targets 24 fps; held transport targets 5 fps.
 
 ## Play-along layer
 
@@ -309,6 +316,68 @@ analysis, with silent fallback and a warning when analysis is unavailable. PNGs
 need no pixel terminal protocol. Benchmarks report local costs; they do not
 establish a universal frame rate. The live preview follows wall time without
 playing audio.
+
+### Rehearse two passages
+
+Start with a lane list when you need the spelling of a score key. Use the album and
+movement arguments above, or supply the family and a Studio render directory.
+Movement numbers are positions in the sorted sidecars. Times are local seconds.
+
+```bash
+uv run python -m clangor_visualis_machina.viz.preview "Low Water Ward" 1 --lanes
+uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --probe-lanes --at 4,12,20 --size 80x24 --tier octant --lane-sheet ../lanes.png
+uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --rehearse 12 48 --seconds 5 --size 80x24 --tier octant --out ../pair.mp4
+uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --return-pair --size 80x24 --out ../return.mp4
+uv run python -m clangor_visualis_machina.viz.preview FAMILY 1 --rendered DIR --flash-check --at 0,48 --seconds 3 --size 80x24
+```
+
+- `--lanes` lists actual lane keys, event counts, first onsets, voices, kinds and
+  section times as JSON. It works with Studio score sidecars alone. A voice can
+  belong to a differently named lane. For example, try
+  `score.level("drums", t, voice="Pip Orra")` when the report shows that pairing.
+  Add `--require-lane drums` to any preview to reject a missing or empty key.
+  Repeat the flag for more keys. Playback still tolerates missing signals.
+- `--probe-lanes` compares the displayed picture with each lane emptied in turn.
+  The audio analysis stays intact. The default is 24 independent seeks across the
+  movement. Use `--at` to sample your own cues. The report counts changed frames
+  and gives the time and affected fraction of the strongest sampled response. A zero can mean a rest, a quiet
+  effect, an audio-driven scene or a missed cue. Try a known attack. Full motion
+  also reports unknown keys actually queried during those samples. Some painters
+  intentionally check optional lanes. Add `--lane-sheet ../lanes.png` to see
+  each lane’s strongest sampled frame, the same frame without those events and
+  a gold mask marking exactly which pixels changed. The displayed percentage
+  measures area. A tiny response can still be the focal point. A lane with
+  no detected change shows the first sample and an empty mask.
+- `--arc --seconds 5 --out ../arc.mp4` shows three moving panels side by side.
+  The first starts 5% in, the second straddles the midpoint and the last ends
+  5% before the close. Short tracks bring the outside panels closer to the ends.
+  Each replay switches the audible panel. Use `--at 6,77,150` with `--arc` for
+  three exact start times in seconds. Listen for what changes between them.
+  Check the full movement separately, especially the opening and final seconds.
+- `--rehearse A B` plays both pictures together twice, hearing A and then B.
+  The mint line marks the audible panel. Each starts with the native preview
+  warm-up. Choose a new MP4 path. FFmpeg with libx264 and AAC is needed. Each
+  passage defaults to five seconds, rounded to the nearest frame at 24 fps.
+  Both must fit the movement. A shared album mix uses the track’s media offset.
+  A rehearsal is optional. Complete the full-track checks separately.
+- `--return-pair` makes the same movie and prints the chosen times. It looks for
+  repeated section names such as A and A2 or Chorus and Chorus reprise. With
+  no label match it tries up to nine cues in the first third, looking for a
+  later phrase with similar attacks. A positive `--from S` skips earlier
+  sections and sets the starting cue for the score search. This assumes a
+  steady tempo. It compares lane and pitch on an eighth-of-a-beat grid,
+  counting shared attacks twice over both totals. It needs three matches
+  and 50% overlap, preferring returns at least a third of a track apart.
+  A loop can resemble a reprise. Use `--rehearse A B` for your own pairing.
+- `--flash-check` samples three seconds at the opening, middle and end,
+  or use `--at` for specific window starts and `--seconds` for length.
+  Each window checks displayed half-block and octant output independently
+  at 24 and 30 fps with real audio analysis. Exit 1 flags a warning. Inspect
+  the JSON for tier, time and kind. Regional hits give one worst rectangle
+  as `region_xywh` (left, top, width, height as fractions of the screen).
+  Mean luminance warnings apply to the whole frame. Try changing just the
+  affected threads, edges or timing. A clear sample says nothing about the
+  rest of the song. Keep the full `--audit` and `--safety` runs.
 
 The regional flash meter is a conservative regression heuristic over displayed
 cells, with assumed region size and viewing geometry. It checks luminance and

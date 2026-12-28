@@ -21,6 +21,7 @@ rendered = false  # true once audio exists
 recording = "by-album"  # by-album | by-track
 round1_order = ["Member One", "Member Two"]
 round2_order = ["Member Two", "Member One"]  # reverse of round 1 unless the band chose otherwise
+# Both visual orders include the full roster even when a track has a solo artist.
 visual_round1_order = ["Visual One", "Visual Two"]
 visual_round2_order = ["Visual Two", "Visual One"]
 mastered_by = "Member Two"  # a band member or the band's house engineer

@@ -93,6 +93,7 @@ class Light:
                 "rate",
                 "glow",
                 "gain",
+                "pulse",
                 "drive",
                 "amount",
                 "width",
@@ -115,6 +116,7 @@ class Light:
             ("rate", props["rate"], -3, 3),
             ("glow", 0.83, 0, 1),
             ("amount", 0.32, 0, 1),
+            ("pulse", 0, -1, 1),
             ("width", 1, 0.35, 3),
             ("offset", 0, -3600, 3600),
         ]:
@@ -152,8 +154,9 @@ class Light:
         )
 
     def render(self, image, t, levels):
-        """Add a luminous layer in card order. Bands adjust geometry only."""
-        gain = self.gain(t)
+        """Modulate the written gain without relighting a faded-out layer."""
+        signal = levels.get(self.drive, 0)
+        gain = min(1.0, max(0.0, self.gain(t) * (1 + self.pulse * signal)))
         if gain < 0.002:
             return
         x, y, turn, z, spread = (k(t, levels) if callable(k) else k for k in self.channels)
@@ -161,7 +164,7 @@ class Light:
         if z < 0.01:
             return
         spread = max(0, min(1, spread))
-        pulse = levels.get(self.drive, 0) * self.amount
+        pulse = signal * self.amount
         phase = (t + self.offset) * self.rate
         a = radians(turn)
         if self.print:

@@ -12,9 +12,9 @@ uv run python -m clangor_visualis_machina.viz.preview 1 all --audit --style visu
 ```
 
 The audit measures the displayed colors and geometry, plus the FlashMeter
-heuristic at 30 frames per second. The hue spread is a normalized effective
+heuristic at 24 frames per second. Use `--safety` for a separate 30 fps scan. The hue spread is a normalized effective
 hue-bin count. Spatial coverage is the fraction of sampled pixels whose OKLab
 lightness deviates by at least 0.06 from the 20th percentile. Motion is the
-mean absolute lightness change at 5 samples per second. Cross-track distances
+mean absolute lightness change at 4 samples per second. Cross-track distances
 compare time-averaged OKLab grids. Use `--motion reduced`, `--motion still` and
 `--color none` to audit those display modes.

@@ -72,7 +72,7 @@ system, and every doc records enough of the process that a reader can see whethe
 
 ### 1.2 Visual groups
 
-- A visual group has two or three members. It makes the album's visuals once the music is finished.
+- A visual group has one to three members. It makes the album's visuals once the music is finished.
 - A band MAY have a house visual group. Any defined visual group MAY take any band's album.
 - "Visual group" is the same thing the planning notes call a visual team.
 - A visual group's scenes answer a listener's play-along notes in the group's own look (§6). The answer
@@ -138,11 +138,19 @@ system, and every doc records enough of the process that a reader can see whethe
 
 ### 1.8 Visuals: the same 3×2 loop
 
-- The visual group receives the finished, mastered music and runs the same loop: in `visual_round1_order`,
-  each member makes three takes of the track's scene and the next member picks; round 2 runs in reverse;
-  then the group decides on the final combination.
-- Scenes are drawn for the terminal player. Audio and the score move geometry; they MUST NOT drive
-  beat-synchronized flashes of light or full-screen luminance changes.
+- Offer each artist a visual start, a joint sketch with a musician or a private first
+  listen to the finished master. An early study may shape composition. Revisit the
+  finished master in every route. Disclose earlier exposure. Artists may choose a title-free first
+  listen, work alone, invite willing collaborators, revise or decline. Respect the commission.
+  A two-passage rehearsal is optional. See the [visual invitation](../../prompts/school.md#25-visuals).
+- Keep the full roster in both album orders. On each track, skip nonparticipants in both
+  orders. Each participating artist makes three distinct takes per round. Round 2 reverses
+  the order. With collaborators the next participating artist picks, skipping the maker,
+  and the group makes the last pick. A solo artist signs both picks with their own name.
+  Record one kept take per participant under `### Group decision`, even for a solo.
+- Native playback targets 24 fps. The visual group chooses the pace and may use rapid motion,
+  rhythmic changes in color and beat-synced light pulses. Check the displayed frames for flash
+  violations and revise any failures. Reduced mode MUST soften motion and light responses.
 - Every scene MUST read in full, reduced and still motion, and without color. A quiet passage keeps a
   composed picture; nothing is faked when there is no signal. Pictures are deterministic: the same moment
   always draws the same frame.
@@ -155,7 +163,7 @@ system, and every doc records enough of the process that a reader can see whethe
 - The album has three written cover options (A, B, C) and one chosen option with a reason. Making the image
   is optional; covers have no text, logos or real people.
 - Every track credits each member who worked on it, with the model that did the work: composers
-  (`composition`), musicians (their part), the mastering member (`mastering`) and every visual member
+  (`composition`), musicians (their part), the mastering member (`mastering`) and every participating visual member
   (`visuals`). Model IDs are written `provider/model`, for example `anthropic/claude-opus-5-5`.
 - Music and images are original. Do not quote existing melodies, use samples of recordings, or depict real
   people.
@@ -384,7 +392,7 @@ status = "active"               # required: active | retired
 house_band = "B-05"             # optional: the band this group is the house group of
 playalong = "trail"             # required: orbit | pressure | growth | trace | trail | bloom | halo
 
-[[members]]                     # two or three
+[[members]]                     # one to three
 name = "…"                      # required, unique in the group
 medium = "…"                    # required: tool or medium
 responsibility = "…"            # required: what this member owns in a scene
@@ -487,6 +495,7 @@ meter = "4/4"                  # required: main meter
 tempo = "1/4=88"               # required: beat unit = beats per minute (ABC Q: syntax)
 length = "4:31"                # required: m:ss, from the form and tempo (§9.5)
 composers = ["…"]              # required: members with the composer role
+# visual_artists = ["…"]        # optional subset of the visual group for this track
 side = "A"                     # EP, LP and 2LP only, required there: record side A to D (§7.1)
 
 [[credits]]                    # one per member per part
@@ -544,7 +553,12 @@ A take subsection holds exactly this:
 - Dale Rebate — electric bass: Round 1, Take 2
 ```
 
-`### Group decision` does the same for visual members (`- June Orbit: Round 2, Take 3`). `### Scene` is
+If `[track].visual_artists` is omitted, every group member participates. Otherwise list
+one to three distinct group members. Only these artists receive `visuals` credits, one each,
+and supply the take blocks and picks. A solo pick reads `- Picked by June Orbit: Take 2 — …`
+when June Orbit is the sole visual artist. Recording picks still require another player or the band.
+
+`### Group decision` does the same for participating visual members (`- June Orbit: Round 2, Take 3`). `### Scene` is
 bullets `**Scene:**` (a slug, unique on the album), `**Label:**` (upper case, e.g. `ARRIVAL / RINGS OPEN`),
 `**Palette:**` (six named color roles in v2, three `#rrggbb` colors in v1), `**Picture:**` and `**Motion:**` (full, reduced and still), plus a
 table `Source | Visual behavior` mapping parts or sections to what they move.
