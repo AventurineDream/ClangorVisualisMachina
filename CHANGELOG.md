@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add Pocket Weather’s four-track EP *The Weight of Air* with native scenes by Lamina.
+
 - Add Rest Index’s four-track EP *Room for the Release* with native scenes by Mira Venn of Silt Ledger.
 
 - Install *Mind the Gravy* and *Until All the Windows Go Dark* from the V2 catalog. The two debuts bring the library to 24 albums and 146 tracks across ten bands (#117).

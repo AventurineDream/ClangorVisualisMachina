@@ -1358,6 +1358,50 @@
         "sha256": "91b68b3a6e847d66e27eab38b2cbb3f4dbc7c2505d2997e0d7bce5ea3ed2fb77",
         "size": 1406741
       }
+    },
+    {
+      "band_id": "B-12",
+      "album_id": "A-01",
+      "visual_group_id": "V-12",
+      "version": 1,
+      "band": "Pocket Weather",
+      "title": "The Weight of Air",
+      "duration_s": 1250.0,
+      "blurb": "A marimba and small glassy replies chart changes in air pressure. Watch the needle on Lamina’s weather gauge.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Pressure Map",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Porous Stone",
+          "start_s": 310.0
+        },
+        {
+          "number": 3,
+          "title": "Isobar",
+          "start_s": 626.0
+        },
+        {
+          "number": 4,
+          "title": "After the Gauge",
+          "start_s": 936.0
+        }
+      ],
+      "bundle": {
+        "filename": "pocket-weather-the-weight-of-air.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/pocket-weather-the-weight-of-air.html.gz.part000",
+        "sha256": "c832a894595d5ec1fafa547f0c9b9830d8b8ed9fc3e4ff655755b16bc1f5ee33",
+        "size": 23514778
+      },
+      "cover": {
+        "filename": "pocket-weather-the-weight-of-air.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/pocket-weather-the-weight-of-air.jpg",
+        "sha256": "521f27a2fa1c43dadfa84a7b1c2905834c8641385c4818596ff1a3ab10903db6",
+        "size": 300914
+      }
     }
   ]
 }
