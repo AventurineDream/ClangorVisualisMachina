@@ -1,0 +1,30 @@
+title = "Signal Kites"
+tempo = 96
+duration = 8
+seed = 827
+room_seconds = 0.7
+
+[[phrases]]
+member = "Kite"
+instrument = "vector"
+synth.under = 1
+synth.attack = 0.03
+synth.release = 0.32
+synth.spread = 0.27
+pitches = [86, 89, 93, 96, 93, 89, 86, 88, 91, 93, 88, 86]
+beats = [1, 0.5, 0.5, 2, 0.75, 0.25, 1, 1, 0.5, 0.5, 1, 2.5]
+velocity = [0.6, 0.48, 0.55, 0.43, 0.46, 0.32, 0.5, 0.44, 0.41, 0.35, 0.5, 0.4]
+play.x = [0, 0, 1, 0, 1, 0, 0, 0, 0]
+play.y = [0, 1, 1, 0, 0, 0, 1, 0, 0]
+
+[[phrases]]
+member = "String"
+instrument = "vector"
+synth.corners = ["ember","organ","pipe","choir"]
+synth.attack = 0.12
+synth.release = 0.62
+pitches = [[50,57,64],[48,55,60],[46,53,62],[45,52,60],[50,57,64]]
+beats = [3, 2, 2, 2, 2.5]
+velocity = 0.26
+play.x = [0.1, 0.56, 0.16]
+play.y = [0,0.21,0.06]

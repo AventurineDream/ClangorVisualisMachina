@@ -1,0 +1,2601 @@
+title = "Weight of a Rest"
+scene = "ring-basin"
+key = "D dorian"
+duration = 310
+tempo = 78
+beats_per_bar = 5
+room_seconds = 1.25
+room_seed = 1101
+seed = 1103
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 0.0
+duration = 0.615385
+midi = 50
+velocity = 0.387
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 1.153846
+duration = 1.384615
+midi = 76
+velocity = 0.531
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 3.076923
+duration = 1.038462
+midi = 69
+velocity = 0.414
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 4.230769
+duration = 0.553846
+midi = 50
+velocity = 0.378
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 5.769231
+duration = 1.423077
+midi = 76
+velocity = 0.477
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 7.692308
+duration = 0.6
+midi = 50
+velocity = 0.3794
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 9.230769
+duration = 1.115385
+midi = 69
+velocity = 0.4607
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 11.153846
+duration = 0.884615
+midi = 76
+velocity = 0.5059
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 12.307692
+duration = 0.523077
+midi = 50
+velocity = 0.3614
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 13.846154
+duration = 1.0
+midi = 69
+velocity = 0.4246
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 14.230769
+duration = 2.153846
+midi = 50
+velocity = 0.43
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 15.384615
+duration = 0.615385
+midi = 50
+velocity = 0.3899
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 16.538462
+duration = 1.384615
+midi = 76
+velocity = 0.535
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 18.461538
+duration = 1.038462
+midi = 69
+velocity = 0.4171
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 19.615385
+duration = 0.553846
+midi = 50
+velocity = 0.3808
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 21.153846
+duration = 1.423077
+midi = 76
+velocity = 0.4806
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 21.923077
+duration = 2.769231
+midi = 52
+velocity = 0.51
+pan = 0.24
+room_send = 0.2
+brightness = 0.49
+pressure = 0.56
+bite = 0.08
+bite_to = 0.15
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 23.076923
+duration = 0.615385
+midi = 50
+velocity = 0.3914
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 24.230769
+duration = 1.384615
+midi = 76
+velocity = 0.537
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 26.153846
+duration = 1.038462
+midi = 69
+velocity = 0.4187
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 27.307692
+duration = 0.553846
+midi = 50
+velocity = 0.3823
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 28.846154
+duration = 1.423077
+midi = 76
+velocity = 0.4824
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 29.615385
+duration = 1.384615
+midi = 53
+velocity = 0.37
+pan = 0.24
+room_send = 0.2
+brightness = 0.34
+pressure = 0.39
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 30.769231
+duration = 0.6
+midi = 50
+velocity = 0.3837
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 32.307692
+duration = 1.115385
+midi = 69
+velocity = 0.4659
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 34.230769
+duration = 0.884615
+midi = 76
+velocity = 0.5116
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 35.384615
+duration = 0.523077
+midi = 50
+velocity = 0.3654
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 36.923077
+duration = 1.0
+midi = 69
+velocity = 0.4294
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 38.461538
+duration = 0.6
+midi = 50
+velocity = 0.3851
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 40.0
+duration = 1.115385
+midi = 69
+velocity = 0.4676
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 41.153846
+duration = 1.615385
+midi = 57
+velocity = 0.43
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 41.923077
+duration = 0.884615
+midi = 76
+velocity = 0.5135
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 43.076923
+duration = 0.523077
+midi = 50
+velocity = 0.3668
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 44.615385
+duration = 1.0
+midi = 69
+velocity = 0.431
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 46.153846
+duration = 0.615385
+midi = 55
+velocity = 0.3957
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 47.307692
+duration = 1.192308
+midi = 67
+velocity = 0.451
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 48.846154
+duration = 3.153846
+midi = 53
+velocity = 0.51
+pan = 0.24
+room_send = 0.2
+brightness = 0.49
+pressure = 0.56
+bite = 0.08
+bite_to = 0.15
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 49.230769
+duration = 1.0
+midi = 74
+velocity = 0.497
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 51.153846
+duration = 1.384615
+midi = 69
+velocity = 0.4234
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 53.846154
+duration = 0.561538
+midi = 50
+velocity = 0.388
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 55.384615
+duration = 0.923077
+midi = 64
+velocity = 0.4249
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 57.307692
+duration = 1.076923
+midi = 69
+velocity = 0.4619
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 58.846154
+duration = 1.461538
+midi = 76
+velocity = 0.4896
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 60.384615
+duration = 1.269231
+midi = 52
+velocity = 0.37
+pan = 0.24
+room_send = 0.2
+brightness = 0.34
+pressure = 0.39
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 61.538462
+duration = 0.576923
+midi = 50
+velocity = 0.3894
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 62.692308
+duration = 1.615385
+midi = 76
+velocity = 0.5285
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 64.230769
+duration = 2.538462
+midi = 50
+velocity = 0.43
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 65.0
+duration = 1.153846
+midi = 69
+velocity = 0.4357
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 66.923077
+duration = 1.384615
+midi = 74
+velocity = 0.4821
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 69.230769
+duration = 0.553846
+midi = 50
+velocity = 0.3815
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 70.769231
+duration = 1.307692
+midi = 69
+velocity = 0.4653
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 73.076923
+duration = 1.115385
+midi = 76
+velocity = 0.5118
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 75.0
+duration = 1.230769
+midi = 67
+velocity = 0.4187
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 75.769231
+duration = 2.0
+midi = 57
+velocity = 0.51
+pan = 0.24
+room_send = 0.2
+brightness = 0.49
+pressure = 0.56
+bite = 0.08
+bite_to = 0.15
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 76.923077
+duration = 0.576923
+midi = 50
+velocity = 0.3922
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 78.076923
+duration = 1.615385
+midi = 76
+velocity = 0.5323
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 80.384615
+duration = 1.153846
+midi = 69
+velocity = 0.4389
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 82.307692
+duration = 1.384615
+midi = 74
+velocity = 0.4856
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 84.615385
+duration = 0.615385
+midi = 55
+velocity = 0.403
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 85.769231
+duration = 1.192308
+midi = 67
+velocity = 0.4593
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 87.307692
+duration = 1.538462
+midi = 60
+velocity = 0.37
+pan = 0.24
+room_send = 0.2
+brightness = 0.34
+pressure = 0.39
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 87.692308
+duration = 1.0
+midi = 74
+velocity = 0.5061
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 89.615385
+duration = 1.384615
+midi = 69
+velocity = 0.4312
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 92.307692
+duration = 0.553846
+midi = 50
+velocity = 0.3857
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 93.846154
+duration = 1.307692
+midi = 69
+velocity = 0.4703
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 96.153846
+duration = 1.115385
+midi = 76
+velocity = 0.5174
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 98.076923
+duration = 1.230769
+midi = 67
+velocity = 0.4233
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 98.846154
+duration = 1.846154
+midi = 57
+velocity = 0.43
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 100.0
+duration = 0.561538
+midi = 50
+velocity = 0.3965
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 101.538462
+duration = 0.923077
+midi = 64
+velocity = 0.4343
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 103.461538
+duration = 1.076923
+midi = 69
+velocity = 0.472
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 105.0
+duration = 1.461538
+midi = 76
+velocity = 0.5004
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 107.692308
+duration = 0.846154
+midi = 50
+velocity = 0.4358
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 109.230769
+duration = 0.615385
+midi = 53
+velocity = 0.3979
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 110.384615
+duration = 2.923077
+midi = 52
+velocity = 0.51
+pan = 0.24
+room_send = 0.2
+brightness = 0.49
+pressure = 0.56
+bite = 0.08
+bite_to = 0.15
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 110.384615
+duration = 1.0
+midi = 57
+velocity = 0.4358
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 112.307692
+duration = 0.846154
+midi = 53
+velocity = 0.4074
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 113.846154
+duration = 1.076923
+midi = 50
+velocity = 0.4264
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 115.384615
+duration = 0.923077
+midi = 57
+velocity = 0.4374
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 117.307692
+duration = 0.769231
+midi = 52
+velocity = 0.3994
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 118.076923
+duration = 1.192308
+midi = 53
+velocity = 0.37
+pan = 0.24
+room_send = 0.2
+brightness = 0.34
+pressure = 0.39
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 119.230769
+duration = 1.0
+midi = 55
+velocity = 0.4184
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 121.153846
+duration = 1.115385
+midi = 50
+velocity = 0.4279
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 123.076923
+duration = 0.923077
+midi = 50
+velocity = 0.4485
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 124.615385
+duration = 0.846154
+midi = 57
+velocity = 0.4294
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 126.153846
+duration = 0.5
+midi = 53
+velocity = 0.3912
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 128.076923
+duration = 1.0
+midi = 50
+velocity = 0.458
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 129.615385
+duration = 0.846154
+midi = 60
+velocity = 0.4008
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 130.769231
+duration = 0.769231
+midi = 55
+velocity = 0.4405
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 132.692308
+duration = 1.0
+midi = 60
+velocity = 0.4118
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 133.461538
+duration = 2.153846
+midi = 50
+velocity = 0.465
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 134.615385
+duration = 0.846154
+midi = 57
+velocity = 0.4309
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 136.153846
+duration = 1.153846
+midi = 52
+velocity = 0.3926
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 137.307692
+duration = 2.769231
+midi = 53
+velocity = 0.545
+pan = 0.24
+room_send = 0.2
+brightness = 0.49
+pressure = 0.56
+bite = 0.08
+bite_to = 0.15
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 138.461538
+duration = 0.923077
+midi = 50
+velocity = 0.4517
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 140.0
+duration = 0.846154
+midi = 57
+velocity = 0.4325
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 141.538462
+duration = 0.5
+midi = 53
+velocity = 0.394
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 143.461538
+duration = 1.0
+midi = 50
+velocity = 0.4613
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 145.0
+duration = 0.846154
+midi = 60
+velocity = 0.4036
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 146.153846
+duration = 0.846154
+midi = 50
+velocity = 0.4436
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 147.692308
+duration = 0.615385
+midi = 53
+velocity = 0.4051
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 148.846154
+duration = 1.384615
+midi = 57
+velocity = 0.405
+pan = 0.24
+room_send = 0.2
+brightness = 0.34
+pressure = 0.39
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 148.846154
+duration = 1.0
+midi = 57
+velocity = 0.4436
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 150.769231
+duration = 0.846154
+midi = 53
+velocity = 0.4147
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 152.307692
+duration = 1.076923
+midi = 50
+velocity = 0.434
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 153.846154
+duration = 0.769231
+midi = 55
+velocity = 0.4452
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 155.769231
+duration = 1.0
+midi = 60
+velocity = 0.4162
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 156.538462
+duration = 1.615385
+midi = 60
+velocity = 0.465
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 157.692308
+duration = 0.846154
+midi = 57
+velocity = 0.4355
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 159.230769
+duration = 1.153846
+midi = 52
+velocity = 0.3968
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 161.538462
+duration = 0.923077
+midi = 57
+velocity = 0.4467
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 163.461538
+duration = 0.769231
+midi = 52
+velocity = 0.4079
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 165.384615
+duration = 1.0
+midi = 55
+velocity = 0.4273
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 167.307692
+duration = 1.115385
+midi = 50
+velocity = 0.437
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 169.230769
+duration = 0.846154
+midi = 50
+velocity = 0.3801
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 171.153846
+duration = 1.153846
+midi = 69
+velocity = 0.4191
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 171.923077
+duration = 3.153846
+midi = 57
+velocity = 0.545
+pan = 0.24
+room_send = 0.2
+brightness = 0.49
+pressure = 0.56
+bite = 0.08
+bite_to = 0.15
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 173.846154
+duration = 1.153846
+midi = 76
+velocity = 0.4386
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 176.923077
+duration = 0.961538
+midi = 50
+velocity = 0.3912
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 179.230769
+duration = 0.846154
+midi = 57
+velocity = 0.3912
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 181.923077
+duration = 1.153846
+midi = 69
+velocity = 0.4107
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 183.461538
+duration = 1.269231
+midi = 52
+velocity = 0.405
+pan = 0.24
+room_send = 0.2
+brightness = 0.34
+pressure = 0.39
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 184.615385
+duration = 0.846154
+midi = 50
+velocity = 0.3827
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 186.538462
+duration = 1.153846
+midi = 69
+velocity = 0.422
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 189.230769
+duration = 1.153846
+midi = 76
+velocity = 0.4416
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 191.153846
+duration = 2.538462
+midi = 53
+velocity = 0.465
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 192.307692
+duration = 0.961538
+midi = 50
+velocity = 0.3939
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 194.615385
+duration = 0.846154
+midi = 57
+velocity = 0.3939
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 197.307692
+duration = 1.153846
+midi = 69
+velocity = 0.4136
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 198.846154
+duration = 2.0
+midi = 57
+velocity = 0.545
+pan = 0.24
+room_send = 0.2
+brightness = 0.49
+pressure = 0.56
+bite = 0.08
+bite_to = 0.15
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 200.0
+duration = 0.692308
+midi = 50
+velocity = 0.4545
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 201.153846
+duration = 1.192308
+midi = 76
+velocity = 0.6126
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 202.692308
+duration = 0.692308
+midi = 69
+velocity = 0.5039
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 203.846154
+duration = 0.923077
+midi = 74
+velocity = 0.5731
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 205.384615
+duration = 1.423077
+midi = 76
+velocity = 0.583
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 207.692308
+duration = 0.692308
+midi = 50
+velocity = 0.4561
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 208.846154
+duration = 0.884615
+midi = 69
+velocity = 0.4958
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 210.0
+duration = 1.038462
+midi = 76
+velocity = 0.5949
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 210.384615
+duration = 1.538462
+midi = 53
+velocity = 0.405
+pan = 0.24
+room_send = 0.2
+brightness = 0.34
+pressure = 0.39
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 211.538462
+duration = 1.076923
+midi = 74
+velocity = 0.5553
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 213.461538
+duration = 1.269231
+midi = 69
+velocity = 0.4958
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 215.384615
+duration = 0.630769
+midi = 55
+velocity = 0.4477
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 216.538462
+duration = 1.076923
+midi = 74
+velocity = 0.5671
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 218.076923
+duration = 1.846154
+midi = 52
+velocity = 0.465
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 218.076923
+duration = 0.884615
+midi = 69
+velocity = 0.5174
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 219.615385
+duration = 1.230769
+midi = 76
+velocity = 0.6069
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 221.538462
+duration = 1.076923
+midi = 69
+velocity = 0.4875
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 223.076923
+duration = 0.692308
+midi = 50
+velocity = 0.4592
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 224.230769
+duration = 1.192308
+midi = 76
+velocity = 0.6189
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 225.769231
+duration = 0.692308
+midi = 69
+velocity = 0.5091
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 226.923077
+duration = 0.923077
+midi = 74
+velocity = 0.579
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 228.461538
+duration = 1.423077
+midi = 76
+velocity = 0.589
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 230.769231
+duration = 0.692308
+midi = 50
+velocity = 0.4592
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 231.923077
+duration = 0.884615
+midi = 69
+velocity = 0.4992
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 233.076923
+duration = 1.038462
+midi = 76
+velocity = 0.599
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 233.461538
+duration = 2.923077
+midi = 53
+velocity = 0.545
+pan = 0.24
+room_send = 0.2
+brightness = 0.49
+pressure = 0.56
+bite = 0.08
+bite_to = 0.15
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 234.615385
+duration = 1.076923
+midi = 74
+velocity = 0.5591
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 236.538462
+duration = 1.269231
+midi = 69
+velocity = 0.4992
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 238.461538
+duration = 0.692308
+midi = 50
+velocity = 0.4577
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 239.615385
+duration = 1.192308
+midi = 76
+velocity = 0.6168
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 241.153846
+duration = 1.192308
+midi = 50
+velocity = 0.405
+pan = 0.24
+room_send = 0.2
+brightness = 0.34
+pressure = 0.39
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 241.153846
+duration = 0.692308
+midi = 69
+velocity = 0.5074
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 242.307692
+duration = 0.923077
+midi = 74
+velocity = 0.5771
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 243.846154
+duration = 1.423077
+midi = 76
+velocity = 0.587
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 246.153846
+duration = 0.692308
+midi = 50
+velocity = 0.4561
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 247.307692
+duration = 1.192308
+midi = 76
+velocity = 0.6147
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 248.846154
+duration = 0.692308
+midi = 69
+velocity = 0.5057
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 250.0
+duration = 0.923077
+midi = 74
+velocity = 0.5751
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 251.538462
+duration = 1.423077
+midi = 76
+velocity = 0.585
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 253.846154
+duration = 0.630769
+midi = 55
+velocity = 0.4447
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 255.0
+duration = 1.076923
+midi = 74
+velocity = 0.5632
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 256.538462
+duration = 2.153846
+midi = 50
+velocity = 0.465
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 256.538462
+duration = 0.884615
+midi = 69
+velocity = 0.5138
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 258.076923
+duration = 1.230769
+midi = 76
+velocity = 0.6028
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 260.0
+duration = 1.076923
+midi = 69
+velocity = 0.4842
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 260.384615
+duration = 2.769231
+midi = 57
+velocity = 0.545
+pan = 0.24
+room_send = 0.2
+brightness = 0.49
+pressure = 0.56
+bite = 0.08
+bite_to = 0.15
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 261.538462
+duration = 0.692308
+midi = 50
+velocity = 0.4234
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 263.076923
+duration = 1.346154
+midi = 76
+velocity = 0.5219
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 265.384615
+duration = 1.076923
+midi = 69
+velocity = 0.453
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 267.307692
+duration = 1.115385
+midi = 50
+velocity = 0.4136
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 269.230769
+duration = 0.923077
+midi = 50
+velocity = 0.422
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 271.153846
+duration = 1.153846
+midi = 57
+velocity = 0.4318
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 271.923077
+duration = 1.384615
+midi = 53
+velocity = 0.405
+pan = 0.24
+room_send = 0.2
+brightness = 0.34
+pressure = 0.39
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 273.846154
+duration = 1.769231
+midi = 50
+velocity = 0.3729
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 276.923077
+duration = 0.692308
+midi = 50
+velocity = 0.4107
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 278.461538
+duration = 1.153846
+midi = 69
+velocity = 0.4596
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 279.615385
+duration = 1.615385
+midi = 52
+velocity = 0.465
+pan = 0.24
+room_send = 0.2
+brightness = 0.4
+pressure = 0.48
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 281.153846
+duration = 1.0
+midi = 64
+velocity = 0.4205
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 283.076923
+duration = 1.153846
+midi = 50
+velocity = 0.401
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 284.615385
+duration = 0.692308
+midi = 50
+velocity = 0.4191
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 286.153846
+duration = 1.346154
+midi = 76
+velocity = 0.5165
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 288.461538
+duration = 1.076923
+midi = 69
+velocity = 0.4483
+pan = -0.24
+room_send = 0.22
+brightness = 0.49
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 290.384615
+duration = 1.115385
+midi = 50
+velocity = 0.4093
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 291.153846
+duration = 3.153846
+midi = 50
+velocity = 0.545
+pan = 0.24
+room_send = 0.2
+brightness = 0.49
+pressure = 0.56
+bite = 0.08
+bite_to = 0.15
+vibrato_rate = 4.1
+vibrato_depth = 0.035
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 292.307692
+duration = 0.923077
+midi = 50
+velocity = 0.4176
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 294.230769
+duration = 1.153846
+midi = 57
+velocity = 0.4273
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 296.923077
+duration = 1.769231
+midi = 50
+velocity = 0.3691
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 300.0
+duration = 0.923077
+midi = 50
+velocity = 0.4162
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 301.923077
+duration = 1.153846
+midi = 57
+velocity = 0.4258
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47
+
+[[notes]]
+member = "Ada Quill"
+instrument = "bass-clarinet"
+time = 302.692308
+duration = 1.269231
+midi = 50
+velocity = 0.405
+pan = 0.24
+room_send = 0.2
+brightness = 0.34
+pressure = 0.39
+bite = 0.08
+bite_to = 0.06
+vibrato_rate = 4.1
+vibrato_depth = 0.016
+vibrato_delay = 0.55
+articulation = "tenuto"
+
+[[notes]]
+member = "Neri Vell"
+instrument = "vibraphone"
+time = 304.615385
+duration = 1.769231
+midi = 50
+velocity = 0.3678
+pan = -0.24
+room_send = 0.22
+brightness = 0.4
+pressure = 0.47

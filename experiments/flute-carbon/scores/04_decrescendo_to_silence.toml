@@ -1,0 +1,37 @@
+title = "04 · Decrescendo to silence (F5 -> D5 -> G4 reverse-Hopf fade)"
+tempo = 72
+seed = 99
+tail_seconds = 0.65
+
+[[notes]]
+midi = 77
+beat = 0.0
+beats = 2.0
+velocity = 0.82
+tongue = 0.52
+embouchure = 0.56
+breath = [[0.0, 0.88], [0.65, 0.80], [1.0, 0.66]]
+vibrato = [[0.0, 0.24], [1.0, 0.18]]
+
+[[notes]]
+midi = 74
+beat = 2.0
+beats = 2.0
+velocity = 0.72
+legato = true
+embouchure = [[0.0, 0.54], [1.0, 0.46]]
+breath = [[0.0, 0.66], [0.60, 0.44], [1.0, 0.32]]
+vibrato = [[0.0, 0.16], [1.0, 0.06]]
+
+# Final G4 hold fades smoothly through the speaking threshold into hollow tube air and silence.
+[[notes]]
+midi = 67
+beat = 4.0
+beats = 4.0
+velocity = 0.62
+legato = true
+embouchure = [[0.0, 0.46], [0.70, 0.38], [1.0, 0.34]]
+breath = [[0.0, 0.34], [0.38, 0.21], [0.68, 0.11], [0.88, 0.03], [1.0, 0.0]]
+air = [[0.0, 0.36], [0.70, 0.44], [1.0, 0.20]]
+vibrato = 0.0
+release_ms = 140.0

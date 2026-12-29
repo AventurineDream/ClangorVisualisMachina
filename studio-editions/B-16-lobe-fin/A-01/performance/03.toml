@@ -1,0 +1,9026 @@
+title = "Lung Country"
+duration = 122.5
+tempo = 80
+seed = 4233
+room_seconds = 0.63
+beats_per_bar = 4
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 0.0833
+duration = 2.55
+midi = 41
+velocity = 0.421
+pan = 0.13
+brightness = 0.44411316103811693
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 0.0949
+duration = 2.115
+midi = 76
+velocity = 0.58
+pan = -0.13
+brightness = 0.5362696944883556
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 0.1262
+duration = 2.55
+midi = 53
+velocity = 0.434
+pan = 0.13
+brightness = 0.45178675494826276
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 0.1526
+duration = 2.55
+midi = 57
+velocity = 0.457
+pan = 0.13
+brightness = 0.46511214827763026
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 0.1987
+duration = 2.55
+midi = 64
+velocity = 0.457
+pan = 0.13
+brightness = 0.4651875931330838
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 1.5817
+duration = 0.75
+midi = 53
+velocity = 0.45
+pan = -0.28
+brightness = 0.4608694851052544
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 2.0049
+duration = 0.75
+midi = 64
+velocity = 0.349
+pan = -0.28
+brightness = 0.4024713747688369
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 2.3358
+duration = 0.705
+midi = 72
+velocity = 0.609
+pan = -0.13
+brightness = 0.5532653007494368
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 2.7585
+duration = 0.75
+midi = 67
+velocity = 0.338
+pan = -0.28
+brightness = 0.39625795476598336
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 3.082
+duration = 2.4675
+midi = 69
+velocity = 0.622
+pan = -0.13
+brightness = 0.5606851756674145
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 3.0922
+duration = 2.55
+midi = 41
+velocity = 0.461
+pan = 0.13
+brightness = 0.46745052945057913
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 3.1256
+duration = 2.55
+midi = 53
+velocity = 0.426
+pan = 0.13
+brightness = 0.447090888822247
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 3.1579
+duration = 2.55
+midi = 57
+velocity = 0.461
+pan = 0.13
+brightness = 0.4671314460888893
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 3.1926
+duration = 2.55
+midi = 64
+velocity = 0.444
+pan = 0.13
+brightness = 0.45738215089102624
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 4.5872
+duration = 0.75
+midi = 53
+velocity = 0.444
+pan = -0.28
+brightness = 0.4576458040893233
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 5.0097
+duration = 0.75
+midi = 64
+velocity = 0.363
+pan = -0.28
+brightness = 0.4104129992603792
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 5.7598
+duration = 0.75
+midi = 67
+velocity = 0.353
+pan = -0.28
+brightness = 0.4045935730720191
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 6.0813
+duration = 2.115
+midi = 75
+velocity = 0.586
+pan = -0.13
+brightness = 0.5399470669934603
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 6.0856
+duration = 2.55
+midi = 49
+velocity = 0.459
+pan = 0.13
+brightness = 0.46649960538179897
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 6.1281
+duration = 2.55
+midi = 56
+velocity = 0.445
+pan = 0.13
+brightness = 0.45797113310463616
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 6.1519
+duration = 2.55
+midi = 60
+velocity = 0.471
+pan = 0.13
+brightness = 0.4734197535106522
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 6.1922
+duration = 2.55
+midi = 65
+velocity = 0.447
+pan = 0.13
+brightness = 0.4591295062406242
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 7.5989
+duration = 0.75
+midi = 56
+velocity = 0.471
+pan = -0.28
+brightness = 0.4734538427759866
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 8.0101
+duration = 0.75
+midi = 65
+velocity = 0.342
+pan = -0.28
+brightness = 0.3985065296155662
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 8.3437
+duration = 0.705
+midi = 72
+velocity = 0.63
+pan = -0.13
+brightness = 0.5652056615140733
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 8.7587
+duration = 0.75
+midi = 68
+velocity = 0.341
+pan = -0.28
+brightness = 0.39782979410782693
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 9.0863
+duration = 2.55
+midi = 49
+velocity = 0.452
+pan = 0.13
+brightness = 0.46212878722346495
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 9.088
+duration = 2.115
+midi = 68
+velocity = 0.639
+pan = -0.13
+brightness = 0.5708538400019422
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 9.133
+duration = 2.55
+midi = 56
+velocity = 0.455
+pan = 0.13
+brightness = 0.4637612109908973
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 9.1683
+duration = 2.55
+midi = 60
+velocity = 0.462
+pan = 0.13
+brightness = 0.46797038377373756
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 9.2007
+duration = 2.55
+midi = 65
+velocity = 0.47
+pan = 0.13
+brightness = 0.4726232215758306
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 10.5837
+duration = 0.75
+midi = 56
+velocity = 0.443
+pan = -0.28
+brightness = 0.4567883872790387
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 11.0128
+duration = 0.75
+midi = 65
+velocity = 0.348
+pan = -0.28
+brightness = 0.402064132199297
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 11.57379
+duration = 0.375
+midi = 40
+velocity = 0.3682
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 11.7552
+duration = 0.75
+midi = 68
+velocity = 0.332
+pan = -0.28
+brightness = 0.3923679984912299
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 12.0922
+duration = 2.55
+midi = 41
+velocity = 0.479
+pan = 0.13
+brightness = 0.47758365688578636
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 12.09373
+duration = 1.18125
+midi = 41
+velocity = 0.5918
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 12.0971
+duration = 1.0575
+midi = 60
+velocity = 0.811
+pan = 0.25
+brightness = 0.670296858078204
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 12.1213
+duration = 2.55
+midi = 53
+velocity = 0.486
+pan = 0.13
+brightness = 0.4816777031840213
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 12.1651
+duration = 2.55
+midi = 57
+velocity = 0.483
+pan = 0.13
+brightness = 0.4802280408513672
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 12.1916
+duration = 2.55
+midi = 64
+velocity = 0.48
+pan = 0.13
+brightness = 0.47815752762667674
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 12.5116
+duration = 0.75
+midi = 64
+velocity = 0.335
+pan = -0.28
+brightness = 0.39428308130127465
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 12.838
+duration = 0.75
+midi = 57
+velocity = 0.455
+pan = -0.28
+brightness = 0.46365891362235595
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 13.2094
+duration = 0.3038
+midi = 62
+velocity = 0.746
+pan = 0.25
+brightness = 0.6325469090155694
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 13.5935
+duration = 0.705
+midi = 64
+velocity = 0.875
+pan = 0.25
+brightness = 0.7073387109793003
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 13.598
+duration = 0.75
+midi = 53
+velocity = 0.467
+pan = -0.28
+brightness = 0.4710212644662941
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 13.60686
+duration = 0.69375
+midi = 48
+velocity = 0.4842
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 14.0218
+duration = 0.75
+midi = 64
+velocity = 0.344
+pan = -0.28
+brightness = 0.3993416969409538
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 14.332
+duration = 0.705
+midi = 69
+velocity = 0.841
+pan = 0.25
+brightness = 0.6876209645018232
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 14.7599
+duration = 0.75
+midi = 67
+velocity = 0.358
+pan = -0.28
+brightness = 0.40774791407035194
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 15.0849
+duration = 2.55
+midi = 48
+velocity = 0.488
+pan = 0.13
+brightness = 0.482855507631345
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 15.0881
+duration = 1.7625
+midi = 67
+velocity = 0.835
+pan = 0.25
+brightness = 0.6842956031232119
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 15.10166
+duration = 1.18125
+midi = 36
+velocity = 0.571
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 15.1263
+duration = 2.55
+midi = 55
+velocity = 0.492
+pan = 0.13
+brightness = 0.4852315793375666
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 15.1608
+duration = 2.55
+midi = 59
+velocity = 0.494
+pan = 0.13
+brightness = 0.4866901140481464
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 15.1968
+duration = 2.55
+midi = 64
+velocity = 0.53
+pan = 0.13
+brightness = 0.5072931158822674
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 15.511
+duration = 0.75
+midi = 64
+velocity = 0.359
+pan = -0.28
+brightness = 0.4084036429154221
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 15.8391
+duration = 0.75
+midi = 59
+velocity = 0.423
+pan = -0.28
+brightness = 0.4454983459093096
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 16.5946
+duration = 0.75
+midi = 55
+velocity = 0.456
+pan = -0.28
+brightness = 0.46459347643135834
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 16.60459
+duration = 0.69375
+midi = 43
+velocity = 0.4873
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 17.006
+duration = 0.75
+midi = 64
+velocity = 0.356
+pan = -0.28
+brightness = 0.4066281908556483
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 17.3438
+duration = 0.3038
+midi = 64
+velocity = 0.731
+pan = 0.25
+brightness = 0.6241111133022097
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 17.58404
+duration = 0.3
+midi = 30
+velocity = 0.4514
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 17.7086
+duration = 0.3038
+midi = 62
+velocity = 0.748
+pan = 0.25
+brightness = 0.633844194369342
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 17.7587
+duration = 0.75
+midi = 67
+velocity = 0.331
+pan = -0.28
+brightness = 0.3918099829909729
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 18.0929
+duration = 0.705
+midi = 58
+velocity = 0.859
+pan = 0.25
+brightness = 0.6981082988084871
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 18.0965
+duration = 2.55
+midi = 43
+velocity = 0.473
+pan = 0.13
+brightness = 0.47458159240080944
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 18.09826
+duration = 1.18125
+midi = 31
+velocity = 0.5654
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 18.10456
+duration = 1.425
+midi = 39
+velocity = 0.2719
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 18.1243
+duration = 2.55
+midi = 53
+velocity = 0.479
+pan = 0.13
+brightness = 0.47782496321998097
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 18.1526
+duration = 2.55
+midi = 58
+velocity = 0.521
+pan = 0.13
+brightness = 0.5019918439597792
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 18.1996
+duration = 2.55
+midi = 62
+velocity = 0.478
+pan = 0.13
+brightness = 0.47696715951165913
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 18.5057
+duration = 0.75
+midi = 62
+velocity = 0.334
+pan = -0.28
+brightness = 0.39381783932035835
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 18.8417
+duration = 0.3038
+midi = 62
+velocity = 0.732
+pan = 0.25
+brightness = 0.6243672604393284
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 18.8473
+duration = 0.75
+midi = 58
+velocity = 0.447
+pan = -0.28
+brightness = 0.45952253526878645
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 18.86288
+duration = 0.2175
+midi = 38
+velocity = 0.3908
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 19.2232
+duration = 0.3038
+midi = 65
+velocity = 0.743
+pan = 0.25
+brightness = 0.6310626382044238
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 19.5896
+duration = 1.0575
+midi = 69
+velocity = 0.809
+pan = 0.25
+brightness = 0.6694874062170721
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 19.59319
+duration = 0.69375
+midi = 38
+velocity = 0.4725
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 19.5935
+duration = 0.75
+midi = 53
+velocity = 0.471
+pan = -0.28
+brightness = 0.47335243724138915
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 19.61754
+duration = 1.47
+midi = 39
+velocity = 0.2502
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 20.0116
+duration = 0.75
+midi = 62
+velocity = 0.343
+pan = -0.28
+brightness = 0.39912167510373414
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 20.36438
+duration = 0.2175
+midi = 38
+velocity = 0.3838
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 20.7104
+duration = 0.3038
+midi = 67
+velocity = 0.69
+pan = 0.25
+brightness = 0.6004514427314505
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 20.7638
+duration = 0.75
+midi = 69
+velocity = 0.353
+pan = -0.28
+brightness = 0.4046324232519416
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 21.0877
+duration = 2.55
+midi = 46
+velocity = 0.479
+pan = 0.13
+brightness = 0.47766942292883546
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 21.0902
+duration = 1.41
+midi = 65
+velocity = 0.797
+pan = 0.25
+brightness = 0.6622330248573239
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 21.09484
+duration = 1.18125
+midi = 34
+velocity = 0.6077
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 21.10506
+duration = 1.425
+midi = 39
+velocity = 0.2767
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 21.1184
+duration = 2.55
+midi = 53
+velocity = 0.476
+pan = 0.13
+brightness = 0.4759062891118992
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 21.1618
+duration = 2.55
+midi = 57
+velocity = 0.483
+pan = 0.13
+brightness = 0.4800618245004165
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 21.1995
+duration = 2.55
+midi = 62
+velocity = 0.514
+pan = 0.13
+brightness = 0.49822674190703464
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 21.5143
+duration = 0.75
+midi = 62
+velocity = 0.336
+pan = -0.28
+brightness = 0.3951390518359573
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 21.8449
+duration = 0.75
+midi = 57
+velocity = 0.432
+pan = -0.28
+brightness = 0.450446204015289
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 21.85457
+duration = 0.2175
+midi = 38
+velocity = 0.3786
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 22.59
+duration = 0.705
+midi = 62
+velocity = 0.803
+pan = 0.25
+brightness = 0.6656801579904563
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 22.5912
+duration = 0.75
+midi = 53
+velocity = 0.454
+pan = -0.28
+brightness = 0.46337312351157417
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 22.59469
+duration = 0.69375
+midi = 41
+velocity = 0.4567
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 22.60965
+duration = 1.47
+midi = 39
+velocity = 0.2568
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 23.0134
+duration = 0.75
+midi = 62
+velocity = 0.355
+pan = -0.28
+brightness = 0.406009326566074
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 23.35402
+duration = 0.2175
+midi = 38
+velocity = 0.3752
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 23.58459
+duration = 0.3
+midi = 40
+velocity = 0.4392
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 23.7592
+duration = 0.75
+midi = 65
+velocity = 0.341
+pan = -0.28
+brightness = 0.3979944092804636
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 24.096
+duration = 1.0575
+midi = 60
+velocity = 0.824
+pan = 0.25
+brightness = 0.6781246827143013
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 24.0965
+duration = 2.55
+midi = 41
+velocity = 0.502
+pan = 0.13
+brightness = 0.4911192297994445
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 24.1023
+duration = 1.18125
+midi = 41
+velocity = 0.5954
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 24.11558
+duration = 1.425
+midi = 39
+velocity = 0.2769
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 24.1333
+duration = 2.55
+midi = 53
+velocity = 0.475
+pan = 0.13
+brightness = 0.47546655408479044
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 24.1544
+duration = 2.55
+midi = 57
+velocity = 0.523
+pan = 0.13
+brightness = 0.5030788596887565
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 24.1885
+duration = 2.55
+midi = 64
+velocity = 0.521
+pan = 0.13
+brightness = 0.502298830091482
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 24.5165
+duration = 0.75
+midi = 64
+velocity = 0.351
+pan = -0.28
+brightness = 0.40374430797691785
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 24.838
+duration = 0.75
+midi = 57
+velocity = 0.462
+pan = -0.28
+brightness = 0.4680510827626343
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 24.85598
+duration = 0.2175
+midi = 38
+velocity = 0.3765
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 25.221
+duration = 0.3038
+midi = 62
+velocity = 0.748
+pan = 0.25
+brightness = 0.633850508741292
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 25.5944
+duration = 0.75
+midi = 53
+velocity = 0.465
+pan = -0.28
+brightness = 0.46996593003683323
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 25.5964
+duration = 0.705
+midi = 64
+velocity = 0.879
+pan = 0.25
+brightness = 0.7096522625702044
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 25.59655
+duration = 0.69375
+midi = 48
+velocity = 0.4885
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 25.6101
+duration = 1.47
+midi = 39
+velocity = 0.2554
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 26.0113
+duration = 0.75
+midi = 64
+velocity = 0.344
+pan = -0.28
+brightness = 0.39941680947287583
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 26.3395
+duration = 0.705
+midi = 72
+velocity = 0.852
+pan = 0.25
+brightness = 0.6943914377037879
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 26.35809
+duration = 0.2175
+midi = 38
+velocity = 0.3786
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 26.7727
+duration = 0.75
+midi = 67
+velocity = 0.339
+pan = -0.28
+brightness = 0.39647991171269026
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 27.0919
+duration = 1.0575
+midi = 71
+velocity = 0.875
+pan = 0.25
+brightness = 0.7076074762148958
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 27.0953
+duration = 2.55
+midi = 45
+velocity = 0.491
+pan = 0.13
+brightness = 0.48485786055723656
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 27.10532
+duration = 1.18125
+midi = 33
+velocity = 0.6061
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 27.10804
+duration = 1.425
+midi = 39
+velocity = 0.2844
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 27.128
+duration = 2.55
+midi = 52
+velocity = 0.462
+pan = 0.13
+brightness = 0.4678918695572707
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 27.1632
+duration = 2.55
+midi = 55
+velocity = 0.508
+pan = 0.13
+brightness = 0.49438342628744314
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 27.1899
+duration = 2.55
+midi = 60
+velocity = 0.53
+pan = 0.13
+brightness = 0.5074927264377611
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 27.5082
+duration = 0.75
+midi = 60
+velocity = 0.35
+pan = -0.28
+brightness = 0.4028415761743437
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 27.8437
+duration = 0.75
+midi = 55
+velocity = 0.465
+pan = -0.28
+brightness = 0.46943291243946644
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 27.85581
+duration = 0.2175
+midi = 38
+velocity = 0.3816
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 28.213
+duration = 0.3038
+midi = 69
+velocity = 0.73
+pan = 0.25
+brightness = 0.623646290630103
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 28.5869
+duration = 0.75
+midi = 52
+velocity = 0.454
+pan = -0.28
+brightness = 0.46343410700743093
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 28.5948
+duration = 0.705
+midi = 67
+velocity = 0.852
+pan = 0.25
+brightness = 0.6941094484103862
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 28.6
+duration = 0.69375
+midi = 40
+velocity = 0.4527
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 28.60552
+duration = 1.47
+midi = 39
+velocity = 0.2559
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 29.0197
+duration = 0.75
+midi = 60
+velocity = 0.337
+pan = -0.28
+brightness = 0.39520168120612176
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 29.3478
+duration = 0.705
+midi = 64
+velocity = 0.821
+pan = 0.25
+brightness = 0.6764413584508
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 29.35486
+duration = 0.2175
+midi = 38
+velocity = 0.4046
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 29.59337
+duration = 0.3
+midi = 38
+velocity = 0.4475
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 29.761
+duration = 0.75
+midi = 64
+velocity = 0.335
+pan = -0.28
+brightness = 0.3940136925919091
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 30.0858
+duration = 0.705
+midi = 63
+velocity = 0.808
+pan = 0.25
+brightness = 0.6686849238828505
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 30.0959
+duration = 2.55
+midi = 51
+velocity = 0.487
+pan = 0.13
+brightness = 0.48257244178756714
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 30.10613
+duration = 1.18125
+midi = 39
+velocity = 0.6058
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 30.11193
+duration = 1.425
+midi = 39
+velocity = 0.2877
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 30.1225
+duration = 2.55
+midi = 55
+velocity = 0.463
+pan = 0.13
+brightness = 0.4688196238274497
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 30.1655
+duration = 2.55
+midi = 58
+velocity = 0.497
+pan = 0.13
+brightness = 0.4880949606795684
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 30.2037
+duration = 2.55
+midi = 62
+velocity = 0.524
+pan = 0.13
+brightness = 0.5041146929904603
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 30.5178
+duration = 0.75
+midi = 62
+velocity = 0.348
+pan = -0.28
+brightness = 0.4020261619796289
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 30.8377
+duration = 0.705
+midi = 67
+velocity = 0.844
+pan = 0.25
+brightness = 0.6895914537674961
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 30.8452
+duration = 0.75
+midi = 58
+velocity = 0.438
+pan = -0.28
+brightness = 0.4543203055597486
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 30.86471
+duration = 0.2175
+midi = 38
+velocity = 0.3743
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 31.5877
+duration = 1.0575
+midi = 74
+velocity = 0.866
+pan = 0.25
+brightness = 0.7023547069972322
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 31.5944
+duration = 0.75
+midi = 55
+velocity = 0.432
+pan = -0.28
+brightness = 0.45050251045748396
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 31.59706
+duration = 0.69375
+midi = 46
+velocity = 0.4687
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 31.61516
+duration = 1.47
+midi = 39
+velocity = 0.2454
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 32.016
+duration = 0.75
+midi = 62
+velocity = 0.348
+pan = -0.28
+brightness = 0.40192280718153955
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 32.36765
+duration = 0.2175
+midi = 38
+velocity = 0.3786
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 32.7092
+duration = 0.3038
+midi = 72
+velocity = 0.749
+pan = 0.25
+brightness = 0.6342215973642229
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 32.7602
+duration = 0.75
+midi = 67
+velocity = 0.358
+pan = -0.28
+brightness = 0.4074023045493549
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 33.0946
+duration = 2.55
+midi = 46
+velocity = 0.461
+pan = 0.13
+brightness = 0.4674421028346014
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 33.0956
+duration = 1.7625
+midi = 69
+velocity = 0.826
+pan = 0.25
+brightness = 0.67929454878718
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 33.10568
+duration = 1.18125
+midi = 34
+velocity = 0.5717
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 33.11629
+duration = 1.425
+midi = 39
+velocity = 0.2824
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 33.1309
+duration = 2.55
+midi = 53
+velocity = 0.484
+pan = 0.13
+brightness = 0.48073711777398104
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 33.1603
+duration = 2.55
+midi = 57
+velocity = 0.503
+pan = 0.13
+brightness = 0.4919088202631632
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 33.1981
+duration = 2.55
+midi = 62
+velocity = 0.516
+pan = 0.13
+brightness = 0.49923763040275476
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 33.5155
+duration = 0.75
+midi = 62
+velocity = 0.349
+pan = -0.28
+brightness = 0.40230713618011094
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 33.8324
+duration = 0.75
+midi = 57
+velocity = 0.451
+pan = -0.28
+brightness = 0.4618460459491488
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 33.85406
+duration = 0.2175
+midi = 38
+velocity = 0.4042
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 34.5903
+duration = 0.75
+midi = 53
+velocity = 0.437
+pan = -0.28
+brightness = 0.4535173355300219
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 34.59594
+duration = 0.69375
+midi = 41
+velocity = 0.4558
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 34.60856
+duration = 1.47
+midi = 39
+velocity = 0.25
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 35.0141
+duration = 0.75
+midi = 62
+velocity = 0.364
+pan = -0.28
+brightness = 0.41103411715211846
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 35.3367
+duration = 0.3038
+midi = 65
+velocity = 0.717
+pan = 0.25
+brightness = 0.6159788520907326
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 35.3602
+duration = 0.2175
+midi = 38
+velocity = 0.384
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 35.58896
+duration = 0.3
+midi = 37
+velocity = 0.4408
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 35.7086
+duration = 0.3038
+midi = 62
+velocity = 0.757
+pan = 0.25
+brightness = 0.6390881294732496
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 35.759
+duration = 0.75
+midi = 65
+velocity = 0.33
+pan = -0.28
+brightness = 0.39139774489315504
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 36.0812
+duration = 2.55
+midi = 50
+velocity = 0.494
+pan = 0.13
+brightness = 0.48635342998147707
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 36.0838
+duration = 1.0575
+midi = 62
+velocity = 0.769
+pan = -0.28
+brightness = 0.6459308375307182
+room_send = 0.32
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 36.09125
+duration = 0.3
+midi = 36
+velocity = 0.4139
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 36.0956
+duration = 0.9375
+midi = 38
+velocity = 0.6206
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 36.11447
+duration = 1.425
+midi = 39
+velocity = 0.2824
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 36.1253
+duration = 2.55
+midi = 57
+velocity = 0.475
+pan = 0.13
+brightness = 0.4752821332705735
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 36.1528
+duration = 2.55
+midi = 60
+velocity = 0.477
+pan = 0.13
+brightness = 0.47640782815285543
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 36.1972
+duration = 2.55
+midi = 65
+velocity = 0.528
+pan = 0.13
+brightness = 0.5063643814487673
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 36.6875
+duration = 0.42
+midi = 57
+velocity = 0.341
+pan = 0.25
+brightness = 0.3977035801637025
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 36.7096
+duration = 0.42
+midi = 60
+velocity = 0.367
+pan = 0.25
+brightness = 0.4128030710795558
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 36.7268
+duration = 0.42
+midi = 65
+velocity = 0.358
+pan = 0.25
+brightness = 0.4076842745006695
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 36.86765
+duration = 0.2175
+midi = 38
+velocity = 0.391
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 37.216
+duration = 0.3038
+midi = 76
+velocity = 0.696
+pan = -0.28
+brightness = 0.6039489178763557
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 37.29802
+duration = 0.2475
+midi = 45
+velocity = 0.4061
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 37.33621
+duration = 0.2175
+midi = 37
+velocity = 0.3484
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 37.5858
+duration = 0.705
+midi = 72
+velocity = 0.761
+pan = -0.28
+brightness = 0.6413010094143515
+room_send = 0.32
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 37.59115
+duration = 0.3
+midi = 36
+velocity = 0.3309
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 37.60627
+duration = 0.6
+midi = 50
+velocity = 0.577
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 37.61038
+duration = 1.47
+midi = 39
+velocity = 0.2423
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 37.818
+duration = 0.42
+midi = 57
+velocity = 0.352
+pan = 0.25
+brightness = 0.4044120725234066
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 37.8271
+duration = 0.42
+midi = 60
+velocity = 0.349
+pan = 0.25
+brightness = 0.4021969294744381
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 37.8641
+duration = 0.42
+midi = 65
+velocity = 0.363
+pan = 0.25
+brightness = 0.4104994773232
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 38.331
+duration = 0.3038
+midi = 69
+velocity = 0.694
+pan = -0.28
+brightness = 0.6027030461361956
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 38.3447
+duration = 0.42
+midi = 57
+velocity = 0.369
+pan = 0.25
+brightness = 0.41400042686602784
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 38.34823
+duration = 0.615
+midi = 32
+velocity = 0.4839
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 38.35664
+duration = 0.2175
+midi = 38
+velocity = 0.3803
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 38.3637
+duration = 0.42
+midi = 60
+velocity = 0.352
+pan = 0.25
+brightness = 0.4044257122235071
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 38.3889
+duration = 0.42
+midi = 65
+velocity = 0.36
+pan = 0.25
+brightness = 0.4088770164886263
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 38.7183
+duration = 0.3038
+midi = 67
+velocity = 0.665
+pan = -0.28
+brightness = 0.5854869629769185
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 38.85516
+duration = 0.2175
+midi = 37
+velocity = 0.2971
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 39.0833
+duration = 2.55
+midi = 45
+velocity = 0.471
+pan = 0.13
+brightness = 0.4731070400243908
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 39.0874
+duration = 1.0575
+midi = 64
+velocity = 0.781
+pan = -0.28
+brightness = 0.6530450784426816
+room_send = 0.32
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 39.08988
+duration = 0.3
+midi = 36
+velocity = 0.4167
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 39.10605
+duration = 0.9375
+midi = 33
+velocity = 0.6067
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 39.1132
+duration = 1.425
+midi = 39
+velocity = 0.2859
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 39.13
+duration = 2.55
+midi = 52
+velocity = 0.498
+pan = 0.13
+brightness = 0.4889117136136578
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 39.1546
+duration = 2.55
+midi = 55
+velocity = 0.504
+pan = 0.13
+brightness = 0.49220111003065653
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 39.2003
+duration = 2.55
+midi = 60
+velocity = 0.48
+pan = 0.13
+brightness = 0.478356229646568
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 39.6956
+duration = 0.42
+midi = 52
+velocity = 0.375
+pan = 0.25
+brightness = 0.41775996382429004
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 39.716
+duration = 0.42
+midi = 55
+velocity = 0.385
+pan = 0.25
+brightness = 0.42321378589299585
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 39.727
+duration = 0.42
+midi = 60
+velocity = 0.385
+pan = 0.25
+brightness = 0.4230616899169902
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 39.86054
+duration = 0.2175
+midi = 38
+velocity = 0.3788
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 40.2157
+duration = 0.3038
+midi = 60
+velocity = 0.674
+pan = -0.28
+brightness = 0.5908451236064907
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 40.30369
+duration = 0.2475
+midi = 40
+velocity = 0.4002
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 40.33543
+duration = 0.2175
+midi = 37
+velocity = 0.334
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 40.5859
+duration = 0.705
+midi = 59
+velocity = 0.788
+pan = -0.28
+brightness = 0.656847576241292
+room_send = 0.32
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 40.59042
+duration = 0.3
+midi = 36
+velocity = 0.3406
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 40.60679
+duration = 0.6
+midi = 45
+velocity = 0.5813
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 40.60844
+duration = 1.47
+midi = 39
+velocity = 0.2595
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 40.8099
+duration = 0.42
+midi = 52
+velocity = 0.35
+pan = 0.25
+brightness = 0.40278578743374804
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 40.8364
+duration = 0.42
+midi = 55
+velocity = 0.386
+pan = 0.25
+brightness = 0.4241618874055298
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 40.8505
+duration = 0.42
+midi = 60
+velocity = 0.389
+pan = 0.25
+brightness = 0.42585797600801967
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 41.3447
+duration = 0.705
+midi = 57
+velocity = 0.818
+pan = -0.28
+brightness = 0.6743402054772123
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 41.3464
+duration = 0.42
+midi = 52
+velocity = 0.348
+pan = 0.25
+brightness = 0.40155185653154923
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 41.3516
+duration = 0.615
+midi = 35
+velocity = 0.4875
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 41.36122
+duration = 0.2175
+midi = 38
+velocity = 0.4
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 41.3681
+duration = 0.42
+midi = 55
+velocity = 0.381
+pan = 0.25
+brightness = 0.4208082193188057
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 41.3734
+duration = 0.42
+midi = 60
+velocity = 0.366
+pan = 0.25
+brightness = 0.4120265918052084
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 41.84824
+duration = 0.2175
+midi = 37
+velocity = 0.2819
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 42.082
+duration = 2.55
+midi = 46
+velocity = 0.493
+pan = 0.13
+brightness = 0.4860298929817854
+room_send = 0.21
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 42.09045
+duration = 0.3
+midi = 36
+velocity = 0.3979
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 42.0978
+duration = 0.3038
+midi = 58
+velocity = 0.823
+pan = -0.28
+brightness = 0.6775663676180721
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 42.1031
+duration = 0.9375
+midi = 34
+velocity = 0.6321
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 42.11402
+duration = 1.425
+midi = 39
+velocity = 0.2697
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 42.1191
+duration = 2.55
+midi = 53
+velocity = 0.468
+pan = 0.13
+brightness = 0.4715731062113162
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 42.1628
+duration = 2.55
+midi = 57
+velocity = 0.501
+pan = 0.13
+brightness = 0.49050977819567754
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 42.1897
+duration = 2.55
+midi = 62
+velocity = 0.478
+pan = 0.13
+brightness = 0.4772294973514055
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 42.4638
+duration = 0.3038
+midi = 62
+velocity = 0.657
+pan = -0.28
+brightness = 0.5809125084043554
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 42.6822
+duration = 0.42
+midi = 53
+velocity = 0.35
+pan = 0.25
+brightness = 0.4032405305500467
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 42.7156
+duration = 0.42
+midi = 57
+velocity = 0.356
+pan = 0.25
+brightness = 0.40644831017665717
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 42.73
+duration = 0.42
+midi = 62
+velocity = 0.391
+pan = 0.25
+brightness = 0.4266636769582704
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 42.8409
+duration = 0.3038
+midi = 65
+velocity = 0.67
+pan = -0.28
+brightness = 0.5883210728320194
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 42.86031
+duration = 0.2175
+midi = 38
+velocity = 0.375
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 43.2237
+duration = 1.0575
+midi = 69
+velocity = 0.811
+pan = -0.28
+brightness = 0.670182678271248
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 43.30585
+duration = 0.2475
+midi = 41
+velocity = 0.4116
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 43.33514
+duration = 0.2175
+midi = 37
+velocity = 0.3348
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 43.58702
+duration = 0.3
+midi = 36
+velocity = 0.3419
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 43.59712
+duration = 0.6
+midi = 46
+velocity = 0.5648
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 43.61661
+duration = 1.47
+midi = 39
+velocity = 0.2564
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 43.8145
+duration = 0.42
+midi = 53
+velocity = 0.343
+pan = 0.25
+brightness = 0.39905167577576045
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 43.8395
+duration = 0.42
+midi = 57
+velocity = 0.381
+pan = 0.25
+brightness = 0.4208888999842238
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 43.8597
+duration = 0.42
+midi = 62
+velocity = 0.38
+pan = 0.25
+brightness = 0.42062833617994033
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 44.3357
+duration = 0.705
+midi = 67
+velocity = 0.803
+pan = -0.28
+brightness = 0.6657927038633283
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 44.3443
+duration = 0.42
+midi = 53
+velocity = 0.364
+pan = 0.25
+brightness = 0.4109038579421125
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 44.35149
+duration = 0.615
+midi = 35
+velocity = 0.4954
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 44.3572
+duration = 0.42
+midi = 57
+velocity = 0.359
+pan = 0.25
+brightness = 0.40812874501036406
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 44.36029
+duration = 0.2175
+midi = 38
+velocity = 0.4033
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 44.3854
+duration = 0.42
+midi = 62
+velocity = 0.386
+pan = 0.25
+brightness = 0.423599056805236
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 44.84895
+duration = 0.2175
+midi = 37
+velocity = 0.2907
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 45.08754
+duration = 0.3
+midi = 36
+velocity = 0.413
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 45.0896
+duration = 2.55
+midi = 48
+velocity = 0.475
+pan = 0.13
+brightness = 0.4756923505749774
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 45.0985
+duration = 0.705
+midi = 64
+velocity = 0.832
+pan = -0.28
+brightness = 0.6826211903809316
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 45.10082
+duration = 0.9375
+midi = 36
+velocity = 0.6542
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 45.10503
+duration = 1.425
+midi = 39
+velocity = 0.284
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 45.1272
+duration = 2.55
+midi = 55
+velocity = 0.474
+pan = 0.13
+brightness = 0.4749730958024553
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 45.1586
+duration = 2.55
+midi = 58
+velocity = 0.473
+pan = 0.13
+brightness = 0.4745219716004449
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 45.1887
+duration = 2.55
+midi = 64
+velocity = 0.514
+pan = 0.13
+brightness = 0.49833060609995783
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 45.6989
+duration = 0.42
+midi = 55
+velocity = 0.345
+pan = 0.25
+brightness = 0.40022019135084763
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 45.7109
+duration = 0.42
+midi = 58
+velocity = 0.375
+pan = 0.25
+brightness = 0.41733697495081823
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 45.723
+duration = 0.42
+midi = 64
+velocity = 0.371
+pan = 0.25
+brightness = 0.41519670250832563
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 45.8431
+duration = 0.705
+midi = 62
+velocity = 0.812
+pan = -0.28
+brightness = 0.6711631182229361
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 45.85844
+duration = 0.2175
+midi = 38
+velocity = 0.3855
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 46.30291
+duration = 0.2475
+midi = 43
+velocity = 0.4101
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 46.34768
+duration = 0.2175
+midi = 37
+velocity = 0.3307
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 46.58413
+duration = 0.3
+midi = 36
+velocity = 0.3428
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 46.5952
+duration = 1.0575
+midi = 60
+velocity = 0.831
+pan = -0.28
+brightness = 0.6818701241784968
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 46.605
+duration = 0.6
+midi = 48
+velocity = 0.5818
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 46.61568
+duration = 1.47
+midi = 39
+velocity = 0.2551
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 46.8222
+duration = 0.42
+midi = 55
+velocity = 0.346
+pan = 0.25
+brightness = 0.40086665040485675
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 46.83
+duration = 0.42
+midi = 58
+velocity = 0.382
+pan = 0.25
+brightness = 0.42146992429285457
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 46.8556
+duration = 0.42
+midi = 64
+velocity = 0.387
+pan = 0.25
+brightness = 0.42428661038890436
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 47.3474
+duration = 0.42
+midi = 55
+velocity = 0.36
+pan = 0.25
+brightness = 0.4086158750708333
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 47.35489
+duration = 0.2175
+midi = 38
+velocity = 0.396
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 47.35606
+duration = 0.615
+midi = 39
+velocity = 0.5003
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 47.3627
+duration = 0.42
+midi = 58
+velocity = 0.348
+pan = 0.25
+brightness = 0.4016923809888
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 47.3742
+duration = 0.42
+midi = 64
+velocity = 0.36
+pan = 0.25
+brightness = 0.4089548174686125
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 47.60904
+duration = 0.2175
+midi = 37
+velocity = 0.2646
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 47.86162
+duration = 0.2175
+midi = 40
+velocity = 0.403
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 48.0825
+duration = 0.3
+midi = 36
+velocity = 0.4136
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 48.0827
+duration = 1.0575
+midi = 62
+velocity = 0.788
+pan = -0.28
+brightness = 0.656880009211896
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 48.09729
+duration = 0.9375
+midi = 38
+velocity = 0.643
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 48.0979
+duration = 2.55
+midi = 50
+velocity = 0.492
+pan = 0.13
+brightness = 0.48538627250317246
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 48.10657
+duration = 1.425
+midi = 39
+velocity = 0.2697
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 48.1311
+duration = 2.55
+midi = 57
+velocity = 0.507
+pan = 0.13
+brightness = 0.49430273937428176
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 48.1622
+duration = 2.55
+midi = 60
+velocity = 0.482
+pan = 0.13
+brightness = 0.4796862005398196
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 48.1889
+duration = 2.55
+midi = 65
+velocity = 0.48
+pan = 0.13
+brightness = 0.47864394269588045
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 48.6927
+duration = 0.42
+midi = 57
+velocity = 0.344
+pan = 0.25
+brightness = 0.39963247058033524
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 48.717
+duration = 0.42
+midi = 60
+velocity = 0.382
+pan = 0.25
+brightness = 0.4213519676108647
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 48.7278
+duration = 0.42
+midi = 65
+velocity = 0.395
+pan = 0.25
+brightness = 0.4293005413246692
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 48.86158
+duration = 0.2175
+midi = 38
+velocity = 0.3852
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 49.2083
+duration = 0.3038
+midi = 76
+velocity = 0.666
+pan = -0.28
+brightness = 0.5865359651503962
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 49.29769
+duration = 0.2475
+midi = 45
+velocity = 0.4174
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 49.34713
+duration = 0.2175
+midi = 37
+velocity = 0.3306
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 49.58551
+duration = 0.3
+midi = 36
+velocity = 0.3389
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 49.5878
+duration = 0.705
+midi = 72
+velocity = 0.797
+pan = -0.28
+brightness = 0.6623601092583065
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 49.59828
+duration = 0.6
+midi = 50
+velocity = 0.5701
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 49.60998
+duration = 1.47
+midi = 39
+velocity = 0.2503
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 49.807
+duration = 0.42
+midi = 57
+velocity = 0.376
+pan = 0.25
+brightness = 0.41833263239385843
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 49.8409
+duration = 0.42
+midi = 60
+velocity = 0.386
+pan = 0.25
+brightness = 0.42376963102870513
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 49.8613
+duration = 0.42
+midi = 65
+velocity = 0.366
+pan = 0.25
+brightness = 0.41221416164956837
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 50.339
+duration = 0.3038
+midi = 69
+velocity = 0.698
+pan = -0.28
+brightness = 0.6050720350889143
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 50.3397
+duration = 0.42
+midi = 57
+velocity = 0.35
+pan = 0.25
+brightness = 0.4030539750404907
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 50.35231
+duration = 0.615
+midi = 32
+velocity = 0.475
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 50.35984
+duration = 0.2175
+midi = 38
+velocity = 0.3901
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 50.3665
+duration = 0.42
+midi = 60
+velocity = 0.384
+pan = 0.25
+brightness = 0.4225610128949915
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 50.3819
+duration = 0.42
+midi = 65
+velocity = 0.378
+pan = 0.25
+brightness = 0.4194150526169427
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 50.7169
+duration = 0.3038
+midi = 67
+velocity = 0.664
+pan = -0.28
+brightness = 0.5853465322072889
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 50.85332
+duration = 0.2175
+midi = 37
+velocity = 0.2985
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 51.0879
+duration = 1.0575
+midi = 64
+velocity = 0.829
+pan = -0.28
+brightness = 0.6806040006055647
+room_send = 0.32
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 51.08832
+duration = 0.3
+midi = 36
+velocity = 0.4171
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 51.0888
+duration = 2.55
+midi = 45
+velocity = 0.465
+pan = 0.13
+brightness = 0.4696828550085942
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 51.09663
+duration = 0.9375
+midi = 33
+velocity = 0.6222
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 51.11702
+duration = 1.425
+midi = 39
+velocity = 0.2896
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 51.1331
+duration = 2.55
+midi = 52
+velocity = 0.492
+pan = 0.13
+brightness = 0.4853690837367092
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 51.1587
+duration = 2.55
+midi = 55
+velocity = 0.502
+pan = 0.13
+brightness = 0.4913535937684215
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 51.1997
+duration = 2.55
+midi = 60
+velocity = 0.516
+pan = 0.13
+brightness = 0.49915166546741147
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 51.6868
+duration = 0.42
+midi = 52
+velocity = 0.362
+pan = 0.25
+brightness = 0.4099194515396398
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 51.7123
+duration = 0.42
+midi = 55
+velocity = 0.374
+pan = 0.25
+brightness = 0.4172002526055539
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 51.7258
+duration = 0.42
+midi = 60
+velocity = 0.393
+pan = 0.25
+brightness = 0.4277422901971276
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 51.8616
+duration = 0.2175
+midi = 38
+velocity = 0.3794
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 52.2142
+duration = 0.3038
+midi = 67
+velocity = 0.703
+pan = -0.28
+brightness = 0.6076417545131203
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 52.30522
+duration = 0.2475
+midi = 40
+velocity = 0.405
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 52.33444
+duration = 0.2175
+midi = 37
+velocity = 0.3525
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 52.58137
+duration = 0.3
+midi = 36
+velocity = 0.3317
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 52.59401
+duration = 0.6
+midi = 45
+velocity = 0.5797
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 52.5987
+duration = 0.705
+midi = 69
+velocity = 0.834
+pan = -0.28
+brightness = 0.6835100549628642
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 52.61087
+duration = 1.47
+midi = 39
+velocity = 0.2536
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 52.8074
+duration = 0.42
+midi = 52
+velocity = 0.351
+pan = 0.25
+brightness = 0.40334562399745894
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 52.827
+duration = 0.42
+midi = 55
+velocity = 0.362
+pan = 0.25
+brightness = 0.40986504757137027
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 52.8553
+duration = 0.42
+midi = 60
+velocity = 0.393
+pan = 0.25
+brightness = 0.427848691041431
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 53.3383
+duration = 0.705
+midi = 72
+velocity = 0.836
+pan = -0.28
+brightness = 0.6846551402436445
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 53.3389
+duration = 0.42
+midi = 52
+velocity = 0.363
+pan = 0.25
+brightness = 0.4107448484871762
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 53.35058
+duration = 0.615
+midi = 40
+velocity = 0.4808
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 53.3597
+duration = 0.42
+midi = 55
+velocity = 0.381
+pan = 0.25
+brightness = 0.4211546581756104
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 53.36413
+duration = 0.2175
+midi = 38
+velocity = 0.3752
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 53.3871
+duration = 0.42
+midi = 60
+velocity = 0.38
+pan = 0.25
+brightness = 0.42057612242914566
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 53.85871
+duration = 0.2175
+midi = 37
+velocity = 0.2948
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 54.0833
+duration = 0.3038
+midi = 74
+velocity = 0.822
+pan = -0.28
+brightness = 0.676739435481263
+room_send = 0.32
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 54.08527
+duration = 0.3
+midi = 36
+velocity = 0.4012
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 54.0868
+duration = 2.55
+midi = 51
+velocity = 0.496
+pan = 0.13
+brightness = 0.48787268563824565
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 54.10579
+duration = 1.425
+midi = 39
+velocity = 0.2894
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 54.10609
+duration = 0.9375
+midi = 39
+velocity = 0.6485
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 54.1181
+duration = 2.55
+midi = 55
+velocity = 0.479
+pan = 0.13
+brightness = 0.47772391067066383
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 54.1549
+duration = 2.55
+midi = 58
+velocity = 0.519
+pan = 0.13
+brightness = 0.501059559222418
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 54.1903
+duration = 2.55
+midi = 62
+velocity = 0.482
+pan = 0.13
+brightness = 0.4792825689518608
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 54.4627
+duration = 0.3038
+midi = 75
+velocity = 0.673
+pan = -0.28
+brightness = 0.5901893927425379
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 54.6823
+duration = 0.42
+midi = 55
+velocity = 0.347
+pan = 0.25
+brightness = 0.40154965522482544
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 54.713
+duration = 0.42
+midi = 58
+velocity = 0.354
+pan = 0.25
+brightness = 0.40547132899623906
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 54.7393
+duration = 0.42
+midi = 62
+velocity = 0.375
+pan = 0.25
+brightness = 0.4172439267828707
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 54.8402
+duration = 0.3038
+midi = 79
+velocity = 0.717
+pan = -0.28
+brightness = 0.6160866839484704
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 54.85679
+duration = 0.2175
+midi = 38
+velocity = 0.3922
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 55.2156
+duration = 1.0575
+midi = 77
+velocity = 0.819
+pan = -0.28
+brightness = 0.6749947680799913
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 55.30547
+duration = 0.2475
+midi = 46
+velocity = 0.4051
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 55.34127
+duration = 0.2175
+midi = 37
+velocity = 0.3446
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 55.58778
+duration = 0.3
+midi = 36
+velocity = 0.348
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 55.5989
+duration = 0.6
+midi = 51
+velocity = 0.5423
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 55.61525
+duration = 1.47
+midi = 39
+velocity = 0.2529
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 55.8191
+duration = 0.42
+midi = 55
+velocity = 0.373
+pan = 0.25
+brightness = 0.41638585892580193
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 55.8421
+duration = 0.42
+midi = 58
+velocity = 0.354
+pan = 0.25
+brightness = 0.40529606162316945
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 55.8508
+duration = 0.42
+midi = 62
+velocity = 0.397
+pan = 0.25
+brightness = 0.43009547283869964
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 56.3356
+duration = 0.705
+midi = 75
+velocity = 0.829
+pan = -0.28
+brightness = 0.6808583587282435
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 56.3367
+duration = 0.42
+midi = 55
+velocity = 0.339
+pan = 0.25
+brightness = 0.39663523762023134
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 56.34483
+duration = 0.615
+midi = 35
+velocity = 0.4995
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 56.3643
+duration = 0.42
+midi = 58
+velocity = 0.372
+pan = 0.25
+brightness = 0.415485945428923
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 56.36518
+duration = 0.2175
+midi = 38
+velocity = 0.3902
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 56.373
+duration = 0.42
+midi = 62
+velocity = 0.382
+pan = 0.25
+brightness = 0.4216839352063826
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 56.84895
+duration = 0.2175
+midi = 37
+velocity = 0.3004
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 57.08129
+duration = 0.3
+midi = 36
+velocity = 0.4242
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 57.0819
+duration = 1.41
+midi = 76
+velocity = 0.76
+pan = -0.28
+brightness = 0.6405982590409709
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 57.0898
+duration = 2.55
+midi = 48
+velocity = 0.487
+pan = 0.13
+brightness = 0.48250242856746867
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 57.10469
+duration = 1.425
+midi = 39
+velocity = 0.2835
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 57.10563
+duration = 0.9375
+midi = 36
+velocity = 0.6291
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 57.1304
+duration = 2.55
+midi = 55
+velocity = 0.502
+pan = 0.13
+brightness = 0.49106818935082974
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 57.1528
+duration = 2.55
+midi = 58
+velocity = 0.502
+pan = 0.13
+brightness = 0.49108451677754245
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 57.2009
+duration = 2.55
+midi = 64
+velocity = 0.508
+pan = 0.13
+brightness = 0.49458508537764473
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 57.6812
+duration = 0.42
+midi = 55
+velocity = 0.352
+pan = 0.25
+brightness = 0.4039710754063469
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 57.7089
+duration = 0.42
+midi = 58
+velocity = 0.381
+pan = 0.25
+brightness = 0.42126948385462054
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 57.7363
+duration = 0.42
+midi = 64
+velocity = 0.365
+pan = 0.25
+brightness = 0.41142340835572966
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 57.86353
+duration = 0.2175
+midi = 38
+velocity = 0.3899
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 58.29914
+duration = 0.2475
+midi = 43
+velocity = 0.3959
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 58.34665
+duration = 0.2175
+midi = 37
+velocity = 0.3463
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 58.5832
+duration = 0.705
+midi = 70
+velocity = 0.76
+pan = -0.28
+brightness = 0.6405185405684501
+room_send = 0.32
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 58.59147
+duration = 0.3
+midi = 36
+velocity = 0.3486
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 58.60289
+duration = 0.6
+midi = 48
+velocity = 0.5433
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 58.60876
+duration = 1.47
+midi = 39
+velocity = 0.24
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 58.8208
+duration = 0.42
+midi = 55
+velocity = 0.345
+pan = 0.25
+brightness = 0.4003069785937784
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 58.8398
+duration = 0.42
+midi = 58
+velocity = 0.349
+pan = 0.25
+brightness = 0.40226068849493496
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 58.8587
+duration = 0.42
+midi = 64
+velocity = 0.37
+pan = 0.25
+brightness = 0.414534767619531
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 59.3451
+duration = 0.615
+midi = 38
+velocity = 0.4956
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 59.3469
+duration = 0.42
+midi = 55
+velocity = 0.375
+pan = 0.25
+brightness = 0.4175660004496889
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 59.3565
+duration = 0.42
+midi = 58
+velocity = 0.375
+pan = 0.25
+brightness = 0.41768590738863975
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 59.36787
+duration = 0.2175
+midi = 38
+velocity = 0.3971
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 59.3902
+duration = 0.42
+midi = 64
+velocity = 0.38
+pan = 0.25
+brightness = 0.4203517938476167
+room_send = 0.21
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 59.61913
+duration = 0.2175
+midi = 37
+velocity = 0.2693
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 59.86084
+duration = 0.2175
+midi = 40
+velocity = 0.4245
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 60.0839
+duration = 2.115
+midi = 80
+velocity = 0.648
+pan = -0.13
+brightness = 0.5760120977057603
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 60.10288
+duration = 2.175
+midi = 37
+velocity = 0.4813
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 60.8376
+duration = 1.125
+midi = 60
+velocity = 0.49
+pan = -0.28
+brightness = 0.4841460959581713
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 61.1272
+duration = 1.125
+midi = 68
+velocity = 0.513
+pan = -0.28
+brightness = 0.4974146612380158
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 61.415
+duration = 1.125
+midi = 65
+velocity = 0.481
+pan = -0.28
+brightness = 0.4791807664204136
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 61.698
+duration = 1.125
+midi = 75
+velocity = 0.525
+pan = -0.28
+brightness = 0.5046637383072266
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 62.1553
+duration = 0.75
+midi = 68
+velocity = 0.359
+pan = -0.28
+brightness = 0.4083607887040173
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 62.347
+duration = 0.705
+midi = 79
+velocity = 0.634
+pan = -0.13
+brightness = 0.567984108302122
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 62.3627
+duration = 0.75
+midi = 65
+velocity = 0.389
+pan = -0.28
+brightness = 0.4256388663158027
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 62.5578
+duration = 0.75
+midi = 60
+velocity = 0.413
+pan = -0.28
+brightness = 0.4393294064287362
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 63.0959
+duration = 1.41
+midi = 77
+velocity = 0.683
+pan = -0.13
+brightness = 0.5959201030447556
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 63.831
+duration = 1.125
+midi = 60
+velocity = 0.507
+pan = -0.28
+brightness = 0.4938934947429773
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 64.1176
+duration = 1.125
+midi = 68
+velocity = 0.509
+pan = -0.28
+brightness = 0.49517339804852667
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 64.22903
+duration = 1.5
+midi = 39
+velocity = 0.2444
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 64.4175
+duration = 1.125
+midi = 65
+velocity = 0.504
+pan = -0.28
+brightness = 0.4925088441680213
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 64.6986
+duration = 1.125
+midi = 75
+velocity = 0.523
+pan = -0.28
+brightness = 0.5030629995719671
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 65.1553
+duration = 0.75
+midi = 68
+velocity = 0.376
+pan = -0.28
+brightness = 0.41785812721255744
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 65.3561
+duration = 0.75
+midi = 65
+velocity = 0.386
+pan = -0.28
+brightness = 0.42362918230409885
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 65.564
+duration = 0.75
+midi = 60
+velocity = 0.38
+pan = -0.28
+brightness = 0.4201785807019778
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 66.0929
+duration = 2.115
+midi = 76
+velocity = 0.622
+pan = -0.13
+brightness = 0.5608959768745061
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 66.10297
+duration = 2.175
+midi = 41
+velocity = 0.4709
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 66.8339
+duration = 1.125
+midi = 57
+velocity = 0.481
+pan = -0.28
+brightness = 0.4789720082241855
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 67.128
+duration = 1.125
+midi = 67
+velocity = 0.48
+pan = -0.28
+brightness = 0.47813453195555455
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 67.4089
+duration = 1.125
+midi = 64
+velocity = 0.482
+pan = -0.28
+brightness = 0.4797025286729813
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 67.6943
+duration = 1.125
+midi = 72
+velocity = 0.525
+pan = -0.28
+brightness = 0.5046921192041832
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 68.1486
+duration = 0.75
+midi = 67
+velocity = 0.395
+pan = -0.28
+brightness = 0.4292025229781167
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 68.338
+duration = 0.705
+midi = 74
+velocity = 0.678
+pan = -0.13
+brightness = 0.5931249484412837
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 68.3547
+duration = 0.75
+midi = 64
+velocity = 0.366
+pan = -0.28
+brightness = 0.41222314113465197
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 68.5655
+duration = 0.75
+midi = 57
+velocity = 0.378
+pan = -0.28
+brightness = 0.4194026942449109
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 69.0941
+duration = 1.41
+midi = 72
+velocity = 0.669
+pan = -0.13
+brightness = 0.5879842300523863
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 69.8473
+duration = 1.125
+midi = 57
+velocity = 0.506
+pan = -0.28
+brightness = 0.49355141454181445
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 70.1324
+duration = 1.125
+midi = 67
+velocity = 0.501
+pan = -0.28
+brightness = 0.49049730224054916
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 70.4177
+duration = 1.125
+midi = 64
+velocity = 0.526
+pan = -0.28
+brightness = 0.50522666925697
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 70.696
+duration = 1.125
+midi = 72
+velocity = 0.494
+pan = -0.28
+brightness = 0.48625263085631465
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 71.1527
+duration = 0.75
+midi = 67
+velocity = 0.395
+pan = -0.28
+brightness = 0.4291706592701327
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 71.3557
+duration = 0.75
+midi = 64
+velocity = 0.376
+pan = -0.28
+brightness = 0.4178080767150967
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 71.5583
+duration = 0.75
+midi = 57
+velocity = 0.4
+pan = -0.28
+brightness = 0.4321541525311031
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 72.0964
+duration = 1.0575
+midi = 75
+velocity = 0.659
+pan = -0.13
+brightness = 0.582507639643926
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 72.10434
+duration = 2.175
+midi = 32
+velocity = 0.4778
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 72.8314
+duration = 1.125
+midi = 55
+velocity = 0.483
+pan = -0.28
+brightness = 0.48012839648046074
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 73.1169
+duration = 1.125
+midi = 63
+velocity = 0.473
+pan = -0.28
+brightness = 0.474412252229404
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 73.218
+duration = 0.3038
+midi = 72
+velocity = 0.573
+pan = -0.13
+brightness = 0.5321987659495078
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 73.4118
+duration = 1.125
+midi = 60
+velocity = 0.478
+pan = -0.28
+brightness = 0.47722265150047
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 73.5985
+duration = 1.41
+midi = 68
+velocity = 0.665
+pan = -0.13
+brightness = 0.5854895514869862
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 73.7026
+duration = 1.125
+midi = 70
+velocity = 0.509
+pan = -0.28
+brightness = 0.4954268215894338
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 74.1538
+duration = 0.75
+midi = 63
+velocity = 0.38
+pan = -0.28
+brightness = 0.4204259374520076
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 74.3635
+duration = 0.75
+midi = 60
+velocity = 0.403
+pan = -0.28
+brightness = 0.43360119457222757
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 74.5578
+duration = 0.75
+midi = 55
+velocity = 0.402
+pan = -0.28
+brightness = 0.4329141887242642
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 75.0817
+duration = 1.0575
+midi = 67
+velocity = 0.685
+pan = -0.13
+brightness = 0.5970297334033419
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 75.8387
+duration = 1.125
+midi = 58
+velocity = 0.464
+pan = -0.28
+brightness = 0.46917281460190136
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 76.1305
+duration = 1.125
+midi = 67
+velocity = 0.483
+pan = -0.28
+brightness = 0.48038695723694114
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 76.2127
+duration = 0.3038
+midi = 70
+velocity = 0.574
+pan = -0.13
+brightness = 0.5327691617134008
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 76.23885
+duration = 1.5
+midi = 39
+velocity = 0.2403
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 76.411
+duration = 1.125
+midi = 62
+velocity = 0.483
+pan = -0.28
+brightness = 0.4802291186970711
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 76.5905
+duration = 1.41
+midi = 74
+velocity = 0.682
+pan = -0.13
+brightness = 0.5953077169657314
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 76.6942
+duration = 1.125
+midi = 72
+velocity = 0.527
+pan = -0.28
+brightness = 0.5055871136923364
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 77.158
+duration = 0.75
+midi = 67
+velocity = 0.397
+pan = -0.28
+brightness = 0.4300600549313743
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 77.3638
+duration = 0.75
+midi = 62
+velocity = 0.381
+pan = -0.28
+brightness = 0.42119000688335106
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 77.5576
+duration = 0.75
+midi = 58
+velocity = 0.376
+pan = -0.28
+brightness = 0.4180156652752438
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 78.088
+duration = 1.0575
+midi = 69
+velocity = 0.666
+pan = -0.13
+brightness = 0.5861028609669825
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 78.09831
+duration = 2.175
+midi = 31
+velocity = 0.4676
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 78.842
+duration = 1.125
+midi = 58
+velocity = 0.492
+pan = -0.28
+brightness = 0.4852634222232419
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 79.126
+duration = 1.125
+midi = 69
+velocity = 0.489
+pan = -0.28
+brightness = 0.48337423756994435
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 79.2142
+duration = 0.3038
+midi = 67
+velocity = 0.567
+pan = -0.13
+brightness = 0.5287569814127071
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 79.4172
+duration = 1.125
+midi = 62
+velocity = 0.504
+pan = -0.28
+brightness = 0.4920583848882574
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 79.5894
+duration = 0.705
+midi = 65
+velocity = 0.675
+pan = -0.13
+brightness = 0.5914377743584474
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 79.6924
+duration = 1.125
+midi = 74
+velocity = 0.523
+pan = -0.28
+brightness = 0.5035667856792905
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 80.1557
+duration = 0.75
+midi = 69
+velocity = 0.368
+pan = -0.28
+brightness = 0.41350624815822756
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 80.3382
+duration = 0.705
+midi = 62
+velocity = 0.632
+pan = -0.13
+brightness = 0.5664675064272431
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 80.3594
+duration = 0.75
+midi = 62
+velocity = 0.398
+pan = -0.28
+brightness = 0.43067106623839496
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 80.5516
+duration = 0.75
+midi = 58
+velocity = 0.403
+pan = -0.28
+brightness = 0.4337863095367621
+room_send = 0.32
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 81.0928
+duration = 1.41
+midi = 64
+velocity = 0.626
+pan = -0.13
+brightness = 0.5629064489851854
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 81.10656
+duration = 0.645
+midi = 36
+velocity = 0.6359
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 81.84675
+duration = 0.22125
+midi = 43
+velocity = 0.5219
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 82.22292
+duration = 0.3225
+midi = 46
+velocity = 0.6541
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 82.60425
+duration = 0.3225
+midi = 48
+velocity = 0.5278
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 82.61588
+duration = 1.44
+midi = 39
+velocity = 0.3724
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 82.98103
+duration = 0.3225
+midi = 50
+velocity = 0.6206
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 83.34707
+duration = 0.3225
+midi = 52
+velocity = 0.4659
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 83.71908
+duration = 0.3225
+midi = 55
+velocity = 0.4796
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 84.0816
+duration = 2.55
+midi = 41
+velocity = 0.465
+pan = 0.13
+brightness = 0.46994589741489073
+room_send = 0.21
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 84.0821
+duration = 0.3
+midi = 36
+velocity = 0.4118
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 84.0897
+duration = 0.75
+midi = 53
+velocity = 0.465
+pan = -0.28
+brightness = 0.469471661935304
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 84.095
+duration = 1.0575
+midi = 60
+velocity = 0.892
+pan = 0.25
+brightness = 0.7173751614279846
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 84.10528
+duration = 0.645
+midi = 41
+velocity = 0.5866
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 84.1103
+duration = 1.425
+midi = 39
+velocity = 0.2717
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 84.1244
+duration = 1.0575
+midi = 72
+velocity = 0.441
+pan = -0.13
+brightness = 0.4556011139014162
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 84.13
+duration = 2.55
+midi = 53
+velocity = 0.46
+pan = 0.13
+brightness = 0.4667267404149561
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 84.1518
+duration = 2.55
+midi = 57
+velocity = 0.472
+pan = 0.13
+brightness = 0.4735229563648245
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 84.1958
+duration = 2.55
+midi = 64
+velocity = 0.515
+pan = 0.13
+brightness = 0.49851963036343494
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 84.5082
+duration = 0.75
+midi = 64
+velocity = 0.348
+pan = -0.28
+brightness = 0.4019880424946872
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 84.8467
+duration = 0.4425
+midi = 45
+velocity = 0.4539
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 84.8471
+duration = 0.75
+midi = 57
+velocity = 0.448
+pan = -0.28
+brightness = 0.4596837149960996
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 84.85965
+duration = 0.2175
+midi = 38
+velocity = 0.3985
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 85.2122
+duration = 0.3038
+midi = 62
+velocity = 0.737
+pan = 0.25
+brightness = 0.627496183651201
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 85.2495
+duration = 0.3038
+midi = 74
+velocity = 0.366
+pan = -0.13
+brightness = 0.4124109595906022
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 85.2621
+duration = 0.75
+midi = 67
+velocity = 0.331
+pan = -0.28
+brightness = 0.39185757632795515
+room_send = 0.32
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 85.30652
+duration = 0.75
+midi = 53
+velocity = 0.37
+pan = 0.191
+room_send = 0.28
+brightness = 0.42
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 85.33829
+duration = 0.2175
+midi = 37
+velocity = 0.3299
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 85.58079
+duration = 0.3
+midi = 36
+velocity = 0.3424
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 85.583
+duration = 0.75
+midi = 53
+velocity = 0.453
+pan = -0.28
+brightness = 0.46273082355394257
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 85.5894
+duration = 0.705
+midi = 64
+velocity = 0.809
+pan = 0.25
+brightness = 0.6693400267310912
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 85.60416
+duration = 0.645
+midi = 48
+velocity = 0.6233
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 85.60912
+duration = 1.47
+midi = 39
+velocity = 0.2494
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 85.6164
+duration = 0.705
+midi = 76
+velocity = 0.417
+pan = -0.13
+brightness = 0.44185606605266015
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 86.0176
+duration = 0.75
+midi = 64
+velocity = 0.331
+pan = -0.28
+brightness = 0.39203113880072094
+room_send = 0.32
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 86.05531
+duration = 0.75
+midi = 67
+velocity = 0.4014
+pan = 0.289
+room_send = 0.28
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 86.3387
+duration = 0.75
+midi = 72
+velocity = 0.448
+pan = -0.28
+brightness = 0.4596538465390614
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 86.3451
+duration = 0.705
+midi = 69
+velocity = 0.864
+pan = 0.25
+brightness = 0.7011366532767738
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 86.34985
+duration = 0.645
+midi = 47
+velocity = 0.4923
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 86.35616
+duration = 0.2175
+midi = 38
+velocity = 0.3775
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 86.374
+duration = 0.705
+midi = 81
+velocity = 0.397
+pan = -0.13
+brightness = 0.43021669197505663
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 86.762
+duration = 0.75
+midi = 67
+velocity = 0.329
+pan = -0.28
+brightness = 0.39101240620925726
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 86.8585
+duration = 0.2175
+midi = 37
+velocity = 0.2786
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 87.0825
+duration = 2.55
+midi = 48
+velocity = 0.484
+pan = 0.13
+brightness = 0.480510534146628
+room_send = 0.21
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 87.09008
+duration = 0.3
+midi = 36
+velocity = 0.4099
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 87.0912
+duration = 0.75
+midi = 55
+velocity = 0.461
+pan = -0.28
+brightness = 0.46749201991944234
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 87.0967
+duration = 1.7625
+midi = 67
+velocity = 0.866
+pan = 0.25
+brightness = 0.7022994097367143
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 87.1014
+duration = 0.645
+midi = 36
+velocity = 0.5838
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 87.10924
+duration = 1.425
+midi = 39
+velocity = 0.2836
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 87.1168
+duration = 1.7625
+midi = 79
+velocity = 0.438
+pan = -0.13
+brightness = 0.4539048170933544
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 87.1272
+duration = 2.55
+midi = 55
+velocity = 0.482
+pan = 0.13
+brightness = 0.47974736788012656
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 87.1646
+duration = 2.55
+midi = 59
+velocity = 0.522
+pan = 0.13
+brightness = 0.5029398443618245
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 87.1881
+duration = 2.55
+midi = 64
+velocity = 0.477
+pan = 0.13
+brightness = 0.4766570704157612
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 87.5079
+duration = 0.75
+midi = 64
+velocity = 0.355
+pan = -0.28
+brightness = 0.4056726906532355
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 87.8459
+duration = 0.75
+midi = 59
+velocity = 0.464
+pan = -0.28
+brightness = 0.4691785175963939
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 87.85122
+duration = 0.4425
+midi = 40
+velocity = 0.468
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 87.86639
+duration = 0.2175
+midi = 38
+velocity = 0.3912
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 88.2556
+duration = 0.75
+midi = 67
+velocity = 0.333
+pan = -0.28
+brightness = 0.39291064677586374
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 88.33853
+duration = 0.2175
+midi = 37
+velocity = 0.352
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 88.5908
+duration = 0.75
+midi = 55
+velocity = 0.467
+pan = -0.28
+brightness = 0.4706904367086091
+room_send = 0.32
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 88.5925
+duration = 0.3
+midi = 36
+velocity = 0.329
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 88.59466
+duration = 0.7224
+midi = 43
+velocity = 0.5971
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 88.6173
+duration = 1.47
+midi = 39
+velocity = 0.2585
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 89.0195
+duration = 0.75
+midi = 64
+velocity = 0.362
+pan = -0.28
+brightness = 0.4101230297894655
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 89.3357
+duration = 0.3038
+midi = 64
+velocity = 0.718
+pan = 0.25
+brightness = 0.6165680364205539
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 89.3359
+duration = 0.75
+midi = 74
+velocity = 0.466
+pan = -0.28
+brightness = 0.47026799502486816
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 89.36568
+duration = 0.2175
+midi = 38
+velocity = 0.3992
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 89.3694
+duration = 0.3038
+midi = 76
+velocity = 0.348
+pan = -0.13
+brightness = 0.40155089622150014
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 89.43544
+duration = 0.5676
+midi = 42
+velocity = 0.5005
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 89.7114
+duration = 0.3038
+midi = 62
+velocity = 0.733
+pan = 0.25
+brightness = 0.6251634784706518
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 89.7519
+duration = 0.3038
+midi = 74
+velocity = 0.368
+pan = -0.13
+brightness = 0.4136292421608325
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 89.7694
+duration = 0.75
+midi = 67
+velocity = 0.33
+pan = -0.28
+brightness = 0.3916311809363745
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 89.84703
+duration = 0.2175
+midi = 37
+velocity = 0.2805
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 90.08204
+duration = 0.3
+midi = 36
+velocity = 0.4254
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 90.0842
+duration = 0.705
+midi = 58
+velocity = 0.818
+pan = 0.25
+brightness = 0.6747181187053891
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 90.0961
+duration = 2.55
+midi = 43
+velocity = 0.483
+pan = 0.13
+brightness = 0.48036486687168745
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 90.0976
+duration = 0.75
+midi = 53
+velocity = 0.459
+pan = -0.28
+brightness = 0.4661303459917717
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 90.10279
+duration = 0.645
+midi = 31
+velocity = 0.5796
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 90.10817
+duration = 1.425
+midi = 39
+velocity = 0.2694
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 90.1189
+duration = 2.55
+midi = 53
+velocity = 0.469
+pan = 0.13
+brightness = 0.47216885790063456
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 90.1239
+duration = 0.705
+midi = 70
+velocity = 0.435
+pan = -0.13
+brightness = 0.4524290757796978
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 90.1692
+duration = 2.55
+midi = 58
+velocity = 0.504
+pan = 0.13
+brightness = 0.4925276998337671
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 90.194
+duration = 2.55
+midi = 62
+velocity = 0.509
+pan = 0.13
+brightness = 0.4949641927471941
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 90.5127
+duration = 0.75
+midi = 62
+velocity = 0.33
+pan = -0.28
+brightness = 0.3915608975810178
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 90.8339
+duration = 0.75
+midi = 58
+velocity = 0.459
+pan = -0.28
+brightness = 0.4661775607271533
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 90.8432
+duration = 0.3038
+midi = 62
+velocity = 0.71
+pan = 0.25
+brightness = 0.6120192773301281
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 90.85544
+duration = 0.4425
+midi = 38
+velocity = 0.4579
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 90.86068
+duration = 0.2175
+midi = 38
+velocity = 0.3789
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 90.878
+duration = 0.3038
+midi = 74
+velocity = 0.367
+pan = -0.13
+brightness = 0.41286903802054997
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 91.2094
+duration = 0.3038
+midi = 65
+velocity = 0.7
+pan = 0.25
+brightness = 0.6061628906459615
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 91.2441
+duration = 0.3038
+midi = 77
+velocity = 0.363
+pan = -0.13
+brightness = 0.41080223460173415
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 91.2619
+duration = 0.75
+midi = 69
+velocity = 0.336
+pan = -0.28
+brightness = 0.39466323700212946
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 91.3419
+duration = 0.2175
+midi = 37
+velocity = 0.3363
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 91.59082
+duration = 0.3
+midi = 36
+velocity = 0.3456
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 91.5936
+duration = 1.0575
+midi = 69
+velocity = 0.879
+pan = 0.25
+brightness = 0.7095770326998065
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 91.5949
+duration = 0.75
+midi = 53
+velocity = 0.451
+pan = -0.28
+brightness = 0.4617836080257491
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 91.60202
+duration = 0.645
+midi = 41
+velocity = 0.6434
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 91.60627
+duration = 1.47
+midi = 39
+velocity = 0.2574
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 91.6283
+duration = 1.0575
+midi = 81
+velocity = 0.404
+pan = -0.13
+brightness = 0.43435454090464576
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 92.0224
+duration = 0.75
+midi = 62
+velocity = 0.36
+pan = -0.28
+brightness = 0.40905811535039904
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 92.3329
+duration = 0.75
+midi = 74
+velocity = 0.436
+pan = -0.28
+brightness = 0.45316767876348685
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 92.35452
+duration = 0.645
+midi = 33
+velocity = 0.4648
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 92.3673
+duration = 0.2175
+midi = 38
+velocity = 0.3994
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 92.7125
+duration = 0.3038
+midi = 67
+velocity = 0.733
+pan = 0.25
+brightness = 0.6250531518532896
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 92.7402
+duration = 0.3038
+midi = 79
+velocity = 0.36
+pan = -0.13
+brightness = 0.40884434810500947
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 92.764
+duration = 0.75
+midi = 69
+velocity = 0.331
+pan = -0.28
+brightness = 0.3922672171604097
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 92.85868
+duration = 0.2175
+midi = 37
+velocity = 0.2866
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 93.0878
+duration = 1.41
+midi = 65
+velocity = 0.89
+pan = 0.25
+brightness = 0.7163352160244076
+room_send = 0.21
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 93.08986
+duration = 0.3
+midi = 36
+velocity = 0.4143
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 93.0936
+duration = 0.75
+midi = 53
+velocity = 0.423
+pan = -0.28
+brightness = 0.44551092025205397
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 93.0943
+duration = 2.55
+midi = 46
+velocity = 0.47
+pan = 0.13
+brightness = 0.472442884847866
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 93.10057
+duration = 0.645
+midi = 34
+velocity = 0.5913
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 93.11271
+duration = 1.425
+midi = 39
+velocity = 0.2876
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 93.1183
+duration = 2.55
+midi = 53
+velocity = 0.461
+pan = 0.13
+brightness = 0.46747174589449064
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 93.1271
+duration = 1.41
+midi = 77
+velocity = 0.439
+pan = -0.13
+brightness = 0.4548949221241422
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 93.1677
+duration = 2.55
+midi = 57
+velocity = 0.491
+pan = 0.13
+brightness = 0.48477392783944845
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 93.1948
+duration = 2.55
+midi = 62
+velocity = 0.531
+pan = 0.13
+brightness = 0.508060399525591
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 93.5191
+duration = 0.75
+midi = 62
+velocity = 0.346
+pan = -0.28
+brightness = 0.4007195758031439
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 93.8356
+duration = 0.75
+midi = 57
+velocity = 0.436
+pan = -0.28
+brightness = 0.45262732635075054
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 93.84586
+duration = 0.4425
+midi = 41
+velocity = 0.4618
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 93.85657
+duration = 0.2175
+midi = 38
+velocity = 0.3979
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 94.2644
+duration = 0.75
+midi = 65
+velocity = 0.365
+pan = -0.28
+brightness = 0.4115007562787053
+room_send = 0.32
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 94.30939
+duration = 0.75
+midi = 46
+velocity = 0.3703
+pan = 0.142
+room_send = 0.28
+brightness = 0.42
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 94.33639
+duration = 0.2175
+midi = 37
+velocity = 0.3382
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 94.58634
+duration = 0.3
+midi = 36
+velocity = 0.3293
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 94.5911
+duration = 0.75
+midi = 53
+velocity = 0.446
+pan = -0.28
+brightness = 0.4588996027138847
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 94.5964
+duration = 0.705
+midi = 62
+velocity = 0.885
+pan = 0.25
+brightness = 0.7130884948148799
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 94.60287
+duration = 0.7224
+midi = 45
+velocity = 0.5934
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 94.60752
+duration = 1.47
+midi = 39
+velocity = 0.2587
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 94.6186
+duration = 0.705
+midi = 74
+velocity = 0.416
+pan = -0.13
+brightness = 0.44143843463279475
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 95.0207
+duration = 0.75
+midi = 62
+velocity = 0.35
+pan = -0.28
+brightness = 0.4031037881140743
+room_send = 0.32
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 95.05088
+duration = 0.75
+midi = 60
+velocity = 0.388
+pan = 0.24
+room_send = 0.28
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 95.3447
+duration = 0.75
+midi = 72
+velocity = 0.443
+pan = -0.28
+brightness = 0.4567359426523151
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 95.36536
+duration = 0.2175
+midi = 38
+velocity = 0.3957
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 95.44436
+duration = 0.5676
+midi = 40
+velocity = 0.4935
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 95.60921
+duration = 0.2175
+midi = 37
+velocity = 0.2537
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 95.7549
+duration = 0.75
+midi = 65
+velocity = 0.363
+pan = -0.28
+brightness = 0.4106187908890566
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 95.85476
+duration = 0.2175
+midi = 40
+velocity = 0.4221
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 96.0819
+duration = 1.0575
+midi = 60
+velocity = 0.889
+pan = 0.25
+brightness = 0.7154649233544552
+room_send = 0.21
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 96.08211
+duration = 0.3
+midi = 36
+velocity = 0.4135
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 96.0883
+duration = 2.55
+midi = 41
+velocity = 0.485
+pan = 0.13
+brightness = 0.4813707563026752
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 96.09319
+duration = 0.645
+midi = 41
+velocity = 0.6035
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 96.0968
+duration = 0.75
+midi = 53
+velocity = 0.469
+pan = -0.28
+brightness = 0.47174963481652527
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 96.11653
+duration = 1.425
+midi = 39
+velocity = 0.2885
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 96.1196
+duration = 2.55
+midi = 53
+velocity = 0.474
+pan = 0.13
+brightness = 0.4747842997899725
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 96.1244
+duration = 1.0575
+midi = 72
+velocity = 0.4
+pan = -0.13
+brightness = 0.43187527499213685
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 96.1553
+duration = 2.55
+midi = 57
+velocity = 0.494
+pan = 0.13
+brightness = 0.48667531619299653
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 96.1883
+duration = 2.55
+midi = 64
+velocity = 0.49
+pan = 0.13
+brightness = 0.4844114509331357
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 96.5217
+duration = 0.75
+midi = 64
+velocity = 0.346
+pan = -0.28
+brightness = 0.4008147370798635
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 96.8343
+duration = 0.75
+midi = 57
+velocity = 0.453
+pan = -0.28
+brightness = 0.46298685271363715
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 96.84318
+duration = 0.4425
+midi = 48
+velocity = 0.4804
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 96.85569
+duration = 0.2175
+midi = 38
+velocity = 0.4011
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 97.2174
+duration = 0.3038
+midi = 62
+velocity = 0.707
+pan = 0.25
+brightness = 0.610204626706626
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 97.2469
+duration = 0.3038
+midi = 74
+velocity = 0.351
+pan = -0.13
+brightness = 0.4033625406233668
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 97.2632
+duration = 0.75
+midi = 67
+velocity = 0.357
+pan = -0.28
+brightness = 0.4072014767652904
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 97.34386
+duration = 0.2175
+midi = 37
+velocity = 0.3443
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 97.58459
+duration = 0.3
+midi = 36
+velocity = 0.3294
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 97.5888
+duration = 0.705
+midi = 64
+velocity = 0.86
+pan = 0.25
+brightness = 0.6985165558970384
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 97.5916
+duration = 0.75
+midi = 53
+velocity = 0.457
+pan = -0.28
+brightness = 0.4649695259374871
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 97.60321
+duration = 0.645
+midi = 52
+velocity = 0.6398
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 97.61438
+duration = 1.47
+midi = 39
+velocity = 0.2588
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 97.6213
+duration = 0.705
+midi = 76
+velocity = 0.398
+pan = -0.13
+brightness = 0.43085085726039873
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 98.0138
+duration = 0.75
+midi = 64
+velocity = 0.356
+pan = -0.28
+brightness = 0.4062576009392659
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 98.3377
+duration = 0.705
+midi = 72
+velocity = 0.876
+pan = 0.25
+brightness = 0.7081029302346102
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 98.3451
+duration = 0.75
+midi = 72
+velocity = 0.452
+pan = -0.28
+brightness = 0.462364851519933
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 98.34738
+duration = 0.645
+midi = 46
+velocity = 0.4638
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 98.3656
+duration = 0.705
+midi = 84
+velocity = 0.409
+pan = -0.13
+brightness = 0.43737899185108997
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 98.36576
+duration = 0.2175
+midi = 38
+velocity = 0.4013
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 98.7653
+duration = 0.75
+midi = 67
+velocity = 0.367
+pan = -0.28
+brightness = 0.4129565968838489
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 98.85002
+duration = 0.2175
+midi = 37
+velocity = 0.2975
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 99.0857
+duration = 2.55
+midi = 45
+velocity = 0.467
+pan = 0.13
+brightness = 0.47110620445995344
+room_send = 0.21
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 99.08794
+duration = 0.3
+midi = 36
+velocity = 0.4075
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 99.089
+duration = 0.75
+midi = 52
+velocity = 0.449
+pan = -0.28
+brightness = 0.46046057135209956
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 99.0905
+duration = 1.0575
+midi = 71
+velocity = 0.882
+pan = 0.25
+brightness = 0.7116225881388487
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 99.09713
+duration = 0.645
+midi = 33
+velocity = 0.5776
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 99.11089
+duration = 1.425
+midi = 39
+velocity = 0.2822
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 99.1308
+duration = 1.0575
+midi = 83
+velocity = 0.42
+pan = -0.13
+brightness = 0.4437732005195574
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 99.1336
+duration = 2.55
+midi = 52
+velocity = 0.462
+pan = 0.13
+brightness = 0.4681330834737634
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 99.158
+duration = 2.55
+midi = 55
+velocity = 0.513
+pan = 0.13
+brightness = 0.4975080451480817
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 99.1891
+duration = 2.55
+midi = 60
+velocity = 0.493
+pan = 0.13
+brightness = 0.48610880112930827
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 99.5055
+duration = 0.75
+midi = 60
+velocity = 0.345
+pan = -0.28
+brightness = 0.40026364249189594
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 99.8438
+duration = 0.75
+midi = 55
+velocity = 0.427
+pan = -0.28
+brightness = 0.44746362377010984
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 99.84882
+duration = 0.4425
+midi = 40
+velocity = 0.4655
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 99.86736
+duration = 0.2175
+midi = 38
+velocity = 0.4052
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 100.2239
+duration = 0.3038
+midi = 69
+velocity = 0.716
+pan = 0.25
+brightness = 0.615203595417475
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 100.2491
+duration = 0.3038
+midi = 81
+velocity = 0.374
+pan = -0.13
+brightness = 0.416926878959425
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 100.2663
+duration = 0.75
+midi = 64
+velocity = 0.367
+pan = -0.28
+brightness = 0.4127630766598245
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 100.346
+duration = 0.2175
+midi = 37
+velocity = 0.3412
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 100.5828
+duration = 0.75
+midi = 52
+velocity = 0.455
+pan = -0.28
+brightness = 0.4640293581309652
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 100.5853
+duration = 0.705
+midi = 67
+velocity = 0.891
+pan = 0.25
+brightness = 0.7165108007189216
+room_send = 0.21
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 100.58908
+duration = 0.3
+midi = 36
+velocity = 0.3431
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 100.59754
+duration = 0.7224
+midi = 43
+velocity = 0.6259
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 100.61528
+duration = 1.47
+midi = 39
+velocity = 0.2597
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 100.6162
+duration = 0.705
+midi = 79
+velocity = 0.441
+pan = -0.13
+brightness = 0.4556397553347017
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 101.0061
+duration = 0.75
+midi = 60
+velocity = 0.343
+pan = -0.28
+brightness = 0.3986961649025495
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 101.3318
+duration = 0.705
+midi = 64
+velocity = 0.871
+pan = 0.25
+brightness = 0.7051987651689837
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 101.3401
+duration = 0.75
+midi = 71
+velocity = 0.444
+pan = -0.28
+brightness = 0.4577724562038031
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 101.35923
+duration = 0.2175
+midi = 38
+velocity = 0.402
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 101.3744
+duration = 0.705
+midi = 76
+velocity = 0.404
+pan = -0.13
+brightness = 0.4343637325357196
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 101.43342
+duration = 0.5676
+midi = 40
+velocity = 0.4776
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 101.7679
+duration = 0.75
+midi = 64
+velocity = 0.352
+pan = -0.28
+brightness = 0.4044053804852017
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 101.85665
+duration = 0.2175
+midi = 37
+velocity = 0.2992
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 102.0867
+duration = 0.705
+midi = 63
+velocity = 0.859
+pan = 0.25
+brightness = 0.6980026657907155
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 102.0908
+duration = 0.75
+midi = 55
+velocity = 0.436
+pan = -0.28
+brightness = 0.4528335714020764
+room_send = 0.32
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 102.09273
+duration = 0.3
+midi = 36
+velocity = 0.4218
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 102.0958
+duration = 2.55
+midi = 51
+velocity = 0.476
+pan = 0.13
+brightness = 0.4760240307553319
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 102.09721
+duration = 0.645
+midi = 39
+velocity = 0.5854
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 102.11586
+duration = 1.425
+midi = 39
+velocity = 0.2708
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 102.1197
+duration = 2.55
+midi = 55
+velocity = 0.489
+pan = 0.13
+brightness = 0.48337439086604267
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 102.1244
+duration = 0.705
+midi = 75
+velocity = 0.417
+pan = -0.13
+brightness = 0.44168328713057675
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 102.1627
+duration = 2.55
+midi = 58
+velocity = 0.471
+pan = 0.13
+brightness = 0.4729532701912118
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 102.2009
+duration = 2.55
+midi = 62
+velocity = 0.515
+pan = 0.13
+brightness = 0.4986870552001884
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 102.5188
+duration = 0.75
+midi = 62
+velocity = 0.35
+pan = -0.28
+brightness = 0.40323017763901625
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 102.8364
+duration = 0.705
+midi = 67
+velocity = 0.861
+pan = 0.25
+brightness = 0.6996634734871139
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 102.8367
+duration = 0.75
+midi = 58
+velocity = 0.471
+pan = -0.28
+brightness = 0.4734080706257455
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 102.85365
+duration = 0.4425
+midi = 46
+velocity = 0.4451
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 102.86122
+duration = 0.2175
+midi = 38
+velocity = 0.3797
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 102.8768
+duration = 0.705
+midi = 79
+velocity = 0.412
+pan = -0.13
+brightness = 0.4387698865952435
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 103.2583
+duration = 0.75
+midi = 67
+velocity = 0.34
+pan = -0.28
+brightness = 0.39728055005573126
+room_send = 0.32
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 103.30473
+duration = 0.75
+midi = 51
+velocity = 0.3691
+pan = 0.177
+room_send = 0.28
+brightness = 0.42
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 103.34218
+duration = 0.2175
+midi = 37
+velocity = 0.3488
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 103.5877
+duration = 1.0575
+midi = 74
+velocity = 0.85
+pan = 0.25
+brightness = 0.6930231028781544
+room_send = 0.21
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 103.5911
+duration = 0.3
+midi = 36
+velocity = 0.3396
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 103.5952
+duration = 0.75
+midi = 55
+velocity = 0.462
+pan = -0.28
+brightness = 0.46815839865985914
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 103.59695
+duration = 0.645
+midi = 43
+velocity = 0.6004
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 103.61248
+duration = 1.47
+midi = 39
+velocity = 0.2432
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 103.6323
+duration = 1.0575
+midi = 86
+velocity = 0.403
+pan = -0.13
+brightness = 0.4335742076759862
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 104.0126
+duration = 0.75
+midi = 62
+velocity = 0.347
+pan = -0.28
+brightness = 0.4013040390884782
+room_send = 0.32
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 104.05475
+duration = 0.75
+midi = 65
+velocity = 0.3869
+pan = 0.275
+room_send = 0.28
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 104.3474
+duration = 0.75
+midi = 72
+velocity = 0.44
+pan = -0.28
+brightness = 0.45523316947173276
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 104.34903
+duration = 0.645
+midi = 35
+velocity = 0.484
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 104.36625
+duration = 0.2175
+midi = 38
+velocity = 0.3832
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 104.7226
+duration = 0.3038
+midi = 72
+velocity = 0.767
+pan = 0.25
+brightness = 0.6450272127889464
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 104.7417
+duration = 0.3038
+midi = 84
+velocity = 0.355
+pan = -0.13
+brightness = 0.40605356859354974
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 104.7632
+duration = 0.75
+midi = 67
+velocity = 0.342
+pan = -0.28
+brightness = 0.3983509098088951
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 104.8581
+duration = 0.2175
+midi = 37
+velocity = 0.2914
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 105.086
+duration = 0.3
+midi = 36
+velocity = 0.4141
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 105.0921
+duration = 0.75
+midi = 53
+velocity = 0.453
+pan = -0.28
+brightness = 0.4626107380060299
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 105.0929
+duration = 2.55
+midi = 46
+velocity = 0.451
+pan = 0.13
+brightness = 0.4617202664896159
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 105.0936
+duration = 1.7625
+midi = 69
+velocity = 0.864
+pan = 0.25
+brightness = 0.7009168683578673
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 105.09398
+duration = 0.645
+midi = 34
+velocity = 0.5746
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 105.11506
+duration = 1.425
+midi = 39
+velocity = 0.2795
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 105.1255
+duration = 1.7625
+midi = 81
+velocity = 0.434
+pan = -0.13
+brightness = 0.45144371622374657
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 105.132
+duration = 2.55
+midi = 53
+velocity = 0.51
+pan = 0.13
+brightness = 0.49596878947683487
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 105.1677
+duration = 2.55
+midi = 57
+velocity = 0.473
+pan = 0.13
+brightness = 0.4743629480818829
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 105.198
+duration = 2.55
+midi = 62
+velocity = 0.489
+pan = 0.13
+brightness = 0.483493026509831
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 105.5085
+duration = 0.75
+midi = 62
+velocity = 0.351
+pan = -0.28
+brightness = 0.40352561285048616
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 105.8381
+duration = 0.75
+midi = 57
+velocity = 0.43
+pan = -0.28
+brightness = 0.4494461476228884
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 105.84675
+duration = 0.4425
+midi = 41
+velocity = 0.4659
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 105.85461
+duration = 0.2175
+midi = 38
+velocity = 0.3976
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 106.2649
+duration = 0.75
+midi = 65
+velocity = 0.342
+pan = -0.28
+brightness = 0.39826197448233536
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 106.34389
+duration = 0.2175
+midi = 37
+velocity = 0.3467
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "cajon"
+instrument = "cajon"
+time = 106.59302
+duration = 0.3
+midi = 36
+velocity = 0.3415
+pan = -0.09
+room_send = 0.15
+brightness = 0.42
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 106.59581
+duration = 0.7224
+midi = 38
+velocity = 0.6168
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 106.5983
+duration = 0.75
+midi = 53
+velocity = 0.426
+pan = -0.28
+brightness = 0.44727260873569824
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 106.60817
+duration = 1.47
+midi = 39
+velocity = 0.2506
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 107.0063
+duration = 0.75
+midi = 62
+velocity = 0.361
+pan = -0.28
+brightness = 0.40938428643123
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 107.3389
+duration = 0.3038
+midi = 65
+velocity = 0.751
+pan = 0.25
+brightness = 0.6355673321229424
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 107.3474
+duration = 0.75
+midi = 72
+velocity = 0.433
+pan = -0.28
+brightness = 0.45106940548386565
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 107.36683
+duration = 0.2175
+midi = 38
+velocity = 0.3996
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 107.3773
+duration = 0.3038
+midi = 77
+velocity = 0.341
+pan = -0.13
+brightness = 0.398017119819426
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 107.44268
+duration = 0.5676
+midi = 37
+velocity = 0.4684
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 107.61429
+duration = 0.2175
+midi = 37
+velocity = 0.2524
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 107.7176
+duration = 0.3038
+midi = 62
+velocity = 0.768
+pan = 0.25
+brightness = 0.6456926134387091
+room_send = 0.21
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 107.7549
+duration = 0.3038
+midi = 74
+velocity = 0.341
+pan = -0.13
+brightness = 0.3975421112059617
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 107.7629
+duration = 0.75
+midi = 65
+velocity = 0.362
+pan = -0.28
+brightness = 0.4099109080655097
+room_send = 0.32
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 107.85262
+duration = 0.2175
+midi = 40
+velocity = 0.4115
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 108.0827
+duration = 0.75
+midi = 56
+velocity = 0.471
+pan = -0.28
+brightness = 0.4731114293099615
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 108.0866
+duration = 1.0575
+midi = 68
+velocity = 0.694
+pan = 0.25
+brightness = 0.6023858815455155
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 108.0889
+duration = 2.55
+midi = 49
+velocity = 0.464
+pan = 0.13
+brightness = 0.4689161738011279
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 108.10474
+duration = 2.025
+midi = 37
+velocity = 0.6077
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 108.1234
+duration = 2.55
+midi = 56
+velocity = 0.464
+pan = 0.13
+brightness = 0.46923843633673146
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 108.1666
+duration = 2.55
+midi = 60
+velocity = 0.474
+pan = 0.13
+brightness = 0.4746346500218354
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 108.189
+duration = 2.55
+midi = 65
+velocity = 0.526
+pan = 0.13
+brightness = 0.5052191362489902
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 108.5082
+duration = 0.75
+midi = 65
+velocity = 0.363
+pan = -0.28
+brightness = 0.41052564731836
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 108.8429
+duration = 0.75
+midi = 60
+velocity = 0.469
+pan = -0.28
+brightness = 0.47229994912799045
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 109.2138
+duration = 0.3038
+midi = 65
+velocity = 0.593
+pan = 0.25
+brightness = 0.5437804470939483
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 109.2568
+duration = 0.75
+midi = 68
+velocity = 0.365
+pan = -0.28
+brightness = 0.41174759987695797
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 109.5846
+duration = 0.705
+midi = 63
+velocity = 0.754
+pan = 0.25
+brightness = 0.6371218207194722
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 109.5897
+duration = 0.75
+midi = 56
+velocity = 0.45
+pan = -0.28
+brightness = 0.4610157928548047
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 110.0092
+duration = 0.75
+midi = 65
+velocity = 0.341
+pan = -0.28
+brightness = 0.39798724509676636
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 110.3369
+duration = 0.705
+midi = 60
+velocity = 0.689
+pan = 0.25
+brightness = 0.5994105910572374
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 110.34
+duration = 0.75
+midi = 75
+velocity = 0.428
+pan = -0.28
+brightness = 0.4484939673397923
+room_send = 0.32
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 110.35054
+duration = 0.375
+midi = 44
+velocity = 0.4338
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 110.763
+duration = 0.75
+midi = 68
+velocity = 0.362
+pan = -0.28
+brightness = 0.4096919091016107
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 111.0849
+duration = 0.75
+midi = 55
+velocity = 0.465
+pan = -0.28
+brightness = 0.4696743103062041
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 111.0902
+duration = 2.55
+midi = 51
+velocity = 0.455
+pan = 0.13
+brightness = 0.46366396895313505
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 111.0956
+duration = 1.0575
+midi = 67
+velocity = 0.699
+pan = 0.25
+brightness = 0.6055264317288842
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 111.1014
+duration = 2.025
+midi = 39
+velocity = 0.5338
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 111.1218
+duration = 2.55
+midi = 55
+velocity = 0.47
+pan = 0.13
+brightness = 0.4724008345725018
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 111.162
+duration = 2.55
+midi = 58
+velocity = 0.483
+pan = 0.13
+brightness = 0.4799192383131726
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 111.1969
+duration = 2.55
+midi = 62
+velocity = 0.513
+pan = 0.13
+brightness = 0.4975676272915979
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 111.5161
+duration = 0.75
+midi = 62
+velocity = 0.343
+pan = -0.28
+brightness = 0.39874497240646706
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 111.8475
+duration = 0.75
+midi = 58
+velocity = 0.453
+pan = -0.28
+brightness = 0.46286155757680125
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 112.2159
+duration = 0.3038
+midi = 70
+velocity = 0.63
+pan = 0.25
+brightness = 0.5652979352720677
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 112.2607
+duration = 0.75
+midi = 67
+velocity = 0.347
+pan = -0.28
+brightness = 0.40122959831817595
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 112.589
+duration = 0.75
+midi = 55
+velocity = 0.427
+pan = -0.28
+brightness = 0.4477782061444859
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 112.595
+duration = 0.705
+midi = 74
+velocity = 0.714
+pan = 0.25
+brightness = 0.6139614593834336
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 112.97933
+duration = 0.80625
+midi = 46
+velocity = 0.4995
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 113.0187
+duration = 0.75
+midi = 62
+velocity = 0.35
+pan = -0.28
+brightness = 0.40291560315414293
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 113.3416
+duration = 0.75
+midi = 72
+velocity = 0.469
+pan = -0.28
+brightness = 0.4720328615538975
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 113.3419
+duration = 0.705
+midi = 75
+velocity = 0.693
+pan = 0.25
+brightness = 0.6021966243933692
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 113.7566
+duration = 0.75
+midi = 67
+velocity = 0.354
+pan = -0.28
+brightness = 0.4055944154134704
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 114.0824
+duration = 1.7625
+midi = 76
+velocity = 0.735
+pan = 0.25
+brightness = 0.6261364572444948
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 114.083
+duration = 0.75
+midi = 53
+velocity = 0.432
+pan = -0.28
+brightness = 0.45063571443410383
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 114.0896
+duration = 2.55
+midi = 41
+velocity = 0.491
+pan = 0.13
+brightness = 0.4849360202864978
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 114.09309
+duration = 2.025
+midi = 41
+velocity = 0.515
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "brush-snare"
+instrument = "brush-snare"
+time = 114.10687
+duration = 2.25
+midi = 39
+velocity = 0.2516
+pan = -0.35
+room_send = 0.21
+brightness = 0.46
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 114.1214
+duration = 2.55
+midi = 53
+velocity = 0.478
+pan = 0.13
+brightness = 0.47747938602702356
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 114.1572
+duration = 2.55
+midi = 57
+velocity = 0.486
+pan = 0.13
+brightness = 0.4820466537044101
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 114.1953
+duration = 2.55
+midi = 64
+velocity = 0.485
+pan = 0.13
+brightness = 0.4811483287394824
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 114.522
+duration = 0.75
+midi = 64
+velocity = 0.367
+pan = -0.28
+brightness = 0.4125728931060013
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 114.8404
+duration = 0.75
+midi = 57
+velocity = 0.468
+pan = -0.28
+brightness = 0.4712464813037709
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 115.2571
+duration = 0.75
+midi = 67
+velocity = 0.359
+pan = -0.28
+brightness = 0.40820638960920713
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 115.5883
+duration = 0.75
+midi = 53
+velocity = 0.431
+pan = -0.28
+brightness = 0.4500038994323597
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 115.9574
+duration = 0.3038
+midi = 72
+velocity = 0.617
+pan = 0.25
+brightness = 0.557597247882643
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 116.0049
+duration = 0.75
+midi = 64
+velocity = 0.361
+pan = -0.28
+brightness = 0.40914342207946564
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 116.3377
+duration = 0.75
+midi = 72
+velocity = 0.427
+pan = -0.28
+brightness = 0.4478616044490983
+room_send = 0.32
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 116.3488
+duration = 0.3038
+midi = 69
+velocity = 0.622
+pan = 0.25
+brightness = 0.5609369452581089
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 116.7112
+duration = 0.3038
+midi = 67
+velocity = 0.621
+pan = 0.25
+brightness = 0.5604586784378625
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 116.766
+duration = 0.75
+midi = 67
+velocity = 0.367
+pan = -0.28
+brightness = 0.41260583670242335
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 117.0916
+duration = 2.55
+midi = 41
+velocity = 0.556
+pan = -0.28
+brightness = 0.5223453421825595
+room_send = 0.32
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 117.0945
+duration = 2.55
+midi = 41
+velocity = 0.477
+pan = 0.13
+brightness = 0.4766300670476276
+room_send = 0.21
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 117.0953
+duration = 2.82
+midi = 65
+velocity = 0.733
+pan = 0.25
+brightness = 0.6250185415648137
+room_send = 0.21
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 117.10062
+duration = 2.025
+midi = 41
+velocity = 0.4585
+pan = 0
+room_send = 0.105
+brightness = 0.25
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 117.1178
+duration = 2.55
+midi = 53
+velocity = 0.484
+pan = 0.13
+brightness = 0.48082428032780455
+room_send = 0.21
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 117.1584
+duration = 2.55
+midi = 57
+velocity = 0.518
+pan = 0.13
+brightness = 0.5005626750752477
+room_send = 0.21
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 117.17634
+duration = 1.5
+midi = 60
+velocity = 0.3185
+pan = 0.24
+room_send = 0.28
+brightness = 0.42
+
+[[notes]]
+member = "tine-keys"
+instrument = "tine-keys"
+time = 117.2003
+duration = 2.55
+midi = 64
+velocity = 0.519
+pan = 0.13
+brightness = 0.5007871302090516
+room_send = 0.21
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 117.2026
+duration = 2.55
+midi = 53
+velocity = 0.568
+pan = -0.28
+brightness = 0.5295393066930627
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 117.3269
+duration = 2.55
+midi = 57
+velocity = 0.551
+pan = -0.28
+brightness = 0.5194691839275467
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 117.4405
+duration = 2.55
+midi = 64
+velocity = 0.557
+pan = -0.28
+brightness = 0.5227715261519131
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 117.5636
+duration = 2.55
+midi = 67
+velocity = 0.568
+pan = -0.28
+brightness = 0.529309085073277
+room_send = 0.32
+
+[[notes]]
+member = "harp"
+instrument = "harp"
+time = 117.6681
+duration = 2.55
+midi = 72
+velocity = 0.579
+pan = -0.28
+brightness = 0.536070725655844
+room_send = 0.32

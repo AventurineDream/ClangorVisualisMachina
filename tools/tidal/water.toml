@@ -1,0 +1,6 @@
+# The first four inks move from the deepest water to the brightest edge.
+scene = "water"
+ink = ["#030d23", "#084e69", "#21c0bb", "#b4fff1", "#ff9779", "#884c92"]
+seed = 186
+motion = 0.76
+response = 0.85

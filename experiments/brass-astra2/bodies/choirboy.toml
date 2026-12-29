@@ -1,0 +1,9 @@
+version=1
+name="choirboy"
+[body]
+vital_l=4.6
+inhale_lps=4.0
+leak_mm2=0.04
+response_ms=5
+vo2_max=61
+fatigue_response=0.24

@@ -1,0 +1,1866 @@
+title = "After the Gauge"
+scene = "lamina-4"
+key = "D minor"
+duration = 314
+tempo = 68
+seed = 1204
+room_seconds = 0.65
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 1.000
+duration = 2.100
+midi = 62
+velocity = 0.130
+pan = 0.15
+brightness = 0.35
+room_send = 0.38
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 3.992
+duration = 1.050
+midi = 38
+velocity = 0.240
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 5.235
+duration = 1.400
+midi = 65
+velocity = 0.203
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 8.404
+duration = 1.050
+midi = 38
+velocity = 0.252
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 12.839
+duration = 1.050
+midi = 38
+velocity = 0.264
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 15.824
+duration = 2.200
+midi = 84
+velocity = 0.240
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 17.256
+duration = 1.050
+midi = 38
+velocity = 0.274
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 18.471
+duration = 1.400
+midi = 69
+velocity = 0.207
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 21.620
+duration = 1.050
+midi = 34
+velocity = 0.282
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 26.048
+duration = 1.050
+midi = 34
+velocity = 0.287
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 29.059
+duration = 2.200
+midi = 62
+velocity = 0.196
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 30.491
+duration = 1.050
+midi = 34
+velocity = 0.290
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 31.706
+duration = 1.400
+midi = 72
+velocity = 0.206
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "brush-snare"
+time = 32.235
+duration = 0.120
+midi = 37
+velocity = 0.120
+pan = 0.18
+brightness = 0.24
+room_send = 0.08
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 34.862
+duration = 1.050
+midi = 34
+velocity = 0.289
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 39.310
+duration = 1.050
+midi = 41
+velocity = 0.285
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 42.294
+duration = 2.200
+midi = 69
+velocity = 0.220
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 43.683
+duration = 1.050
+midi = 41
+velocity = 0.279
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 44.941
+duration = 1.400
+midi = 77
+velocity = 0.213
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 48.146
+duration = 1.050
+midi = 41
+velocity = 0.270
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "brush-snare"
+time = 49.882
+duration = 0.120
+midi = 37
+velocity = 0.120
+pan = 0.18
+brightness = 0.24
+room_send = 0.08
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 52.528
+duration = 1.050
+midi = 41
+velocity = 0.259
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 55.176
+duration = 0.600
+midi = 48
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 55.529
+duration = 2.200
+midi = 72
+velocity = 0.230
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 56.960
+duration = 1.050
+midi = 36
+velocity = 0.247
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 58.176
+duration = 1.400
+midi = 81
+velocity = 0.206
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 59.588
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 61.348
+duration = 1.050
+midi = 36
+velocity = 0.235
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 65.773
+duration = 1.050
+midi = 36
+velocity = 0.222
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "brush-snare"
+time = 67.529
+duration = 0.120
+midi = 37
+velocity = 0.120
+pan = 0.18
+brightness = 0.24
+room_send = 0.08
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 68.412
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 68.765
+duration = 2.200
+midi = 77
+velocity = 0.198
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 70.192
+duration = 1.050
+midi = 36
+velocity = 0.211
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 71.412
+duration = 1.400
+midi = 62
+velocity = 0.236
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 72.824
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 74.563
+duration = 1.050
+midi = 38
+velocity = 0.202
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 77.235
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 78.997
+duration = 1.050
+midi = 38
+velocity = 0.195
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 81.647
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 82.000
+duration = 2.200
+midi = 81
+velocity = 0.230
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "tine-keys"
+time = 82.794
+duration = 0.850
+midi = 77
+velocity = 0.130
+pan = 0.40
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 83.433
+duration = 1.050
+midi = 38
+velocity = 0.191
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 84.647
+duration = 1.400
+midi = 65
+velocity = 0.244
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 86.059
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 87.850
+duration = 1.050
+midi = 38
+velocity = 0.190
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 90.471
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 92.221
+duration = 1.050
+midi = 34
+velocity = 0.192
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 94.882
+duration = 0.600
+midi = 41
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 95.235
+duration = 2.200
+midi = 84
+velocity = 0.205
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 96.623
+duration = 1.050
+midi = 34
+velocity = 0.197
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 97.882
+duration = 1.400
+midi = 72
+velocity = 0.214
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 101.046
+duration = 1.050
+midi = 34
+velocity = 0.205
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "brush-snare"
+time = 102.824
+duration = 0.120
+midi = 37
+velocity = 0.120
+pan = 0.18
+brightness = 0.24
+room_send = 0.08
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 105.447
+duration = 1.050
+midi = 34
+velocity = 0.215
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 108.471
+duration = 2.200
+midi = 65
+velocity = 0.196
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 109.884
+duration = 1.050
+midi = 36
+velocity = 0.226
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 111.118
+duration = 1.400
+midi = 74
+velocity = 0.233
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 112.529
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "tine-keys"
+time = 113.676
+duration = 0.850
+midi = 74
+velocity = 0.130
+pan = 0.40
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 114.301
+duration = 1.050
+midi = 36
+velocity = 0.238
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 116.941
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 118.699
+duration = 1.050
+midi = 36
+velocity = 0.251
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 121.353
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 121.706
+duration = 2.200
+midi = 69
+velocity = 0.206
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 123.097
+duration = 1.050
+midi = 36
+velocity = 0.263
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 124.353
+duration = 1.400
+midi = 77
+velocity = 0.218
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 125.765
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 127.538
+duration = 1.050
+midi = 38
+velocity = 0.273
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 131.923
+duration = 1.050
+midi = 38
+velocity = 0.281
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 134.941
+duration = 2.200
+midi = 74
+velocity = 0.197
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 136.320
+duration = 1.050
+midi = 38
+velocity = 0.287
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 137.588
+duration = 1.400
+midi = 84
+velocity = 0.217
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 140.755
+duration = 1.050
+midi = 38
+velocity = 0.290
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 143.412
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "tine-keys"
+time = 144.559
+duration = 0.850
+midi = 77
+velocity = 0.130
+pan = 0.40
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 145.195
+duration = 1.050
+midi = 38
+velocity = 0.289
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 147.824
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 148.176
+duration = 2.200
+midi = 77
+velocity = 0.232
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 149.572
+duration = 1.050
+midi = 38
+velocity = 0.286
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 150.824
+duration = 1.400
+midi = 62
+velocity = 0.215
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 153.973
+duration = 1.050
+midi = 38
+velocity = 0.280
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "brush-snare"
+time = 155.765
+duration = 0.120
+midi = 37
+velocity = 0.120
+pan = 0.18
+brightness = 0.24
+room_send = 0.08
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 156.647
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 158.385
+duration = 1.050
+midi = 38
+velocity = 0.271
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 161.059
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 161.412
+duration = 2.200
+midi = 84
+velocity = 0.197
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 162.806
+duration = 1.050
+midi = 34
+velocity = 0.261
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 164.059
+duration = 1.400
+midi = 69
+velocity = 0.208
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 167.267
+duration = 1.050
+midi = 34
+velocity = 0.249
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 171.678
+duration = 1.050
+midi = 34
+velocity = 0.236
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 174.647
+duration = 2.200
+midi = 62
+velocity = 0.198
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 176.044
+duration = 1.050
+midi = 34
+velocity = 0.224
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 177.294
+duration = 1.400
+midi = 72
+velocity = 0.229
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 178.706
+duration = 0.600
+midi = 41
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 180.452
+duration = 1.050
+midi = 41
+velocity = 0.213
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 183.118
+duration = 0.600
+midi = 48
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 187.529
+duration = 0.600
+midi = 48
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 189.273
+duration = 1.050
+midi = 41
+velocity = 0.196
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 190.529
+duration = 1.400
+midi = 77
+velocity = 0.207
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "brush-snare"
+time = 191.059
+duration = 0.120
+midi = 37
+velocity = 0.120
+pan = 0.18
+brightness = 0.24
+room_send = 0.08
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 193.702
+duration = 1.050
+midi = 41
+velocity = 0.192
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 196.353
+duration = 0.600
+midi = 48
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 198.093
+duration = 1.050
+midi = 36
+velocity = 0.190
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 200.765
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 201.118
+duration = 2.200
+midi = 72
+velocity = 0.199
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 202.552
+duration = 1.050
+midi = 36
+velocity = 0.192
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 203.765
+duration = 1.400
+midi = 81
+velocity = 0.235
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 205.176
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "tine-keys"
+time = 206.324
+duration = 0.850
+midi = 77
+velocity = 0.130
+pan = 0.40
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 206.962
+duration = 1.050
+midi = 36
+velocity = 0.196
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "brush-snare"
+time = 208.706
+duration = 0.120
+midi = 37
+velocity = 0.120
+pan = 0.18
+brightness = 0.24
+room_send = 0.08
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 209.588
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 211.370
+duration = 1.050
+midi = 36
+velocity = 0.204
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 214.000
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 214.353
+duration = 2.200
+midi = 74
+velocity = 0.209
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 215.744
+duration = 1.050
+midi = 38
+velocity = 0.213
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 217.000
+duration = 1.400
+midi = 84
+velocity = 0.191
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 218.412
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 220.142
+duration = 1.050
+midi = 38
+velocity = 0.224
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 222.824
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 224.572
+duration = 1.050
+midi = 38
+velocity = 0.237
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 227.588
+duration = 2.200
+midi = 81
+velocity = 0.212
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 230.235
+duration = 1.400
+midi = 65
+velocity = 0.222
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 231.647
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 233.383
+duration = 1.050
+midi = 34
+velocity = 0.261
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 237.826
+duration = 1.050
+midi = 34
+velocity = 0.272
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 240.471
+duration = 0.600
+midi = 41
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 242.252
+duration = 1.050
+midi = 34
+velocity = 0.280
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 243.471
+duration = 1.400
+midi = 69
+velocity = 0.195
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 246.622
+duration = 1.050
+midi = 34
+velocity = 0.286
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 254.059
+duration = 2.200
+midi = 65
+velocity = 0.241
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 255.455
+duration = 1.050
+midi = 36
+velocity = 0.290
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 256.706
+duration = 1.400
+midi = 74
+velocity = 0.241
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 258.118
+duration = 0.600
+midi = 43
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 259.883
+duration = 1.050
+midi = 36
+velocity = 0.287
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "tine-keys"
+time = 268.088
+duration = 0.850
+midi = 77
+velocity = 0.130
+pan = 0.40
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 268.713
+duration = 1.050
+midi = 38
+velocity = 0.273
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 269.941
+duration = 1.400
+midi = 77
+velocity = 0.235
+pan = -0.28
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 293.412
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 293.765
+duration = 2.200
+midi = 77
+velocity = 0.222
+pan = 0.32
+brightness = 0.42
+room_send = 0.35
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 297.824
+duration = 0.600
+midi = 45
+velocity = 0.160
+pan = -0.12
+brightness = 0.25
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "upright-bass"
+time = 299.558
+duration = 1.050
+midi = 38
+velocity = 0.197
+pan = -0.16
+brightness = 0.24
+room_send = 0.12
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 306.000
+duration = 2.400
+midi = 62
+velocity = 0.110
+pan = 0.08
+brightness = 0.28
+room_send = 0.34
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 10.622
+duration = 1.4
+midi = 50
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 23.834
+duration = 1.4
+midi = 53
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 37.086
+duration = 1.4
+midi = 57
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 63.560
+duration = 1.4
+midi = 53
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 129.731
+duration = 1.4
+midi = 50
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 169.472
+duration = 1.4
+midi = 48
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 185.323
+duration = 1.4
+midi = 50
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 235.605
+duration = 1.4
+midi = 53
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 249.101
+duration = 1.4
+midi = 57
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 251.580
+duration = 1.4
+midi = 53
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 262.618
+duration = 1.4
+midi = 50
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 265.353
+duration = 1.4
+midi = 48
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 273.294
+duration = 1.4
+midi = 50
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 276.647
+duration = 1.4
+midi = 53
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 280.000
+duration = 1.4
+midi = 57
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 283.353
+duration = 1.4
+midi = 53
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 286.706
+duration = 1.4
+midi = 50
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 290.059
+duration = 1.4
+midi = 48
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 295.794
+duration = 1.4
+midi = 50
+velocity = 0.22
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 302.779
+duration = 1.4
+midi = 53
+velocity = 0.18
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 308.667
+duration = 1.4
+midi = 57
+velocity = 0.18
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 311.333
+duration = 1.4
+midi = 53
+velocity = 0.18
+pan = -0.25
+room_send = 0.24
+brightness = 0.34
+pressure = 0.45
+articulation = "normal"

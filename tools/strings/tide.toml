@@ -1,0 +1,25 @@
+# C6 steel. Keep the bar moving through the change of direction.
+preset = "frying-pan"
+seed = 85
+duration = 5.5
+[[notes]]
+time = 0.08
+frets = [0,0,0,-1,-1,-1]
+duration = 0.77
+strum_ms = 33
+velocity = 0.61
+[[notes]]
+time = 0.9
+frets = [-1,-1,2,2,2,-1]
+duration = 2.38
+technique = "bar"
+bend = [[0,0],[0.13,0],[0.31,5],[0.56,5],[0.8,2],[1,2]]
+vibrato_depth = 0.14
+vibrato_rate = 4.9
+vibrato_delay = 0.71
+mute = [[0,0],[0.9,0],[1,1]]
+[[notes]]
+voice = "E4"
+fret = 0
+technique = "harmonic"
+velocity = 0.35

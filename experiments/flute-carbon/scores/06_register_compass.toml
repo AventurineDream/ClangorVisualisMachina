@@ -1,0 +1,67 @@
+title = "06 · Three-octave register and dynamic compass (B3 to C7)"
+tempo = 100
+seed = 99
+tail_seconds = 0.45
+
+[synth]
+vibrato = 0.0
+
+# Low B-foot B3 (59) and D4 (62) at p and mf
+[[notes]]
+midi = 59
+beat = 0.0
+beats = 1.4
+velocity = 0.36
+breath = 0.62
+
+[[notes]]
+midi = 62
+beat = 1.6
+beats = 1.4
+velocity = 0.68
+breath = 0.76
+
+# First-octave A4 (69) at f
+[[notes]]
+midi = 69
+beat = 3.2
+beats = 1.4
+velocity = 0.88
+breath = 0.86
+
+# Second-octave D5 (74) and G5 (79) at p and mf
+[[notes]]
+midi = 74
+beat = 4.8
+beats = 1.4
+velocity = 0.38
+breath = 0.64
+
+[[notes]]
+midi = 79
+beat = 6.4
+beats = 1.4
+velocity = 0.72
+breath = 0.78
+
+# Third-octave D6 (86), G6 (91), and C7 (96) across mf and f
+[[notes]]
+midi = 86
+beat = 8.0
+beats = 1.4
+velocity = 0.74
+breath = 0.80
+
+[[notes]]
+midi = 91
+beat = 9.6
+beats = 1.4
+velocity = 0.82
+breath = 0.84
+
+[[notes]]
+midi = 96
+beat = 11.2
+beats = 1.6
+velocity = 0.90
+breath = 0.90

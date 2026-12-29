@@ -1,0 +1,6600 @@
+title = "Vestibule"
+scene = "vestibule"
+key = "E minor"
+duration = 310.0
+tempo = 122.449
+beats_per_bar = 7
+seed = 1302
+room_seconds = 0.72
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 0
+duration = 1.54
+midi = 76
+velocity = 0.62
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 0.9809
+duration = 0.48
+midi = 71
+velocity = 0.422
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 2.2041
+duration = 0.91
+midi = 76
+velocity = 0.49
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 3.4264
+duration = 1.54
+midi = 75
+velocity = 0.589
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 4.4057
+duration = 0.48
+midi = 66
+velocity = 0.401
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 5.6279
+duration = 0.91
+midi = 75
+velocity = 0.465
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 6.8472
+duration = 1.54
+midi = 76
+velocity = 0.558
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 7.8419
+duration = 0.48
+midi = 71
+velocity = 0.379
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 9.0764
+duration = 0.91
+midi = 76
+velocity = 0.441
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 10.2977
+duration = 1.54
+midi = 71
+velocity = 0.527
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 11.2614
+duration = 0.48
+midi = 67
+velocity = 0.358
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 12.4902
+duration = 0.91
+midi = 59
+velocity = 0.416
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 13.7212
+duration = 1.54
+midi = 76
+velocity = 0.62
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 14.6921
+duration = 0.48
+midi = 71
+velocity = 0.422
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 15.9368
+duration = 0.91
+midi = 76
+velocity = 0.49
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 17.1571
+duration = 1.54
+midi = 78
+velocity = 0.589
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 18.1304
+duration = 0.48
+midi = 71
+velocity = 0.401
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 19.3611
+duration = 0.91
+midi = 78
+velocity = 0.465
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 20.5928
+duration = 1.54
+midi = 75
+velocity = 0.558
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 21.5583
+duration = 0.48
+midi = 66
+velocity = 0.379
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 22.7737
+duration = 0.91
+midi = 75
+velocity = 0.441
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 24.0202
+duration = 1.54
+midi = 76
+velocity = 0.527
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 24.7418
+duration = 0.22
+midi = 37
+velocity = 0.242
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 25.0029
+duration = 0.48
+midi = 71
+velocity = 0.358
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 25.9685
+duration = 0.22
+midi = 36
+velocity = 0.378
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 26.2096
+duration = 0.91
+midi = 64
+velocity = 0.416
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 26.956
+duration = 0.22
+midi = 37
+velocity = 0.242
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 27.4515
+duration = 1.54
+midi = 76
+velocity = 0.62
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 28.4279
+duration = 0.48
+midi = 71
+velocity = 0.422
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 29.6463
+duration = 0.91
+midi = 76
+velocity = 0.49
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 30.8801
+duration = 1.54
+midi = 75
+velocity = 0.589
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 31.8427
+duration = 0.48
+midi = 66
+velocity = 0.401
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 33.0693
+duration = 0.91
+midi = 75
+velocity = 0.465
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 34.2941
+duration = 1.54
+midi = 76
+velocity = 0.558
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 35.2709
+duration = 0.48
+midi = 71
+velocity = 0.379
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 36.4999
+duration = 0.91
+midi = 76
+velocity = 0.441
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 37.7397
+duration = 1.54
+midi = 71
+velocity = 0.527
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 38.4726
+duration = 0.22
+midi = 37
+velocity = 0.242
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 38.7096
+duration = 0.48
+midi = 67
+velocity = 0.358
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 39.6943
+duration = 0.22
+midi = 36
+velocity = 0.378
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 39.9344
+duration = 0.91
+midi = 59
+velocity = 0.416
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 40.6578
+duration = 0.22
+midi = 37
+velocity = 0.242
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 41.1656
+duration = 1.54
+midi = 76
+velocity = 0.62
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 42.1276
+duration = 0.48
+midi = 71
+velocity = 0.422
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 43.3544
+duration = 0.91
+midi = 76
+velocity = 0.49
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 44.5988
+duration = 1.54
+midi = 78
+velocity = 0.589
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 45.5719
+duration = 0.48
+midi = 71
+velocity = 0.401
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 46.7958
+duration = 0.91
+midi = 78
+velocity = 0.465
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 48.0073
+duration = 1.54
+midi = 75
+velocity = 0.558
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 48.7475
+duration = 0.22
+midi = 37
+velocity = 0.242
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 48.9971
+duration = 0.48
+midi = 66
+velocity = 0.379
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 50.2316
+duration = 0.91
+midi = 75
+velocity = 0.441
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 50.7145
+duration = 0.22
+midi = 36
+velocity = 0.378
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 51.456
+duration = 1.54
+midi = 76
+velocity = 0.527
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 52.4292
+duration = 0.48
+midi = 71
+velocity = 0.358
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 53.6593
+duration = 0.91
+midi = 64
+velocity = 0.416
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 54.877
+duration = 1.54
+midi = 76
+velocity = 0.72
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 56.0923
+duration = 0.48
+midi = 71
+velocity = 0.49
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 56.3576
+duration = 0.82
+midi = 40
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 57.5835
+duration = 0.91
+midi = 76
+velocity = 0.569
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 58.3032
+duration = 1.54
+midi = 71
+velocity = 0.684
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 59.5266
+duration = 0.48
+midi = 67
+velocity = 0.465
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 59.8616
+duration = 1.4
+midi = 55
+velocity = 0.317
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 61.0095
+duration = 0.91
+midi = 71
+velocity = 0.54
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 61.139
+duration = 0.82
+midi = 43
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 61.7357
+duration = 1.54
+midi = 69
+velocity = 0.648
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 62.3562
+duration = 0.82
+midi = 45
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 62.9702
+duration = 0.48
+midi = 73
+velocity = 0.441
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 64.4439
+duration = 0.91
+midi = 69
+velocity = 0.512
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 65.1821
+duration = 1.54
+midi = 71
+velocity = 0.612
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 66.4076
+duration = 0.48
+midi = 67
+velocity = 0.416
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 66.7072
+duration = 1.4
+midi = 55
+velocity = 0.317
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 66.9986
+duration = 0.82
+midi = 43
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 67.858
+duration = 0.91
+midi = 59
+velocity = 0.483
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 68.5989
+duration = 1.54
+midi = 78
+velocity = 0.72
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 69.8333
+duration = 0.48
+midi = 71
+velocity = 0.49
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 70.076
+duration = 0.82
+midi = 42
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 71.3052
+duration = 0.91
+midi = 78
+velocity = 0.569
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 72.0415
+duration = 1.54
+midi = 75
+velocity = 0.684
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 73.2465
+duration = 0.48
+midi = 66
+velocity = 0.465
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 73.5694
+duration = 1.4
+midi = 54
+velocity = 0.317
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 74.7134
+duration = 0.91
+midi = 75
+velocity = 0.54
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 74.8533
+duration = 0.82
+midi = 47
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 75.4514
+duration = 1.54
+midi = 75
+velocity = 0.648
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 76.0655
+duration = 0.82
+midi = 47
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 76.6948
+duration = 0.48
+midi = 66
+velocity = 0.441
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 78.1563
+duration = 0.91
+midi = 75
+velocity = 0.512
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 78.8811
+duration = 1.54
+midi = 76
+velocity = 0.612
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 80.1153
+duration = 0.48
+midi = 71
+velocity = 0.416
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 80.4235
+duration = 1.4
+midi = 52
+velocity = 0.317
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 80.7159
+duration = 0.82
+midi = 40
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 81.5979
+duration = 0.91
+midi = 64
+velocity = 0.483
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 82.3123
+duration = 1.54
+midi = 76
+velocity = 0.72
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 83.5407
+duration = 0.48
+midi = 71
+velocity = 0.49
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 83.7882
+duration = 0.82
+midi = 40
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 85.0256
+duration = 0.91
+midi = 76
+velocity = 0.569
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 85.7377
+duration = 1.54
+midi = 71
+velocity = 0.684
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 86.9705
+duration = 0.48
+midi = 67
+velocity = 0.465
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 87.2846
+duration = 1.4
+midi = 55
+velocity = 0.317
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 88.4421
+duration = 0.91
+midi = 71
+velocity = 0.54
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 88.5657
+duration = 0.82
+midi = 43
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 89.1747
+duration = 1.54
+midi = 69
+velocity = 0.648
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 89.8054
+duration = 0.82
+midi = 45
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 90.3947
+duration = 0.48
+midi = 73
+velocity = 0.441
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 91.8674
+duration = 0.91
+midi = 69
+velocity = 0.512
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 92.606
+duration = 1.54
+midi = 71
+velocity = 0.612
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 93.8256
+duration = 0.48
+midi = 67
+velocity = 0.416
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 94.156
+duration = 1.4
+midi = 55
+velocity = 0.317
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 94.4397
+duration = 0.82
+midi = 43
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 95.3087
+duration = 0.91
+midi = 59
+velocity = 0.483
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 96.0433
+duration = 1.54
+midi = 78
+velocity = 0.72
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 97.259
+duration = 0.48
+midi = 71
+velocity = 0.49
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 97.5171
+duration = 0.82
+midi = 42
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 98.7259
+duration = 0.91
+midi = 78
+velocity = 0.569
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 99.4742
+duration = 1.54
+midi = 75
+velocity = 0.684
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 100.7025
+duration = 0.48
+midi = 66
+velocity = 0.465
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 101.0141
+duration = 1.4
+midi = 54
+velocity = 0.317
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 102.1582
+duration = 0.91
+midi = 75
+velocity = 0.54
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 102.2874
+duration = 0.82
+midi = 47
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 102.8913
+duration = 1.54
+midi = 75
+velocity = 0.648
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 103.5139
+duration = 0.82
+midi = 47
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 104.1337
+duration = 0.48
+midi = 66
+velocity = 0.441
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 105.5879
+duration = 0.91
+midi = 75
+velocity = 0.512
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 106.3363
+duration = 1.54
+midi = 76
+velocity = 0.612
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 107.5511
+duration = 0.48
+midi = 71
+velocity = 0.416
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 107.8606
+duration = 1.4
+midi = 52
+velocity = 0.317
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 108.1608
+duration = 0.82
+midi = 40
+velocity = 0.418
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 109.0212
+duration = 0.91
+midi = 64
+velocity = 0.483
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 109.9938
+duration = 1.54
+midi = 78
+velocity = 0.86
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 110.4902
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 110.7472
+duration = 0.48
+midi = 71
+velocity = 0.585
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 111.223
+duration = 0.82
+midi = 42
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 111.3133
+duration = 0.85
+midi = 49
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 111.4861
+duration = 0.91
+midi = 78
+velocity = 0.679
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 112.2215
+duration = 0.48
+midi = 71
+velocity = 0.525
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 112.45
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 112.9344
+duration = 0.91
+midi = 78
+velocity = 0.602
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 113.4296
+duration = 1.54
+midi = 75
+velocity = 0.817
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 113.9228
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 114.169
+duration = 0.48
+midi = 66
+velocity = 0.556
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 114.7437
+duration = 0.85
+midi = 54
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 114.9156
+duration = 0.91
+midi = 75
+velocity = 0.645
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 115.6367
+duration = 0.48
+midi = 66
+velocity = 0.498
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 115.8721
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 116.0182
+duration = 0.82
+midi = 47
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 116.374
+duration = 0.91
+midi = 75
+velocity = 0.572
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 116.871
+duration = 1.54
+midi = 71
+velocity = 0.774
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 117.2335
+duration = 0.82
+midi = 43
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 117.3676
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 117.5949
+duration = 0.48
+midi = 67
+velocity = 0.526
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 118.1719
+duration = 0.85
+midi = 55
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 118.3299
+duration = 0.91
+midi = 71
+velocity = 0.611
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 119.0786
+duration = 0.48
+midi = 67
+velocity = 0.472
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 119.3257
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 119.8135
+duration = 0.91
+midi = 71
+velocity = 0.542
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 120.2975
+duration = 1.54
+midi = 69
+velocity = 0.731
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 120.795
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 121.0257
+duration = 0.48
+midi = 73
+velocity = 0.497
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 121.5848
+duration = 0.85
+midi = 57
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 121.7715
+duration = 0.91
+midi = 57
+velocity = 0.577
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 121.9004
+duration = 0.82
+midi = 45
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 122.0041
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 122.5028
+duration = 0.48
+midi = 85
+velocity = 0.446
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 122.9905
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 123.2233
+duration = 0.91
+midi = 69
+velocity = 0.512
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 123.7166
+duration = 1.54
+midi = 76
+velocity = 0.86
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 124.2068
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 124.4605
+duration = 0.48
+midi = 71
+velocity = 0.585
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 124.9444
+duration = 0.82
+midi = 40
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 125.0166
+duration = 0.85
+midi = 52
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 125.1866
+duration = 0.91
+midi = 76
+velocity = 0.679
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 125.9401
+duration = 0.48
+midi = 71
+velocity = 0.525
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 126.1668
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 126.6674
+duration = 0.91
+midi = 76
+velocity = 0.602
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 127.1438
+duration = 1.54
+midi = 76
+velocity = 0.817
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 127.6539
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 127.8995
+duration = 0.48
+midi = 68
+velocity = 0.556
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 128.4497
+duration = 0.85
+midi = 52
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 128.6242
+duration = 0.91
+midi = 76
+velocity = 0.645
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 129.35
+duration = 0.48
+midi = 68
+velocity = 0.498
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 129.603
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 129.727
+duration = 0.82
+midi = 40
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 130.1016
+duration = 0.91
+midi = 76
+velocity = 0.572
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 130.5766
+duration = 1.54
+midi = 69
+velocity = 0.774
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 130.9651
+duration = 0.82
+midi = 45
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 131.0665
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 131.3308
+duration = 0.48
+midi = 73
+velocity = 0.526
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 131.878
+duration = 0.85
+midi = 69
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 132.0659
+duration = 0.91
+midi = 69
+velocity = 0.611
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 132.7872
+duration = 0.48
+midi = 85
+velocity = 0.472
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 133.0329
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 133.5267
+duration = 0.91
+midi = 69
+velocity = 0.542
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 134.0084
+duration = 1.54
+midi = 75
+velocity = 0.731
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 134.5176
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 134.7509
+duration = 0.48
+midi = 66
+velocity = 0.497
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 135.3046
+duration = 0.85
+midi = 54
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 135.4734
+duration = 0.91
+midi = 63
+velocity = 0.577
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 135.6151
+duration = 0.82
+midi = 47
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 135.7192
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 136.2279
+duration = 0.48
+midi = 66
+velocity = 0.446
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 136.7066
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 136.9598
+duration = 0.91
+midi = 75
+velocity = 0.512
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 137.4506
+duration = 1.54
+midi = 78
+velocity = 0.86
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 137.9446
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 138.192
+duration = 0.48
+midi = 71
+velocity = 0.585
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 138.6798
+duration = 0.82
+midi = 42
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 138.7415
+duration = 0.85
+midi = 49
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 138.9027
+duration = 0.91
+midi = 78
+velocity = 0.679
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 139.6494
+duration = 0.48
+midi = 71
+velocity = 0.525
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 139.904
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 140.3721
+duration = 0.91
+midi = 78
+velocity = 0.602
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 140.875
+duration = 1.54
+midi = 75
+velocity = 0.817
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 141.3721
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 141.5991
+duration = 0.48
+midi = 66
+velocity = 0.556
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 142.1845
+duration = 0.85
+midi = 54
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 142.3505
+duration = 0.91
+midi = 75
+velocity = 0.645
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 143.0874
+duration = 0.48
+midi = 66
+velocity = 0.498
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 143.3352
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 143.4552
+duration = 0.82
+midi = 47
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 143.8253
+duration = 0.91
+midi = 75
+velocity = 0.572
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 144.2962
+duration = 1.54
+midi = 71
+velocity = 0.774
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 144.6723
+duration = 0.82
+midi = 43
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 144.7954
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 145.0273
+duration = 0.48
+midi = 67
+velocity = 0.526
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 145.6082
+duration = 0.85
+midi = 55
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 145.7636
+duration = 0.91
+midi = 71
+velocity = 0.611
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 146.5218
+duration = 0.48
+midi = 67
+velocity = 0.472
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 146.7514
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 147.2404
+duration = 0.91
+midi = 71
+velocity = 0.542
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 147.7393
+duration = 1.54
+midi = 69
+velocity = 0.731
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 148.2201
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 148.4704
+duration = 0.48
+midi = 73
+velocity = 0.497
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 149.044
+duration = 0.85
+midi = 57
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 149.1981
+duration = 0.91
+midi = 57
+velocity = 0.577
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 149.3253
+duration = 0.82
+midi = 45
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 149.44
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 149.9453
+duration = 0.48
+midi = 85
+velocity = 0.446
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 150.4252
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 150.6799
+duration = 0.91
+midi = 69
+velocity = 0.512
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 151.1524
+duration = 1.54
+midi = 76
+velocity = 0.86
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 151.651
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 151.903
+duration = 0.48
+midi = 71
+velocity = 0.585
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 152.3926
+duration = 0.82
+midi = 40
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 152.457
+duration = 0.85
+midi = 52
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 152.6274
+duration = 0.91
+midi = 76
+velocity = 0.679
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 153.3591
+duration = 0.48
+midi = 71
+velocity = 0.525
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 153.6078
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 154.1102
+duration = 0.91
+midi = 76
+velocity = 0.602
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 154.5977
+duration = 1.54
+midi = 76
+velocity = 0.817
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 155.0899
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 155.3215
+duration = 0.48
+midi = 68
+velocity = 0.556
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 155.8902
+duration = 0.85
+midi = 52
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 156.0628
+duration = 0.91
+midi = 76
+velocity = 0.645
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 156.7964
+duration = 0.48
+midi = 68
+velocity = 0.498
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 157.0407
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 157.1642
+duration = 0.82
+midi = 40
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 157.5321
+duration = 0.91
+midi = 76
+velocity = 0.572
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 158.0331
+duration = 1.54
+midi = 69
+velocity = 0.774
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 158.3996
+duration = 0.82
+midi = 45
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 158.5234
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 158.7532
+duration = 0.48
+midi = 73
+velocity = 0.526
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 159.3337
+duration = 0.85
+midi = 69
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 159.5053
+duration = 0.91
+midi = 69
+velocity = 0.611
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 160.2371
+duration = 0.48
+midi = 85
+velocity = 0.472
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 160.4878
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 160.9542
+duration = 0.91
+midi = 69
+velocity = 0.542
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 161.4431
+duration = 1.54
+midi = 75
+velocity = 0.731
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 161.9472
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 162.1989
+duration = 0.48
+midi = 66
+velocity = 0.497
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 162.7638
+duration = 0.85
+midi = 54
+velocity = 0.318
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 162.9233
+duration = 0.91
+midi = 63
+velocity = 0.577
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 163.0365
+duration = 0.82
+midi = 47
+velocity = 0.499
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 163.1698
+duration = 0.22
+midi = 36
+velocity = 0.525
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 163.6564
+duration = 0.48
+midi = 66
+velocity = 0.446
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 164.1409
+duration = 0.22
+midi = 37
+velocity = 0.335
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 164.3905
+duration = 0.91
+midi = 75
+velocity = 0.512
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 164.6348
+duration = 0.48
+midi = 71
+velocity = 0.59
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 164.979
+duration = 2.66
+midi = 55
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 165.1425
+duration = 0.82
+midi = 43
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 166.8454
+duration = 0.91
+midi = 67
+velocity = 0.401
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 168.0575
+duration = 0.48
+midi = 71
+velocity = 0.56
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 168.4039
+duration = 2.66
+midi = 55
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 168.5472
+duration = 0.82
+midi = 43
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 170.2811
+duration = 0.91
+midi = 67
+velocity = 0.381
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 171.5084
+duration = 0.48
+midi = 69
+velocity = 0.531
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 171.842
+duration = 2.66
+midi = 57
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 171.9891
+duration = 0.82
+midi = 45
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 173.7145
+duration = 0.91
+midi = 73
+velocity = 0.361
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 174.9205
+duration = 0.48
+midi = 69
+velocity = 0.501
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 175.2627
+duration = 2.66
+midi = 57
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 175.4249
+duration = 0.82
+midi = 45
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 177.1416
+duration = 0.91
+midi = 73
+velocity = 0.341
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 178.3564
+duration = 0.48
+midi = 76
+velocity = 0.59
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 178.692
+duration = 2.66
+midi = 52
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 178.8593
+duration = 0.82
+midi = 40
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 180.5554
+duration = 0.91
+midi = 68
+velocity = 0.401
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 181.7905
+duration = 0.48
+midi = 78
+velocity = 0.56
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 182.1447
+duration = 2.66
+midi = 49
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 182.2766
+duration = 0.82
+midi = 42
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 183.9915
+duration = 0.91
+midi = 71
+velocity = 0.381
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 185.2079
+duration = 0.48
+midi = 75
+velocity = 0.531
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 185.569
+duration = 2.66
+midi = 66
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 185.7021
+duration = 0.82
+midi = 47
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 187.4289
+duration = 0.91
+midi = 66
+velocity = 0.361
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 188.6417
+duration = 0.48
+midi = 75
+velocity = 0.501
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 188.9813
+duration = 2.66
+midi = 54
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 189.1423
+duration = 0.82
+midi = 47
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 190.8673
+duration = 0.91
+midi = 66
+velocity = 0.341
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 192.0742
+duration = 0.48
+midi = 71
+velocity = 0.59
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 192.4144
+duration = 2.66
+midi = 55
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 192.5577
+duration = 0.82
+midi = 43
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 194.2748
+duration = 0.91
+midi = 67
+velocity = 0.401
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 195.503
+duration = 0.48
+midi = 71
+velocity = 0.56
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 195.8461
+duration = 2.66
+midi = 55
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 195.9908
+duration = 0.82
+midi = 43
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 197.7154
+duration = 0.91
+midi = 67
+velocity = 0.381
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 198.9528
+duration = 0.48
+midi = 69
+velocity = 0.531
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 199.2815
+duration = 2.66
+midi = 57
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 199.4356
+duration = 0.82
+midi = 45
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 201.1435
+duration = 0.91
+midi = 73
+velocity = 0.361
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 202.3571
+duration = 0.48
+midi = 69
+velocity = 0.501
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 202.7228
+duration = 2.66
+midi = 57
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 202.8495
+duration = 0.82
+midi = 45
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 204.5757
+duration = 0.91
+midi = 73
+velocity = 0.341
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 205.8088
+duration = 0.48
+midi = 76
+velocity = 0.59
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 206.1457
+duration = 2.66
+midi = 52
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 206.2927
+duration = 0.82
+midi = 40
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 208.0039
+duration = 0.91
+midi = 68
+velocity = 0.401
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 209.238
+duration = 0.48
+midi = 78
+velocity = 0.56
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 209.5639
+duration = 2.66
+midi = 49
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 209.7305
+duration = 0.82
+midi = 42
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 211.4257
+duration = 0.91
+midi = 71
+velocity = 0.381
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 212.6645
+duration = 0.48
+midi = 75
+velocity = 0.531
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 212.9906
+duration = 2.66
+midi = 66
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 213.1497
+duration = 0.82
+midi = 47
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 214.8772
+duration = 0.91
+midi = 66
+velocity = 0.361
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 216.087
+duration = 0.48
+midi = 75
+velocity = 0.501
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 216.4262
+duration = 2.66
+midi = 54
+velocity = 0.26
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 216.5926
+duration = 0.82
+midi = 47
+velocity = 0.342
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 218.2934
+duration = 0.91
+midi = 66
+velocity = 0.341
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 219.5324
+duration = 1.54
+midi = 76
+velocity = 0.89
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 220.2529
+duration = 0.48
+midi = 68
+velocity = 0.605
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 220.2599
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 220.8925
+duration = 1.98
+midi = 52
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 220.9902
+duration = 0.82
+midi = 40
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 221.2405
+duration = 0.91
+midi = 76
+velocity = 0.703
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 221.7272
+duration = 0.48
+midi = 56
+velocity = 0.543
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 222.2252
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 222.4571
+duration = 0.91
+midi = 76
+velocity = 0.623
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 222.9564
+duration = 1.54
+midi = 78
+velocity = 0.845
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 223.2183
+duration = 1.52
+midi = 42
+velocity = 0.258
+pan = 0.21
+room_send = 0.17
+brightness = 0.38
+pressure = 0.31
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 223.6801
+duration = 0.48
+midi = 71
+velocity = 0.575
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 223.6892
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 224.3146
+duration = 1.98
+midi = 49
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 224.6623
+duration = 0.91
+midi = 78
+velocity = 0.668
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 225.1429
+duration = 0.48
+midi = 59
+velocity = 0.516
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 225.6486
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 225.7572
+duration = 0.82
+midi = 42
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 225.889
+duration = 0.91
+midi = 78
+velocity = 0.592
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 226.3673
+duration = 1.54
+midi = 75
+velocity = 0.801
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 226.9901
+duration = 0.82
+midi = 47
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 227.1033
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 227.1062
+duration = 0.48
+midi = 66
+velocity = 0.545
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 227.7494
+duration = 1.98
+midi = 54
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 228.0936
+duration = 0.91
+midi = 75
+velocity = 0.633
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 228.5973
+duration = 0.48
+midi = 54
+velocity = 0.489
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 229.0783
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 229.3138
+duration = 0.91
+midi = 75
+velocity = 0.561
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 229.8213
+duration = 1.54
+midi = 69
+velocity = 0.756
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 230.0761
+duration = 1.52
+midi = 50
+velocity = 0.258
+pan = 0.21
+room_send = 0.17
+brightness = 0.38
+pressure = 0.31
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 230.5512
+duration = 0.48
+midi = 73
+velocity = 0.514
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 230.5549
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 231.1717
+duration = 1.98
+midi = 57
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 231.5378
+duration = 0.91
+midi = 57
+velocity = 0.598
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 231.6517
+duration = 0.82
+midi = 45
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 231.7693
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 232.026
+duration = 0.48
+midi = 61
+velocity = 0.461
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 232.7411
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 232.7622
+duration = 0.91
+midi = 69
+velocity = 0.53
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 233.2303
+duration = 1.54
+midi = 71
+velocity = 0.89
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 233.9651
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 233.9742
+duration = 0.48
+midi = 67
+velocity = 0.605
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 234.606
+duration = 1.98
+midi = 55
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 234.7155
+duration = 0.82
+midi = 43
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 234.9538
+duration = 0.91
+midi = 71
+velocity = 0.703
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 235.4381
+duration = 0.48
+midi = 55
+velocity = 0.543
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 235.9226
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 236.1785
+duration = 0.91
+midi = 71
+velocity = 0.623
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 236.6782
+duration = 1.54
+midi = 75
+velocity = 0.845
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 236.9373
+duration = 1.52
+midi = 47
+velocity = 0.258
+pan = 0.21
+room_send = 0.17
+brightness = 0.38
+pressure = 0.31
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 237.4099
+duration = 0.48
+midi = 66
+velocity = 0.575
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 237.412
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 238.0297
+duration = 1.98
+midi = 54
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 238.3864
+duration = 0.91
+midi = 75
+velocity = 0.668
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 238.864
+duration = 0.48
+midi = 54
+velocity = 0.516
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 239.3559
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 239.4993
+duration = 0.82
+midi = 47
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 239.6117
+duration = 0.91
+midi = 75
+velocity = 0.592
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 240.0872
+duration = 1.54
+midi = 78
+velocity = 0.801
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 240.7193
+duration = 0.82
+midi = 42
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 240.8269
+duration = 0.48
+midi = 71
+velocity = 0.545
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 240.8335
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 241.4744
+duration = 1.98
+midi = 61
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 241.8171
+duration = 0.91
+midi = 78
+velocity = 0.633
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 242.2993
+duration = 0.48
+midi = 59
+velocity = 0.489
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 242.805
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 243.0345
+duration = 0.91
+midi = 78
+velocity = 0.561
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 243.5209
+duration = 1.54
+midi = 76
+velocity = 0.756
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 243.8049
+duration = 1.52
+midi = 45
+velocity = 0.258
+pan = 0.21
+room_send = 0.17
+brightness = 0.38
+pressure = 0.31
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 244.2559
+duration = 0.48
+midi = 71
+velocity = 0.514
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 244.2743
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 244.8957
+duration = 1.98
+midi = 52
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 245.2333
+duration = 0.91
+midi = 64
+velocity = 0.598
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 245.3568
+duration = 0.82
+midi = 40
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 245.4838
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 245.7253
+duration = 0.48
+midi = 59
+velocity = 0.461
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 246.4715
+duration = 0.91
+midi = 76
+velocity = 0.53
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 246.4719
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 246.9704
+duration = 1.54
+midi = 76
+velocity = 0.89
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 247.684
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 247.691
+duration = 0.48
+midi = 68
+velocity = 0.605
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 248.3368
+duration = 1.98
+midi = 52
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 248.4393
+duration = 0.82
+midi = 40
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 248.6755
+duration = 0.91
+midi = 76
+velocity = 0.703
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 249.1583
+duration = 0.48
+midi = 56
+velocity = 0.543
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 249.6431
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 249.8958
+duration = 0.91
+midi = 76
+velocity = 0.623
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 250.3859
+duration = 1.54
+midi = 78
+velocity = 0.845
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 250.6661
+duration = 1.52
+midi = 42
+velocity = 0.258
+pan = 0.21
+room_send = 0.17
+brightness = 0.38
+pressure = 0.31
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 251.1158
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 251.132
+duration = 0.48
+midi = 71
+velocity = 0.575
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 251.7642
+duration = 1.98
+midi = 49
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 252.1106
+duration = 0.91
+midi = 78
+velocity = 0.668
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 252.601
+duration = 0.48
+midi = 59
+velocity = 0.516
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 253.098
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 253.2136
+duration = 0.82
+midi = 42
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 253.343
+duration = 0.91
+midi = 78
+velocity = 0.592
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 253.8139
+duration = 1.54
+midi = 75
+velocity = 0.801
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 254.4351
+duration = 0.82
+midi = 47
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 254.5471
+duration = 0.48
+midi = 66
+velocity = 0.545
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 254.5644
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 255.1918
+duration = 1.98
+midi = 54
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 255.5261
+duration = 0.91
+midi = 75
+velocity = 0.633
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 256.0203
+duration = 0.48
+midi = 54
+velocity = 0.489
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 256.5248
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 256.7535
+duration = 0.91
+midi = 75
+velocity = 0.561
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 257.2544
+duration = 1.54
+midi = 69
+velocity = 0.756
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 257.5258
+duration = 1.52
+midi = 50
+velocity = 0.258
+pan = 0.21
+room_send = 0.17
+brightness = 0.38
+pressure = 0.31
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 257.9808
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 257.9885
+duration = 0.48
+midi = 73
+velocity = 0.514
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 258.6155
+duration = 1.98
+midi = 57
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 258.973
+duration = 0.91
+midi = 57
+velocity = 0.598
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 259.0976
+duration = 0.82
+midi = 45
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 259.2
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 259.4676
+duration = 0.48
+midi = 61
+velocity = 0.461
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 260.1887
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 260.1893
+duration = 0.91
+midi = 69
+velocity = 0.53
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 260.6826
+duration = 1.54
+midi = 71
+velocity = 0.89
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 261.4192
+duration = 0.48
+midi = 67
+velocity = 0.605
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 261.4256
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 262.0586
+duration = 1.98
+midi = 55
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 262.1436
+duration = 0.82
+midi = 43
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 262.4017
+duration = 0.91
+midi = 71
+velocity = 0.703
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 262.8928
+duration = 0.48
+midi = 55
+velocity = 0.543
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 263.3637
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 263.6263
+duration = 0.91
+midi = 71
+velocity = 0.623
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 264.1168
+duration = 1.54
+midi = 75
+velocity = 0.845
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 264.3815
+duration = 1.52
+midi = 47
+velocity = 0.258
+pan = 0.21
+room_send = 0.17
+brightness = 0.38
+pressure = 0.31
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 264.834
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 264.8405
+duration = 0.48
+midi = 66
+velocity = 0.575
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 265.4771
+duration = 1.98
+midi = 54
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 265.8248
+duration = 0.91
+midi = 75
+velocity = 0.668
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 266.3076
+duration = 0.48
+midi = 54
+velocity = 0.516
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 266.8147
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 266.9265
+duration = 0.82
+midi = 47
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 267.0618
+duration = 0.91
+midi = 75
+velocity = 0.592
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 267.5302
+duration = 1.54
+midi = 78
+velocity = 0.801
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 268.1634
+duration = 0.82
+midi = 42
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 268.2655
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 268.273
+duration = 0.48
+midi = 71
+velocity = 0.545
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 268.9116
+duration = 1.98
+midi = 61
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 269.2643
+duration = 0.91
+midi = 78
+velocity = 0.633
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 269.7339
+duration = 0.48
+midi = 59
+velocity = 0.489
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 270.2399
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 270.4711
+duration = 0.91
+midi = 78
+velocity = 0.561
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 270.9701
+duration = 1.54
+midi = 76
+velocity = 0.756
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 271.2437
+duration = 1.52
+midi = 45
+velocity = 0.258
+pan = 0.21
+room_send = 0.17
+brightness = 0.38
+pressure = 0.31
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 271.7165
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 271.7173
+duration = 0.48
+midi = 71
+velocity = 0.514
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+voice = "air"
+time = 272.3427
+duration = 1.98
+midi = 52
+velocity = 0.392
+pan = -0.19
+room_send = 0.17
+brightness = 0.38
+pressure = 0.37
+vibrato_rate = 3.2
+vibrato_depth = 0.045
+vibrato_delay = 0.41
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 272.6793
+duration = 0.91
+midi = 64
+velocity = 0.598
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 272.802
+duration = 0.82
+midi = 40
+velocity = 0.516
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 272.918
+duration = 0.22
+midi = 36
+velocity = 0.543
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 273.1811
+duration = 0.48
+midi = 59
+velocity = 0.461
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 273.9031
+duration = 0.91
+midi = 76
+velocity = 0.53
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Cairn"
+instrument = "cajon"
+voice = "frame"
+time = 273.9124
+duration = 0.22
+midi = 37
+velocity = 0.347
+pan = 0.13
+room_send = 0.06
+brightness = 0.4
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 274.4007
+duration = 1.54
+midi = 76
+velocity = 0.66
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 275.6331
+duration = 0.48
+midi = 71
+velocity = 0.449
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 275.8782
+duration = 0.82
+midi = 40
+velocity = 0.383
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 276.859
+duration = 0.91
+midi = 76
+velocity = 0.521
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 277.8339
+duration = 1.54
+midi = 75
+velocity = 0.627
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 279.0643
+duration = 0.48
+midi = 66
+velocity = 0.426
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 280.2836
+duration = 0.91
+midi = 75
+velocity = 0.495
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 280.651
+duration = 0.82
+midi = 47
+velocity = 0.383
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 281.256
+duration = 1.54
+midi = 76
+velocity = 0.594
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 281.8786
+duration = 0.82
+midi = 40
+velocity = 0.383
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 282.4972
+duration = 0.48
+midi = 71
+velocity = 0.404
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 283.6972
+duration = 0.91
+midi = 76
+velocity = 0.469
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 284.6878
+duration = 1.54
+midi = 78
+velocity = 0.561
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 285.9238
+duration = 0.48
+midi = 71
+velocity = 0.381
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 286.5203
+duration = 0.82
+midi = 42
+velocity = 0.383
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 287.1518
+duration = 0.91
+midi = 66
+velocity = 0.443
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 288.1237
+duration = 1.54
+midi = 71
+velocity = 0.66
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 289.3532
+duration = 0.48
+midi = 67
+velocity = 0.449
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 289.5962
+duration = 0.82
+midi = 43
+velocity = 0.383
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 290.5602
+duration = 0.91
+midi = 71
+velocity = 0.521
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 291.554
+duration = 1.54
+midi = 76
+velocity = 0.627
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 292.7725
+duration = 0.48
+midi = 71
+velocity = 0.426
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 293.9989
+duration = 0.91
+midi = 76
+velocity = 0.495
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 294.3586
+duration = 0.82
+midi = 40
+velocity = 0.383
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 294.9687
+duration = 1.54
+midi = 76
+velocity = 0.594
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 295.5909
+duration = 0.82
+midi = 40
+velocity = 0.383
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "marimba"
+voice = "tile"
+time = 296.1998
+duration = 0.48
+midi = 68
+velocity = 0.404
+pan = -0.37
+room_send = 0.08
+brightness = 0.48
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 297.4175
+duration = 0.91
+midi = 76
+velocity = 0.469
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 298.4078
+duration = 1.54
+midi = 75
+velocity = 0.561
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 300.249
+duration = 0.82
+midi = 47
+velocity = 0.383
+pan = -0.06
+room_send = 0.05
+brightness = 0.32
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 301.8312
+duration = 1.54
+midi = 76
+velocity = 0.66
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 305.2661
+duration = 1.54
+midi = 76
+velocity = 0.627
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+voice = "glass"
+time = 307.4
+duration = 1.85
+midi = 76
+velocity = 0.43
+pan = 0.31
+room_send = 0.23
+brightness = 0.58
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+voice = "thumb"
+time = 307.65
+duration = 1.6
+midi = 40
+velocity = 0.39
+pan = -0.06
+room_send = 0.05
+brightness = 0.32

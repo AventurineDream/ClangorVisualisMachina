@@ -1,6 +1,7 @@
 <!-- Visual group template, spec v2 (docs/spec/band-album-spec.md §1.2, §1.3, §1.8, §6). Save
 as visual-groups/V-NN-<slug>.md, replace every placeholder, and check it with
-`uv run python -m clangor_visualis_machina.registry`. A visual group has two or three members. -->
+`uv run python -m clangor_visualis_machina.registry`. A visual group has one to three members.
+For one artist keep one member, one persona and one name in the order. -->
 
 # Visual Group Name
 
@@ -54,7 +55,7 @@ Description paragraph.
 
 - **Motifs:** The forms this group returns to.
 - **Palette:** Color families for background, midground, primary, secondary, accent, and highlight roles.
-- **Motion:** How sound and score move the picture; audio moves geometry, never flashes light.
+- **Motion:** How sound and score shape movement, timing and any pulses of light at 24 fps.
 - **Play-along:** How the group answers a listener's played notes over its scenes, as shapes
   under the player's flash caps.
 - **Avoid:** What this group does not draw.

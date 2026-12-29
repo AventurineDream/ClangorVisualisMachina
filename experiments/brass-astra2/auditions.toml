@@ -1,0 +1,7 @@
+# Two independent takes against the unchanged trumpet at 4d59a640.
+# Change these 0–1 amounts to audition an intermediate setting.
+bell_round = 1.0
+attack_focus = 1.0
+# hold.toml supplies the quiet moving F5, including its seed and gate.
+flat_breath = 0.85
+strong_velocity = 0.90

@@ -6,24 +6,24 @@ What these members have done and said on earlier albums, for whoever takes up th
 
 ## Bevel Marsh
 
-- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (visuals on 12).
-- **Kept take, A-01 Gusts Across the Cove, visuals:** Window focus passes to the next window every sixteen beats, eased over four
-- **Kept take, A-01 Sardines by the Campfire, visuals:** Window focus passes to the next window every sixteen beats, eased over four
-- **Kept take, A-01 Lantern Low, Line Out, visuals:** Window focus passes to the next window every sixteen beats, eased over four
+- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (visuals on 12); Tin Pail Hepcats A-02 The Quiet Buoy (visuals on 3).
+- **Kept take, A-02 Pin on the Water, visuals:** Beveled windows slide along the shore with a wider arc around the cat.
+- **Kept take, A-02 Folded Shore Waltz, visuals:** Beveled windows slide along the shore with a wider arc around the cat.
+- **Kept take, A-02 Seven Steps to the Bank, visuals:** Beveled windows slide along the shore with a wider arc around the cat.
 - **Own words:** none recorded yet.
 
 ## Lumen Teasel
 
-- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (visuals on 12).
-- **Kept take, A-01 Gusts Across the Cove, visuals:** The tiling turns a few degrees with piano phrases and breathes in hue
-- **Kept take, A-01 Sardines by the Campfire, visuals:** The tiling turns a few degrees with piano phrases and breathes in hue
-- **Kept take, A-01 Lantern Low, Line Out, visuals:** The tiling turns a few degrees with piano phrases and breathes in hue
+- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (visuals on 12); Tin Pail Hepcats A-02 The Quiet Buoy (visuals on 3).
+- **Kept take, A-02 Pin on the Water, visuals:** Mirrored tiling turns behind the glass with a wider arc around the cat.
+- **Kept take, A-02 Folded Shore Waltz, visuals:** Mirrored tiling turns behind the glass with a wider arc around the cat.
+- **Kept take, A-02 Seven Steps to the Bank, visuals:** Mirrored tiling turns behind the glass with a wider arc around the cat.
 - **Own words:** none recorded yet.
 
 ## Pip Ferrule
 
-- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (visuals on 12).
-- **Kept take, A-01 Gusts Across the Cove, visuals:** Clasp's whiskers fan with the banjo and the tail sways with the guitar
-- **Kept take, A-01 Sardines by the Campfire, visuals:** Clasp's whiskers fan with the banjo and the tail sways with the guitar
-- **Kept take, A-01 Lantern Low, Line Out, visuals:** Clasp's whiskers fan with the banjo and the tail sways with the guitar
+- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (visuals on 12); Tin Pail Hepcats A-02 The Quiet Buoy (visuals on 3).
+- **Kept take, A-02 Pin on the Water, visuals:** Clasp floats left of a long trotline, watching a pin-shaped bobber pass the window edge with a wider arc around the cat.
+- **Kept take, A-02 Folded Shore Waltz, visuals:** Clasp circles a folded window island while a heron watches from its far corner with a wider arc around the cat.
+- **Kept take, A-02 Seven Steps to the Bank, visuals:** Clasp looks up toward the bank as a toad and three window steps rise from the lake with a wider arc around the cat.
 - **Own words:** none recorded yet.

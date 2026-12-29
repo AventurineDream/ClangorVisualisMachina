@@ -1,0 +1,30 @@
+description="Six-string, parallel wide coils, long sustain and scooped active EQ"
+strings=[
+ {name="B",tuning_midi=23,gauge_mm=3.18},
+ {name="E",tuning_midi=28,gauge_mm=2.54},
+ {name="A",tuning_midi=33,gauge_mm=2.03},
+ {name="D",tuning_midi=38,gauge_mm=1.52},
+ {name="G",tuning_midi=43,gauge_mm=1.02},
+ {name="C",tuning_midi=48,gauge_mm=0.78},
+]
+pickups=[{name="wide-range",wiring="parallel",position_mm=108,cable_pf=170,balance={B=2,E=1.6,A=1.1,D=0.67,G=0.39,C=0.24}}]
+[defaults]
+scale_mm=863.6
+construction="roundwound"
+winding="nickel"
+core_flex=0.055
+damping=0.49
+[setup]
+nut="brass"
+saddle="brass"
+action_mm=1.6
+coupling=0.1
+stop_loss=0.11
+[hand]
+callus=0.56
+nail=0.25
+position=0.22
+[knobs]
+bass=0.68
+middle=0.23
+treble=0.79

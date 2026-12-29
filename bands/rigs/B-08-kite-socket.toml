@@ -1,0 +1,41 @@
+version = 1
+band = "B-08"
+room_seconds = 0.54
+room_seed = 8008
+
+[[members]]
+name = "Pip Orra"
+instrument = "drums"
+kit = "chrome"
+pan = -0.03
+room_send = 0.09
+microtiming = 0
+brightness = 0.45
+pressure = 0.61
+bite = 0.10
+velocity = [0.01, 1]
+controls = ["articulation"]
+
+[[members]]
+name = "Nico Rill"
+instrument = "electric-bass"
+pan = 0
+room_send = 0.046
+microtiming = 0.003
+brightness = 0.61
+pressure = 0.63
+bite = 0.45
+velocity = [0.115, 0.75]
+controls = ['articulation', 'bite_to', 'glide_from', 'glide_seconds']
+
+[[members]]
+name = "Lumi Vale"
+instrument = "wavetable"
+pan = 0.04
+room_send = 0.19
+microtiming = 0
+brightness = 0.51
+pressure = 0.53
+bite = 0.06
+velocity = [0.011, 0.84]
+controls = ["pan", "glide_from", "glide_seconds", "vibrato_depth", "vibrato_rate", "vibrato_delay", "brightness"]

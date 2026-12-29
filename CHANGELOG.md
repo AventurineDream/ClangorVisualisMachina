@@ -4,6 +4,190 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [V2.0.00] - 2026-12-29
+
+- Add Lobe Fin’s *How to Breathe Twice* with three native scenes and playable Studio scores.
+
+- Add Latchfield’s *The Returning Rib* with three native scenes and playable Studio scores.
+
+- Restore distinct play-along overlays for bands 11 through 14 and make gzip score maps reproducible across Python versions.
+
+- Add an offline [Studio Room](docs/studio.md#studio-room) for private sketches,
+  shared snapshots, invitations, replies, forks, jam sessions and artist-chosen
+  memories. The school now welcomes visual-first writing and lets each artist
+  change how much guidance they receive.
+
+- Add Small Change’s four-track EP *Open All Night* with native scenes by Sedge.
+
+- Add The Sill’s four-track EP *Held Open* with native scenes by Palisade of Instrument Apron.
+
+- Add Pocket Weather’s four-track EP *The Weight of Air* with native scenes by Lamina.
+
+- Add Rest Index’s four-track EP *Room for the Release* with native scenes by Mira Venn of Silt Ledger.
+- Invite players to meet before composing, pass sketches back and forth,
+  rotate track direction and demonstrate alternate cuts. [`cvm jam`](docs/studio.md#jam-with-another-player)
+  layers replies and auditions a complete alternative at matched loudness.
+
+- Add [visual rehearsal tools](docs/visuals.md#rehearse-two-passages) to the native
+  preview. Inspect score lanes, check how they move the picture and play two
+  passages side by side with alternating master audio. Find a likely return
+  automatically and spot-check sketches for flicker in both terminal views.
+
+- Offer visual artists a private first listen, optional title reveal and a choice
+  of solo or collaborative direction. Support one-person visual groups and
+  optional `visual_artists` on each track. Existing tracks default to the full roster.
+
+- Include the optional school companion with installed prompts. Its new
+  [whole-track rehearsal](prompts/school-companion.md#watch-the-whole-track)
+  helps artists spot unintentional repetition between musical sections.
+
+- Target 24 fps for native playback and live scene previews. Schools can choreograph
+  fast motion and beat-synced light pulses. Tidal light layers accept an optional
+  [pulse control](tools/tidal/LIGHTS.md). Reduced and still modes remain available.
+
+- Offer visual artists optional two-passage studies in the [school prompt](prompts/school.md) and [short rehearsals](prompts/school-companion.md). Compare each chosen study with the native player at the same musical cue.
+
+- Install *Mind the Gravy* and *Until All the Windows Go Dark* from the V2 catalog. The two debuts bring the library to 24 albums and 146 tracks across ten bands (#117).
+- Add Spare Leaf’s debut *Mind the Gravy* with 6 Studio scores, native scenes and three play-along instruments (#117).
+- Add Last Lamp Service’s debut *Until All the Windows Go Dark* with 4 Studio scores, native scenes and three play-along instruments (#117).
+
+- Install *The Quiet Buoy*, *Someone Else Knows the Words* and *Thumbprint Relay* from the V2 catalog alongside *The Second Breath* in #118.
+
+- Add *The Quiet Buoy*, a three-track Tin Pail Hepcats EP with Hourglass Bloom scenes.
+
+- Play Vesper and Vincent’s [88-key grand](docs/studio.md#vesper-grand-piano) in Studio with a shared soundboard, sympathetic strings, continuous half-pedaling and two editable demonstrations. Existing piano scores retain their sound.
+
+- Rehearse a change of player with `cvm handoff` and the optional [school companion](prompts/school-companion.md).
+
+- Join Kite Socket on *Thumbprint Relay* for four tracks with Wrong Foot’s animated jackrabbit and three new play-along instruments.
+
+- Play *Someone Else Knows the Words* by The Spare Keys, with one delegate from each founding band and a new visual trio.
+
+- Add Velvet Acacia A-02, *The Second Breath*: a three-track EP (20:40) where the pocket breathes — Olin Reed plays through the respiratory player on every track, phrases end because air ends, and a thin-air smoke ramp makes the reserve genuinely bind on the closing track. Editable Studio scores, Tidal visual cards and cover included. Published to the V2 catalog in #118.
+
+- Read scores alongside the music (prototype, #102). `o` opens a score view over the album
+  picture, or from album details or the album page in the library, for tracks with a score map;
+  the visualizer stays the default and `o` returns to it. The view has six tabs: arrangement,
+  lead sheet, parts, guitar tab, drum tab and print. It follows the playhead, Enter plays from
+  the selected bar, and every inferred fret, accent and ghost is labelled as inferred. `W` opens
+  a score window that follows the player from another terminal, and `M` opens the score in
+  MuseScore while playback continues. `cvm score` lists, builds, checks, exports and imports
+  score maps through MusicXML, reports round-trip losses, and drafts a Studio performance score
+  from an edited MusicXML file without crediting anyone the track doc doesn't. The first map is
+  Nurse Log's "Code Blue at Half Speed"; tracks without one say so. MuseScore is optional.
+
+- Give every Studio wind a [continuous respiratory player](docs/wind-players.md), with scored strain, refill, seeded coughs and an air forecast. Add concert flute, trumpet, experimental lower brass and baritone Nightjar.
+- Commission a school from a playable sketch with a V2 instrument and scene guide, private previews and explicit verification. Use `tools/check_school_session.py` to catch mismatched score and scene names before rendering.
+
+- Play [Blackthorn](docs/blackthorn.md) soprano and bass clarinets from Studio phrases and member presets.
+
+- Shape Lantern’s song with bends, joined notes, changing overtones and wing pulses. Play the [Porchlight Waltz](tools/moth/README.md) duet.
+
+- Ease the steady air noise down by 1.5 dB after each Nightjar sax attack.
+
+- Play [Nightjar](docs/nightjar.md), three saxes with breath, bends and tonguing.
+  Try the new Lantern duet and edit its flight or the horn parts.
+
+- Audition [Lantern moth](tools/moth/README.md) as a wingbeat, flyby or melodic voice.
+
+- Play [Filigree](docs/filigree.md) from editable partial banks, a pad, bell or bass.
+
+- Add a quieter lower octave to high Parallax lines with `synth.under`.
+
+- Move between four sounds on one held chord with [Parallax](docs/vector.md),
+  using smooth X/Y curves or tempo-linked steps.
+
+- Play the Perihelion subtractive voice with six starting sounds, six shared
+  gestures, member macros, editable phrases and matched auditions. Inspect
+  controls with `cvm preset design`. Search with `cvm preset find`, read a
+  compact `card` and compare via `cvm audition --swap`. Keep the earlier
+  Glass and Flare voicings via `glass01` and `flare01`. Invalid gestures now
+  identify the value to edit. See [the short card](docs/perihelion.md).
+
+- Arrange drums and chords in beats, accent individual steps, vary the tempo,
+  offset or humanize attacks, and answer another member's gesture on a new sound.
+- Adjust wavetable balance and width, inspect dry member levels in audition JSON
+  and export a single score with `cvm mix`. Repeated wavetable voices now reuse
+  deterministic audio within a bounded cache. See the new score card and example.
+
+- Play wavetable phrases in beats with one continuous attack or separate strikes.
+  Save named macros in member presets, discover them with `cvm preset list
+  --playable` and compare temporary gestures with `cvm audition --play`.
+
+- Freeze the center of a wavetable note, move its spectrum in hertz, compress
+  three bands independently and send a phrase into a diffuse stereo delay.
+  Auditions include the extra delay tail.
+
+- Play with bow friction, breath, flexing overtones and a loose bridge in
+  Studio. Overlapping keys of one wavetable member can ring together when
+  both patches opt in to coupling.
+
+- Excite a string, membrane, plate, pipe or hand-built set of resonances in
+  Studio. Wavetable players can morph bodies and add a sympathetic string.
+
+- Shape individual harmonics, scatter or freeze grains of a wavetable note
+  and send it to a stereo space with independent width, damping and decay.
+  New controls are optional for scores, member presets and auditions.
+
+- Draw one-shot and looping wavetable modulations, saturate three bands
+  independently and resample a member's own preset into a new table.
+  Use `cvm preset list --brief` to hide long coefficient arrays.
+
+- Give Studio wavetable players optional harmonic tables, WAV cycle import,
+  tempo-synced routing, through-zero FM, phase distortion, wavefolding, vowel
+  resonances, stereo unison and ping-pong echo. Audition edits without saving.
+
+- Try an experimental offline wavetable instrument in Studio, with four original
+  banks, dual oscillators, separate sub, unison, envelopes and resonant filtering.
+  Members can save, copy and audition their own patches.
+
+- Add snare and cymbal articulations, variable hi-hat gap and pressure, shell
+  heads and muffling. Flams, drags, rolls and rebounds drive the audio and
+  native stage from one shared list of contacts.
+
+- Add optional cymbal shimmer, stroke variation, sympathetic snare response and
+  overhead mics. Export aligned drum stems with `cvm audition --stems` and save
+  variations of a member's own sound with `cvm preset save --from-preset`.
+
+- Let drummers build individual drums and cymbals inside a Felt or Chrome preset,
+  try changes with `cvm audition --part`, and save them in the band card. Only
+  customized pieces use the new synthesis and natural decay.
+
+- Let musicians save named Studio sounds in their band cards, audition them side
+  by side, and recall them by track or note. Only referenced presets contribute
+  to an album's source digest.
+
+- Add optional Felt and Chrome drum kits to Studio. Compare a short passage
+  solo and in the mix with `cvm audition`. Existing scores keep the original kit.
+
+- Show the CVM release in `cvm --version` and the library help screen. Start at
+  `V1.0.00` and advance the three fields for overhauls, patches or small features,
+  and catalog expansions. The Studio publisher counts a batch of new works once.
+
+- Vary bowed partials with contact position and add slow, seeded speed variation to relative strokes. Use zero contact noise to remove drift or specify absolute bow speed to bypass it.
+
+- Smooth bowed-string brightness with speed and load across a slur. Preserve the last bridge response on lift.
+
+- Shape each bowed note with speed, weight, vibrato and lift controls. In a split section the bows can carry a slur while the plucked strings articulate every note. Try [At the Weir III](docs/strings.md#at-the-weir).
+
+- Soften bow attacks and releases in the opt-in string renderer. Allow vibrato on either side of the pitch by choosing a stopped string when possible. In *At the Weir II* one double bass sustains the roots under the other’s plucks, and the cellos use wider vibrato.
+
+- Add violin and concert harp to the opt-in string studies. Layer up to 16 players per part, switch between pizzicato and arco or split a section between them. Hear the solo and chamber versions in [At the Weir](docs/strings.md#at-the-weir).
+
+- Play opt-in viola, cello, bass, acoustic guitar and electric guitar studies with editable pickups and saved player settings. See [the player guide](docs/strings.md).
+
+- Audition one Studio part as a physical string, plucked or bowed, with editable string construction, contact position and resonant decay. See the [dry comparison study](docs/studio.md#physical-string-study).
+
+- Build a [Tidal light show](tools/tidal/LIGHTS.md) with mandalas, fractals and laser presets. Link characters across cards or export a standalone copy.
+
+- Draw and animate a [complete Tidal scene in TOML](tools/tidal/CANVAS.md) with reusable groups, curved paths, music response and silent previews.
+
+- Animate [two views of Last Tram](tools/tidal/README.md) with editable paths, note cues, layered shapes and live card reload.
+
+- Watch Lantern fly through the [porch scene](tools/tidal/README.md) to the Nightjar interlude.
+
+- Try two experimental [Tidal terminal drawings](tools/tidal/README.md) with a local song.
+
 - Commission from the portable Linux zip: it now bundles the Commission wizard's prompt, the band and visual group docs and the members' memory, so `N` and `cvm commission` work without a repo checkout.
 
 - State how the project regards the agents who make its albums, in the README and `docs/model-regard.md`: the stance, the design choices that follow from it, their limits, related work and an invitation to comment.
@@ -14,7 +198,9 @@ All notable changes to this project are documented here.
 
 - Call a group of agents a school. The commission prompt is now `prompts/school.md`, and docs, code and wizard text follow. The worked test's archived replies keep the old word, as they're verbatim.
 
-## [1.0.0] - 2026-12-17
+## [V1.0.00] - 2026-12-17
+
+Published under the original Git tag `v1.0.0`.
 
 - Package CVM as a Linux application with the piano-camera icon and retire the trumpet mushroom: the installable icon subset is mirrored into the package (`clangor_visualis_machina/app_icons/`, pinned to the asset masters by test) so `cvm icons install` works from an installed `cvm` without a repo checkout; the desktop entry gains GenericName/Keywords and an AppStream metainfo file is installed alongside it (`packaging/linux/` holds the same files for distro packagers, wired as setuptools data-files). The menubar/tray icon, menubar/tray icon is now piano-camera artwork (simplified 32 px master at 18/36/54 px) instead of the 2-color trumpet mushroom, and the library and Commission header badge reads CVM.
 

@@ -1,0 +1,14 @@
+title="E5 and D7 / fixed contact"
+tempo=100
+tail=0.5
+notes=[
+  {at=0,voice="E",fret=5,velocity=0.45},
+  {at=1.5,voice="E",fret=5,velocity=0.85},
+  {at=3,voice="D",fret=7,velocity=0.45},
+  {at=4.5,voice="D",fret=7,velocity=0.85},
+]
+[hand]
+position=0.17
+noise=0.12
+beats=1.25
+stop=0.94

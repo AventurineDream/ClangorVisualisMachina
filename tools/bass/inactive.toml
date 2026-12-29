@@ -1,0 +1,4 @@
+notes=[
+ {at=0, midi=33, play="pick", callus=1},
+ {at=1, midi=33, play="fingerstyle", hardness=1},
+]

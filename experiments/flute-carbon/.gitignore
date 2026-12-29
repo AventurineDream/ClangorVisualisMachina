@@ -1,0 +1,8 @@
+# Keep rendered WAVs, reports, and caches out of Git.
+*.wav
+*.flac
+*.mp3
+renders/
+out/
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,30 @@
+title="The far buoy"
+body="tidal"
+horn="trumpet"
+tempo=112
+meter=4
+seed=401
+fill=0.89
+motion=0.85
+inhale_sound=0.9
+smoke=0
+feel="soft attack, steady breath, taper off"
+notes=[
+ {at=0, beats=1, midi=57, velocity=0.52},
+ {at=1, beats=0.5, midi=60, velocity=0.59, join=true},
+ {at=1.5, beats=2.5, midi=62, velocity=0.68, join=true},
+ {at=4, beats=1.5, midi=65, velocity=0.71, join=true},
+ {at=5.5, beats=1.5, midi=64, velocity=0.52, join=true},
+ {at=8, beats=1.5, midi=60, velocity=0.54},
+ {at=9.5, beats=0.5, midi=62, velocity=0.59, join=true},
+ {at=10, beats=4, midi=67, velocity=0.72, join=true},
+ {at=14, beats=2, midi=65, velocity=0.6, join=true},
+ {at=16, beats=1, midi=64, velocity=0.6, join=true},
+ {at=17, beats=1, midi=60, velocity=0.52, join=true},
+ {at=18, beats=4, midi=62, velocity=0.7, join=true},
+ {at=24, beats=1, midi=57, velocity=0.48},
+ {at=25, beats=1, midi=60, velocity=0.54, join=true},
+ {at=26, beats=1, midi=62, velocity=0.58, join=true},
+ {at=27, beats=1, midi=64, velocity=0.65, join=true},
+ {at=28, beats=4, midi=62, velocity=0.56, join=true},
+]

@@ -8,7 +8,6 @@ resolution-markers = [
 
 [[package]]
 name = "clangor-visualis-machina"
-version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "dbus-next" },

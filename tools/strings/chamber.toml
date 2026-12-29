@@ -1,0 +1,33 @@
+[players.First]
+preset = "violin"
+build = {plate_mm=2.74, damping=1.14}
+contact = {position=0.19, attack_ms=95}
+section = {players=4, width=0.48, tuning_cents=9, timing_ms=25}
+
+[players.Second]
+preset = "violin"
+contact = {position=0.23, attack_ms=115}
+section = {players=3, width=0.43, tuning_cents=7, timing_ms=21}
+
+[players.Viola]
+preset = "viola"
+contact = {gesture="pluck", pick="finger", attack_ms=1.65, width_mm=6, position=0.26, noise=0.27}
+section = {players=3, width=0.57, pizzicato=3, timing_ms=29}
+
+[players.Cello]
+preset = "cello"
+contact = {position=0.166, attack_ms=105}
+section = {players=2, width=0.42, tuning_cents=5, timing_ms=18}
+
+[players.Bass]
+preset = "double-bass"
+contact = {gesture="pluck", pick="finger", attack_ms=3.6, width_mm=10, position=0.31, noise=0.17}
+section = {players=1, pizzicato=1, timing_ms=18}
+
+[players.BassBow]
+preset = "double-bass"
+contact = {position=0.19, attack_ms=148, width_mm=10}
+section = {players=1, timing_ms=13}
+
+[players.Harp]
+preset = "harp"

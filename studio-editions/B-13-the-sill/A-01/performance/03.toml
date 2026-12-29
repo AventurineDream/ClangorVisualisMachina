@@ -1,0 +1,3432 @@
+title = "Pressure Equalizes"
+scene = "pressure"
+duration = 314.0
+tempo = 72
+beats_per_bar = 4
+key = "E major"
+seed = 1703
+room_seconds = 0.64
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 0.0900
+duration = 6.3800
+midi = 40
+velocity = 0.3913
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 2.4300
+duration = 5.1400
+midi = 52
+velocity = 0.2881
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 6.5900
+duration = 6.3800
+midi = 40
+velocity = 0.4025
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 9.1301
+duration = 5.1400
+midi = 54
+velocity = 0.2881
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 13.0900
+duration = 6.3800
+midi = 40
+velocity = 0.4115
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 15.7903
+duration = 5.1400
+midi = 52
+velocity = 0.2881
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 19.5900
+duration = 6.3800
+midi = 42
+velocity = 0.4165
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 22.3788
+duration = 5.1400
+midi = 51
+velocity = 0.2881
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 26.0900
+duration = 6.3800
+midi = 40
+velocity = 0.4164
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 28.8780
+duration = 5.1400
+midi = 52
+velocity = 0.2881
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 32.5900
+duration = 6.3800
+midi = 40
+velocity = 0.4114
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 35.2879
+duration = 5.1400
+midi = 54
+velocity = 0.2881
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 39.0900
+duration = 6.3800
+midi = 47
+velocity = 0.4023
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 41.6266
+duration = 5.1400
+midi = 54
+velocity = 0.2881
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 45.5900
+duration = 6.3800
+midi = 40
+velocity = 0.3911
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 47.9261
+duration = 5.1400
+midi = 54
+velocity = 0.2881
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 52.0900
+duration = 6.3800
+midi = 45
+velocity = 0.5212
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 54.2264
+duration = 5.1400
+midi = 52
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 52.7700
+duration = 2.0530
+midi = 71
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 53.3500
+duration = 0.3900
+midi = 66
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 55.3000
+duration = 0.3900
+midi = 59
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 56.6000
+duration = 0.3900
+midi = 66
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 58.5900
+duration = 6.3800
+midi = 45
+velocity = 0.5090
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 60.5673
+duration = 5.1400
+midi = 54
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 59.9800
+duration = 1.9146
+midi = 73
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 59.8500
+duration = 0.3900
+midi = 61
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 61.8000
+duration = 0.3900
+midi = 63
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 63.1000
+duration = 0.3900
+midi = 51
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 65.0900
+duration = 6.3800
+midi = 45
+velocity = 0.5023
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 66.9803
+duration = 5.1400
+midi = 52
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 69.0200
+duration = 1.8390
+midi = 71
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 66.3500
+duration = 0.3900
+midi = 66
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 69.6000
+duration = 0.3900
+midi = 66
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 71.5900
+duration = 6.3800
+midi = 47
+velocity = 0.5025
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 73.4829
+duration = 5.1400
+midi = 54
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 76.7100
+duration = 1.8412
+midi = 73
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 72.8500
+duration = 0.3900
+midi = 61
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 74.8000
+duration = 0.3900
+midi = 64
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 76.1000
+duration = 0.3900
+midi = 52
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 78.0900
+duration = 6.3800
+midi = 45
+velocity = 0.5095
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 80.0745
+duration = 5.1400
+midi = 52
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 78.7700
+duration = 1.9209
+midi = 71
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 79.3500
+duration = 0.3900
+midi = 66
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 81.3000
+duration = 0.3900
+midi = 59
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 82.6000
+duration = 0.3900
+midi = 66
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 84.5900
+duration = 6.3800
+midi = 45
+velocity = 0.5220
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 86.7369
+duration = 5.1400
+midi = 54
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 85.9800
+duration = 2.0621
+midi = 73
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 85.8500
+duration = 0.3900
+midi = 61
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 87.8000
+duration = 0.3900
+midi = 63
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 89.1000
+duration = 0.3900
+midi = 51
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 91.0900
+duration = 6.3800
+midi = 47
+velocity = 0.5375
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 93.4377
+duration = 5.1400
+midi = 56
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 95.0200
+duration = 2.2367
+midi = 76
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 92.3500
+duration = 0.3900
+midi = 71
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 95.6000
+duration = 0.3900
+midi = 71
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 97.5900
+duration = 6.3800
+midi = 47
+velocity = 0.5528
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 100.1370
+duration = 5.1400
+midi = 54
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 102.7100
+duration = 2.4100
+midi = 73
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 98.8500
+duration = 0.3900
+midi = 61
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 100.8000
+duration = 0.3900
+midi = 64
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 102.1000
+duration = 0.3900
+midi = 52
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 104.0900
+duration = 6.3800
+midi = 42
+velocity = 0.6225
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 106.7951
+duration = 5.1400
+midi = 51
+velocity = 0.4355
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 104.7700
+duration = 2.5475
+midi = 69
+velocity = 0.3315
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 105.3500
+duration = 0.3900
+midi = 63
+velocity = 0.4160
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 107.3000
+duration = 0.3900
+midi = 57
+velocity = 0.3380
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 108.6000
+duration = 0.3900
+midi = 63
+velocity = 0.2600
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 104.4500
+duration = 1.2500
+midi = 42
+velocity = 0.3380
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 110.5900
+duration = 6.3800
+midi = 47
+velocity = 0.6297
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 113.3805
+duration = 5.1400
+midi = 54
+velocity = 0.4355
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 111.9800
+duration = 2.6217
+midi = 73
+velocity = 0.3315
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 111.8500
+duration = 0.3900
+midi = 61
+velocity = 0.4160
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 113.8000
+duration = 0.3900
+midi = 64
+velocity = 0.3380
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 115.1000
+duration = 0.3900
+midi = 52
+velocity = 0.2600
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 110.9500
+duration = 1.2500
+midi = 47
+velocity = 0.3380
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 117.0900
+duration = 6.3800
+midi = 42
+velocity = 0.6293
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 119.8761
+duration = 5.1400
+midi = 51
+velocity = 0.4355
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 121.0200
+duration = 2.6180
+midi = 69
+velocity = 0.3315
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 118.3500
+duration = 0.3900
+midi = 63
+velocity = 0.4160
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 121.6000
+duration = 0.3900
+midi = 63
+velocity = 0.2600
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 117.4500
+duration = 1.2500
+midi = 42
+velocity = 0.3380
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 123.5900
+duration = 6.3800
+midi = 40
+velocity = 0.6214
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 126.2830
+duration = 5.1400
+midi = 54
+velocity = 0.4355
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 128.7100
+duration = 2.5370
+midi = 71
+velocity = 0.3315
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 124.8500
+duration = 0.3900
+midi = 59
+velocity = 0.4160
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 126.8000
+duration = 0.3900
+midi = 64
+velocity = 0.3380
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 128.1000
+duration = 0.3900
+midi = 52
+velocity = 0.2600
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 130.0900
+duration = 6.3800
+midi = 45
+velocity = 0.6076
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 132.6196
+duration = 5.1400
+midi = 54
+velocity = 0.4355
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 130.7700
+duration = 2.3948
+midi = 73
+velocity = 0.3315
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 131.3500
+duration = 0.3900
+midi = 63
+velocity = 0.4160
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 133.3000
+duration = 0.3900
+midi = 61
+velocity = 0.3380
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 134.6000
+duration = 0.3900
+midi = 63
+velocity = 0.2600
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 130.4500
+duration = 1.2500
+midi = 45
+velocity = 0.3380
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 136.5900
+duration = 6.3800
+midi = 47
+velocity = 0.5905
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 138.9184
+duration = 5.1400
+midi = 54
+velocity = 0.4355
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 137.9800
+duration = 2.2199
+midi = 73
+velocity = 0.3315
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 137.8500
+duration = 0.3900
+midi = 61
+velocity = 0.4160
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 139.8000
+duration = 0.3900
+midi = 64
+velocity = 0.3380
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 141.1000
+duration = 0.3900
+midi = 52
+velocity = 0.2600
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 136.9500
+duration = 1.2500
+midi = 47
+velocity = 0.3380
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 143.0900
+duration = 6.3800
+midi = 47
+velocity = 0.5737
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 145.2195
+duration = 5.1400
+midi = 56
+velocity = 0.4355
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 147.0200
+duration = 2.0470
+midi = 76
+velocity = 0.3315
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 144.3500
+duration = 0.3900
+midi = 71
+velocity = 0.4160
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 147.6000
+duration = 0.3900
+midi = 71
+velocity = 0.2600
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 143.4500
+duration = 1.2500
+midi = 47
+velocity = 0.3380
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 149.5900
+duration = 6.3800
+midi = 40
+velocity = 0.5603
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 151.5626
+duration = 5.1400
+midi = 54
+velocity = 0.4355
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 154.7100
+duration = 1.9105
+midi = 71
+velocity = 0.3315
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 150.8500
+duration = 0.3900
+midi = 59
+velocity = 0.4160
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 152.8000
+duration = 0.3900
+midi = 64
+velocity = 0.3380
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 154.1000
+duration = 0.3900
+midi = 52
+velocity = 0.2600
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 156.0900
+duration = 6.3800
+midi = 45
+velocity = 0.6554
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 157.9788
+duration = 5.1400
+midi = 52
+velocity = 0.5159
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 156.7700
+duration = 1.8376
+midi = 71
+velocity = 0.3927
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 157.3500
+duration = 0.3900
+midi = 66
+velocity = 0.4928
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 159.3000
+duration = 0.3900
+midi = 59
+velocity = 0.4004
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 160.6000
+duration = 0.3900
+midi = 66
+velocity = 0.3080
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 156.4500
+duration = 1.2500
+midi = 45
+velocity = 0.4004
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 162.5900
+duration = 6.3800
+midi = 47
+velocity = 0.6560
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 164.4848
+duration = 5.1400
+midi = 56
+velocity = 0.5159
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 163.9800
+duration = 1.8429
+midi = 76
+velocity = 0.3927
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 163.8500
+duration = 0.3900
+midi = 64
+velocity = 0.4928
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 165.8000
+duration = 0.3900
+midi = 71
+velocity = 0.4004
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 167.1000
+duration = 0.3900
+midi = 59
+velocity = 0.3080
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 162.9500
+duration = 1.2500
+midi = 47
+velocity = 0.4004
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 169.0900
+duration = 6.3800
+midi = 45
+velocity = 0.6655
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 171.0795
+duration = 5.1400
+midi = 54
+velocity = 0.5159
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 173.0200
+duration = 1.9252
+midi = 73
+velocity = 0.3927
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 170.3500
+duration = 0.3900
+midi = 63
+velocity = 0.4928
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 173.6000
+duration = 0.3900
+midi = 63
+velocity = 0.3080
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 169.4500
+duration = 1.2500
+midi = 45
+velocity = 0.4004
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 175.5900
+duration = 6.3800
+midi = 47
+velocity = 0.6820
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 177.7440
+duration = 5.1400
+midi = 54
+velocity = 0.5159
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 180.7100
+duration = 2.0682
+midi = 73
+velocity = 0.3927
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 176.8500
+duration = 0.3900
+midi = 61
+velocity = 0.4928
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 178.8000
+duration = 0.3900
+midi = 64
+velocity = 0.4004
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 180.1000
+duration = 0.3900
+midi = 52
+velocity = 0.3080
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 182.0900
+duration = 6.3800
+midi = 45
+velocity = 0.7023
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 184.4455
+duration = 5.1400
+midi = 54
+velocity = 0.5159
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 182.7700
+duration = 2.2434
+midi = 73
+velocity = 0.3927
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 183.3500
+duration = 0.3900
+midi = 63
+velocity = 0.4928
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 185.3000
+duration = 0.3900
+midi = 61
+velocity = 0.4004
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 186.6000
+duration = 0.3900
+midi = 63
+velocity = 0.3080
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 182.4500
+duration = 1.2500
+midi = 45
+velocity = 0.4004
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 188.5900
+duration = 6.3800
+midi = 47
+velocity = 0.7222
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 191.1439
+duration = 5.1400
+midi = 56
+velocity = 0.5159
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 189.9800
+duration = 2.4160
+midi = 76
+velocity = 0.3927
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 189.8500
+duration = 0.3900
+midi = 64
+velocity = 0.4928
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 191.8000
+duration = 0.3900
+midi = 71
+velocity = 0.4004
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 193.1000
+duration = 0.3900
+midi = 59
+velocity = 0.3080
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 188.9500
+duration = 1.2500
+midi = 47
+velocity = 0.4004
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 195.0900
+duration = 6.3800
+midi = 40
+velocity = 0.7378
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 197.7997
+duration = 5.1400
+midi = 47
+velocity = 0.5159
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 199.0200
+duration = 2.5515
+midi = 75
+velocity = 0.3927
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 196.3500
+duration = 0.3900
+midi = 64
+velocity = 0.4928
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 199.6000
+duration = 0.3900
+midi = 64
+velocity = 0.3080
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 195.4500
+duration = 1.2500
+midi = 40
+velocity = 0.4004
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 201.5900
+duration = 6.3800
+midi = 47
+velocity = 0.7461
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 204.3820
+duration = 5.1400
+midi = 54
+velocity = 0.5159
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 206.7100
+duration = 2.6230
+midi = 73
+velocity = 0.3927
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 202.8500
+duration = 0.3900
+midi = 61
+velocity = 0.4928
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 204.8000
+duration = 0.3900
+midi = 64
+velocity = 0.4004
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 206.1000
+duration = 0.3900
+midi = 52
+velocity = 0.3080
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 208.0900
+duration = 6.3800
+midi = 40
+velocity = 0.5711
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 210.8742
+duration = 5.1400
+midi = 47
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 208.7700
+duration = 2.6163
+midi = 75
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 209.3500
+duration = 0.3900
+midi = 64
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 211.3000
+duration = 0.3900
+midi = 63
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 212.6000
+duration = 0.3900
+midi = 64
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 208.4500
+duration = 1.2500
+midi = 40
+velocity = 0.3068
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 214.5900
+duration = 6.3800
+midi = 40
+velocity = 0.5637
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 217.2780
+duration = 5.1400
+midi = 47
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 215.8500
+duration = 0.3900
+midi = 63
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 217.8000
+duration = 0.3900
+midi = 64
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 219.1000
+duration = 0.3900
+midi = 52
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 214.9500
+duration = 1.2500
+midi = 40
+velocity = 0.3068
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 221.0900
+duration = 6.3800
+midi = 40
+velocity = 0.5509
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 223.6125
+duration = 5.1400
+midi = 52
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 222.3500
+duration = 0.3900
+midi = 63
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 225.6000
+duration = 0.3900
+midi = 63
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 221.4500
+duration = 1.2500
+midi = 40
+velocity = 0.3068
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 227.5900
+duration = 6.3800
+midi = 40
+velocity = 0.5354
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 229.9107
+duration = 5.1400
+midi = 54
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 232.7100
+duration = 2.2132
+midi = 71
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 228.8500
+duration = 0.3900
+midi = 59
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 230.8000
+duration = 0.3900
+midi = 64
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 232.1000
+duration = 0.3900
+midi = 52
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 234.0900
+duration = 6.3800
+midi = 40
+velocity = 0.5202
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 236.2127
+duration = 5.1400
+midi = 47
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 235.3500
+duration = 0.3900
+midi = 64
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 237.3000
+duration = 0.3900
+midi = 63
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 238.6000
+duration = 0.3900
+midi = 64
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 234.4500
+duration = 1.2500
+midi = 40
+velocity = 0.3068
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 240.5900
+duration = 6.3800
+midi = 40
+velocity = 0.5083
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 242.5580
+duration = 5.1400
+midi = 52
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 241.8500
+duration = 0.3900
+midi = 59
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 243.8000
+duration = 0.3900
+midi = 63
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 245.1000
+duration = 0.3900
+midi = 51
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 240.9500
+duration = 1.2500
+midi = 40
+velocity = 0.3068
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 247.0900
+duration = 6.3800
+midi = 40
+velocity = 0.5021
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 248.9773
+duration = 5.1400
+midi = 54
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 251.0200
+duration = 1.8364
+midi = 71
+velocity = 0.3009
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 248.3500
+duration = 0.3900
+midi = 64
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 251.6000
+duration = 0.3900
+midi = 64
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Mica"
+instrument = "upright-bass"
+time = 247.4500
+duration = 1.2500
+midi = 40
+velocity = 0.3068
+voice = "floor"
+pan = 0.0000
+room_send = 0.0400
+brightness = 0.2200
+pressure = 0.2400
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 253.5900
+duration = 6.3800
+midi = 40
+velocity = 0.5028
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 255.4868
+duration = 5.1400
+midi = 52
+velocity = 0.3953
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 254.8500
+duration = 0.3900
+midi = 59
+velocity = 0.3776
+voice = "seal"
+pan = -0.3700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 256.8000
+duration = 0.3900
+midi = 63
+velocity = 0.3068
+voice = "seal"
+pan = -0.1700
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "tine-keys"
+time = 258.1000
+duration = 0.3900
+midi = 51
+velocity = 0.2360
+voice = "seal"
+pan = 0.0300
+room_send = 0.2200
+brightness = 0.3200
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 260.0900
+duration = 6.3800
+midi = 40
+velocity = 0.4065
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 262.0845
+duration = 5.1400
+midi = 54
+velocity = 0.3149
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 260.7700
+duration = 1.9296
+midi = 71
+velocity = 0.2397
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 264.1200
+duration = 2.9000
+midi = 64
+velocity = 0.3100
+voice = "plate"
+pan = 0.3700
+brightness = 0.2700
+room_send = 0.4300
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 266.5900
+duration = 6.3800
+midi = 40
+velocity = 0.4167
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 268.7511
+duration = 5.1400
+midi = 52
+velocity = 0.3149
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 273.0900
+duration = 6.3800
+midi = 42
+velocity = 0.4291
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 275.4532
+duration = 5.1400
+midi = 51
+velocity = 0.3149
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 279.5900
+duration = 6.3800
+midi = 40
+velocity = 0.4412
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 282.1507
+duration = 5.1400
+midi = 54
+velocity = 0.3149
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 284.7100
+duration = 2.4219
+midi = 71
+velocity = 0.2397
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 283.6200
+duration = 2.9000
+midi = 64
+velocity = 0.3100
+voice = "plate"
+pan = 0.3700
+brightness = 0.2700
+room_send = 0.4300
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 286.0900
+duration = 6.3800
+midi = 40
+velocity = 0.4506
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 288.8043
+duration = 5.1400
+midi = 52
+velocity = 0.3149
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 292.5900
+duration = 6.3800
+midi = 40
+velocity = 0.4555
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 295.3833
+duration = 5.1400
+midi = 47
+velocity = 0.3149
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 296.6200
+duration = 2.9000
+midi = 64
+velocity = 0.3100
+voice = "plate"
+pan = 0.3700
+brightness = 0.2700
+room_send = 0.4300
+pedal = true
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 299.0900
+duration = 6.3800
+midi = 40
+velocity = 0.4548
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 301.8721
+duration = 5.1400
+midi = 52
+velocity = 0.3149
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Cairn"
+instrument = "flute"
+time = 303.0200
+duration = 2.6145
+midi = 71
+velocity = 0.2397
+voice = "light"
+pan = 0.3900
+room_send = 0.4400
+brightness = 0.3600
+pressure = 0.2800
+vibrato_rate = 2.8000
+vibrato_depth = 0.0600
+
+[[notes]]
+member = "Cairn"
+instrument = "bass-clarinet"
+time = 305.5900
+duration = 6.3800
+midi = 40
+velocity = 0.4487
+voice = "inlet"
+pan = -0.2500
+room_send = 0.2900
+brightness = 0.2200
+pressure = 0.2800
+bite = 0.0600
+bite_to = 0.2400
+vibrato_rate = 0.8300
+vibrato_depth = 0.0320
+
+[[notes]]
+member = "Cairn"
+instrument = "clarinet"
+time = 308.2729
+duration = 3.2000
+midi = 47
+velocity = 0.3149
+voice = "outlet"
+pan = 0.2600
+room_send = 0.3200
+brightness = 0.3100
+pressure = 0.4600
+bite = 0.2500
+bite_to = 0.0900
+vibrato_rate = 1.1300
+vibrato_depth = 0.0610
+
+[[notes]]
+member = "Mica"
+instrument = "vibraphone"
+time = 311.1000
+duration = 1.8300
+midi = 64
+velocity = 0.3000
+voice = "plate"
+pan = 0.1400
+room_send = 0.3300
+brightness = 0.2500
+pedal = true

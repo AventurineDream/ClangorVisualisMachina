@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from clangor_visualis_machina import VERSION_LABEL
 from clangor_visualis_machina.catalog import (
     ALBUMS,
     Album,
@@ -885,6 +886,7 @@ def test_library_frame_bounds_keep_the_selection_visible() -> None:
     assert len(help_rows) == 16
     assert all(len(row) == 80 for row in help_rows)
     help_text = render_plain(help_rows)
+    assert VERSION_LABEL in help_text
     assert "plays the selected movement in the terminal" in help_text
     assert "click Play" not in help_text
     assert "j / down" in help_text

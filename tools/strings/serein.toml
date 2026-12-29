@@ -1,0 +1,52 @@
+# Serein • A short ensemble study. The last harmonic should hang above the cello.
+title = "Serein"
+seed = 1812
+duration = 20
+tempo = 84
+notes = [
+  # thumb and nail, 6/8
+  {member="Wood", time=0.1, frets=[-1,0,2,4,1,0], strum_ms=154, velocity=0.62},
+  {member="Wood", time=1.17, voice="B3", fret=0, velocity=0.54},
+  {member="Wood", time=1.52, voice="G3", fret=2, velocity=0.41},
+  {member="Wood", time=2.24, frets=[1,-1,2,2,1,0], strum_ms=83, velocity=0.66},
+  {member="Wood", time=3.29, voice="E4", fret=3, velocity=0.36},
+  {member="Wood", time=3.66, voice="B3", fret=1, velocity=0.48},
+  {member="Wood", time=4.38, frets=[-1,-1,0,2,1,0], strum_ms=103, velocity=0.72},
+  {member="Wood", time=5.46, voice="E4", fret=1, velocity=0.53},
+  {member="Wood", time=5.81, voice="G3", fret=2, velocity=0.43},
+  {member="Wood", time=6.53, frets=[0,2,0,1,0,0], strum_ms=64, velocity=0.61},
+  {member="Wood", time=7.58, voice="B3", fret=3, velocity=0.32},
+  {member="Wood", time=7.97, voice="E4", fret=0, velocity=0.41},
+  {member="Wood", time=8.66, frets=[-1,0,2,4,1,0], strum_ms=91, velocity=0.85},
+  {member="Wood", time=9.73, voice="E4", fret=3, velocity=0.58},
+  {member="Wood", time=10.09, voice="B3", fret=1, velocity=0.41},
+  {member="Wood", time=10.81, frets=[1,-1,2,2,1,0], strum_ms=121, velocity=0.68},
+  {member="Wood", time=11.88, voice="B3", fret=0, velocity=0.52},
+  {member="Wood", time=12.24, voice="G3", fret=2, velocity=0.44},
+  {member="Wood", time=12.95, frets=[-1,-1,0,2,1,0], strum_ms=96, velocity=0.58},
+  {member="Wood", time=14.02, frets=[0,2,0,1,0,0], strum_ms=-93, velocity=0.61},
+  {member="Wood", time=15.12, frets=[-1,0,2,4,1,0], strum_ms=218, velocity=0.56},
+  {member="Wood", time=16.22, voice="E4", fret=0, technique="harmonic", velocity=0.4},
+
+  # a voice that begins between the guitar attacks
+  {member="Arco", time=0.8, voice="D", midi=52, duration=1.32, velocity=0.39, vibrato_depth=0.12},
+  {member="Arco", time=2.12, voice="D", midi=53, duration=1.17, glide_from=52, technique="legato", velocity=0.46},
+  {member="Arco", time=3.29, voice="D", midi=57, duration=0.98, contact={direction=-1}, velocity=0.41},
+  {member="Arco", time=4.39, midi=50, duration=1.68, velocity=0.55, position=[[0,0.18],[1,0.09]]},
+  {member="Arco", time=6.53, midi=47, duration=0.72, velocity=0.45},
+  {member="Arco", time=7.25, midi=48, duration=0.36, velocity=0.33, technique="legato"},
+  {member="Arco", time=7.61, midi=47, duration=0.77, velocity=0.4, technique="legato"},
+  {member="Arco", time=8.66, midi=45, duration=1.84, velocity=0.56, vibrato_depth=0.1},
+  {member="Arco", time=10.81, midi=41, duration=1.92, velocity=0.41, contact={direction=-1}},
+  {member="Arco", time=12.95, midi=50, duration=0.82, velocity=0.44},
+  {member="Arco", time=14.02, midi=52, duration=0.8, velocity=0.41},
+  {member="Arco", time=15.12, midi=45, duration=1.84, velocity=0.34, speed_m_s=[[0,0.1],[0.43,0.14],[1,0.03]]},
+
+  # steel answers, then disappears
+  {member="Steel", time=3.62, voice="C4", fret=0, duration=1.98, bend=[[0,0],[0.24,4],[0.5,4],[1,0]], velocity=0.42, vibrato_depth=0.09},
+  {member="Steel", time=6.54, voice="G3", fret=1, duration=1.89, bend=[[0,0],[0.5,3],[1,1]], velocity=0.33},
+  {member="Steel", time=8.72, voice="E4", fret=0, duration=1.98, bend=[[0,0],[0.3,3],[0.85,3],[1,1]], velocity=0.5, vibrato_depth=0.13},
+  {member="Steel", time=10.85, voice="C4", fret=0, duration=1.81, bend=[[0,0],[0.25,4],[1,0]], velocity=0.39, vibrato_depth=0.08},
+  {member="Steel", time=12.96, voice="A3", fret=0, duration=1.93, bend=[[0,0],[0.32,3],[0.6,2],[1,2]], velocity=0.46},
+  {member="Steel", time=15.13, voice="C4", fret=0, duration=1.94, velocity=0.27, technique="harmonic"}
+]

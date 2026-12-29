@@ -72,7 +72,7 @@ system, and every doc records enough of the process that a reader can see whethe
 
 ### 1.2 Visual groups
 
-- A visual group has two or three members. It makes the album's visuals once the music is finished.
+- A visual group has one to three members. It makes the album's visuals once the music is finished.
 - A band MAY have a house visual group. Any defined visual group MAY take any band's album.
 - "Visual group" is the same thing the planning notes call a visual team.
 - A visual group's scenes answer a listener's play-along notes in the group's own look (§6). The answer
@@ -138,11 +138,19 @@ system, and every doc records enough of the process that a reader can see whethe
 
 ### 1.8 Visuals: the same 3×2 loop
 
-- The visual group receives the finished, mastered music and runs the same loop: in `visual_round1_order`,
-  each member makes three takes of the track's scene and the next member picks; round 2 runs in reverse;
-  then the group decides on the final combination.
-- Scenes are drawn for the terminal player. Audio and the score move geometry; they MUST NOT drive
-  beat-synchronized flashes of light or full-screen luminance changes.
+- Offer each artist a visual start, a joint sketch with a musician or a private first
+  listen to the finished master. An early study may shape composition. Revisit the
+  finished master in every route. Disclose earlier exposure. Artists may choose a title-free first
+  listen, work alone, invite willing collaborators, revise or decline. Respect the commission.
+  A two-passage rehearsal is optional. See the [visual invitation](../../prompts/school.md#25-visuals).
+- Keep the full roster in both album orders. On each track, skip nonparticipants in both
+  orders. Each participating artist makes three distinct takes per round. Round 2 reverses
+  the order. With collaborators the next participating artist picks, skipping the maker,
+  and the group makes the last pick. A solo artist signs both picks with their own name.
+  Record one kept take per participant under `### Group decision`, even for a solo.
+- Native playback targets 24 fps. The visual group chooses the pace and may use rapid motion,
+  rhythmic changes in color and beat-synced light pulses. Check the displayed frames for flash
+  violations and revise any failures. Reduced mode MUST soften motion and light responses.
 - Every scene MUST read in full, reduced and still motion, and without color. A quiet passage keeps a
   composed picture; nothing is faked when there is no signal. Pictures are deterministic: the same moment
   always draws the same frame.
@@ -155,7 +163,7 @@ system, and every doc records enough of the process that a reader can see whethe
 - The album has three written cover options (A, B, C) and one chosen option with a reason. Making the image
   is optional; covers have no text, logos or real people.
 - Every track credits each member who worked on it, with the model that did the work: composers
-  (`composition`), musicians (their part), the mastering member (`mastering`) and every visual member
+  (`composition`), musicians (their part), the mastering member (`mastering`) and every participating visual member
   (`visuals`). Model IDs are written `provider/model`, for example `anthropic/claude-opus-5-5`.
 - Music and images are original. Do not quote existing melodies, use samples of recordings, or depict real
   people.
@@ -283,6 +291,57 @@ refinement_order = ["…"]         # same musicians; usually the reverse
 A declared Studio rig must use the band card filename stem, live under
 `bands/rigs/`, and define the same band ID and musician roster.
 
+A band with a Studio rig MAY add `[[presets]]` tables in the band card. Each has a
+musician's exact `member` name, a nonempty single-line `name` unique to that member,
+and at least one setting. All musicians may use `brightness`, `pressure`, `bite`
+and `room_send` (numbers in 0–1). Only `drums` may use `close_mic`, `overhead`
+(numbers in 0–1) and `kit` (`studio`, `felt`, `chrome`). A Felt or
+Chrome preset MAY add nonempty `parts.<piece>.<control>` settings as specified in
+[the kit builder](../studio.md#kit-builder). The Studio rig validator checks each
+piece, type, choice and range. Custom shells accept `head` (`clear`, `coated` or
+`double-ply`) and `muffle` (0–1). Stroke techniques belong in score events. No other instrument or kit accepts parts.
+A wavetable preset may expose `synth.macros.NAME` as 1 to 16 strings of
+the form `"target depth"` using the modulation matrix destinations and bounds.
+Up to eight names are allowed. Each must be a valid Python identifier with at
+most 48 characters. The owning member chooses what to expose. A rig score can
+use a member macro only on a preset declaring that control. The standard
+`play.pan` and `play.width` are built into wavetable voices unless the member
+maps the same name. A rig may opt in to direct `pan` via its controls. Score gestures and
+connected lines are described in [Playing phrases](../studio.md#playing-phrases).
+
+Members with primary instrument `wavetable` or `subtractive` may save
+`synth` settings. A subtractive musician can select a model, override individual
+controls and name up to eight additional macros. The original `open`, `heat`,
+`tide`, `tear`, `pan` and `width` names are reserved. Member macros called
+`spark` or `sway` override the built-in strike and drift gestures. See [Perihelion](../studio.md#perihelion)
+for distinct route names and units.
+
+The following settings apply to [wavetable](../studio.md#wavetable).
+A patch MAY use a named `bank` or up to nine embedded `harmonics` frames with
+optional matching `cosines`. Import stores coefficients in the card. The score
+and rig never load a source WAV. A patch MAY include up to 16 `routes`, each
+a string with a source, a destination and a signed depth as defined in the guide.
+A `curve` or `loop` source requires the corresponding array of 2–32 time/value
+pairs. Points, frequency splits and drive amounts follow the
+[Studio guide](../studio.md#drawing-motion). Resampling reads only a preset owned
+by that musician and embeds its new coefficients, with no live preset references.
+Members may add 1–24 unique harmonic rows in `synth.partials` and use
+[texture controls](../studio.md#texture-and-space). Each routed partial must
+have a matching row. Grains use that note's own synthesis. No external
+sample, room file or additional step is required.
+A wavetable player may choose a [resonant body](../studio.md#resonant-bodies).
+Body controls and routes require `synth.body`. Morphing also needs `synth.body_to`.
+A custom endpoint requires 1–16 rows in `synth.modes`. Friction requires a bow,
+and breath requires a bow or air. Only overlapping notes with positive
+`synth.coupling` in the same member's part can excite each other.
+See [bow pressure and sympathetic chords](../studio.md#bow-pressure-and-sympathetic-chords).
+An optional [spectral hold and stereo delay](../studio.md#spectral-hold-and-stereo-delay)
+can accompany any wavetable sound. Frequency translation, per-band compression
+and delay sends can follow the player's routes. The same validation
+applies to auditions, scores and saved sounds.
+A member chooses whether to save or recall a sound. Use a fresh name for revisions so earlier scores
+keep their sound. See [the Studio guide](../studio.md#member-presets).
+
 Sections, in order:
 
 | Section | Content |
@@ -333,7 +392,7 @@ status = "active"               # required: active | retired
 house_band = "B-05"             # optional: the band this group is the house group of
 playalong = "trail"             # required: orbit | pressure | growth | trace | trail | bloom | halo
 
-[[members]]                     # two or three
+[[members]]                     # one to three
 name = "…"                      # required, unique in the group
 medium = "…"                    # required: tool or medium
 responsibility = "…"            # required: what this member owns in a scene
@@ -436,6 +495,7 @@ meter = "4/4"                  # required: main meter
 tempo = "1/4=88"               # required: beat unit = beats per minute (ABC Q: syntax)
 length = "4:31"                # required: m:ss, from the form and tempo (§9.5)
 composers = ["…"]              # required: members with the composer role
+# visual_artists = ["…"]        # optional subset of the visual group for this track
 side = "A"                     # EP, LP and 2LP only, required there: record side A to D (§7.1)
 
 [[credits]]                    # one per member per part
@@ -493,7 +553,12 @@ A take subsection holds exactly this:
 - Dale Rebate — electric bass: Round 1, Take 2
 ```
 
-`### Group decision` does the same for visual members (`- June Orbit: Round 2, Take 3`). `### Scene` is
+If `[track].visual_artists` is omitted, every group member participates. Otherwise list
+one to three distinct group members. Only these artists receive `visuals` credits, one each,
+and supply the take blocks and picks. A solo pick reads `- Picked by June Orbit: Take 2 — …`
+when June Orbit is the sole visual artist. Recording picks still require another player or the band.
+
+`### Group decision` does the same for participating visual members (`- June Orbit: Round 2, Take 3`). `### Scene` is
 bullets `**Scene:**` (a slug, unique on the album), `**Label:**` (upper case, e.g. `ARRIVAL / RINGS OPEN`),
 `**Palette:**` (six named color roles in v2, three `#rrggbb` colors in v1), `**Picture:**` and `**Motion:**` (full, reduced and still), plus a
 table `Source | Visual behavior` mapping parts or sections to what they move.

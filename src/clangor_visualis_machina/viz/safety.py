@@ -288,6 +288,7 @@ class FlashMeter:
             fraction = (
                 _regional_fraction((tracker.count > 3).reshape(shape)) if pixel_count > 3 else 0.0
             )
+            concurrent = False
             count = pixel_count
             detail = ">3 per-pixel flash pairs in >=25% of a screen-relative region"
             if region_count > 3 and tracker.latest_region_areas is not None:
@@ -299,6 +300,7 @@ class FlashMeter:
                     concurrent_fraction,
                     region_count,
                 ) > (fraction, count):
+                    concurrent = True
                     fraction, count = concurrent_fraction, region_count
                     detail = ">3 concurrent >=25%-area flash events in the same region"
             if fraction < _AREA_THRESHOLD:
@@ -308,7 +310,15 @@ class FlashMeter:
                 previous["affected_fraction"],
                 previous["flash_count"],
             ):
+                # Locate one maximal window only when recording a stronger hit.
+                if concurrent:
+                    areas = np.where(tracker.region_count > 3, tracker.latest_region_areas, 0)
+                else:
+                    areas = _regional_areas((tracker.count > 3).reshape(shape))
+                y, x = map(int, np.unravel_index(areas.argmax(), areas.shape))
+                h, w = shape
                 self._violations[kind] = {
+                    "region_xywh": (x / w, y / h, ((w + 2) // 3) / w, ((h + 2) // 3) / h),
                     "kind": kind,
                     "start_s": t_s - 1.0,
                     "end_s": t_s,
@@ -328,6 +338,7 @@ class FlashMeter:
             flashes in a sliding second), ``max_mean_delta_100ms`` (largest sampled
             linear-mean change at separation <=100 ms), and ``violations`` (at most
             one strongest time/detail record for each of luminance, red, mean guard).
+            Regional hits include a normalized top-left rectangle in ``region_xywh``.
             An empty meter passes with zero measurements; it proves nothing about
             unobserved output. Mutating the report cannot change meter state.
         """

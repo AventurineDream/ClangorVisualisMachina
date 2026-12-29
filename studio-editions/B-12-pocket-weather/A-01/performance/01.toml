@@ -1,0 +1,5181 @@
+title = "Pressure Map"
+scene = "lamina-1"
+key = "D minor"
+duration = 310
+tempo = 76
+beats_per_bar = 4
+room_seconds = 1.35
+room_seed = 1201
+seed = 1201
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 0.0
+duration = 0.48947
+midi = 38
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 0.59211
+duration = 0.27632
+midi = 53
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 1.18421
+duration = 0.27632
+midi = 57
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 2.17105
+duration = 0.55263
+midi = 52
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 3.15789
+duration = 0.48947
+midi = 38
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 3.15789
+duration = 0.27632
+midi = 50
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 3.75
+duration = 0.27632
+midi = 53
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 4.34211
+duration = 0.27632
+midi = 57
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 4.85526
+duration = 1.16842
+midi = 74
+velocity = 0.232
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 5.32895
+duration = 0.55263
+midi = 52
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 6.31579
+duration = 0.48947
+midi = 38
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 6.31579
+duration = 0.27632
+midi = 50
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 6.90789
+duration = 0.27632
+midi = 53
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 7.5
+duration = 0.27632
+midi = 57
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 8.48684
+duration = 0.55263
+midi = 52
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 9.47368
+duration = 0.48947
+midi = 38
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 9.47368
+duration = 0.27632
+midi = 50
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 10.06579
+duration = 0.27632
+midi = 53
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 10.65789
+duration = 0.27632
+midi = 57
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 11.17105
+duration = 0.98684
+midi = 77
+velocity = 0.232
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 11.64474
+duration = 0.55263
+midi = 52
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 12.63158
+duration = 0.48947
+midi = 38
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 12.63158
+duration = 0.27632
+midi = 50
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 13.22368
+duration = 0.27632
+midi = 53
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 13.81579
+duration = 0.27632
+midi = 57
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 15.78947
+duration = 0.48947
+midi = 38
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 15.78947
+duration = 0.27632
+midi = 50
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 16.38158
+duration = 0.27632
+midi = 53
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 17.48684
+duration = 1.35
+midi = 77
+velocity = 0.232
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 17.96053
+duration = 0.55263
+midi = 52
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 18.94737
+duration = 0.48947
+midi = 38
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 23.80263
+duration = 1.16842
+midi = 70
+velocity = 0.232
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 25.26316
+duration = 0.48947
+midi = 41
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 25.26316
+duration = 0.27632
+midi = 52
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 25.85526
+duration = 0.27632
+midi = 55
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 26.44737
+duration = 0.27632
+midi = 59
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 27.43421
+duration = 0.55263
+midi = 54
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 28.42105
+duration = 0.48947
+midi = 41
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 28.42105
+duration = 0.27632
+midi = 52
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 29.01316
+duration = 0.27632
+midi = 55
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 29.60526
+duration = 0.27632
+midi = 59
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 30.11842
+duration = 0.98684
+midi = 76
+velocity = 0.232
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 30.59211
+duration = 0.55263
+midi = 54
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 31.57895
+duration = 0.48947
+midi = 41
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 31.57895
+duration = 0.27632
+midi = 52
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 32.17105
+duration = 0.27632
+midi = 55
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 32.76316
+duration = 0.27632
+midi = 59
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 33.75
+duration = 0.55263
+midi = 54
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 34.73684
+duration = 0.48947
+midi = 41
+velocity = 0.368
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 34.73684
+duration = 0.27632
+midi = 52
+velocity = 0.344
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 35.32895
+duration = 0.27632
+midi = 55
+velocity = 0.272
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 35.92105
+duration = 0.27632
+midi = 59
+velocity = 0.308
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 36.43421
+duration = 1.35
+midi = 79
+velocity = 0.232
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 37.89474
+duration = 0.48947
+midi = 36
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 37.89474
+duration = 0.27632
+midi = 50
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 38.48684
+duration = 0.27632
+midi = 53
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 40.06579
+duration = 0.55263
+midi = 52
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 41.05263
+duration = 0.48947
+midi = 36
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 41.05263
+duration = 0.27632
+midi = 50
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 42.23684
+duration = 0.27632
+midi = 57
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 43.22368
+duration = 0.55263
+midi = 52
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 44.21053
+duration = 0.48947
+midi = 36
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 50.52632
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 50.52632
+duration = 0.27632
+midi = 48
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 51.11842
+duration = 0.27632
+midi = 51
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 51.71053
+duration = 0.27632
+midi = 55
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 52.69737
+duration = 0.55263
+midi = 50
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 53.68421
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 53.68421
+duration = 0.27632
+midi = 48
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 54.27632
+duration = 0.27632
+midi = 51
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 54.86842
+duration = 0.27632
+midi = 55
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 55.38158
+duration = 1.35
+midi = 81
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 55.85526
+duration = 0.55263
+midi = 50
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 56.84211
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 56.84211
+duration = 0.27632
+midi = 48
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 57.43421
+duration = 0.27632
+midi = 51
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 58.02632
+duration = 0.27632
+midi = 55
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 60.0
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 60.0
+duration = 0.27632
+midi = 48
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 60.59211
+duration = 0.27632
+midi = 51
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 61.69737
+duration = 1.16842
+midi = 74
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 62.17105
+duration = 0.55263
+midi = 50
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 63.15789
+duration = 0.48947
+midi = 43
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 63.15789
+duration = 0.27632
+midi = 50
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 64.34211
+duration = 0.27632
+midi = 57
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 65.32895
+duration = 0.55263
+midi = 52
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 66.31579
+duration = 0.48947
+midi = 43
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 66.90789
+duration = 0.27632
+midi = 53
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 67.5
+duration = 0.27632
+midi = 57
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 68.01316
+duration = 0.98684
+midi = 72
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 68.48684
+duration = 0.55263
+midi = 52
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 69.47368
+duration = 0.48947
+midi = 43
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 74.32895
+duration = 1.35
+midi = 76
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 75.78947
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 75.78947
+duration = 0.27632
+midi = 53
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 76.38158
+duration = 0.27632
+midi = 56
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 76.97368
+duration = 0.27632
+midi = 60
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 77.96053
+duration = 0.55263
+midi = 55
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 78.94737
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 78.94737
+duration = 0.27632
+midi = 53
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 79.53947
+duration = 0.27632
+midi = 56
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 80.13158
+duration = 0.27632
+midi = 60
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 80.64474
+duration = 1.16842
+midi = 70
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 82.10526
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 82.10526
+duration = 0.27632
+midi = 53
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 82.69737
+duration = 0.27632
+midi = 56
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 84.27632
+duration = 0.55263
+midi = 55
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 85.26316
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 85.26316
+duration = 0.27632
+midi = 53
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 86.44737
+duration = 0.27632
+midi = 60
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 86.96053
+duration = 0.98684
+midi = 74
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 87.43421
+duration = 0.55263
+midi = 55
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 88.42105
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 89.01316
+duration = 0.27632
+midi = 53
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 89.60526
+duration = 0.27632
+midi = 57
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 90.59211
+duration = 0.55263
+midi = 52
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 91.57895
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 91.57895
+duration = 0.27632
+midi = 50
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 92.17105
+duration = 0.27632
+midi = 53
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 92.76316
+duration = 0.27632
+midi = 57
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 93.75
+duration = 0.55263
+midi = 52
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 94.73684
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 101.05263
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 101.05263
+duration = 0.27632
+midi = 50
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 101.64474
+duration = 0.27632
+midi = 53
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 102.23684
+duration = 0.27632
+midi = 57
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 104.21053
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 104.21053
+duration = 0.27632
+midi = 50
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 104.80263
+duration = 0.27632
+midi = 53
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 105.90789
+duration = 0.98684
+midi = 77
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 106.38158
+duration = 0.55263
+midi = 52
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 107.36842
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 107.36842
+duration = 0.27632
+midi = 50
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 108.55263
+duration = 0.27632
+midi = 57
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 109.53947
+duration = 0.55263
+midi = 52
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 110.52632
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 111.11842
+duration = 0.27632
+midi = 53
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 111.71053
+duration = 0.27632
+midi = 57
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 112.22368
+duration = 1.35
+midi = 81
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 112.69737
+duration = 0.55263
+midi = 52
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 113.68421
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 113.68421
+duration = 0.27632
+midi = 50
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 114.27632
+duration = 0.27632
+midi = 53
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 114.86842
+duration = 0.27632
+midi = 57
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 115.85526
+duration = 0.55263
+midi = 52
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 116.25
+duration = 0.71053
+midi = 62
+velocity = 0.3
+pan = 0.28
+room_send = 0.28
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 116.84211
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 116.84211
+duration = 0.27632
+midi = 50
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 117.43421
+duration = 0.27632
+midi = 53
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 118.02632
+duration = 0.27632
+midi = 57
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 118.53947
+duration = 1.16842
+midi = 70
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 119.01316
+duration = 0.55263
+midi = 52
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 120.0
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 124.85526
+duration = 0.98684
+midi = 74
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 126.31579
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 126.31579
+duration = 0.27632
+midi = 52
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 126.90789
+duration = 0.27632
+midi = 55
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 128.48684
+duration = 0.55263
+midi = 54
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 128.88158
+duration = 0.71053
+midi = 64
+velocity = 0.3
+pan = 0.28
+room_send = 0.28
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 129.47368
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 129.47368
+duration = 0.27632
+midi = 52
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 130.65789
+duration = 0.27632
+midi = 59
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 131.17105
+duration = 1.35
+midi = 79
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 131.64474
+duration = 0.55263
+midi = 54
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 132.63158
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 133.22368
+duration = 0.27632
+midi = 55
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 133.81579
+duration = 0.27632
+midi = 59
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 134.80263
+duration = 0.55263
+midi = 54
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 135.78947
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 135.78947
+duration = 0.27632
+midi = 52
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 136.38158
+duration = 0.27632
+midi = 55
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 136.97368
+duration = 0.27632
+midi = 59
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 137.48684
+duration = 1.16842
+midi = 72
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 137.96053
+duration = 0.55263
+midi = 54
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 138.94737
+duration = 0.48947
+midi = 36
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 138.94737
+duration = 0.27632
+midi = 50
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 139.53947
+duration = 0.27632
+midi = 53
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 140.13158
+duration = 0.27632
+midi = 57
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 141.11842
+duration = 0.55263
+midi = 52
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 141.51316
+duration = 0.71053
+midi = 62
+velocity = 0.3
+pan = 0.28
+room_send = 0.28
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 142.10526
+duration = 0.48947
+midi = 36
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 142.10526
+duration = 0.27632
+midi = 50
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 142.69737
+duration = 0.27632
+midi = 53
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 143.28947
+duration = 0.27632
+midi = 57
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 144.27632
+duration = 0.55263
+midi = 52
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 145.26316
+duration = 0.48947
+midi = 36
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 151.57895
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 151.57895
+duration = 0.27632
+midi = 48
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 152.76316
+duration = 0.27632
+midi = 55
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 153.75
+duration = 0.55263
+midi = 50
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 154.14474
+duration = 0.71053
+midi = 65
+velocity = 0.3
+pan = 0.28
+room_send = 0.28
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 154.73684
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 155.32895
+duration = 0.27632
+midi = 51
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 155.92105
+duration = 0.27632
+midi = 55
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 156.43421
+duration = 1.16842
+midi = 74
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 156.90789
+duration = 0.55263
+midi = 50
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 157.89474
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 157.89474
+duration = 0.27632
+midi = 48
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 158.48684
+duration = 0.27632
+midi = 51
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 159.07895
+duration = 0.27632
+midi = 55
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 160.06579
+duration = 0.55263
+midi = 50
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 161.05263
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 161.05263
+duration = 0.27632
+midi = 48
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 161.64474
+duration = 0.27632
+midi = 51
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 162.23684
+duration = 0.27632
+midi = 55
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 162.75
+duration = 0.98684
+midi = 77
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 163.22368
+duration = 0.55263
+midi = 50
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 164.21053
+duration = 0.48947
+midi = 43
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 164.21053
+duration = 0.27632
+midi = 50
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 164.80263
+duration = 0.27632
+midi = 53
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 165.39474
+duration = 0.27632
+midi = 57
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 166.38158
+duration = 0.55263
+midi = 52
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 166.77632
+duration = 0.71053
+midi = 60
+velocity = 0.3
+pan = 0.28
+room_send = 0.28
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 167.36842
+duration = 0.48947
+midi = 43
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 167.36842
+duration = 0.27632
+midi = 50
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 167.96053
+duration = 0.27632
+midi = 53
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 168.55263
+duration = 0.27632
+midi = 57
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 169.06579
+duration = 1.35
+midi = 76
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 170.52632
+duration = 0.48947
+midi = 43
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 175.38158
+duration = 1.16842
+midi = 67
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 176.84211
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 177.43421
+duration = 0.27632
+midi = 56
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 178.02632
+duration = 0.27632
+midi = 60
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 179.01316
+duration = 0.55263
+midi = 55
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 179.40789
+duration = 0.71053
+midi = 62
+velocity = 0.3
+pan = 0.28
+room_send = 0.28
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 180.0
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 180.0
+duration = 0.27632
+midi = 53
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 180.59211
+duration = 0.27632
+midi = 56
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 181.18421
+duration = 0.27632
+midi = 60
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 181.69737
+duration = 0.98684
+midi = 74
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 182.17105
+duration = 0.55263
+midi = 55
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 183.15789
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 183.15789
+duration = 0.27632
+midi = 53
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 183.75
+duration = 0.27632
+midi = 56
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 184.34211
+duration = 0.27632
+midi = 60
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 185.32895
+duration = 0.55263
+midi = 55
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 186.31579
+duration = 0.48947
+midi = 41
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 186.31579
+duration = 0.27632
+midi = 53
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 186.90789
+duration = 0.27632
+midi = 56
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 187.5
+duration = 0.27632
+midi = 60
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 188.01316
+duration = 1.35
+midi = 77
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 188.48684
+duration = 0.55263
+midi = 55
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 189.47368
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 189.47368
+duration = 0.27632
+midi = 50
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 190.06579
+duration = 0.27632
+midi = 53
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 190.65789
+duration = 0.27632
+midi = 57
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 192.03947
+duration = 0.71053
+midi = 60
+velocity = 0.3
+pan = 0.28
+room_send = 0.28
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 192.63158
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 192.63158
+duration = 0.27632
+midi = 50
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 193.22368
+duration = 0.27632
+midi = 53
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 194.80263
+duration = 0.55263
+midi = 52
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 195.78947
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 202.10526
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 202.10526
+duration = 0.27632
+midi = 50
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 202.69737
+duration = 0.27632
+midi = 53
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 203.28947
+duration = 0.27632
+midi = 57
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 204.27632
+duration = 0.55263
+midi = 52
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 204.67105
+duration = 0.71053
+midi = 65
+velocity = 0.3
+pan = 0.28
+room_send = 0.28
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 205.26316
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 205.26316
+duration = 0.27632
+midi = 50
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 205.85526
+duration = 0.27632
+midi = 53
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 206.44737
+duration = 0.27632
+midi = 57
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 206.96053
+duration = 1.35
+midi = 81
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 207.43421
+duration = 0.55263
+midi = 52
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 208.42105
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 208.42105
+duration = 0.27632
+midi = 50
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 209.01316
+duration = 0.27632
+midi = 53
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 209.60526
+duration = 0.27632
+midi = 57
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 210.59211
+duration = 0.55263
+midi = 52
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 211.57895
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 211.57895
+duration = 0.27632
+midi = 50
+velocity = 0.385
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 212.17105
+duration = 0.27632
+midi = 53
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 212.76316
+duration = 0.27632
+midi = 57
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 213.27632
+duration = 1.16842
+midi = 74
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 214.73684
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 214.73684
+duration = 0.27632
+midi = 50
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 215.32895
+duration = 0.27632
+midi = 53
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 216.90789
+duration = 0.55263
+midi = 52
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 217.30263
+duration = 0.71053
+midi = 62
+velocity = 0.3
+pan = 0.28
+room_send = 0.28
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 217.89474
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 217.89474
+duration = 0.27632
+midi = 50
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 219.07895
+duration = 0.27632
+midi = 57
+velocity = 0.43
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 219.59211
+duration = 0.98684
+midi = 74
+velocity = 0.29
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 220.06579
+duration = 0.55263
+midi = 52
+velocity = 0.34
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 221.05263
+duration = 0.48947
+midi = 38
+velocity = 0.46
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 225.90789
+duration = 1.35
+midi = 77
+velocity = 0.2233
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 227.36842
+duration = 0.48947
+midi = 41
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 227.36842
+duration = 0.27632
+midi = 52
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 227.96053
+duration = 0.27632
+midi = 55
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 228.55263
+duration = 0.27632
+midi = 59
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 229.53947
+duration = 0.55263
+midi = 54
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 230.52632
+duration = 0.48947
+midi = 41
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 230.52632
+duration = 0.27632
+midi = 52
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 231.11842
+duration = 0.27632
+midi = 55
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 231.71053
+duration = 0.27632
+midi = 59
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 232.22368
+duration = 1.16842
+midi = 72
+velocity = 0.2233
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 232.69737
+duration = 0.55263
+midi = 54
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 233.68421
+duration = 0.48947
+midi = 41
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 233.68421
+duration = 0.27632
+midi = 52
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 234.27632
+duration = 0.27632
+midi = 55
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 234.86842
+duration = 0.27632
+midi = 59
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 236.84211
+duration = 0.48947
+midi = 41
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 236.84211
+duration = 0.27632
+midi = 52
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 237.43421
+duration = 0.27632
+midi = 55
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 238.53947
+duration = 0.98684
+midi = 76
+velocity = 0.2233
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 239.01316
+duration = 0.55263
+midi = 54
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 240.0
+duration = 0.48947
+midi = 36
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 240.0
+duration = 0.27632
+midi = 50
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 241.18421
+duration = 0.27632
+midi = 57
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 242.17105
+duration = 0.55263
+midi = 52
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 243.15789
+duration = 0.48947
+midi = 36
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 243.75
+duration = 0.27632
+midi = 53
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 244.34211
+duration = 0.27632
+midi = 57
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 245.32895
+duration = 0.55263
+midi = 52
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 246.31579
+duration = 0.48947
+midi = 36
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 252.63158
+duration = 0.48947
+midi = 38
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 252.63158
+duration = 0.27632
+midi = 48
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 253.22368
+duration = 0.27632
+midi = 51
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 253.81579
+duration = 0.27632
+midi = 55
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 254.80263
+duration = 0.55263
+midi = 50
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 255.78947
+duration = 0.48947
+midi = 38
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 255.78947
+duration = 0.27632
+midi = 48
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 256.38158
+duration = 0.27632
+midi = 51
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 256.97368
+duration = 0.27632
+midi = 55
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 257.48684
+duration = 0.98684
+midi = 77
+velocity = 0.2233
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 258.94737
+duration = 0.48947
+midi = 38
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 258.94737
+duration = 0.27632
+midi = 48
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 259.53947
+duration = 0.27632
+midi = 51
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 261.11842
+duration = 0.55263
+midi = 50
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 262.10526
+duration = 0.48947
+midi = 38
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 262.10526
+duration = 0.27632
+midi = 48
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 263.28947
+duration = 0.27632
+midi = 55
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 263.80263
+duration = 1.35
+midi = 81
+velocity = 0.2233
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 264.27632
+duration = 0.55263
+midi = 50
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 265.26316
+duration = 0.48947
+midi = 43
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 265.85526
+duration = 0.27632
+midi = 53
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 266.44737
+duration = 0.27632
+midi = 57
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 267.43421
+duration = 0.55263
+midi = 52
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 268.42105
+duration = 0.48947
+midi = 43
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 268.42105
+duration = 0.27632
+midi = 50
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 269.01316
+duration = 0.27632
+midi = 53
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 269.60526
+duration = 0.27632
+midi = 57
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 270.11842
+duration = 1.16842
+midi = 67
+velocity = 0.2233
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 270.59211
+duration = 0.55263
+midi = 52
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 271.57895
+duration = 0.48947
+midi = 43
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 276.43421
+duration = 0.98684
+midi = 72
+velocity = 0.2233
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 277.89474
+duration = 0.48947
+midi = 41
+velocity = 0.3542
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 277.89474
+duration = 0.27632
+midi = 53
+velocity = 0.2964
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 278.48684
+duration = 0.27632
+midi = 56
+velocity = 0.3311
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 279.07895
+duration = 0.27632
+midi = 60
+velocity = 0.2618
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 281.05263
+duration = 0.48947
+midi = 41
+velocity = 0.253
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 281.05263
+duration = 0.27632
+midi = 53
+velocity = 0.2365
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 281.64474
+duration = 0.27632
+midi = 56
+velocity = 0.187
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 282.75
+duration = 1.35
+midi = 77
+velocity = 0.1595
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 283.22368
+duration = 0.55263
+midi = 55
+velocity = 0.2365
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 284.21053
+duration = 0.48947
+midi = 41
+velocity = 0.253
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 284.21053
+duration = 0.27632
+midi = 53
+velocity = 0.187
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 285.39474
+duration = 0.27632
+midi = 60
+velocity = 0.2365
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 286.38158
+duration = 0.55263
+midi = 55
+velocity = 0.187
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 287.36842
+duration = 0.48947
+midi = 41
+velocity = 0.253
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 287.96053
+duration = 0.27632
+midi = 56
+velocity = 0.2365
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 288.55263
+duration = 0.27632
+midi = 60
+velocity = 0.187
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "tine-keys"
+time = 289.06579
+duration = 1.16842
+midi = 70
+velocity = 0.1595
+pan = 0.28
+room_send = 0.32
+brightness = 0.38
+pressure = 0.48
+articulation = "normal"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 289.53947
+duration = 0.55263
+midi = 55
+velocity = 0.2118
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 290.52632
+duration = 0.48947
+midi = 38
+velocity = 0.253
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 290.52632
+duration = 0.27632
+midi = 50
+velocity = 0.2365
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 291.11842
+duration = 0.27632
+midi = 53
+velocity = 0.187
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 291.71053
+duration = 0.27632
+midi = 57
+velocity = 0.2118
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 292.69737
+duration = 0.55263
+midi = 52
+velocity = 0.2365
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 293.68421
+duration = 0.48947
+midi = 38
+velocity = 0.253
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 293.68421
+duration = 0.27632
+midi = 50
+velocity = 0.187
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 294.27632
+duration = 0.27632
+midi = 53
+velocity = 0.2118
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 294.86842
+duration = 0.27632
+midi = 57
+velocity = 0.2365
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 295.85526
+duration = 0.55263
+midi = 52
+velocity = 0.187
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Serein"
+instrument = "marimba"
+time = 296.84211
+duration = 0.48947
+midi = 38
+velocity = 0.253
+pan = -0.25
+room_send = 0.17
+brightness = 0.38
+pressure = 0.48
+articulation = "muted"
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 35.5
+duration = 1.1
+midi = 74
+velocity = 0.16
+pan = 0.32
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 79.2
+duration = 1.1
+midi = 77
+velocity = 0.16
+pan = 0.32
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 123.4
+duration = 1.1
+midi = 72
+velocity = 0.16
+pan = 0.32
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 168.8
+duration = 1.1
+midi = 81
+velocity = 0.16
+pan = 0.32
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 214.4
+duration = 1.1
+midi = 74
+velocity = 0.16
+pan = 0.32
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 259.5
+duration = 1.1
+midi = 77
+velocity = 0.16
+pan = 0.32
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 305.8
+duration = 1.1
+midi = 69
+velocity = 0.16
+pan = 0.32
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 308.2
+duration = 1.1
+midi = 62
+velocity = 0.16
+pan = 0.32
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 21.037
+duration = 1.2
+midi = 74
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 46.300
+duration = 1.2
+midi = 69
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 49.100
+duration = 1.2
+midi = 77
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 71.563
+duration = 1.2
+midi = 72
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 96.826
+duration = 1.2
+midi = 65
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 99.626
+duration = 1.2
+midi = 74
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 147.353
+duration = 1.2
+midi = 69
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 150.153
+duration = 1.2
+midi = 77
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 172.616
+duration = 1.2
+midi = 72
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 197.879
+duration = 1.2
+midi = 65
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 200.679
+duration = 1.2
+midi = 74
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 223.142
+duration = 1.2
+midi = 69
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 248.405
+duration = 1.2
+midi = 77
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 251.205
+duration = 1.2
+midi = 72
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 273.668
+duration = 1.2
+midi = 65
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 298.932
+duration = 1.2
+midi = 74
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 301.732
+duration = 1.2
+midi = 69
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 121.700
+duration = 1.2
+midi = 69
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30
+
+[[notes]]
+member = "Kestrel"
+instrument = "vibraphone"
+time = 303.766
+duration = 1.2
+midi = 74
+velocity = 0.15
+pan = 0.28
+brightness = 0.34
+room_send = 0.30

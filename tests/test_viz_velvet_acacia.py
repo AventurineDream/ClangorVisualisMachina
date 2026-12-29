@@ -20,8 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _movement(index=0):
+    # Chapters 0-5 are A-01 (six movements); 6-8 are A-02 (three movements).
+    within, count = (index, 6) if index < 6 else (index - 6, 3)
     return Movement(
-        "velvet_acacia", index, 6, "Trail", SCENES[index], "TRAIL", 320, (), 96, (4, 4), 5005
+        "velvet_acacia", within, count, "Trail", SCENES[index], "TRAIL", 320, (), 96, (4, 4), 5005
     )
 
 
@@ -35,7 +37,7 @@ def _picture(scene, frame):
     return surface.rgb.copy()
 
 
-@pytest.mark.parametrize("index", range(6))
+@pytest.mark.parametrize("index", range(len(SCENES)))
 def test_trails_stay_composed_in_silence_and_seek_exactly(index):
     movement = _movement(index)
     scene = build_scene(movement)
@@ -54,7 +56,9 @@ def test_trails_stay_composed_in_silence_and_seek_exactly(index):
 
 
 def test_chapters_change_the_camera_and_terrain_composition():
-    pictures = [_picture(build_scene(_movement(index)), _frame(120)) for index in range(6)]
+    pictures = [
+        _picture(build_scene(_movement(index)), _frame(120)) for index in range(len(SCENES))
+    ]
     for left, right in pairwise(pictures):
         assert np.abs(left - right).mean() > 0.004
 
@@ -77,6 +81,14 @@ def test_each_performed_part_bends_geometry_without_needing_audio_analysis(part)
     # Still mode suppresses score influences before the painter receives them.
     still = _picture(build_scene(_movement()), replace(_frame(score=score), energy=0))
     np.testing.assert_array_equal(plain, still)
+
+
+@pytest.mark.parametrize("index", [6, 7, 8])
+def test_second_breath_ring_opens_with_the_clarinet(index):
+    score = Score.from_payload({"events": {"Olin Reed": [[34, 3, 60, 1, 0, 0, 0]]}})
+    plain = _picture(build_scene(_movement(index)), _frame())
+    active = _picture(build_scene(_movement(index)), _frame(score=score))
+    assert np.abs(plain - active).max() > 0.01
 
 
 def test_style_preview_paints_the_native_trail_instead_of_a_generic_fractal():

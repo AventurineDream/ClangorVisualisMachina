@@ -20,7 +20,10 @@ from urllib.request import urlopen
 from .catalog import Album, CoverArt, Track, validate_catalog
 
 REPO = "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/"
-INDEX = "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/main/catalog-index.json"
+_RAW = "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/"
+INDEX = _RAW + "refs/heads/v2/integration/catalog-index.json"
+# V2 media is pinned to a commit, separate from the stable GitHub Releases.
+_PART_BYTES = 10 * 1024 * 1024
 _LIMIT = 2 * 1024 * 1024
 _DAY = 86400
 
@@ -46,9 +49,12 @@ class Asset:
             raise ReleaseError("invalid asset filename")
         if not asset.filename.endswith(suffix):
             raise ReleaseError(f"unexpected asset suffix: {asset.filename}")
-        if not re.fullmatch(
-            re.escape(REPO) + r"[A-Za-z0-9._-]+/" + re.escape(asset.filename), asset.url
-        ):
+        filename = re.escape(asset.filename)
+        stable = re.escape(REPO) + r"[A-Za-z0-9._-]+/" + filename
+        pinned = re.escape(_RAW) + r"[a-f0-9]{40}/media/" + filename
+        if suffix == ".html.gz":
+            pinned += r"\.part000"
+        if not (re.fullmatch(stable, asset.url) or re.fullmatch(pinned, asset.url)):
             raise ReleaseError(f"unexpected release URL: {asset.url}")
         if type(asset.size) is not int or not 0 < asset.size <= 2_000_000_000:
             raise ReleaseError("invalid asset size")
@@ -120,7 +126,7 @@ def data_root() -> Path:
 
 def _cache_index() -> Path:
     base = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
-    return base / "clangor-visualis-machina" / "catalog-index.json"
+    return base / "clangor-visualis-machina" / "catalog-index-v2.json"
 
 
 def _atomic(path: Path, raw: bytes) -> None:
@@ -197,14 +203,24 @@ def load_catalog(*, root: Path | None = None, cache: Path | None = None, fetch=u
 def _download(asset: Asset, destination: Path, fetch: Callable, progress: Callable) -> None:
     digest = hashlib.sha256()
     read = 0
-    with fetch(asset.url, timeout=20) as response, destination.open("wb") as output:
-        while chunk := response.read(256 * 1024):
-            read += len(chunk)
-            if read > asset.size:
-                raise ReleaseError(f"{asset.filename} exceeds its catalog size")
-            digest.update(chunk)
-            output.write(chunk)
-            progress(asset.filename, read, asset.size)
+    # Stream parts in order into the same atomic staging file. The catalog
+    # authenticates the complete gzip, including part order and final length.
+    split = asset.url.startswith(_RAW) and asset.url.endswith(".part000")
+    stride = _PART_BYTES if split else asset.size
+    with destination.open("wb") as output:
+        for index, offset in enumerate(range(0, asset.size, stride)):
+            url = f"{asset.url[:-3]}{index:03}" if split else asset.url
+            stop = min(offset + stride, asset.size)
+            with fetch(url, timeout=20) as response:
+                while chunk := response.read(256 * 1024):
+                    read += len(chunk)
+                    if read > stop:
+                        raise ReleaseError(f"{asset.filename} exceeds its catalog size")
+                    digest.update(chunk)
+                    output.write(chunk)
+                    progress(asset.filename, read, asset.size)
+            if read != stop:
+                raise ReleaseError(f"{asset.filename} failed size verification")
         output.flush()
         os.fsync(output.fileno())
     if read != asset.size or digest.hexdigest() != asset.sha256:

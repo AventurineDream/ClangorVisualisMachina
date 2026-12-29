@@ -62,6 +62,7 @@ Hourglass Bloom paints a late-nineties beige desktop that has started to dream. 
 | Band | ID | Title | Year | Scenes |
 |---|---|---|---|---|
 | B-06 | A-01 | Trotline Purridise | 2026 | 12 |
+| B-06 | A-02 | The Quiet Buoy | 2026 | 3 |
 
 ## Provenance
 

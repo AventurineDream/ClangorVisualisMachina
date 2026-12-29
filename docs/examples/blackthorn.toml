@@ -1,0 +1,41 @@
+title="Blackthorn / Under the bridge"
+tempo=96
+duration=9
+room_seconds=0
+seed=96
+
+# A single breath, up over the break, then down from C5 to G4.
+[[phrases]]
+member="Bridge"
+instrument="blackthorn"
+synth.model="soprano"
+pitches=[62,65,67,68,69,72,67,65,62]
+beats=[0.75,0.25,0.5,0.5,1,1,0.75,0.25,0.86]
+velocity=[0.51,0.52,0.57,0.61,0.66,0.7,0.58,0.47,0.5]
+legato=true
+glide=0.015
+play.breath=[0.48,0.79,0.92,0.77,0.83,0.46]
+play.embouchure=[0.39,0.51,0.59,0.48,0.51]
+play.tongue=0.25
+
+# Soft and accented repeated notes.
+[[phrases]]
+member="Bridge"
+instrument="blackthorn"
+beat=6.25
+synth.release=0.06
+pitches=[57,57,57,60]
+beats=[0.5,0.5,0.5,0.49]
+velocity=[0.32,0.87,0.5,0.69]
+grid.tongue=[[0,0.08],[0.5,0.95],[1,0.37],[1.5,0.81]]
+play.breath=0.85
+
+[[phrases]]
+member="Bridge"
+instrument="blackthorn"
+beat=8.5
+pitches=[50]
+beats=5.1
+velocity=0.96
+play.breath=[0.17,0.38,0.71,0.96,0.69,0.38,0.02]
+play.vibrato=[0,0,0.19,0.29,0.06]

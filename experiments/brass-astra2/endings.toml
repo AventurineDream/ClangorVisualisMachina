@@ -1,0 +1,11 @@
+# Four exposed stops. Keep gate, seed and phrasing fixed across takes.
+title = "Last light"
+tempo = 100
+seed = 118
+notes = [
+  {at=0,beats=1.5,midi=55,velocity=0.66,release_ms=120},
+  {at=2,beats=1.5,midi=65,velocity=0.55,release_ms=120},
+  {at=4,beats=1.5,midi=77,velocity=0.58,release_ms=120},
+  {at=6,beats=0.5,midi=63,velocity=0.64},
+  {at=6.5,beats=1.5,midi=60,velocity=0.74,join=true,release_ms=145},
+]

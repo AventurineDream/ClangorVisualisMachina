@@ -21,6 +21,16 @@ _FAMILIES = frozenset(
         "vellum",
         "velvet_acacia",
         "tin_pail_hepcats",
+        "the_spare_keys",
+        "kite_socket",
+        "spare_leaf",
+        "last_lamp_service",
+        "coin_birds",
+        "halation_loom",
+        "salt_lens",
+        "held_open",
+        "lamina",
+        "silt_ledger",
     )
 )
 

@@ -1,0 +1,15 @@
+title="Three weights"
+tempo=108
+tail=0.55
+notes=[
+  {at=0, voice="E", fret=5, play="slap", velocity=0.35, beats=1, stop=0.93},
+  {at=1.25, voice="E", fret=5, play="ghost", velocity=0.35},
+  {at=1.5, voice="D", fret=7, play="pop", velocity=0.35, beats=1, stop=0.93},
+  {at=3, voice="E", fret=5, play="slap", velocity=0.60, beats=1, stop=0.93},
+  {at=4.25, voice="E", fret=5, play="ghost", velocity=0.60},
+  {at=4.5, voice="D", fret=7, play="pop", velocity=0.60, beats=1, stop=0.93},
+  {at=6, voice="E", fret=5, play="slap", velocity=0.85, beats=1, stop=0.93},
+  {at=7.25, voice="E", fret=5, play="ghost", velocity=0.85},
+  {at=7.5, voice="D", fret=7, play="pop", velocity=0.85, beats=1, stop=0.93},
+  {at=9, voice="E", fret=5, play="slap", velocity=0.85, beats=1, stop=0.93},
+]

@@ -1034,6 +1034,540 @@
         "size": 171363
       },
       "source_sha256": "4760d03ef39ed33e052f54417232f6f3c3d46af8fc1f1b5b65ebceaf1f52358b"
+    },
+    {
+      "band_id": "B-05",
+      "album_id": "A-02",
+      "visual_group_id": "V-05",
+      "version": 1,
+      "band": "Velvet Acacia",
+      "title": "The Second Breath",
+      "duration_s": 1240.0,
+      "blurb": "Velvet Acacia breathes: neo-soul pocket, bass clarinet on real air, rests where the refill happens, sticky cosmic trail.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Breath Before the Gate",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Low Water, Full Lungs",
+          "start_s": 397.0
+        },
+        {
+          "number": 3,
+          "title": "Switchback Air",
+          "start_s": 815.0
+        }
+      ],
+      "bundle": {
+        "filename": "velvet-acacia-the-second-breath.html.gz",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/cvm-b-05-a-02-v1/velvet-acacia-the-second-breath.html.gz",
+        "sha256": "2cad755ae60c2fad2cb1ef163e08ed12b4c23dc181e30c7e85a7aa94334ef546",
+        "size": 29215476
+      },
+      "cover": {
+        "filename": "velvet-acacia-the-second-breath.jpg",
+        "url": "https://github.com/AventurineDream/ClangorVisualisMachina/releases/download/cvm-b-05-a-02-v1/velvet-acacia-the-second-breath.jpg",
+        "sha256": "9c76bae7a0ee296329f31554b22c5b5fa8d26ee9c7349b304022f9efb14ee47f",
+        "size": 710541
+      },
+      "source_sha256": "f880fb3da6713849524c6c0e3eaf19d26dbe4645632346dc2eea73013d16d25c"
+    },
+    {
+      "band_id": "B-06",
+      "album_id": "A-02",
+      "visual_group_id": "V-06",
+      "version": 1,
+      "band": "Tin Pail Hepcats",
+      "title": "The Quiet Buoy",
+      "duration_s": 1219,
+      "blurb": "A quiet fishing-game journey in swing, waltz and seven eighths, with banjo, piano, guitar and close porch percussion.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Pin on the Water",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Folded Shore Waltz",
+          "start_s": 415.0
+        },
+        {
+          "number": 3,
+          "title": "Seven Steps to the Bank",
+          "start_s": 812.0
+        }
+      ],
+      "bundle": {
+        "filename": "tin-pail-hepcats-the-quiet-buoy.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/tin-pail-hepcats-the-quiet-buoy.html.gz.part000",
+        "sha256": "06a88a8bd73e15e23cc0ace633bbe570e4675fad15a8232b78e45e5081a14bb1",
+        "size": 29354074
+      },
+      "cover": {
+        "filename": "tin-pail-hepcats-the-quiet-buoy.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/tin-pail-hepcats-the-quiet-buoy.jpg",
+        "sha256": "0c41591033ecea7cf662be6a299fb0ca89c1c7d0709a574fc28921006a8dc4a3",
+        "size": 175322
+      },
+      "source_sha256": "fb4aa6d81c8ffd8cb0c6219e11c71c5ae644c72fd57c6d25ce4ea1a8e31ad81c"
+    },
+    {
+      "band_id": "B-07",
+      "album_id": "A-01",
+      "visual_group_id": "V-07",
+      "version": 1,
+      "band": "The Spare Keys",
+      "title": "Someone Else Knows the Words",
+      "duration_s": 2266,
+      "blurb": "Six players pass a tune every four bars. Catch the waltz, count the missed downbeat and clap the last answer yourself.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Ticket Stub",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Running Upstairs",
+          "start_s": 377.0
+        },
+        {
+          "number": 3,
+          "title": "One Umbrella",
+          "start_s": 758.0
+        },
+        {
+          "number": 4,
+          "title": "Wrong Platform",
+          "start_s": 1120.0
+        },
+        {
+          "number": 5,
+          "title": "Spare Change",
+          "start_s": 1500.0
+        },
+        {
+          "number": 6,
+          "title": "Everybody Gets a Key",
+          "start_s": 1882.0
+        }
+      ],
+      "bundle": {
+        "filename": "the-spare-keys-someone-else-knows-the-words.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/the-spare-keys-someone-else-knows-the-words.html.gz.part000",
+        "sha256": "924ffded7c91271c4b8dd5c994f16825cfd5c4969b61c62a8996e34d6cabab3e",
+        "size": 54145555
+      },
+      "cover": {
+        "filename": "the-spare-keys-someone-else-knows-the-words.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/the-spare-keys-someone-else-knows-the-words.jpg",
+        "sha256": "30683e7a456f51fecf17f46b2cb1c2264d1e95a11a44f2a2b91ff84ba52ebd83",
+        "size": 1623103
+      },
+      "source_sha256": "dee1f2ee33d8d3c4232f737166c2b6810dc968a23a3b76a341bf31f03ddd8d80"
+    },
+    {
+      "band_id": "B-08",
+      "album_id": "A-01",
+      "visual_group_id": "V-08",
+      "version": 1,
+      "band": "Kite Socket",
+      "title": "Thumbprint Relay",
+      "duration_s": 1230,
+      "blurb": "Tap twice a bar while Kite Socket races through popping bass octaves, a glass waltz and a runaway hi-hat counting to five.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "The Long Button",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Rabbit Brake",
+          "start_s": 302.0
+        },
+        {
+          "number": 3,
+          "title": "A Pond in the Lift",
+          "start_s": 616.0
+        },
+        {
+          "number": 4,
+          "title": "Both Thumbs Home",
+          "start_s": 918.0
+        }
+      ],
+      "bundle": {
+        "filename": "kite-socket-thumbprint-relay.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/kite-socket-thumbprint-relay.html.gz.part000",
+        "sha256": "7295484807eb807c56fe67ba2a05b6ce0bb75a4a5d5f20b7ca3792e137f7e417",
+        "size": 29394829
+      },
+      "cover": {
+        "filename": "kite-socket-thumbprint-relay.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/12a80856f6afea67a46dad5d96197d6b3107ab85/media/kite-socket-thumbprint-relay.jpg",
+        "sha256": "08928ddffabdf9ea54728439ef1bdc090e70f55bdb7881eca10ac41cfc06b052",
+        "size": 434910
+      },
+      "source_sha256": "89a584fa0ad12ab35d6da6ba943ed108a0dbfcaa82867810a9e6f103bdd1d40b"
+    },
+    {
+      "band_id": "B-09",
+      "album_id": "A-01",
+      "visual_group_id": "V-09",
+      "version": 1,
+      "band": "Spare Leaf",
+      "title": "Mind the Gravy",
+      "duration_s": 1646.0,
+      "blurb": "Six dances for a crowded table. Pass the tune from clarinet to upright bass and count how many feet grow under the furniture.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "One More Elbow",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Two Bites of a Pear",
+          "start_s": 274.0
+        },
+        {
+          "number": 3,
+          "title": "Late Fee",
+          "start_s": 543.0
+        },
+        {
+          "number": 4,
+          "title": "The Long Way to G",
+          "start_s": 820.0
+        },
+        {
+          "number": 5,
+          "title": "Six Peas on a Knife",
+          "start_s": 1091.0
+        },
+        {
+          "number": 6,
+          "title": "Who Taught the Drums",
+          "start_s": 1367.0
+        }
+      ],
+      "bundle": {
+        "filename": "spare-leaf-mind-the-gravy.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/0e005020dc59de4a607f3723bbce3b47a55205d5/media/spare-leaf-mind-the-gravy.html.gz.part000",
+        "sha256": "a5a506e5655056b6605dcd7832f716fe8b195f7ef2b8c43849ae016019568d02",
+        "size": 38743908
+      },
+      "cover": {
+        "filename": "spare-leaf-mind-the-gravy.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/0e005020dc59de4a607f3723bbce3b47a55205d5/media/spare-leaf-mind-the-gravy.jpg",
+        "sha256": "0e90d097c8e255af465f8f257d0f2207c14d60bb299c1494bb994803d742a6cc",
+        "size": 2087179
+      },
+      "source_sha256": "cdf80af4cedb51ffcee070a53cbabcb4323e1f75bbd308228de6af46cb980bba"
+    },
+    {
+      "band_id": "B-10",
+      "album_id": "A-01",
+      "visual_group_id": "V-10",
+      "version": 1,
+      "band": "Last Lamp Service",
+      "title": "Until All the Windows Go Dark",
+      "duration_s": 3216.0,
+      "blurb": "Four identical slots on the night shift. A three-note call travels from an aerial to a ferry, through orbit and into a kitchen.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Roof Access After Midnight",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Last Car on the Ferry",
+          "start_s": 804.0
+        },
+        {
+          "number": 3,
+          "title": "Transfer Window",
+          "start_s": 1608.0
+        },
+        {
+          "number": 4,
+          "title": "A Spoon Against a Cup",
+          "start_s": 2412.0
+        }
+      ],
+      "bundle": {
+        "filename": "last-lamp-service-until-all-the-windows-go-dark.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/1921c8de2166ddaf8bd7e84e0e45f2e5476981d9/media/last-lamp-service-until-all-the-windows-go-dark.html.gz.part000",
+        "sha256": "88f6726937e6a3d22b449bf641832c69258ac4ada9c9704389eb6e2f84e39349",
+        "size": 76811360
+      },
+      "cover": {
+        "filename": "last-lamp-service-until-all-the-windows-go-dark.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/1921c8de2166ddaf8bd7e84e0e45f2e5476981d9/media/last-lamp-service-until-all-the-windows-go-dark.jpg",
+        "sha256": "58d6ae60457b24753bf761619536929924a4efa052a2a300e4a20e64903f245d",
+        "size": 1284833
+      },
+      "source_sha256": "5a27283532a930584d2c40c6f05b0b92a7eafc524ab15e8a511e2cad1b9d0253"
+    },
+    {
+      "band_id": "B-11",
+      "album_id": "A-01",
+      "visual_group_id": "V-11",
+      "version": 1,
+      "band": "Rest Index",
+      "title": "Room for the Release",
+      "duration_s": 1240.0,
+      "blurb": "Vibraphone and bass clarinet trade phrases across four shifting meters. Silt Ledger engraves each strike in moving ink.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "The Third Group",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Measure Held Open",
+          "start_s": 310.0
+        },
+        {
+          "number": 3,
+          "title": "Weight of a Rest",
+          "start_s": 620.0
+        },
+        {
+          "number": 4,
+          "title": "The Last Seam",
+          "start_s": 930.0
+        }
+      ],
+      "bundle": {
+        "filename": "rest-index-room-for-the-release.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/rest-index-room-for-the-release.html.gz.part000",
+        "sha256": "e4220c3eb5e9407ba9c8e42ed76d0b3963def2396a2631c42cfca1aab2094723",
+        "size": 28223044
+      },
+      "cover": {
+        "filename": "rest-index-room-for-the-release.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/rest-index-room-for-the-release.jpg",
+        "sha256": "91b68b3a6e847d66e27eab38b2cbb3f4dbc7c2505d2997e0d7bce5ea3ed2fb77",
+        "size": 1406741
+      }
+    },
+    {
+      "band_id": "B-12",
+      "album_id": "A-01",
+      "visual_group_id": "V-12",
+      "version": 1,
+      "band": "Pocket Weather",
+      "title": "The Weight of Air",
+      "duration_s": 1250.0,
+      "blurb": "A marimba and small glassy replies chart changes in air pressure. Watch the needle on Lamina’s weather gauge.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Pressure Map",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Porous Stone",
+          "start_s": 310.0
+        },
+        {
+          "number": 3,
+          "title": "Isobar",
+          "start_s": 626.0
+        },
+        {
+          "number": 4,
+          "title": "After the Gauge",
+          "start_s": 936.0
+        }
+      ],
+      "bundle": {
+        "filename": "pocket-weather-the-weight-of-air.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/pocket-weather-the-weight-of-air.html.gz.part000",
+        "sha256": "c832a894595d5ec1fafa547f0c9b9830d8b8ed9fc3e4ff655755b16bc1f5ee33",
+        "size": 23514778
+      },
+      "cover": {
+        "filename": "pocket-weather-the-weight-of-air.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/pocket-weather-the-weight-of-air.jpg",
+        "sha256": "521f27a2fa1c43dadfa84a7b1c2905834c8641385c4818596ff1a3ab10903db6",
+        "size": 300914
+      }
+    },
+    {
+      "band_id": "B-13",
+      "album_id": "A-01",
+      "visual_group_id": "V-13",
+      "version": 1,
+      "band": "The Sill",
+      "title": "Held Open",
+      "duration_s": 1248.1,
+      "blurb": "A latch sets the rhythm. Bass clarinet, vibraphone and upright bass explore the space between two rooms in four moving prints by Instrument Apron.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Latch Test",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Vestibule",
+          "start_s": 309.5
+        },
+        {
+          "number": 3,
+          "title": "Pressure Equalizes",
+          "start_s": 619.5
+        },
+        {
+          "number": 4,
+          "title": "Weatherstrip",
+          "start_s": 933.5
+        }
+      ],
+      "bundle": {
+        "filename": "the-sill-held-open.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/the-sill-held-open.html.gz.part000",
+        "sha256": "c68e3dd52874794abcf858ac3d21b4d2dadf94fe571d8300a5bb2ff47a3f53cb",
+        "size": 28947196
+      },
+      "cover": {
+        "filename": "the-sill-held-open.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/the-sill-held-open.jpg",
+        "sha256": "6753c64f47dee5e5641c6c89d5aa6c5ffddd98052f2a885558ff2a0fe67f1271",
+        "size": 780067
+      }
+    },
+    {
+      "band_id": "B-14",
+      "album_id": "A-01",
+      "visual_group_id": "V-14",
+      "version": 1,
+      "band": "Small Change",
+      "title": "Open All Night",
+      "duration_s": 1232.0,
+      "blurb": "Four beats underfoot, six in the hands. At an all-night laundry, harp and theremin spin a flock of paper cranes through the wash.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "The Last Quarter",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Walk It Back",
+          "start_s": 308.0
+        },
+        {
+          "number": 3,
+          "title": "One Red Sock",
+          "start_s": 616.0
+        },
+        {
+          "number": 4,
+          "title": "The Good Side In",
+          "start_s": 924.0
+        }
+      ],
+      "bundle": {
+        "filename": "small-change-open-all-night.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/small-change-open-all-night.html.gz.part000",
+        "sha256": "db00ae807e95cb36c6f3f6cfcb203fe7cb8c90c53692c92543bc6ff62d270956",
+        "size": 29581993
+      },
+      "cover": {
+        "filename": "small-change-open-all-night.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/f928295c9ad391834004de5a698a15ff952bdde9/media/small-change-open-all-night.jpg",
+        "sha256": "e8e5f27903227d8705a50006894966adb61def3b801c34d8f2c8fca34e2cab0c",
+        "size": 1598459
+      }
+    },
+    {
+      "band_id": "B-15",
+      "album_id": "A-01",
+      "visual_group_id": "V-15",
+      "version": 1,
+      "band": "Latchfield",
+      "title": "The Returning Rib",
+      "duration_s": 362.0,
+      "blurb": "Vibraphone catches on a guitar pickup. The thread fans open in marimba and folds into an orbit around the bass.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Catchlight",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Across the Fan",
+          "start_s": 118.0
+        },
+        {
+          "number": 3,
+          "title": "The Last Rib",
+          "start_s": 240.0
+        }
+      ],
+      "bundle": {
+        "filename": "latchfield-the-returning-rib.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/433c78b964092037cf5e5c7f6ea71f85d3317ba2/media/latchfield-the-returning-rib.html.gz.part000",
+        "sha256": "431bc28fcf059ff19f61b98aaf53f8a89f5c0e90208612a4460997336fc9a2c6",
+        "size": 8472019
+      },
+      "cover": {
+        "filename": "latchfield-the-returning-rib.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/433c78b964092037cf5e5c7f6ea71f85d3317ba2/media/latchfield-the-returning-rib.jpg",
+        "sha256": "b4b5321791e35e61ebf5e87c2ecf1e9ee9b67f118c6c1683b0a935db5dc90460",
+        "size": 194065
+      }
+    },
+    {
+      "band_id": "B-16",
+      "album_id": "A-01",
+      "visual_group_id": "V-16",
+      "version": 1,
+      "band": "Lobe Fin",
+      "title": "How to Breathe Twice",
+      "duration_s": 362.5,
+      "blurb": "A harp leaps a ninth and a fish takes the mirror with it. Bass and marimba trade groups of seven under a persimmon sun.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Skip Mouth",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Hinge",
+          "start_s": 124.0
+        },
+        {
+          "number": 3,
+          "title": "Lung Country",
+          "start_s": 240.0
+        }
+      ],
+      "bundle": {
+        "filename": "lobe-fin-how-to-breathe-twice.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/433c78b964092037cf5e5c7f6ea71f85d3317ba2/media/lobe-fin-how-to-breathe-twice.html.gz.part000",
+        "sha256": "b54e8a297f514b3e58d2e712d5acd96d042135b976324a1772b2ac7d6a362394",
+        "size": 8433721
+      },
+      "cover": {
+        "filename": "lobe-fin-how-to-breathe-twice.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/433c78b964092037cf5e5c7f6ea71f85d3317ba2/media/lobe-fin-how-to-breathe-twice.jpg",
+        "sha256": "1152a354d869f2a56216a84c61ebd63d47120e9a35dcf30a8783bd55a732dcb4",
+        "size": 245217
+      }
     }
   ]
 }

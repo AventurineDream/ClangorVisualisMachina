@@ -15,7 +15,7 @@ from clangor_visualis_machina.commission import (
 from clangor_visualis_machina.registry import validate_roots
 from clangor_visualis_machina.releases import parse_index
 from clangor_visualis_machina.school import build, main, stale
-from test_registry import write_fixture
+from test_registry import solo_fixture, write_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTE = (
@@ -27,9 +27,9 @@ GROUP_MEMORY = Path("memory/V-99-fixture-visuals.md")
 PAGE = Path("docs/contributions/B-99-A-02-album-title.md")
 
 
-def released(root: Path) -> dict[str, Path]:
+def released(root: Path, *, solo: bool = False) -> dict[str, Path]:
     """Turn the registry's one-track test fixture into a valid 25:53 released album."""
-    files = write_fixture(root)
+    files = solo_fixture(root) if solo else write_fixture(root)
     for kind, old, new in (
         ("album", 'scope = "test"', 'scope = "album"'),
         ("album", "| 1 | Track Title | 1:05 |", "| 1 | Track Title | 25:53 |"),
@@ -172,6 +172,53 @@ def test_memory_stays_in_its_own_fence_without_band_docs() -> None:
     assert prompt.index("REMEMBERED") < prompt.index("Nothing below this line")
 
 
+@pytest.mark.parametrize("scope", ["EP", "test"])
+def test_visual_rehearsal_in_commission_matches_native_preview(scope: str) -> None:
+    """The pasted brief should lead from a study to the same instant in the player."""
+    import shlex
+
+    from clangor_visualis_machina.viz.preview import _parser
+
+    template = (ROOT / "prompts" / "school.md").read_text(encoding="utf-8")
+    request = Commission("B-06", "V-06", "A-03", scope, "Codex", "")
+    prompt = build_prompt(template, request)
+    directions = prompt.split("### 2.5 Visuals", 1)[1].split("### 2.6", 1)[0]
+    assert directions.index("visual_round1_order") < directions.index("visual_round2_order")
+    commands = [
+        shlex.split(line) for line in prompt.splitlines() if line.lstrip().startswith("uv run ")
+    ]
+    study = next(cmd for cmd in commands if "tools/tidal/show.py" in cmd and "--frame" in cmd)
+    cue = float(study[study.index("--start") + 1]) + float(study[study.index("--frame") + 1])
+    native = [
+        _parser().parse_args(cmd[5:])
+        for cmd in commands
+        if cmd[:5] == ["uv", "run", "python", "-m", "clangor_visualis_machina.viz.preview"]
+    ]
+    assert any(
+        cue in args.at and args.rendered and not args.style and not args.sheet and not args.audit
+        for args in native
+    )
+    assert any(args.sheet and args.movement.isdigit() for args in native)
+    assert any(args.color == "none" and args.motion == "still" for args in native)
+    assert any(args.audit and args.movement == "all" for args in native)
+
+
+def test_whole_track_rehearsal_is_available_with_the_installed_brief() -> None:
+    """Follow the visual rehearsal link using only the packaged prompt files."""
+    import tomllib
+
+    metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    data = metadata["tool"]["setuptools"]["data-files"]
+    prompts = data["share/clangor-visualis-machina/prompts"]
+    files = {p.name: p for pattern in prompts for p in ROOT.glob(pattern)}
+    template = files["school.md"].read_text(encoding="utf-8")
+    request = Commission("B-08", "V-08", "A-02", "test", "Codex", "")
+    prompt = build_prompt(template, request)
+    companion = files["school-companion.md"].read_text(encoding="utf-8")
+    assert "(school-companion.md#watch-the-whole-track)" in prompt
+    assert "### Watch the whole track" in companion
+
+
 def test_prompt_gives_members_a_say_they_can_leave_unused() -> None:
     prompt = (ROOT / "prompts" / "school.md").read_text(encoding="utf-8")
     assert "### 2.10 The school's say" in prompt
@@ -208,3 +255,23 @@ def test_portable_build_finds_its_bundled_prompt(tmp_path: Path, monkeypatch) ->
     assert _root() == share
     monkeypatch.delattr(sys, "frozen")
     assert _root() == ROOT
+
+
+def test_solo_credit_and_memory_follow_the_participant(tmp_path: Path) -> None:
+    released(tmp_path, solo=True)
+    pages = build(tmp_path)
+    assert "Visual One — visuals | take 3, by Visual One | take 2, by Visual One" in pages[PAGE]
+    assert "Visual Two — visuals" not in pages[PAGE]
+    one, two = pages[GROUP_MEMORY].split("## Visual Two")
+    assert "visuals on 1" in one
+    assert "nothing recorded by member yet" in two
+    assert "Kept take" not in two
+
+
+def test_artist_invitation_stands_alone_in_both_prompts() -> None:
+    prompts = ROOT / "prompts"
+    school = (prompts / "school.md").read_text()
+    invitation = school.split("**Invitation**\n\n", 1)[1].split("\n\n", 1)[0]
+    assert invitation in (prompts / "school-companion.md").read_text()
+    assert "alone" in invitation and "invite" in invitation
+    assert "audit" not in invitation and "visual_round" not in invitation

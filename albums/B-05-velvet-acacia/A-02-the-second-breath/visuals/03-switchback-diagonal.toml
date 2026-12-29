@@ -1,0 +1,99 @@
+# Velvet Acacia A-02 track 3 - G dorian 7/8 switchback (working card, private EP)
+# Axis: DIAGONAL. The trail switchbacks up a slope; the breath-ring climbs it,
+# shrinking along each leg as the air runs out and refilling (expanding) at
+# every turn. The ringlet appears at the next turn before the ring arrives:
+# the second breath, taken before it is needed. Leg timing is illustrative
+# (uneven, 7/8-flavoured) until the score lands.
+# Audio moves geometry only: low tilts the slope trees, mid leans them,
+# air tightens the ring. Nothing flashes.
+scene = "canvas"
+seed = 203
+motion = 1
+response = 0.9
+# 0 bg, 1 midground, 2 sage, 3 mauve, 4 ochre, 5 pale stone (V-05 palette)
+# 6 ground dark, 7 bark, 8 deep sage, 9 deep mauve, 10 trail sand, 11 ridge slate
+ink = ["#151b23","#34434a","#8d9f92","#9b8098","#b0a17c","#c8c7b3","#232e38","#4a3a30","#5f7268","#6e5a6b","#8a7a5c","#2c3844"]
+paper = [0,0,9,6]
+grain = 5
+
+layers = [
+  {light="harp", x=330, y=170, turn=-24, detail=9, spread=0.4, gain=0.06, drive="mid", amount=0.3},
+  {use="star", x=28, y=24, count=8, dx=79, dy=9},
+  {use="star", x=420, y=36, count=4, dx=58, dy=14},
+  # the slope, rising to the right, with a far ridge behind
+  {path="M-10 150 Q180 96 380 116 Q540 92 650 122 L650 360 L-10 360 Z", ink=11},
+  {path="M-10 330 L650 96 L650 360 L-10 360 Z", ink=6},
+  {path="M-10 330 L650 96", edge=3, width=1.2},
+  # switchback trail: pale ribbon, ochre centre line, resin-bright turns
+  {path="M36 338 L308 272 L118 226 L408 162 L212 116 L540 52", edge=10, width=11},
+  {path="M36 338 L308 272 L118 226 L408 162 L212 116 L540 52", edge=4, width=3.5},
+  {oval=[11,11], x=308, y=272, edge=5, width=2.4},
+  {oval=[11,11], x=118, y=226, edge=5, width=2.4},
+  {oval=[11,11], x=408, y=162, edge=5, width=2.4},
+  {oval=[11,11], x=212, y=116, edge=5, width=2.4},
+  # trees planted on the slope, all leaning downhill, smaller as they climb
+  {use="tree", x=120, y=318, scale=1.05, sx=-1, turn={base=-9, amp=1.8, period=3.5, drive="mid", amount=-1.4}},
+  {use="tree", x=392, y=262, scale=0.88, turn={base=-8, amp=1.8, period=3.5, phase=0.2, drive="mid", amount=1.4}},
+  {use="tree", x=64, y=222, scale=0.78, sx=-1, turn={base=-9, amp=1.6, period=3.5, phase=0.4, drive="mid", amount=-1.2}},
+  {use="tree", x=492, y=176, scale=0.66, turn={base=-8, amp=1.6, period=3.5, phase=0.6, drive="mid", amount=1.2}},
+  {use="tree", x=300, y=122, scale=0.54, sx=-1, turn={base=-9, amp=1.4, period=3.5, phase=0.8, drive="mid", amount=-1.0}},
+  {use="tree", x=596, y=96, scale=0.6, turn={base=-8, amp=1.4, period=3.5, phase=0.1, drive="mid", amount=1.0}},
+  {use="boulder", x=520, y=322, scale=1.5, sx=-1},
+  {use="boulder", x=196, y=348, scale=1.3},
+  {use="boulder", x=452, y=232, scale=0.8},
+  {use="scrub", x=330, y=326, scale=1.3},
+  {use="scrub", x=150, y=272, scale=1.0},
+  {use="scrub", x=540, y=150, scale=0.8},
+  # breath-ring climbing the switchbacks: shrink along legs, refill at turns
+  {use="ring", x=[[0,64],[3.5,292],[7,132],[10.5,392],[14,226],[17.5,512],[21,512],[24,560]], y=[[0,312],[3.5,248],[7,202],[10.5,140],[14,94],[17.5,34],[21,34],[24,26]], scale={base=[[0,1.0],[3.2,0.44],[4.1,1.08],[6.7,0.44],[7.6,1.08],[10.2,0.44],[11.1,1.08],[13.7,0.44],[14.6,1.08],[17.2,0.5],[18.2,1.12],[24,1.0]], drive="air", amount=-0.05}},
+  # ringlet waiting at the next turn, swelling before the ring gets there
+  {use="ringlet", x=[[0,308],[4.2,308],[4.3,118],[7.7,118],[7.8,408],[11.2,408],[11.3,212],[14.7,212],[14.8,540],[24,540]], y=[[0,238],[4.2,238],[4.3,192],[7.7,192],[7.8,128],[11.2,128],[11.3,82],[14.7,82],[14.8,26],[24,26]], scale=[[0,0.3],[2.6,0.95],[4.2,0.3],[6.1,0.95],[7.7,0.3],[9.6,0.95],[11.2,0.3],[13.1,0.95],[14.7,0.3],[16.6,0.95],[18.2,0.35],[24,0.35]]},
+]
+
+[symbols]
+# Joshua pom: twelve spikes around a sage core. Edit spike length for shaggier crowns.
+spike = [{path="M0 -3 L0 -15",edge=2,width=2.6}]
+pom = [
+  {use="spike",count=12,step=30},
+  {oval=[19,19],ink=8},
+  {oval=[9,9],ink=2},
+]
+# Forked tree leaning right; mirror with sx=-1 to lean left. Ochre line = resin seam in the bark.
+tree = [
+  {path="M0 0 Q4 -30 12 -54",edge=7,width=9},
+  {path="M7 -34 Q24 -44 36 -60",edge=7,width=6},
+  {path="M10 -46 Q-4 -58 -14 -74",edge=7,width=5.5},
+  {path="M12 -54 Q16 -70 24 -82",edge=7,width=5},
+  {use="pom",x=38,y=-64,scale=1.15},
+  {use="pom",x=-16,y=-78,scale=1.0},
+  {use="pom",x=26,y=-86,scale=1.25},
+  {path="M2 -8 Q6 -30 11 -50",edge=4,width=1.6},
+]
+# Squat boulder with a resin seam and one droplet.
+boulder = [
+  {path="M-48 2 Q-46 -26 -18 -34 Q14 -42 38 -26 Q50 -12 48 2 Q16 9 -48 2 Z",ink=9},
+  {path="M-40 -18 Q-20 -32 8 -34",edge=3,width=2},
+  {path="M-16 -33 Q-4 -20 -10 -4",edge=4,width=2.2},
+  {oval=[6,8],x=-9,y=-12,ink=4},
+]
+# The breath-ring: double wall, pearl of air at the centre. Scale it in rests.
+ring = [
+  {oval=[78,70],edge=5,width=3.4},
+  {oval=[58,51],edge=2,width=1.8},
+  {oval=[25,25],ink=5},
+  {oval=[8,8],x=-5,y=-6,edge=3,width=1.4},
+]
+# The second breath, taken before it is needed.
+ringlet = [
+  {oval=[31,28],edge=5,width=2.2},
+  {oval=[8,8],ink=5},
+]
+scrub = [
+  {path="M0 0 Q-7 -8 -13 -11",edge=8,width=2},
+  {path="M0 0 Q-2 -10 -4 -16",edge=8,width=2},
+  {path="M0 0 Q3 -10 7 -15",edge=8,width=2},
+  {path="M0 0 Q8 -7 14 -9",edge=8,width=2},
+  {oval=[4,4],x=-6,y=-13,ink=4},
+  {oval=[4,4],x=7,y=-16,ink=4},
+]
+star = [{oval=[3,3],ink=5}]

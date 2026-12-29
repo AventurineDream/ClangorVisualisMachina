@@ -1,0 +1,13 @@
+title="Side Door"
+tempo=112
+tail=2.5
+notes=[
+ {at=0,voice="E",fret=3,velocity=0.88,beats=1.2,articulation="staccato"},
+ {at=0.75,voice="E",fret=3,velocity=0.69,beats=0.5,articulation="staccato"},
+ {at=1.25,voice="E",fret=3,play="ghost"},
+ {at=1.5,voice="A",fret=1,velocity=0.78,beats=0.8,articulation="staccato"},
+ {at=2,voice="A",fret=3,velocity=0.83,beats=1.28,articulation="staccato"},
+ {at=2.75,voice="D",fret=3,velocity=0.61,beats=0.46,articulation="staccato"},
+ {at=3,voice="D",fret=5,velocity=0.68,beats=1.3,articulation="staccato"},
+ {at=4,voice="E",fret=3,velocity=0.81,beats=1},
+]

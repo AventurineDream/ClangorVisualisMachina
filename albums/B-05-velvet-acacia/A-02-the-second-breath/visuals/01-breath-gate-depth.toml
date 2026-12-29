@@ -1,0 +1,102 @@
+# Velvet Acacia A-02 track 1 - Eb major 4/4 breath-gate groove (working card, private EP)
+# Axis: DEPTH. First-person trail receding to a bend; the breath-ring hangs over
+# the bend, held small through each phrase and expanding in the rest (the gate
+# opens). The ringlet swells just before the rest: second breath, taken early.
+# Phrase/rest timing below is illustrative (8 s cycle) until the score lands.
+# Audio moves geometry only: low bends the trail, mid leans the trees, air
+# tightens the ring. Nothing flashes.
+scene = "canvas"
+seed = 201
+motion = 1
+response = 0.85
+# 0 bg, 1 midground, 2 sage, 3 mauve, 4 ochre, 5 pale stone (V-05 palette)
+# 6 ground dark, 7 bark, 8 deep sage, 9 deep mauve, 10 trail sand, 11 ridge slate
+ink = ["#151b23","#34434a","#8d9f92","#9b8098","#b0a17c","#c8c7b3","#232e38","#4a3a30","#5f7268","#6e5a6b","#8a7a5c","#2c3844"]
+paper = [0,0,9,6]
+grain = 5
+
+layers = [
+  {light="tunnel", x=338, y=190, detail=7, depth=4, spread=0.42, gain=0.07, drive="low", amount=0.25},
+  {use="star", x=36, y=30, count=9, dx=71, dy=13},
+  {use="star", x=90, y=74, count=7, dx=83, dy=-9},
+  {use="star", x=24, y=118, count=6, dx=104, dy=7},
+  # distant ridges and plain
+  {path="M-10 214 Q90 178 190 202 Q300 168 420 196 Q540 172 650 204 L650 360 L-10 360 Z", ink=11},
+  {path="M-10 232 Q140 206 320 224 Q500 204 650 228 L650 360 L-10 360 Z", ink=6},
+  # trail to the bend; bass bends it sideways
+  {use="trail", x={base=0, drive="low", amount=7}},
+  # receding tree rows, leaning toward the path
+  {use="tree", x=252, y=232, scale=0.34, turn={base=3, amp=1.4, period=4, drive="mid", amount=1.0}},
+  {use="tree", x=428, y=234, scale=0.36, sx=-1, turn={base=-3, amp=1.4, period=4, phase=0.5, drive="mid", amount=-1.0}},
+  {use="boulder", x=238, y=252, scale=0.62},
+  {use="boulder", x=452, y=256, scale=0.7, sx=-1},
+  {use="tree", x=176, y=286, scale=0.62, turn={base=4, amp=1.8, period=4, drive="mid", amount=1.4}},
+  {use="tree", x=492, y=290, scale=0.66, sx=-1, turn={base=-4, amp=1.8, period=4, phase=0.5, drive="mid", amount=-1.4}},
+  {use="scrub", x=252, y=306, scale=0.9},
+  {use="scrub", x=446, y=314, scale=1.05},
+  {use="scrub", x=150, y=338, scale=1.3},
+  {use="scrub", x=540, y=342, scale=1.4},
+  # foreground pair framing the gate
+  {use="boulder", x=66, y=356, scale=1.7},
+  {use="boulder", x=592, y=358, scale=1.85, sx=-1},
+  {use="tree", x=92, y=352, scale=1.55, turn={base=5, amp=1.6, period=4, drive="mid", amount=1.2}},
+  {use="tree", x=566, y=354, scale=1.65, sx=-1, turn={base=-5, amp=1.6, period=4, phase=0.5, drive="mid", amount=-1.2}},
+  # breath-ring over the bend: phrase = held, rest (3.2-4.4 s, 11.2-12.4 s) = expands
+  {use="ring", x=338, y={base=186, amp=4, period=8}, scale={base=[[0,0.62],[3.2,0.52],[4.4,1.12],[5.6,0.66],[11.2,0.52],[12.4,1.12],[13.6,0.66],[19.2,0.52],[20.4,1.12],[24,0.7]], drive="air", amount=-0.05}},
+  # second breath: swells just before each rest, then is spent into the ring
+  {use="ringlet", x=404, y=140, scale=[[0,0.25],[2.4,0.25],[3.4,0.95],[4.6,0.3],[10.4,0.25],[11.4,0.95],[12.6,0.3],[18.4,0.25],[19.4,0.95],[20.6,0.3],[24,0.3]]},
+]
+
+[symbols]
+# Joshua pom: twelve spikes around a sage core. Edit spike length for shaggier crowns.
+spike = [{path="M0 -3 L0 -15",edge=2,width=2.6}]
+pom = [
+  {use="spike",count=12,step=30},
+  {oval=[19,19],ink=8},
+  {oval=[9,9],ink=2},
+]
+# Forked tree leaning right; mirror with sx=-1 to lean left. Ochre line = resin seam in the bark.
+tree = [
+  {path="M0 0 Q4 -30 12 -54",edge=7,width=9},
+  {path="M7 -34 Q24 -44 36 -60",edge=7,width=6},
+  {path="M10 -46 Q-4 -58 -14 -74",edge=7,width=5.5},
+  {path="M12 -54 Q16 -70 24 -82",edge=7,width=5},
+  {use="pom",x=38,y=-64,scale=1.15},
+  {use="pom",x=-16,y=-78,scale=1.0},
+  {use="pom",x=26,y=-86,scale=1.25},
+  {path="M2 -8 Q6 -30 11 -50",edge=4,width=1.6},
+]
+# Squat boulder with a resin seam and one droplet.
+boulder = [
+  {path="M-48 2 Q-46 -26 -18 -34 Q14 -42 38 -26 Q50 -12 48 2 Q16 9 -48 2 Z",ink=9},
+  {path="M-40 -18 Q-20 -32 8 -34",edge=3,width=2},
+  {path="M-16 -33 Q-4 -20 -10 -4",edge=4,width=2.2},
+  {oval=[6,8],x=-9,y=-12,ink=4},
+]
+# The breath-ring: double wall, pearl of air at the centre. Scale it in rests.
+ring = [
+  {oval=[78,70],edge=5,width=3.4},
+  {oval=[58,51],edge=2,width=1.8},
+  {oval=[25,25],ink=5},
+  {oval=[8,8],x=-5,y=-6,edge=3,width=1.4},
+]
+# The second breath, taken before it is needed.
+ringlet = [
+  {oval=[31,28],edge=5,width=2.2},
+  {oval=[8,8],ink=5},
+]
+scrub = [
+  {path="M0 0 Q-7 -8 -13 -11",edge=8,width=2},
+  {path="M0 0 Q-2 -10 -4 -16",edge=8,width=2},
+  {path="M0 0 Q3 -10 7 -15",edge=8,width=2},
+  {path="M0 0 Q8 -7 14 -9",edge=8,width=2},
+  {oval=[4,4],x=-6,y=-13,ink=4},
+  {oval=[4,4],x=7,y=-16,ink=4},
+]
+star = [{oval=[3,3],ink=5}]
+
+trail = [
+  {path="M288 362 Q300 292 318 242 Q330 218 330 202 L350 202 Q358 234 368 284 Q382 330 398 362 Z", ink=10},
+  {path="M316 362 Q326 296 334 248 Q339 224 339 208 L346 208 Q351 240 358 286 Q366 330 372 362 Z", ink=4},
+  {path="M330 252 Q338 240 344 230", edge=5, width=2},
+]

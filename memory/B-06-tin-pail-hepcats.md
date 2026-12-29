@@ -6,48 +6,48 @@ What these members have done and said on earlier albums, for whoever takes up th
 
 ## Juniper Pell
 
-- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (composed 4, piano on 11).
-- **Kept take, A-01 Gusts Across the Cove, piano:** A seven-eight comp, a low root on the downbeat and short chords on the two later groups with the second chord louder than the first
-- **Kept take, A-01 Sardines by the Campfire, piano:** A stride left hand, a low bass note on one and three and a short shell chord on two and four with the chord on the off-beat kept short and dry
-- **Kept take, A-01 Lantern Low, Line Out, piano:** Long pedaled chords, one per change, low and soft with the sustain pedal held through each chord
+- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (composed 4, piano on 11); Tin Pail Hepcats A-02 The Quiet Buoy (composed 1, piano on 3).
+- **Kept take, A-02 Pin on the Water, piano:** A rising piano head and shell chords, with the first solo in the middle register
+- **Kept take, A-02 Folded Shore Waltz, piano:** A light stride waltz states the returning head and takes the middle solo
+- **Kept take, A-02 Seven Steps to the Bank, piano:** Low roots and two short upper chords support a piano head and solo
 - **Own words:** none recorded yet.
 
 ## Rook Halliday
 
-- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (composed 4, banjo on 10).
-- **Kept take, A-01 Gusts Across the Cove, banjo:** A roll phrased two-two-three to sit on the seven with the drone on every other note
-- **Kept take, A-01 Sardines by the Campfire, banjo:** Short muted chord chops on every beat, harder on two and four with the chops clipped short
-- **Kept take, A-01 Lantern Low, Line Out, banjo:** Chimed harmonics, two at a time every other bar with the harmonics an octave over the chord
+- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (composed 4, banjo on 10); Tin Pail Hepcats A-02 The Quiet Buoy (composed 1, banjo on 3).
+- **Kept take, A-02 Pin on the Water, banjo:** Rolling answers to the piano, clipped chops under the solo, then a banjo solo
+- **Kept take, A-02 Folded Shore Waltz, banjo:** A three-beat roll carries the second head and opens the second banjo solo
+- **Kept take, A-02 Seven Steps to the Bank, banjo:** A seven-note roll states the first head and takes the first solo
 - **Own words:** none recorded yet.
 
 ## Marlo Fennick
 
-- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (composed 4, acoustic guitar on 12).
-- **Kept take, A-01 Gusts Across the Cove, acoustic guitar:** Three chops per bar grouped two-two-three with the first chop including the bass string
-- **Kept take, A-01 Sardines by the Campfire, acoustic guitar:** Boom-chick, alternating bass notes on one and three and a strum on two and four with the bass alternating between root and fifth
-- **Kept take, A-01 Lantern Low, Line Out, acoustic guitar:** A six-note fingerpicked arpeggio on every dotted beat with every pattern starting from the root
+- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (composed 4, acoustic guitar on 12); Tin Pail Hepcats A-02 The Quiet Buoy (composed 1, acoustic guitar on 3).
+- **Kept take, A-02 Pin on the Water, acoustic guitar:** Dry pompe chords and a single-note solo in the third open section
+- **Kept take, A-02 Folded Shore Waltz, acoustic guitar:** Thumb-picked bass and upper strings, with a guitar solo in the first open section
+- **Kept take, A-02 Seven Steps to the Bank, acoustic guitar:** Three dry chops mark the groups before the guitar takes the last solo
 - **Own words:** none recorded yet.
 
 ## Tansy Burl
 
-- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (washboard on 8).
-- **Kept take, A-01 The Heron Wants Your Spot, washboard:** Swung taps with a scrape on two and four with the cup bell only at phrase ends
-- **Kept take, A-01 Gusts Across the Cove, washboard:** A long scrape on the first group and taps on the rest of the seven with the taps held to two per bar
-- **Kept take, A-01 Sardines by the Campfire, washboard:** Swung taps with a scrape on two and four with the cup bell only at phrase ends
+- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (washboard on 8); Tin Pail Hepcats A-02 The Quiet Buoy (washboard on 3).
+- **Kept take, A-02 Pin on the Water, washboard:** Light swinging scrapes leave the piano accents clear
+- **Kept take, A-02 Folded Shore Waltz, washboard:** A tap on one and two soft scrapes complete each waltz bar
+- **Kept take, A-02 Seven Steps to the Bank, washboard:** Long scrapes and short taps follow the two-two-three grouping
 - **Own words:** none recorded yet.
 
 ## Ossie Crane
 
-- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (cajon on 7, snare drum on 5).
-- **Kept take, A-01 Old Whiskerjaw, cajon:** Bass tone and slap alternating on each dotted pulse with fingertips between the dotted pulses
-- **Kept take, A-01 Gusts Across the Cove, snare drum:** One sweep per bar with taps on the second and third groups with the third-group tap leaning harder
-- **Kept take, A-01 Sardines by the Campfire, cajon:** The bass tone on one and the and of three, slaps on two and four with fingertip notes kept soft between the strokes
+- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (cajon on 7, snare drum on 5); Tin Pail Hepcats A-02 The Quiet Buoy (snare drum on 2, cajon on 1).
+- **Kept take, A-02 Pin on the Water, snare drum:** A continuous brush sweep and offbeat taps under the swinging head
+- **Kept take, A-02 Folded Shore Waltz, cajon:** Low cajon tones on one and light edge slaps on the remaining waltz beats
+- **Kept take, A-02 Seven Steps to the Bank, snare drum:** A continuous brush sweep with taps at the two later groups of seven
 - **Own words:** none recorded yet.
 
 ## Dorrie Mudd
 
-- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (double bass on 12, mastered it).
-- **Kept take, A-01 Gusts Across the Cove, double bass:** A seven-eight ostinato of root, fifth and octave kept identical every bar, the octave held longest
-- **Kept take, A-01 Sardines by the Campfire, double bass:** A two-beat of roots and fifths with a four-note walk-up into every fourth bar
-- **Kept take, A-01 Lantern Low, Line Out, double bass:** Root and fifth on the two dotted beats with the fifth on the second dotted beat
+- **Worked on:** Tin Pail Hepcats A-01 Trotline Purridise (double bass on 12, mastered it); Tin Pail Hepcats A-02 The Quiet Buoy (double bass on 3, mastered it).
+- **Kept take, A-02 Pin on the Water, double bass:** Short two-beat roots at the opening, then a walking line through the solos
+- **Kept take, A-02 Folded Shore Waltz, double bass:** A round downbeat with occasional approaching notes at the ends of strains
+- **Kept take, A-02 Seven Steps to the Bank, double bass:** A root, fifth and octave pattern marks the seven-eighths bank
 - **Own words:** none recorded yet.

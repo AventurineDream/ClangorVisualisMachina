@@ -1,0 +1,31 @@
+title = "Carry the air"
+duration = 7.5
+tempo = 120
+seed = 113
+
+[players.River]
+body = "ember"
+fill = 0.54
+habit = "rowan"
+smoke = [[0,0.0],[7,0.1],[12,1.0]]
+cough = 0.85
+cough_seed = 17
+
+[[phrases]]
+member = "River"
+instrument = "concert-flute"
+beat = 0
+pitches = [62,65,67]
+beats = [2,1,2]
+legato = true
+velocity = 0.7
+play.breath = [0.53,0.82,0.62]
+
+[[notes]]
+member = "River"
+instrument = "blackthorn"
+synth.model = "bass"
+time = 3.4
+duration = 3.5
+midi = 50
+velocity = 0.76

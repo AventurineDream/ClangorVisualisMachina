@@ -1,0 +1,22 @@
+title = "05 · Low-context minimal score (only midi, beat, beats)"
+tempo = 92
+
+[[notes]]
+midi = 62
+beat = 0
+beats = 1.5
+
+[[notes]]
+midi = 65
+beat = 1.5
+beats = 1.0
+
+[[notes]]
+midi = 69
+beat = 2.5
+beats = 1.5
+
+[[notes]]
+midi = 74
+beat = 4.0
+beats = 2.5

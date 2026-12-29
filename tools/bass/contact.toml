@@ -1,0 +1,21 @@
+title="Same string, eight hands"
+tempo=84
+tail=1.5
+notes=[
+ {at=0,midi=36,callus=0.0},
+ {at=1,midi=36,callus=1.0},
+ {at=2,midi=36,angle_deg=-60},
+ {at=3,midi=36,angle_deg=60},
+ {at=4,midi=36,finger="thumb",nail=0.0},
+ {at=5,midi=36,finger="index",nail=0.95},
+ {at=6,midi=36,play="pick",hardness=0.0},
+ {at=7,midi=36,play="pick",hardness=1.0},
+]
+[hand]
+voice="A"
+beats=1
+velocity=0.74
+stop=0.83
+release_ms=55
+noise=0.0
+position=0.17

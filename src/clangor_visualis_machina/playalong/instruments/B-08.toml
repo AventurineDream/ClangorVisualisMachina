@@ -1,0 +1,64 @@
+version = 1
+band = "B-08"
+name = "Kite Socket"
+
+[[instruments]]
+name = "String Skip"
+engine = "pluck"
+summary = "A quick bright pluck. Drops between two long bass notes."
+range = [36, 96]
+octave = 4
+level = 0.45
+room = 0.45
+release = 1.2
+brightness = 0.5
+vibrato = "amplitude"
+vibrato_depth = 0.03
+vibrato_rate = 4.5
+voices = 8
+[instruments.params]
+decay = 3.2
+damping = 0.4
+position = 0.3
+stiffness = 0.05
+noise = 0.15
+
+[[instruments]]
+name = "Paper Sail"
+engine = "wind"
+summary = "A low air jet. Floats over the staccato keys without a second hard attack."
+range = [59, 96]
+octave = 4
+level = 0.72
+room = 0.45
+attack = 0.05
+release = 0.12
+brightness = 0.45
+vibrato_depth = 0.12
+vibrato_rate = 5.0
+voices = 1
+glide = 0.04
+[instruments.params]
+harmonics = [1.0, 0.25, 0.08, 0.03]
+noise = 0.45
+chiff = 0.5
+
+[[instruments]]
+name = "Small Change"
+engine = "mallet"
+summary = "A soft ringing tine. Marks a turn in the fast hat pattern."
+range = [53, 89]
+octave = 4
+level = 0.49
+room = 0.35
+release = 0.6
+brightness = 0.4
+vibrato = "amplitude"
+vibrato_depth = 0.22
+vibrato_rate = 4.5
+voices = 6
+[instruments.params]
+ratios = [1.0, 3.98, 9.9]
+decay = 2.8
+damping = 0.7
+hardness = 0.35

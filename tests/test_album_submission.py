@@ -130,3 +130,49 @@ def test_prompt_requires_render_then_preview_or_pr_choice():
         "install\n   the album into the player data root" in prompt
         or "install the album into the player data root" in prompt
     )
+
+
+def test_school_session_checks_real_score_against_painter(tmp_path, monkeypatch):
+    """Reject a drifted scene name before a long audio render."""
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(root / "tools"))
+    from check_school_session import check
+
+    album = _write_album(tmp_path)
+    rig = root / "bands/rigs/B-05-velvet-acacia.toml"
+    track = album / "tracks/01-one.md"
+    track.write_text("""```toml
+[track]
+title="One"
+key="F major"
+length="0:02"
+```
+
+- **Scene:** resin-gate
+""")
+    path = album / "performance/01.toml"
+    path.write_text("""title="One"
+key="F major"
+duration=2
+scene="resin-gate"
+[[notes]]
+member="Olin Reed"
+time=0
+duration=1
+midi=58
+""")
+    assert len(check(album, rig, "velvet_acacia")) == 1
+    track.write_text(
+        track.read_text()
+        + "- Picked by Neri Coil: Take 2 — Leaves space.\n"
+        + "- Picked by the band: Take 1 — leaves  space.\n"
+    )
+    session = check(album, rig, "velvet_acacia")
+    assert "resin-gate" in session[0]
+    assert "Review 2 picks" in session[1]
+    path.write_text(path.read_text().replace("resin-gate", "lost"))
+    with pytest.raises(ValueError, match="expected 'resin-gate'"):
+        check(album, rig, "velvet_acacia")
+    track.write_text(track.read_text().replace("resin-gate", "lost"))
+    with pytest.raises(ValueError, match="register 'lost'"):
+        check(album, rig, "velvet_acacia")

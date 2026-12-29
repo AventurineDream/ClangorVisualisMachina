@@ -1,0 +1,54 @@
+version = 1
+band = "B-09"
+name = "Spare Leaf"
+
+[[instruments]]
+name = "Boxwood Tiles"
+engine = "mallet"
+summary = "Little tuned blocks for the spaces between snare strokes."
+range = [57, 96]
+octave = 5
+level = 0.72
+room = 0.19
+release = 0.12
+brightness = 0.48
+[instruments.params]
+ratios = [1.0, 3.98, 9.1]
+decay = 0.37
+damping = 1.18
+hardness = 0.32
+
+[[instruments]]
+name = "Parcel String"
+engine = "pluck"
+summary = "A high twang over the bass, cut short with a thumb."
+range = [48, 91]
+octave = 4
+level = 0.66
+room = 0.25
+release = 0.1
+brightness = 0.68
+[instruments.params]
+decay = 0.77
+damping = 0.64
+position = 0.12
+stiffness = 0.07
+noise = 0.28
+
+[[instruments]]
+name = "Bottle Lip"
+engine = "wind"
+summary = "An airy whistle to bridge two short piano chords."
+range = [60, 96]
+octave = 5
+level = 0.78
+room = 0.32
+attack = 0.075
+release = 0.16
+vibrato_depth = 0.08
+vibrato_rate = 4.3
+voices = 1
+[instruments.params]
+harmonics = [1.0, 0.12, 0.036]
+noise = 0.27
+chiff = 0.14

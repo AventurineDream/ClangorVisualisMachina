@@ -1,0 +1,118 @@
+title = "A Kite in the Undertow"
+tempo = 108
+duration = 24
+seed = 22
+room_seconds = 1.6
+
+# One pad. The melody borrows its vertical motion eight beats later.
+[[phrases]]
+member = "Sail"
+id = "wind"
+instrument = "vector"
+synth.corners = ["ember", "organ", "ice", "choir"]
+synth.attack = 0.27
+synth.release = 1.35
+synth.spread = 0.89
+pitches = [[50,57,64,65],[48,55,60,64],[46,53,60,62],[43,53,58,65]]
+beats = 4
+velocity = [0.39,0.32,0.27,0.28]
+play.x = [0,0.92,0.24,0.8,0.45,0.7,0,0.8,0.14]
+play.y = [0,0.05,0.96,0.32,0.8,0.05,0.52,0.98,0.04]
+play.pan = [0.46,0.54,0.39]
+
+[[phrases]]
+member = "Kite"
+instrument = "vector"
+beat = 7.5
+pitches = [69,72,76,74,69,65,67,69,62,64,65,69]
+beats = [0.5,0.75,0.25,1.75,0.25,0.5,0.5,1,0.75,0.25,0.5,1]
+velocity = [0.33,0.61,0.52,0.69,0.45,0.51,0.66,0.62,0.53,0.49,0.62,0.65]
+legato = true
+glide = 0.052
+synth.release = 0.87
+answer.y = "wind.y"
+play.x = [0,1,0.35,0.78,0.06]
+play.pan = [0.61,0.46,0.63]
+
+# Switch from arcs to steps, then climb out of the drum pattern.
+[[phrases]]
+member = "Sail"
+instrument = "vector"
+beat = 16
+pitches = [[50,57,60,64],[53,57,60,67],[48,55,62,64],[46,53,60,65]]
+beats = [3.5,4.5,4,4]
+velocity = [0.3,0.26,0.32,0.27]
+synth.release = 0.49
+synth.attack = 0.07
+synth.spread = 0.84
+grid.x = [[0,0],[0.75,1],[1,0],[1.5,0.6],[2.75,1],[3,0.1],[3.5,0.8],[4.5,0.2],[5,0.9],[6.5,0],[7.5,1],[8,0],[8.75,1],[9,0.12],[10.5,0.82],[10.75,0.15],[11.5,1],[12,0],[13,0.85],[13.5,0],[14,0.6],[15,0.05]]
+play.y = [0,0.82,0.33,0.65,0.04,0.75,0.28,0.91,0]
+pan = -0.15
+
+[[phrases]]
+member = "Kite"
+instrument = "vector"
+beat = 17.5
+synth.corners = ["ember","pipe","ice","choir"]
+synth.attack = 0.011
+synth.release = 0.38
+synth.sustain = 0.22
+synth.decay = 0.6
+pitches = [81,76,74,72,69,72,76,79,76,72,69,67,64,67,69,72,74,77,76,69]
+beats = [0.25,0.5,0.75,0.5,1.5,0.75,0.25,0.75,0.25,1,0.5,0.5,0.75,0.25,0.5,0.75,0.75,1,0.5,1.5]
+velocity = [0.64,0.5,0.75,0.48,0.58,0.71,0.54,0.79,0.42,0.63,0.39,0.46,0.77,0.48,0.6,0.72,0.6,0.8,0.59,0.5]
+play.x = [0.52,0.06,0.97,0.55,0.03]
+play.y = [1,0.13,0.68,0.18,0.91]
+play.pan = [0.69,0.47,0.68]
+
+[[phrases]]
+member = "Sail"
+instrument = "vector"
+beat = 32
+pitches = [[50,57,64,65],[50,57,62,64]]
+beats = [3,4]
+legato = true
+glide = 0.36
+velocity = [0.42,0.24]
+synth.release = 1.72
+play.x = [0,0.85,0.13,0]
+play.y = [0,0.9,0.52,0]
+
+[[phrases]]
+member = "Keel"
+instrument = "subtractive"
+synth.model = "claw"
+beat = 4
+pitches = [36,43,36,34,41,46,31,38,33,38,45,36,29,36,41,36,43,48,34,41,33,26]
+beats = [2.75,0.75,0.5,1.5,1.25,1.25,2.5,0.75,0.75,1.5,1.25,0.75,1.5,1.5,1.5,2.75,0.75,0.5,2.5,0.75,0.75,3]
+velocity = 0.71
+play.open = [0.06,0.28,0,0.12,0.4,0.02,0.18,0]
+play.heat = 0.12
+
+[[drums]]
+member = "Wake"
+instrument = "drums"
+kit = "felt"
+midi = 36
+at = [4,6.75,8,9.5,11.75,12,14.5,16,17.5,18.75,19.5,21,22.5,23.75,24,25.5,26.75,28,30.5,32]
+velocity = 0.94
+
+[[drums]]
+member = "Wake"
+instrument = "drums"
+kit = "felt"
+midi = 38
+at = [6,10,13.75,14,15.5,17,19,20.75,21,23,25,26.75,27,29,30.75,31]
+velocity = [0.63,0.73,0.28,0.72,0.32,0.68,0.75,0.28,0.67,0.76,0.69,0.26,0.78,0.69,0.29,0.83]
+timing = 11
+
+[[drums]]
+member = "Wake"
+instrument = "drums"
+kit = "chrome"
+midi = 42
+at = [5.5,6.5,7.5,8.5,9.5,10.5,11.25,11.5,12.5,13.5,14.5,15.25,15.5,15.75,16.5,17.5,18.5,19.25,19.5,20.5,21.5,22.5,23.25,23.5,23.75,24.5,25.5,26.5,27.25,27.5,28.5,29.5,30.5,31.25,31.5]
+humanize = 8
+openness = 0.14
+velocity = 0.46
+pan = 0.23

@@ -5,7 +5,11 @@ Seance's house visuals (V-01) throw orbital rings and bowed ribbons, Drowning
 Collective's (V-02) raise pressure bodies with ripples, Nurse Log's (V-03) release
 spores and grow stems, Quiet Machinery's (V-04) open apertures on measuring traces,
 Softtrail Cartography (V-05) draws map trails at constant light, and Hourglass
-Bloom (V-06) opens wordless windows whose mirrored petals unfold. A note's
+Bloom (V-06) opens wordless windows whose mirrored petals unfold. The
+Carbon Parade (V-07) lifts folded wings off their carbon prints. Wrong Foot
+(V-08) launches spring-loaded boxing gloves.
+Loose Rivet (V-09) slides a pin inside a punched washer.
+Last Lamp Service (V-10) projects a broken rail from a small window. A note's
 pitch class sets its column, so the screen reads like the keyboard, and its
 register sets its height. Colors come from the movement's palette, one per
 instrument.
@@ -33,6 +37,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from clangor_visualis_machina.viz import PLAYBACK_FPS
 from clangor_visualis_machina.viz import color as colors
 from clangor_visualis_machina.viz.draw import points, segments
 from clangor_visualis_machina.viz.fx import blur
@@ -54,6 +59,16 @@ FAMILY_GROUPS: dict[str, str] = {
     "dusk": "V-04",
     "velvet_acacia": "V-05",
     "tin_pail_hepcats": "V-06",
+    "the_spare_keys": "V-07",
+    "kite_socket": "V-08",
+    "spare_leaf": "V-09",
+    "last_lamp_service": "V-10",
+    "coin_birds": "V-14",
+    "halation_loom": "V-15",
+    "salt_lens": "V-16",
+    "held_open": "V-13",
+    "lamina": "V-12",
+    "silt_ledger": "V-11",
 }
 LOOKS: dict[str, str] = {
     "V-01": "orbit",
@@ -62,6 +77,16 @@ LOOKS: dict[str, str] = {
     "V-04": "trace",
     "V-05": "trail",
     "V-06": "bloom",
+    "V-07": "carbon",
+    "V-08": "spring",
+    "V-09": "washer",
+    "V-10": "sash",
+    "V-11": "ledger",
+    "V-12": "gust",
+    "V-13": "sill",
+    "V-14": "crane",
+    "V-15": "pleat",
+    "V-16": "fin",
 }
 _LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 _FAST_CAP = 0.06
@@ -292,7 +317,7 @@ class LiveVisuals:
         speed = 1.0 if motion == "full" else _REDUCED_SPEED
         light = 1.0 if motion == "full" else _REDUCED_LIGHT
         # The first frame ever counts as one frame long, so a first note shows at once.
-        raw_dt = 1 / 30 if self._last is None else min(0.1, max(0.0, now - self._last))
+        raw_dt = 1 / PLAYBACK_FPS if self._last is None else min(0.1, max(0.0, now - self._last))
         self._last = now
         dt = raw_dt * speed
         grid = self._layout(surface)
@@ -649,6 +674,163 @@ class LiveVisuals:
                 self._line(slot, gx, gy, note.env * folded)
             tint = self._tint(slot)
             self._soft(grid, glow, cx, cy, half * 1.6, half * 1.2, tint, note.env * 0.4)
+
+    def _draw_carbon(self, grid: Surface, glow: np.ndarray) -> None:
+        """Lift a pleated paper wing from its offset carbon impression."""
+        for note in self._notes.values():
+            x, y = self._place(grid, note)
+            size = 0.09 + 0.11 * note.velocity
+            opening = 1 - math.exp(-4 * note.age)
+            lift = 0.0
+            if note.released_age is not None:
+                lift = 1 - math.exp(-2 * (note.age - note.released_age))
+            # The print stays pinned while the original peels up at release.
+            for copy in (True, False):
+                dx = -0.055 if copy else 0.14 * lift
+                dy = 0.045 if copy else -0.22 * lift
+                tip = 0.35 if copy else 0.45 + 0.55 * opening
+                xs = x + dx + size * np.array([-1, -0.18, 1, 0.22, -1, 1])
+                ys = y + dy + size * np.array([0, -0.4, -tip, 0.48, 0, -tip])
+                self._line(note.slot, xs, ys, note.env * (0.54 if copy else 1.0))
+            self._soft(grid, glow, x, y, size, size * 0.7, self._tint(note.slot), note.env * 0.4)
+
+    def _draw_spring(self, grid: Surface, glow: np.ndarray) -> None:
+        """V-08: punch towards centre, overshoot, then fold the spring on release."""
+        coil = np.linspace(0, 1, 9, dtype=np.float32)
+        zig = np.array([0, 1, -1, 1, -1, 1, -1, 1, 0], np.float32)
+        mitt_x = np.array([0, 0, 1, 1.7, 2, 2, 1.5, 0, 0], np.float32)
+        mitt_y = np.array([0.8, -0.6, -1.2, -1, -0.6, 0.4, 0.8, 0.8, -0.6], np.float32)
+        for note in self._notes.values():
+            cx, cy = self._place(grid, note)
+            side = 1 if cx <= 0 else -1
+            travel = 1 - math.exp(-9 * note.age) * math.cos(15 * note.age)
+            if note.released_age is not None:
+                travel *= math.exp(-6 * (note.age - note.released_age))
+            reach = side * (0.04 + (0.1 + 0.12 * note.velocity) * travel)
+            wrist = cx + reach
+            size = 0.047 + 0.029 * note.velocity
+            self._line(note.slot, cx + coil * reach, cy + zig * size * 0.55, note.env * 0.8)
+            self._line(note.slot, wrist + side * size * mitt_x, cy + size * mitt_y, note.env)
+            self._soft(
+                grid,
+                glow,
+                wrist + side * size,
+                cy,
+                0.13,
+                0.1,
+                self._tint(note.slot),
+                note.env * 0.55,
+            )
+
+    def _draw_washer(self, grid: Surface, glow: np.ndarray) -> None:
+        """V-09 lets the player pull a pin across a washer and spring it back on release."""
+        for note in self._notes.values():
+            cx, cy = self._place(grid, note)
+            radius = 0.1 + 0.07 * note.velocity
+            stop = note.age if note.released_age is None else note.released_age
+            pull = min(1.0, stop / 0.45) * max(0.0, 1 - (note.age - stop) / 0.32)
+            # The two halves of the keyboard pull their pins toward each other.
+            side = 1 if note.x < 0.5 else -1
+            pin = cx + side * radius * 0.48 * pull
+            self._ring(grid, note.slot, cx, cy, radius, 0.056, note.env)
+            self._ring(grid, note.slot, pin, cy, 0, radius * 0.8, note.env)
+            for angle in (-1.3, -1.0, -0.7):
+                dx, dy = side * math.cos(angle) * radius, math.sin(angle) * radius
+                end = 1.6 + 0.5 * pull
+                self._line(
+                    note.slot,
+                    [cx + 1.3 * dx, cx + end * dx],
+                    [cy + 1.3 * dy, cy + end * dy],
+                    note.env,
+                )
+
+    def _draw_sash(self, grid: Surface, glow: np.ndarray) -> None:
+        """Keep a split window on the key while its broken rail reaches the foreground."""
+        for note in self._notes.values():
+            x, y = self._place(grid, note)
+            half = 0.055 + 0.035 * note.velocity
+            reach = min(1.0, note.age / 0.8)
+            if note.released_age is not None:
+                reach *= max(0.0, 1 - (note.age - note.released_age) / 0.55)
+            left, right = x - half, x + half
+            top, sill = y - half, y + half
+            self._line(
+                note.slot, [left, left, right, right, left], [sill, top, top, sill, sill], note.env
+            )
+            width = half * (1 + 1.7 * reach)
+            floor = sill + 0.04 + 0.14 * reach
+            self._line(
+                note.slot,
+                [left, x, x + half * 0.4, right, x - width, x, x + width * 0.4, x + width],
+                [y] * 4 + [floor] * 4,
+                note.env,
+                joined=False,
+            )
+            self._soft(grid, glow, x, y, half, half, self._tint(note.slot), note.env * 0.5)
+
+    def _draw_motif(self, grid, glow, points):
+        """Expand a group's line drawing with the note envelope at its pitch position."""
+        for note in self._notes.values():
+            x, y = self._place(grid, note)
+            size = 0.065 + 0.05 * note.velocity + 0.045 * min(note.age, 1)
+            self._line(
+                note.slot,
+                [x + size * a for a, b in points],
+                [y + size * b for a, b in points],
+                note.env,
+            )
+            self._soft(grid, glow, x, y, size, size, self._tint(note.slot), note.env * 0.45)
+
+    def _draw_ledger(self, grid, glow):
+        """Trace the ledger motif for each active key."""
+        self._draw_motif(
+            grid,
+            glow,
+            ((0, -1), (0, 1), (-1, 0.6), (1, 0.6), (0, 0.6), (0, -0.5), (-0.7, -0.5), (0.7, -0.5)),
+        )
+
+    def _draw_gust(self, grid, glow):
+        """Trace the gust motif for each active key."""
+        self._draw_motif(
+            grid, glow, ((-1, 0), (-0.6, -0.4), (0, 0), (0.5, 0.4), (1, 0), (0.6, -0.35), (0.3, 0))
+        )
+
+    def _draw_sill(self, grid, glow):
+        """Trace the sill motif for each active key."""
+        self._draw_motif(
+            grid,
+            glow,
+            ((-1, 1), (-1, -1), (1, -1), (1, 1), (-1, 1), (0.6, 0.3), (0.6, -0.5), (-1, -1)),
+        )
+
+    def _draw_crane(self, grid, glow):
+        """Trace the crane motif for each active key."""
+        self._draw_motif(
+            grid, glow, ((-1, -0.8), (0, 0.7), (1, -0.8), (0, 0), (-0.65, 0.2), (-0.85, -0.3))
+        )
+
+    def _draw_pleat(self, grid, glow):
+        """Trace the pleat motif for each active key."""
+        self._draw_motif(
+            grid,
+            glow,
+            (
+                (-1, 0.6),
+                (-0.55, -1),
+                (-0.35, 0.45),
+                (0, -1),
+                (0.32, 0.45),
+                (0.6, -1),
+                (1, 0.6),
+                (-1, 0.6),
+            ),
+        )
+
+    def _draw_fin(self, grid, glow):
+        """Trace the fin motif for each active key."""
+        self._draw_motif(
+            grid, glow, ((-1, 0.7), (0.4, -0.5), (1, 0), (0.4, 0.5), (-1, -0.7), (-1, 0.7))
+        )
 
     def _draw_halo(self, grid: Surface, glow: np.ndarray) -> None:
         """Any other scene: a widening ring and a soft halo per note."""

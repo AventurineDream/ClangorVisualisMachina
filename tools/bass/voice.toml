@@ -1,0 +1,22 @@
+strings = [
+  {name="E", tuning_midi=28, gauge_mm=2.667},
+  {name="A", tuning_midi=33, gauge_mm=2.159},
+  {name="D", tuning_midi=38, gauge_mm=1.651},
+  {name="G", tuning_midi=43, gauge_mm=1.143},
+]
+pickups = [{name="strat", position_mm=135, tone=0.52, balance={E=1.95,A=1.38,D=0.78,G=0.43}}]
+
+[defaults]
+scale_mm=863.6
+construction="roundwound"
+core="steel"
+winding="nickel"
+core_flex=0.1
+damping=1.0
+
+[setup]
+nut="bone"
+saddle="steel"
+action_mm=2.4
+coupling=0.24
+stop_loss=0.24

@@ -1,0 +1,23 @@
+# Opt-in sidecar. These local audition names carry no band credits.
+[players.Arco]
+preset = "cello"
+[players.Arco.contact]
+width_mm = 8
+hair = 0.58
+[players.Arco.strings.D]
+gauge_mm = 0.85
+
+[players.Wood]
+preset = "om"
+[players.Wood.build]
+back = "maple"
+cutaway = true
+[players.Wood.contact]
+pick = "nail"
+
+[players.Wire]
+preset = "es-335"
+pickups = [{name = "mini", position_mm = 139, volume = 0.72}, {name = "tele-bridge", volume = 0.28}]
+
+[players.Steel]
+preset = "frying-pan"

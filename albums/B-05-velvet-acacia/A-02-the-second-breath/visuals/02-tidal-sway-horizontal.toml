@@ -1,0 +1,92 @@
+# Velvet Acacia A-02 track 2 - Bb major 12/8 slow tidal sway (working card, private EP)
+# Axis: HORIZONTAL. Side-on shore: layered bands, a trail that runs the width
+# of the frame, trees swaying on a slow 6 s period. The breath-ring drifts
+# left to right like something carried on the tide, expanding in each rest
+# (6-8 s, 16-18 s illustrative) while the ringlet rises ahead of it.
+# Audio moves geometry only: low swells the bands, mid sways the trees,
+# air lifts the ring. Nothing flashes.
+scene = "canvas"
+seed = 202
+motion = 1
+response = 0.8
+# 0 bg, 1 midground, 2 sage, 3 mauve, 4 ochre, 5 pale stone (V-05 palette)
+# 6 ground dark, 7 bark, 8 deep sage, 9 deep mauve, 10 trail sand, 11 ridge slate
+ink = ["#151b23","#34434a","#8d9f92","#9b8098","#b0a17c","#c8c7b3","#232e38","#4a3a30","#5f7268","#6e5a6b","#8a7a5c","#2c3844"]
+paper = [0,0,9,6]
+grain = 5
+
+layers = [
+  {light="silk", x=320, y=150, spread={base=0.34, amp=0.14, period=12}, gain=0.08, drive="air", amount=0.3},
+  {use="star", x=30, y=26, count=9, dx=73, dy=11},
+  {use="star", x=110, y=66, count=6, dx=91, dy=-8},
+  # tidal bands, far to near; bass swells them vertically
+  {path="M-10 168 Q120 140 260 158 Q420 136 650 160 L650 360 L-10 360 Z", ink=11, y={base=0, amp=3, period=12, drive="low", amount=4}},
+  {path="M-10 206 Q160 182 330 200 Q500 180 650 202 L650 360 L-10 360 Z", ink=1, y={base=0, amp=4, period=12, phase=0.33, drive="low", amount=5}},
+  # the horizontal trail, a pale ribbon along the shore
+  {path="M-10 262 Q110 240 230 254 Q360 270 480 250 Q580 238 650 250 L650 282 Q520 296 390 284 Q240 270 110 284 Q40 290 -10 284 Z", ink=10, y={base=0, amp=3, period=12, phase=0.66, drive="low", amount=3}},
+  {path="M-10 266 Q140 248 300 262 Q460 274 650 256", edge=4, width=3},
+  # tree row swaying in the same slow weather, alternating lean
+  {use="tree", x=74, y=262, scale=0.92, turn={base=2, amp=3.2, period=6, drive="mid", amount=1.6}},
+  {use="tree", x=196, y=254, scale=0.72, sx=-1, turn={base=-2, amp=3.2, period=6, phase=0.16, drive="mid", amount=-1.6}},
+  {use="tree", x=322, y=264, scale=1.02, turn={base=2, amp=3.2, period=6, phase=0.33, drive="mid", amount=1.6}},
+  {use="tree", x=452, y=252, scale=0.7, sx=-1, turn={base=-2, amp=3.2, period=6, phase=0.5, drive="mid", amount=-1.6}},
+  {use="tree", x=566, y=262, scale=0.95, turn={base=2, amp=3.2, period=6, phase=0.66, drive="mid", amount=1.6}},
+  # boulders and scrub along the near shore
+  {use="boulder", x=128, y=330, scale=1.25},
+  {use="boulder", x=398, y=338, scale=1.45, sx=-1},
+  {use="boulder", x=606, y=326, scale=1.05},
+  {use="scrub", x=238, y=322, scale=1.2},
+  {use="scrub", x=512, y=330, scale=1.35},
+  {use="scrub", x=36, y=344, scale=1.5},
+  # breath-ring carried horizontally; expands in the rests
+  {use="ring", x=[[0,86],[6,196],[10,286],[16,420],[20,506],[24,588]], y={base=128, amp=13, period=12, drive="air", amount=-7}, scale=[[0,0.66],[5.6,0.54],[7.2,1.14],[9,0.7],[15.6,0.54],[17.2,1.14],[19,0.7],[24,0.62]]},
+  {use="ringlet", x=[[0,150],[6,262],[10,352],[16,486],[20,566],[24,640]], y={base=88, amp=10, period=12, phase=0.2}, scale=[[0,0.3],[4.8,0.3],[6.2,0.95],[7.6,0.35],[14.8,0.3],[16.2,0.95],[17.6,0.35],[24,0.35]]},
+]
+
+[symbols]
+# Joshua pom: twelve spikes around a sage core. Edit spike length for shaggier crowns.
+spike = [{path="M0 -3 L0 -15",edge=2,width=2.6}]
+pom = [
+  {use="spike",count=12,step=30},
+  {oval=[19,19],ink=8},
+  {oval=[9,9],ink=2},
+]
+# Forked tree leaning right; mirror with sx=-1 to lean left. Ochre line = resin seam in the bark.
+tree = [
+  {path="M0 0 Q4 -30 12 -54",edge=7,width=9},
+  {path="M7 -34 Q24 -44 36 -60",edge=7,width=6},
+  {path="M10 -46 Q-4 -58 -14 -74",edge=7,width=5.5},
+  {path="M12 -54 Q16 -70 24 -82",edge=7,width=5},
+  {use="pom",x=38,y=-64,scale=1.15},
+  {use="pom",x=-16,y=-78,scale=1.0},
+  {use="pom",x=26,y=-86,scale=1.25},
+  {path="M2 -8 Q6 -30 11 -50",edge=4,width=1.6},
+]
+# Squat boulder with a resin seam and one droplet.
+boulder = [
+  {path="M-48 2 Q-46 -26 -18 -34 Q14 -42 38 -26 Q50 -12 48 2 Q16 9 -48 2 Z",ink=9},
+  {path="M-40 -18 Q-20 -32 8 -34",edge=3,width=2},
+  {path="M-16 -33 Q-4 -20 -10 -4",edge=4,width=2.2},
+  {oval=[6,8],x=-9,y=-12,ink=4},
+]
+# The breath-ring: double wall, pearl of air at the centre. Scale it in rests.
+ring = [
+  {oval=[78,70],edge=5,width=3.4},
+  {oval=[58,51],edge=2,width=1.8},
+  {oval=[25,25],ink=5},
+  {oval=[8,8],x=-5,y=-6,edge=3,width=1.4},
+]
+# The second breath, taken before it is needed.
+ringlet = [
+  {oval=[31,28],edge=5,width=2.2},
+  {oval=[8,8],ink=5},
+]
+scrub = [
+  {path="M0 0 Q-7 -8 -13 -11",edge=8,width=2},
+  {path="M0 0 Q-2 -10 -4 -16",edge=8,width=2},
+  {path="M0 0 Q3 -10 7 -15",edge=8,width=2},
+  {path="M0 0 Q8 -7 14 -9",edge=8,width=2},
+  {oval=[4,4],x=-6,y=-13,ink=4},
+  {oval=[4,4],x=7,y=-16,ink=4},
+]
+star = [{oval=[3,3],ink=5}]

@@ -1,0 +1,80 @@
+# Three-voice woodwind choir (Bb clarinet, alto wind, bass clarinet) for 07_pastoral_solo.
+# Enters gently after the flute's low breathy D4 pickup and drops out at beat 13.5 so
+# the flute's final decrescendo into silence remains completely exposed.
+level = 0.24
+
+# Bar 1 (D Dorian: D3 - A3 - C4)
+[[bass_clarinet]]
+beat = 1.25
+beats = 2.5
+midi = 50
+velocity = 0.48
+
+[[alto_wind]]
+beat = 1.5
+beats = 2.25
+midi = 57
+velocity = 0.44
+
+[[clarinet]]
+beat = 1.75
+beats = 2.0
+midi = 60
+velocity = 0.42
+
+# Bar 2 (Bb Lydian color: Bb2 - F3 - D4)
+[[bass_clarinet]]
+beat = 4.0
+beats = 3.5
+midi = 46
+velocity = 0.52
+
+[[alto_wind]]
+beat = 4.0
+beats = 3.5
+midi = 53
+velocity = 0.48
+
+[[clarinet]]
+beat = 4.25
+beats = 3.25
+midi = 62
+velocity = 0.46
+
+# Bar 3 (C major lift: C3 - G3 - E4)
+[[bass_clarinet]]
+beat = 8.0
+beats = 3.75
+midi = 48
+velocity = 0.55
+
+[[alto_wind]]
+beat = 8.0
+beats = 3.75
+midi = 55
+velocity = 0.50
+
+[[clarinet]]
+beat = 8.5
+beats = 3.25
+midi = 64
+velocity = 0.50
+
+# Bar 4 (open D5/add9 cadence releasing at beat 13.5 before flute's solo whisper fade)
+[[bass_clarinet]]
+beat = 12.0
+beats = 1.5
+midi = 50
+velocity = 0.44
+
+[[alto_wind]]
+beat = 12.0
+beats = 1.5
+midi = 57
+velocity = 0.40
+
+[[clarinet]]
+beat = 12.0
+beats = 1.4
+midi = 64
+velocity = 0.38

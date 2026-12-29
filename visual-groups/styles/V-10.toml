@@ -1,0 +1,14 @@
+group = "V-10"
+material = "aperture"
+period = 20
+rotation = 0
+density = 4
+symmetry = 2
+
+[palette]
+background = "#0b1022"
+midground = "#293952"
+primary = "#e59b50"
+secondary = "#597e99"
+accent = "#60c4bb"
+highlight = "#ffedb7"

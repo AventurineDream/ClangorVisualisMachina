@@ -1,0 +1,9039 @@
+title = "Across the Fan"
+duration = 122
+tempo = 128
+seed = 4232
+room_seconds = 0.63
+beats_per_bar = 4
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 0.0094
+duration = 0.1266
+midi = 53
+velocity = 0.526
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 0.0094
+duration = 0.3937
+midi = 41
+velocity = 0.649
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 0.11719
+duration = 0.10312
+midi = 65
+velocity = 0.5808
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 0.47203
+duration = 0.10781
+midi = 64
+velocity = 0.5104
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 0.6937
+duration = 0.2203
+midi = 48
+velocity = 0.526
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 0.6984
+duration = 0.1266
+midi = 60
+velocity = 0.487
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 0.70031
+duration = 0.10312
+midi = 65
+velocity = 0.5632
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 0.9469
+duration = 0.3047
+midi = 53
+velocity = 0.558
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 1.17375
+duration = 0.12656
+midi = 69
+velocity = 0.6072
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 1.4016
+duration = 0.1359
+midi = 57
+velocity = 0.532
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 1.52203
+duration = 0.12188
+midi = 67
+velocity = 0.4752
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 1.6359
+duration = 0.1219
+midi = 44
+velocity = 0.493
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 1.8844
+duration = 0.4969
+midi = 45
+velocity = 0.672
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 2.1
+duration = 0.1078
+midi = 52
+velocity = 0.497
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 2.11359
+duration = 0.13125
+midi = 65
+velocity = 0.572
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 2.45859
+duration = 0.10781
+midi = 69
+velocity = 0.5368
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 2.5781
+duration = 0.1266
+midi = 55
+velocity = 0.531
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 2.5875
+duration = 0.1781
+midi = 52
+velocity = 0.517
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 2.92969
+duration = 0.20156
+midi = 72
+velocity = 0.5632
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 3.0422
+duration = 0.1781
+midi = 57
+velocity = 0.578
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 3.2812
+duration = 0.1359
+midi = 60
+velocity = 0.538
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 3.2953
+duration = 0.2625
+midi = 52
+velocity = 0.524
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 3.40172
+duration = 0.09844
+midi = 69
+velocity = 0.4576
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 3.75
+duration = 0.1406
+midi = 53
+velocity = 0.634
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 3.7594
+duration = 0.3844
+midi = 34
+velocity = 0.689
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 3.86437
+duration = 0.09375
+midi = 65
+velocity = 0.637
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 4.10344
+duration = 0.10312
+midi = 69
+velocity = 0.5642
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 4.1063
+duration = 0.0938
+midi = 57
+velocity = 0.496
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 4.2141
+duration = 0.1734
+midi = 41
+velocity = 0.524
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 4.45172
+duration = 0.13594
+midi = 72
+velocity = 0.6552
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 4.4531
+duration = 0.1641
+midi = 62
+velocity = 0.627
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 4.4653
+duration = 0.1641
+midi = 65
+velocity = 0.546
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 4.6875
+duration = 0.3
+midi = 46
+velocity = 0.572
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 5.04328
+duration = 0.09375
+midi = 69
+velocity = 0.5187
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 5.1469
+duration = 0.1687
+midi = 53
+velocity = 0.6
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 5.1562
+duration = 0.2438
+midi = 41
+velocity = 0.531
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 5.27109
+duration = 0.10781
+midi = 67
+velocity = 0.5096
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 5.6344
+duration = 0.3937
+midi = 36
+velocity = 0.699
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 5.7375
+duration = 0.1078
+midi = 60
+velocity = 0.552
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 5.85938
+duration = 0.13125
+midi = 72
+velocity = 0.6461
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 6.21422
+duration = 0.09375
+midi = 74
+velocity = 0.5733
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 6.3188
+duration = 0.2203
+midi = 43
+velocity = 0.566
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 6.3234
+duration = 0.1313
+midi = 65
+velocity = 0.629
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 6.4425
+duration = 0.11719
+midi = 72
+velocity = 0.5278
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 6.5719
+duration = 0.3047
+midi = 48
+velocity = 0.601
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 6.6844
+duration = 0.0984
+midi = 60
+velocity = 0.51
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 6.79875
+duration = 0.375
+midi = 72
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 6.91594
+duration = 0.1875
+midi = 69
+velocity = 0.546
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 7.1391
+duration = 0.1594
+midi = 55
+velocity = 0.594
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 7.2609
+duration = 0.1219
+midi = 40
+velocity = 0.531
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 7.5
+duration = 0.1687
+midi = 57
+velocity = 0.65
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 7.5094
+duration = 0.4969
+midi = 41
+velocity = 0.699
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 7.5122
+duration = 0.1687
+midi = 64
+velocity = 0.565
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 7.73297
+duration = 0.10781
+midi = 72
+velocity = 0.658
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 7.9641
+duration = 0.1078
+midi = 60
+velocity = 0.503
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 8.09016
+duration = 0.10312
+midi = 74
+velocity = 0.5828
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 8.2031
+duration = 0.1266
+midi = 57
+velocity = 0.587
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 8.2125
+duration = 0.1781
+midi = 48
+velocity = 0.538
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 8.43516
+duration = 0.13594
+midi = 77
+velocity = 0.6956
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 8.6672
+duration = 0.1781
+midi = 53
+velocity = 0.601
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 8.67188
+duration = 0.09375
+midi = 74
+velocity = 0.5452
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 8.9062
+duration = 0.1641
+midi = 60
+velocity = 0.615
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 8.9203
+duration = 0.2625
+midi = 48
+velocity = 0.545
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 9.14391
+duration = 0.10781
+midi = 72
+velocity = 0.5828
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 9.3844
+duration = 0.3844
+midi = 45
+velocity = 0.689
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 9.48937
+duration = 0.10312
+midi = 69
+velocity = 0.5546
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 9.6
+duration = 0.1078
+midi = 55
+velocity = 0.531
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 9.8391
+duration = 0.1734
+midi = 52
+velocity = 0.524
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 10.0687
+duration = 0.15
+midi = 64
+velocity = 0.607
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 10.08
+duration = 0.11719
+midi = 72
+velocity = 0.6016
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 10.31109
+duration = 0.10312
+midi = 74
+velocity = 0.5452
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 10.3125
+duration = 0.3
+midi = 57
+velocity = 0.572
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 10.7766
+duration = 0.1594
+midi = 55
+velocity = 0.593
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 10.7812
+duration = 0.2438
+midi = 52
+velocity = 0.531
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 10.78547
+duration = 0.21094
+midi = 72
+velocity = 0.5828
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 11.25
+duration = 0.1828
+midi = 55
+velocity = 0.638
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 11.2594
+duration = 0.3937
+midi = 43
+velocity = 0.672
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 11.2622
+duration = 0.1828
+midi = 62
+velocity = 0.555
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 11.48203
+duration = 0.53906
+midi = 70
+velocity = 0.5016
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 11.9437
+duration = 0.15
+midi = 58
+velocity = 0.558
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 11.9437
+duration = 0.2203
+midi = 50
+velocity = 0.544
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 12.1969
+duration = 0.3047
+midi = 55
+velocity = 0.578
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 12.42188
+duration = 0.13125
+midi = 74
+velocity = 0.4488
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 12.6422
+duration = 0.1875
+midi = 64
+velocity = 0.618
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 12.77672
+duration = 0.1125
+midi = 72
+velocity = 0.4224
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 12.8859
+duration = 0.1219
+midi = 35
+velocity = 0.511
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 13.1344
+duration = 0.4969
+midi = 36
+velocity = 0.649
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 13.35
+duration = 0.1031
+midi = 60
+velocity = 0.493
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 13.35656
+duration = 0.5625
+midi = 70
+velocity = 0.4928
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 13.8234
+duration = 0.1406
+midi = 52
+velocity = 0.571
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 13.8375
+duration = 0.1781
+midi = 43
+velocity = 0.5
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 14.2875
+duration = 0.1125
+midi = 58
+velocity = 0.506
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 14.2922
+duration = 0.1781
+midi = 48
+velocity = 0.558
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 14.41594
+duration = 0.28125
+midi = 67
+velocity = 0.4312
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 14.5453
+duration = 0.2625
+midi = 43
+velocity = 0.506
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 14.7562
+duration = 0.1031
+midi = 60
+velocity = 0.455
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 15.0094
+duration = 0.4969
+midi = 41
+velocity = 0.753
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 15.12047
+duration = 0.09375
+midi = 65
+velocity = 0.7
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 15.225
+duration = 0.1031
+midi = 60
+velocity = 0.573
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 15.34875
+duration = 0.10312
+midi = 69
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 15.6984
+duration = 0.1406
+midi = 53
+velocity = 0.663
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 15.705
+duration = 0.13594
+midi = 72
+velocity = 0.72
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 15.7125
+duration = 0.1781
+midi = 48
+velocity = 0.58
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 16.1625
+duration = 0.1125
+midi = 57
+velocity = 0.588
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 16.1672
+duration = 0.1781
+midi = 53
+velocity = 0.648
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 16.28766
+duration = 0.09375
+midi = 69
+velocity = 0.57
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 16.4203
+duration = 0.2625
+midi = 48
+velocity = 0.588
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 16.52766
+duration = 0.10781
+midi = 67
+velocity = 0.56
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 16.6312
+duration = 0.1031
+midi = 60
+velocity = 0.527
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 16.875
+duration = 0.1406
+midi = 52
+velocity = 0.706
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 16.8844
+duration = 0.3844
+midi = 45
+velocity = 0.768
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 17.10703
+duration = 0.13125
+midi = 72
+velocity = 0.71
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 17.2312
+duration = 0.0938
+midi = 55
+velocity = 0.553
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 17.3391
+duration = 0.1734
+midi = 52
+velocity = 0.583
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 17.46094
+duration = 0.09375
+midi = 74
+velocity = 0.63
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 17.5781
+duration = 0.1641
+midi = 60
+velocity = 0.699
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 17.5903
+duration = 0.1641
+midi = 64
+velocity = 0.608
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 17.69859
+duration = 0.11719
+midi = 72
+velocity = 0.58
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 17.8125
+duration = 0.3
+midi = 57
+velocity = 0.637
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 18.04406
+duration = 0.375
+midi = 76
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 18.16125
+duration = 0.1875
+midi = 69
+velocity = 0.6
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 18.2719
+duration = 0.1687
+midi = 52
+velocity = 0.668
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 18.2812
+duration = 0.2438
+midi = 52
+velocity = 0.591
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 18.7594
+duration = 0.3937
+midi = 34
+velocity = 0.781
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 18.8625
+duration = 0.1078
+midi = 57
+velocity = 0.617
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 18.98625
+duration = 0.10781
+midi = 72
+velocity = 0.7
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 19.33453
+duration = 0.10312
+midi = 74
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 19.4437
+duration = 0.2203
+midi = 41
+velocity = 0.633
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 19.4484
+duration = 0.1313
+midi = 62
+velocity = 0.703
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 19.69172
+duration = 0.13594
+midi = 77
+velocity = 0.74
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 19.6969
+duration = 0.3047
+midi = 46
+velocity = 0.672
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 19.8094
+duration = 0.0984
+midi = 57
+velocity = 0.57
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 19.91953
+duration = 0.09375
+midi = 74
+velocity = 0.58
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 20.2641
+duration = 0.1594
+midi = 53
+velocity = 0.664
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 20.3859
+duration = 0.1219
+midi = 35
+velocity = 0.594
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 20.39062
+duration = 0.10781
+midi = 72
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 20.625
+duration = 0.1687
+midi = 60
+velocity = 0.738
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 20.6344
+duration = 0.4969
+midi = 36
+velocity = 0.793
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 20.6372
+duration = 0.1687
+midi = 67
+velocity = 0.642
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 20.74547
+duration = 0.10312
+midi = 69
+velocity = 0.59
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 21.0891
+duration = 0.1078
+midi = 65
+velocity = 0.571
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 21.32531
+duration = 0.11719
+midi = 72
+velocity = 0.64
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 21.32672
+duration = 0.375
+midi = 72
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 21.3281
+duration = 0.1266
+midi = 60
+velocity = 0.666
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 21.3375
+duration = 0.1781
+midi = 43
+velocity = 0.611
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 21.56437
+duration = 0.10312
+midi = 74
+velocity = 0.58
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 21.7922
+duration = 0.1781
+midi = 48
+velocity = 0.682
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 22.02984
+duration = 0.21094
+midi = 72
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 22.0312
+duration = 0.1641
+midi = 65
+velocity = 0.698
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 22.0453
+duration = 0.2625
+midi = 43
+velocity = 0.619
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 22.5094
+duration = 0.3844
+midi = 41
+velocity = 0.803
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 22.62141
+duration = 0.10312
+midi = 65
+velocity = 0.6468
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 22.725
+duration = 0.1078
+midi = 57
+velocity = 0.619
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 22.9641
+duration = 0.1734
+midi = 48
+velocity = 0.61
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 22.96641
+duration = 0.10781
+midi = 64
+velocity = 0.5684
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 23.1937
+duration = 0.15
+midi = 64
+velocity = 0.707
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 23.20312
+duration = 0.10312
+midi = 65
+velocity = 0.6272
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 23.4375
+duration = 0.3
+midi = 53
+velocity = 0.667
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 23.67516
+duration = 0.12656
+midi = 69
+velocity = 0.6762
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 23.9016
+duration = 0.1594
+midi = 57
+velocity = 0.691
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 23.9062
+duration = 0.2438
+midi = 48
+velocity = 0.619
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 24.02062
+duration = 0.12188
+midi = 67
+velocity = 0.5292
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 24.375
+duration = 0.1828
+midi = 55
+velocity = 0.771
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 24.3844
+duration = 0.3937
+midi = 36
+velocity = 0.811
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 24.3872
+duration = 0.1828
+midi = 62
+velocity = 0.671
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 24.61125
+duration = 0.13125
+midi = 65
+velocity = 0.637
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 24.95953
+duration = 0.10781
+midi = 69
+velocity = 0.5978
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 25.0687
+duration = 0.15
+midi = 60
+velocity = 0.673
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 25.0687
+duration = 0.2203
+midi = 43
+velocity = 0.657
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 25.3219
+duration = 0.3047
+midi = 48
+velocity = 0.698
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 25.43391
+duration = 0.20156
+midi = 72
+velocity = 0.6272
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 25.54453
+duration = 0.375
+midi = 72
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 25.7672
+duration = 0.1875
+midi = 64
+velocity = 0.746
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 25.89609
+duration = 0.09844
+midi = 69
+velocity = 0.5096
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 26.0109
+duration = 0.1219
+midi = 42
+velocity = 0.617
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 26.25
+duration = 0.30469
+midi = 76
+velocity = 0.589
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 26.2594
+duration = 0.4969
+midi = 43
+velocity = 0.817
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 26.475
+duration = 0.1031
+midi = 62
+velocity = 0.621
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 26.9484
+duration = 0.1406
+midi = 55
+velocity = 0.719
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 26.95641
+duration = 0.13125
+midi = 76
+velocity = 0.5035
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 26.9625
+duration = 0.1781
+midi = 50
+velocity = 0.629
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 27.30187
+duration = 0.42188
+midi = 70
+velocity = 0.532
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 27.4125
+duration = 0.1125
+midi = 58
+velocity = 0.637
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 27.4172
+duration = 0.1781
+midi = 55
+velocity = 0.702
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 27.6703
+duration = 0.2625
+midi = 50
+velocity = 0.637
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 27.8812
+duration = 0.1031
+midi = 62
+velocity = 0.572
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 28.125
+duration = 0.1406
+midi = 52
+velocity = 0.754
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 28.1344
+duration = 0.3844
+midi = 36
+velocity = 0.82
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 28.24406
+duration = 0.12188
+midi = 74
+velocity = 0.513
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 28.4812
+duration = 0.0938
+midi = 58
+velocity = 0.59
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 28.5891
+duration = 0.1734
+midi = 43
+velocity = 0.623
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 28.59234
+duration = 0.16406
+midi = 72
+velocity = 0.494
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 28.8281
+duration = 0.1641
+midi = 60
+velocity = 0.746
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 28.8403
+duration = 0.1641
+midi = 67
+velocity = 0.649
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 29.0625
+duration = 0.3
+midi = 48
+velocity = 0.68
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 29.06672
+duration = 0.58594
+midi = 70
+velocity = 0.551
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 29.5219
+duration = 0.1687
+midi = 52
+velocity = 0.713
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 29.5312
+duration = 0.2438
+midi = 43
+velocity = 0.631
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 30.0094
+duration = 0.3937
+midi = 38
+velocity = 0.82
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 30.1125
+duration = 0.1078
+midi = 57
+velocity = 0.648
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 30.23156
+duration = 0.10781
+midi = 72
+velocity = 0.7
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 30.58781
+duration = 0.10312
+midi = 74
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 30.6938
+duration = 0.2203
+midi = 45
+velocity = 0.664
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 30.6984
+duration = 0.1313
+midi = 60
+velocity = 0.738
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 30.93609
+duration = 0.13594
+midi = 77
+velocity = 0.74
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 30.9469
+duration = 0.3047
+midi = 50
+velocity = 0.705
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 31.0594
+duration = 0.0984
+midi = 57
+velocity = 0.598
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 31.17609
+duration = 0.09375
+midi = 74
+velocity = 0.58
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 31.5141
+duration = 0.1594
+midi = 53
+velocity = 0.697
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 31.6359
+duration = 0.1219
+midi = 44
+velocity = 0.623
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 31.63828
+duration = 0.10781
+midi = 72
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 31.875
+duration = 0.1687
+midi = 55
+velocity = 0.76
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 31.8844
+duration = 0.4969
+midi = 45
+velocity = 0.817
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 31.8872
+duration = 0.1687
+midi = 64
+velocity = 0.661
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 31.99219
+duration = 0.10312
+midi = 69
+velocity = 0.59
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 32.3391
+duration = 0.1078
+midi = 60
+velocity = 0.588
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 32.5781
+duration = 0.1266
+midi = 55
+velocity = 0.686
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 32.58141
+duration = 0.11719
+midi = 72
+velocity = 0.64
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 32.5875
+duration = 0.1781
+midi = 52
+velocity = 0.629
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 32.80969
+duration = 0.10312
+midi = 74
+velocity = 0.58
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 33.0422
+duration = 0.1781
+midi = 57
+velocity = 0.702
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 33.04875
+duration = 0.375
+midi = 76
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 33.2812
+duration = 0.1641
+midi = 60
+velocity = 0.719
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 33.28313
+duration = 0.21094
+midi = 72
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 33.2953
+duration = 0.2625
+midi = 52
+velocity = 0.637
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 33.7594
+duration = 0.3844
+midi = 34
+velocity = 0.811
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 33.86578
+duration = 0.09375
+midi = 65
+velocity = 0.7
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 33.975
+duration = 0.1078
+midi = 57
+velocity = 0.625
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 34.10578
+duration = 0.10312
+midi = 69
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 34.2141
+duration = 0.1734
+midi = 41
+velocity = 0.617
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 34.4438
+duration = 0.15
+midi = 65
+velocity = 0.714
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 34.45078
+duration = 0.13594
+midi = 72
+velocity = 0.72
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 34.6875
+duration = 0.3
+midi = 46
+velocity = 0.673
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 35.03906
+duration = 0.09375
+midi = 69
+velocity = 0.57
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 35.1516
+duration = 0.1594
+midi = 57
+velocity = 0.698
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 35.1562
+duration = 0.2438
+midi = 41
+velocity = 0.625
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 35.27672
+duration = 0.10781
+midi = 67
+velocity = 0.56
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 35.625
+duration = 0.1828
+midi = 55
+velocity = 0.763
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 35.6344
+duration = 0.3937
+midi = 36
+velocity = 0.803
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 35.6372
+duration = 0.1828
+midi = 65
+velocity = 0.664
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 35.85656
+duration = 0.13125
+midi = 72
+velocity = 0.71
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 36.21281
+duration = 0.09375
+midi = 74
+velocity = 0.63
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 36.3188
+duration = 0.15
+midi = 60
+velocity = 0.667
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 36.3188
+duration = 0.2203
+midi = 43
+velocity = 0.651
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 36.44391
+duration = 0.11719
+midi = 72
+velocity = 0.58
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 36.5719
+duration = 0.3047
+midi = 48
+velocity = 0.691
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 36.80109
+duration = 0.375
+midi = 72
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 36.91828
+duration = 0.1875
+midi = 69
+velocity = 0.6
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 37.0172
+duration = 0.1875
+midi = 67
+velocity = 0.739
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 37.2609
+duration = 0.1219
+midi = 42
+velocity = 0.61
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 37.5094
+duration = 0.4969
+midi = 43
+velocity = 0.793
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 37.61484
+duration = 0.10312
+midi = 65
+velocity = 0.6534
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 37.725
+duration = 0.1031
+midi = 62
+velocity = 0.603
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 37.96875
+duration = 0.10781
+midi = 64
+velocity = 0.5742
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 38.1984
+duration = 0.1406
+midi = 55
+velocity = 0.698
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 38.20641
+duration = 0.10312
+midi = 65
+velocity = 0.6336
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 38.2125
+duration = 0.1781
+midi = 50
+velocity = 0.611
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 38.6625
+duration = 0.1125
+midi = 58
+velocity = 0.619
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 38.6672
+duration = 0.1781
+midi = 55
+velocity = 0.682
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 38.66906
+duration = 0.12656
+midi = 69
+velocity = 0.6831
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 38.9203
+duration = 0.2625
+midi = 50
+velocity = 0.619
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 39.02531
+duration = 0.12188
+midi = 67
+velocity = 0.5346
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 39.1313
+duration = 0.1031
+midi = 62
+velocity = 0.555
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 39.375
+duration = 0.1406
+midi = 52
+velocity = 0.719
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 39.3844
+duration = 0.3844
+midi = 36
+velocity = 0.781
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 39.60797
+duration = 0.13125
+midi = 65
+velocity = 0.6435
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 39.7313
+duration = 0.0938
+midi = 58
+velocity = 0.562
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 39.8391
+duration = 0.1734
+midi = 43
+velocity = 0.594
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 39.96516
+duration = 0.10781
+midi = 69
+velocity = 0.6039
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 40.0781
+duration = 0.1641
+midi = 60
+velocity = 0.711
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 40.0903
+duration = 0.1641
+midi = 67
+velocity = 0.618
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 40.3125
+duration = 0.3
+midi = 48
+velocity = 0.648
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 40.42734
+duration = 0.20156
+midi = 72
+velocity = 0.6336
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 40.54688
+duration = 0.375
+midi = 72
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 40.7719
+duration = 0.1687
+midi = 52
+velocity = 0.679
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 40.7812
+duration = 0.2438
+midi = 43
+velocity = 0.601
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 40.89844
+duration = 0.09844
+midi = 69
+velocity = 0.5148
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 41.2594
+duration = 0.3937
+midi = 41
+velocity = 0.768
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 41.3625
+duration = 0.1078
+midi = 57
+velocity = 0.606
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 41.48766
+duration = 0.53906
+midi = 72
+velocity = 0.5244
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 41.9438
+duration = 0.2203
+midi = 48
+velocity = 0.622
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 41.9484
+duration = 0.1313
+midi = 60
+velocity = 0.691
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 42.1969
+duration = 0.3047
+midi = 53
+velocity = 0.66
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 42.3094
+duration = 0.0984
+midi = 57
+velocity = 0.56
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 42.41906
+duration = 0.13125
+midi = 74
+velocity = 0.4692
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 42.7641
+duration = 0.1594
+midi = 53
+velocity = 0.652
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 42.77531
+duration = 0.1125
+midi = 72
+velocity = 0.4416
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 42.8859
+duration = 0.1219
+midi = 35
+velocity = 0.583
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 43.125
+duration = 0.1687
+midi = 60
+velocity = 0.701
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 43.1344
+duration = 0.4969
+midi = 36
+velocity = 0.753
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 43.1372
+duration = 0.1687
+midi = 64
+velocity = 0.61
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 43.35797
+duration = 0.5625
+midi = 67
+velocity = 0.5152
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 43.5891
+duration = 0.1078
+midi = 62
+velocity = 0.542
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 43.8281
+duration = 0.1266
+midi = 60
+velocity = 0.633
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 43.8375
+duration = 0.1781
+midi = 43
+velocity = 0.58
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 44.2922
+duration = 0.1781
+midi = 48
+velocity = 0.648
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 44.29406
+duration = 0.375
+midi = 67
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 44.41828
+duration = 0.28125
+midi = 67
+velocity = 0.4508
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 44.5312
+duration = 0.1641
+midi = 62
+velocity = 0.663
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 44.5453
+duration = 0.2625
+midi = 43
+velocity = 0.588
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 45.00188
+duration = 0.30469
+midi = 77
+velocity = 0.6138
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 45.0094
+duration = 0.3844
+midi = 38
+velocity = 0.682
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 45.2297
+duration = 0.15
+midi = 64
+velocity = 0.546
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 45.4641
+duration = 0.1734
+midi = 45
+velocity = 0.518
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 45.70172
+duration = 0.13125
+midi = 76
+velocity = 0.5247
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 45.9375
+duration = 0.1453
+midi = 57
+velocity = 0.566
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 45.9375
+duration = 0.3
+midi = 50
+velocity = 0.566
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 46.05891
+duration = 0.42188
+midi = 72
+velocity = 0.5544
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 46.4062
+duration = 0.2438
+midi = 45
+velocity = 0.525
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 46.6313
+duration = 0.1172
+midi = 53
+velocity = 0.491
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 46.8844
+duration = 0.1641
+midi = 55
+velocity = 0.594
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 46.8844
+duration = 0.3937
+midi = 43
+velocity = 0.699
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 46.98984
+duration = 0.12188
+midi = 74
+velocity = 0.5346
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 47.34375
+duration = 0.16406
+midi = 72
+velocity = 0.5148
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 47.4562
+duration = 0.1078
+midi = 58
+velocity = 0.496
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 47.5688
+duration = 0.2203
+midi = 50
+velocity = 0.566
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 47.81578
+duration = 0.58594
+midi = 70
+velocity = 0.5742
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 47.8219
+duration = 0.3047
+midi = 55
+velocity = 0.601
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 48.0422
+duration = 0.1406
+midi = 62
+velocity = 0.573
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 48.5063
+duration = 0.1078
+midi = 58
+velocity = 0.489
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 48.5109
+duration = 0.1219
+midi = 35
+velocity = 0.531
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 48.7594
+duration = 0.4969
+midi = 36
+velocity = 0.714
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 48.9797
+duration = 0.15
+midi = 67
+velocity = 0.571
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 48.98859
+duration = 0.53906
+midi = 72
+velocity = 0.5358
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 49.4625
+duration = 0.1781
+midi = 43
+velocity = 0.55
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 49.6875
+duration = 0.1453
+midi = 58
+velocity = 0.593
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 49.9172
+duration = 0.1781
+midi = 48
+velocity = 0.614
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 49.91953
+duration = 0.13125
+midi = 74
+velocity = 0.4794
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 50.1703
+duration = 0.2625
+midi = 43
+velocity = 0.557
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 50.27344
+duration = 0.1125
+midi = 72
+velocity = 0.4512
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 50.3813
+duration = 0.1172
+midi = 52
+velocity = 0.514
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 50.6344
+duration = 0.1641
+midi = 53
+velocity = 0.617
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 50.6344
+duration = 0.3844
+midi = 41
+velocity = 0.726
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 50.86266
+duration = 0.5625
+midi = 69
+velocity = 0.5264
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 51.0891
+duration = 0.1734
+midi = 48
+velocity = 0.552
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 51.2062
+duration = 0.1078
+midi = 57
+velocity = 0.516
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 51.5625
+duration = 0.3
+midi = 53
+velocity = 0.603
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 51.7922
+duration = 0.1406
+midi = 60
+velocity = 0.596
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 51.91125
+duration = 0.28125
+midi = 67
+velocity = 0.4606
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 52.0312
+duration = 0.2438
+midi = 48
+velocity = 0.559
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 52.2563
+duration = 0.1078
+midi = 57
+velocity = 0.508
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 52.5
+duration = 0.30469
+midi = 77
+velocity = 0.5952
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 52.5094
+duration = 0.3937
+midi = 34
+velocity = 0.735
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 52.7297
+duration = 0.15
+midi = 65
+velocity = 0.588
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 53.1938
+duration = 0.2203
+midi = 41
+velocity = 0.595
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 53.20641
+duration = 0.13125
+midi = 76
+velocity = 0.5088
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 53.4375
+duration = 0.1453
+midi = 57
+velocity = 0.61
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 53.4469
+duration = 0.3047
+midi = 46
+velocity = 0.632
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 53.55188
+duration = 0.42188
+midi = 70
+velocity = 0.5376
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 54.1313
+duration = 0.1172
+midi = 53
+velocity = 0.529
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 54.1359
+duration = 0.1219
+midi = 44
+velocity = 0.559
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 54.3844
+duration = 0.1641
+midi = 52
+velocity = 0.629
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 54.3844
+duration = 0.4969
+midi = 45
+velocity = 0.739
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 54.49406
+duration = 0.12188
+midi = 74
+velocity = 0.5184
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 54.84234
+duration = 0.16406
+midi = 72
+velocity = 0.4992
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 54.9562
+duration = 0.1078
+midi = 55
+velocity = 0.525
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 55.0875
+duration = 0.1781
+midi = 52
+velocity = 0.569
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 55.31672
+duration = 0.58594
+midi = 69
+velocity = 0.5568
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 55.5422
+duration = 0.1406
+midi = 60
+velocity = 0.606
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 55.5422
+duration = 0.1781
+midi = 57
+velocity = 0.636
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 55.7953
+duration = 0.2625
+midi = 52
+velocity = 0.577
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 56.0063
+duration = 0.1078
+midi = 55
+velocity = 0.518
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 56.2594
+duration = 0.3844
+midi = 43
+velocity = 0.739
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 56.4797
+duration = 0.15
+midi = 64
+velocity = 0.592
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 56.48156
+duration = 0.10781
+midi = 72
+velocity = 0.714
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 56.7141
+duration = 0.1734
+midi = 50
+velocity = 0.562
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 56.83781
+duration = 0.10312
+midi = 74
+velocity = 0.6324
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 57.18609
+duration = 0.13594
+midi = 77
+velocity = 0.7548
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 57.1875
+duration = 0.1453
+midi = 58
+velocity = 0.614
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 57.1875
+duration = 0.3
+midi = 55
+velocity = 0.614
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 57.42609
+duration = 0.09375
+midi = 74
+velocity = 0.5916
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 57.6562
+duration = 0.2438
+midi = 50
+velocity = 0.569
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 57.8813
+duration = 0.1172
+midi = 55
+velocity = 0.532
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 57.88828
+duration = 0.10781
+midi = 72
+velocity = 0.6324
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 58.1344
+duration = 0.1641
+midi = 52
+velocity = 0.625
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 58.1344
+duration = 0.3937
+midi = 36
+velocity = 0.735
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 58.24219
+duration = 0.10312
+midi = 69
+velocity = 0.6018
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 58.7062
+duration = 0.1078
+midi = 58
+velocity = 0.522
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 58.8188
+duration = 0.2203
+midi = 43
+velocity = 0.595
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 58.83141
+duration = 0.11719
+midi = 72
+velocity = 0.6528
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 59.05969
+duration = 0.10312
+midi = 74
+velocity = 0.5916
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 59.0719
+duration = 0.3047
+midi = 48
+velocity = 0.632
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 59.2922
+duration = 0.1406
+midi = 60
+velocity = 0.603
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 59.29875
+duration = 0.375
+midi = 72
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 59.53313
+duration = 0.21094
+midi = 72
+velocity = 0.6324
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 59.7563
+duration = 0.1078
+midi = 58
+velocity = 0.514
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 59.7609
+duration = 0.1219
+midi = 37
+velocity = 0.559
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 60.0094
+duration = 0.4969
+midi = 38
+velocity = 0.726
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 60.11578
+duration = 0.10312
+midi = 65
+velocity = 0.6666
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 60.2297
+duration = 0.15
+midi = 64
+velocity = 0.581
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 60.47297
+duration = 0.10781
+midi = 64
+velocity = 0.5858
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 60.70078
+duration = 0.10312
+midi = 65
+velocity = 0.6464
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 60.7125
+duration = 0.1781
+midi = 45
+velocity = 0.559
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 60.9375
+duration = 0.1453
+midi = 57
+velocity = 0.603
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 61.1672
+duration = 0.1781
+midi = 50
+velocity = 0.625
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 61.17188
+duration = 0.12656
+midi = 69
+velocity = 0.6969
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 61.4203
+duration = 0.2625
+midi = 45
+velocity = 0.566
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 61.52672
+duration = 0.12188
+midi = 67
+velocity = 0.5454
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 61.6312
+duration = 0.1172
+midi = 53
+velocity = 0.523
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 61.8844
+duration = 0.1641
+midi = 55
+velocity = 0.607
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 61.8844
+duration = 0.3844
+midi = 43
+velocity = 0.714
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 62.10656
+duration = 0.13125
+midi = 65
+velocity = 0.6565
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 62.3391
+duration = 0.1734
+midi = 50
+velocity = 0.543
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 62.4563
+duration = 0.1078
+midi = 58
+velocity = 0.507
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 62.46281
+duration = 0.10781
+midi = 69
+velocity = 0.6161
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 62.8125
+duration = 0.3
+midi = 55
+velocity = 0.593
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 62.92828
+duration = 0.20156
+midi = 72
+velocity = 0.6464
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 63.0422
+duration = 0.1406
+midi = 62
+velocity = 0.585
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 63.05109
+duration = 0.375
+midi = 70
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 63.2812
+duration = 0.2438
+midi = 50
+velocity = 0.55
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 63.40266
+duration = 0.09844
+midi = 69
+velocity = 0.5252
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 63.5062
+duration = 0.1078
+midi = 58
+velocity = 0.5
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 63.74766
+duration = 0.30469
+midi = 76
+velocity = 0.5952
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 63.7594
+duration = 0.3937
+midi = 36
+velocity = 0.699
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 63.9797
+duration = 0.15
+midi = 64
+velocity = 0.559
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 64.4437
+duration = 0.2203
+midi = 43
+velocity = 0.566
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 64.45312
+duration = 0.13125
+midi = 76
+velocity = 0.5088
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 64.6875
+duration = 0.1453
+midi = 60
+velocity = 0.58
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 64.6969
+duration = 0.3047
+midi = 48
+velocity = 0.601
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 64.80797
+duration = 0.42188
+midi = 72
+velocity = 0.5376
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 65.3812
+duration = 0.1172
+midi = 55
+velocity = 0.503
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 65.3859
+duration = 0.1219
+midi = 35
+velocity = 0.531
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 65.6344
+duration = 0.1641
+midi = 52
+velocity = 0.58
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 65.6344
+duration = 0.4969
+midi = 36
+velocity = 0.682
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 65.73937
+duration = 0.12188
+midi = 74
+velocity = 0.5184
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 66.09562
+duration = 0.16406
+midi = 72
+velocity = 0.4992
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 66.2063
+duration = 0.1078
+midi = 58
+velocity = 0.484
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 66.3375
+duration = 0.1781
+midi = 43
+velocity = 0.525
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 66.56109
+duration = 0.58594
+midi = 70
+velocity = 0.5568
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 66.7922
+duration = 0.1406
+midi = 60
+velocity = 0.559
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 66.7922
+duration = 0.1781
+midi = 48
+velocity = 0.587
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 67.0453
+duration = 0.2625
+midi = 43
+velocity = 0.532
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 67.2562
+duration = 0.1078
+midi = 58
+velocity = 0.477
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 67.5094
+duration = 0.3937
+midi = 41
+velocity = 0.783
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 67.6125
+duration = 0.1078
+midi = 57
+velocity = 0.619
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 67.62047
+duration = 0.09375
+midi = 65
+velocity = 0.721
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 67.84875
+duration = 0.10312
+midi = 69
+velocity = 0.6386
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 68.1937
+duration = 0.2203
+midi = 48
+velocity = 0.635
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 68.1984
+duration = 0.1313
+midi = 60
+velocity = 0.705
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 68.205
+duration = 0.13594
+midi = 72
+velocity = 0.7416
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 68.4469
+duration = 0.3047
+midi = 53
+velocity = 0.674
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 68.5594
+duration = 0.0984
+midi = 57
+velocity = 0.572
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 68.78766
+duration = 0.09375
+midi = 69
+velocity = 0.5871
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 69.0141
+duration = 0.1594
+midi = 53
+velocity = 0.666
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 69.02766
+duration = 0.10781
+midi = 67
+velocity = 0.5768
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 69.1359
+duration = 0.1219
+midi = 44
+velocity = 0.595
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 69.375
+duration = 0.1687
+midi = 55
+velocity = 0.747
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 69.3844
+duration = 0.4969
+midi = 45
+velocity = 0.803
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 69.3872
+duration = 0.1687
+midi = 64
+velocity = 0.65
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 69.60703
+duration = 0.13125
+midi = 72
+velocity = 0.7313
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 69.8391
+duration = 0.1078
+midi = 60
+velocity = 0.578
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 69.96094
+duration = 0.09375
+midi = 74
+velocity = 0.6489
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 70.0781
+duration = 0.1266
+midi = 55
+velocity = 0.674
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 70.0875
+duration = 0.1781
+midi = 52
+velocity = 0.618
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 70.19859
+duration = 0.11719
+midi = 72
+velocity = 0.5974
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 70.5422
+duration = 0.1781
+midi = 57
+velocity = 0.69
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 70.54406
+duration = 0.375
+midi = 76
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 70.66125
+duration = 0.1875
+midi = 69
+velocity = 0.618
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 70.7812
+duration = 0.1641
+midi = 60
+velocity = 0.706
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 70.7953
+duration = 0.2625
+midi = 52
+velocity = 0.626
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 71.2594
+duration = 0.3844
+midi = 34
+velocity = 0.82
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 71.475
+duration = 0.1078
+midi = 57
+velocity = 0.631
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 71.48625
+duration = 0.10781
+midi = 72
+velocity = 0.721
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 71.7141
+duration = 0.1734
+midi = 41
+velocity = 0.623
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 71.83453
+duration = 0.10312
+midi = 74
+velocity = 0.6386
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 71.9437
+duration = 0.15
+midi = 65
+velocity = 0.722
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 72.1875
+duration = 0.3
+midi = 46
+velocity = 0.681
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 72.19172
+duration = 0.13594
+midi = 77
+velocity = 0.7622
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 72.41953
+duration = 0.09375
+midi = 74
+velocity = 0.5974
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 72.6516
+duration = 0.1594
+midi = 57
+velocity = 0.705
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 72.6562
+duration = 0.2438
+midi = 41
+velocity = 0.631
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 72.89062
+duration = 0.10781
+midi = 72
+velocity = 0.6386
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 73.125
+duration = 0.1828
+midi = 55
+velocity = 0.792
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 73.1344
+duration = 0.3937
+midi = 36
+velocity = 0.834
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 73.1372
+duration = 0.1828
+midi = 65
+velocity = 0.689
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 73.24547
+duration = 0.10312
+midi = 69
+velocity = 0.6077
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 73.8187
+duration = 0.15
+midi = 60
+velocity = 0.692
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 73.8187
+duration = 0.2203
+midi = 43
+velocity = 0.676
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 73.82531
+duration = 0.11719
+midi = 72
+velocity = 0.6592
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 73.82672
+duration = 0.375
+midi = 72
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 74.06437
+duration = 0.10312
+midi = 74
+velocity = 0.5974
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 74.0719
+duration = 0.3047
+midi = 48
+velocity = 0.717
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 74.5172
+duration = 0.1875
+midi = 67
+velocity = 0.767
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 74.52984
+duration = 0.21094
+midi = 72
+velocity = 0.6386
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 74.7609
+duration = 0.1219
+midi = 40
+velocity = 0.634
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 75.0094
+duration = 0.4969
+midi = 41
+velocity = 0.844
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 75.12141
+duration = 0.10312
+midi = 65
+velocity = 0.6732
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 75.225
+duration = 0.1031
+midi = 60
+velocity = 0.642
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 75.46641
+duration = 0.10781
+midi = 64
+velocity = 0.5916
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 75.6984
+duration = 0.1406
+midi = 53
+velocity = 0.743
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 75.70312
+duration = 0.10312
+midi = 65
+velocity = 0.6528
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 75.7125
+duration = 0.1781
+midi = 48
+velocity = 0.65
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 76.1625
+duration = 0.1125
+midi = 57
+velocity = 0.658
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 76.1672
+duration = 0.1781
+midi = 53
+velocity = 0.726
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 76.17516
+duration = 0.12656
+midi = 69
+velocity = 0.7038
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 76.4203
+duration = 0.2625
+midi = 48
+velocity = 0.658
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 76.52062
+duration = 0.12188
+midi = 67
+velocity = 0.5508
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 76.6312
+duration = 0.1031
+midi = 60
+velocity = 0.591
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 76.875
+duration = 0.1406
+midi = 55
+velocity = 0.781
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 76.8844
+duration = 0.3844
+midi = 36
+velocity = 0.849
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 77.11125
+duration = 0.13125
+midi = 65
+velocity = 0.663
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 77.2312
+duration = 0.0938
+midi = 60
+velocity = 0.612
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 77.3391
+duration = 0.1734
+midi = 43
+velocity = 0.646
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 77.45953
+duration = 0.10781
+midi = 69
+velocity = 0.6222
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 77.5781
+duration = 0.1641
+midi = 62
+velocity = 0.773
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 77.5903
+duration = 0.1641
+midi = 64
+velocity = 0.672
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 77.8125
+duration = 0.3
+midi = 48
+velocity = 0.705
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 77.93391
+duration = 0.20156
+midi = 72
+velocity = 0.6528
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 78.04453
+duration = 0.375
+midi = 72
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 78.2719
+duration = 0.1687
+midi = 55
+velocity = 0.739
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 78.2812
+duration = 0.2438
+midi = 43
+velocity = 0.654
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 78.39609
+duration = 0.09844
+midi = 69
+velocity = 0.5304
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 78.75
+duration = 0.30469
+midi = 76
+velocity = 0.5952
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 78.7594
+duration = 0.3937
+midi = 43
+velocity = 0.849
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 78.8625
+duration = 0.1078
+midi = 58
+velocity = 0.671
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 79.4437
+duration = 0.2203
+midi = 50
+velocity = 0.688
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 79.4484
+duration = 0.1313
+midi = 62
+velocity = 0.764
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 79.45641
+duration = 0.13125
+midi = 76
+velocity = 0.5088
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 79.6969
+duration = 0.3047
+midi = 55
+velocity = 0.73
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 79.80187
+duration = 0.42188
+midi = 70
+velocity = 0.5376
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 79.8094
+duration = 0.0984
+midi = 58
+velocity = 0.62
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 80.2641
+duration = 0.1594
+midi = 55
+velocity = 0.722
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 80.3859
+duration = 0.1219
+midi = 35
+velocity = 0.646
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 80.625
+duration = 0.1687
+midi = 58
+velocity = 0.785
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 80.6344
+duration = 0.4969
+midi = 36
+velocity = 0.844
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 80.6372
+duration = 0.1687
+midi = 67
+velocity = 0.683
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 80.74406
+duration = 0.12188
+midi = 74
+velocity = 0.5184
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 81.0891
+duration = 0.1078
+midi = 60
+velocity = 0.608
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 81.09234
+duration = 0.16406
+midi = 72
+velocity = 0.4992
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 81.3281
+duration = 0.1266
+midi = 58
+velocity = 0.709
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 81.3375
+duration = 0.1781
+midi = 43
+velocity = 0.65
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 81.56672
+duration = 0.58594
+midi = 70
+velocity = 0.5568
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 81.7922
+duration = 0.1781
+midi = 48
+velocity = 0.726
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 82.0312
+duration = 0.1641
+midi = 60
+velocity = 0.743
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 82.0453
+duration = 0.2625
+midi = 43
+velocity = 0.658
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 82.5094
+duration = 0.3844
+midi = 38
+velocity = 0.834
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 82.725
+duration = 0.1078
+midi = 57
+velocity = 0.642
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 82.73156
+duration = 0.10781
+midi = 72
+velocity = 0.728
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 82.9641
+duration = 0.1734
+midi = 45
+velocity = 0.634
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 83.08781
+duration = 0.10312
+midi = 74
+velocity = 0.6448
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 83.1937
+duration = 0.15
+midi = 64
+velocity = 0.734
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 83.43609
+duration = 0.13594
+midi = 77
+velocity = 0.7696
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 83.4375
+duration = 0.3
+midi = 50
+velocity = 0.692
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 83.67609
+duration = 0.09375
+midi = 74
+velocity = 0.6032
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 83.9016
+duration = 0.1594
+midi = 57
+velocity = 0.717
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 83.9062
+duration = 0.2438
+midi = 45
+velocity = 0.642
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 84.13828
+duration = 0.10781
+midi = 72
+velocity = 0.6448
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 84.375
+duration = 0.1828
+midi = 52
+velocity = 0.779
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 84.3844
+duration = 0.3937
+midi = 45
+velocity = 0.82
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 84.3872
+duration = 0.1828
+midi = 60
+velocity = 0.678
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 84.49219
+duration = 0.10312
+midi = 69
+velocity = 0.6136
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 85.0687
+duration = 0.15
+midi = 55
+velocity = 0.681
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 85.0687
+duration = 0.2203
+midi = 52
+velocity = 0.664
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 85.08141
+duration = 0.11719
+midi = 72
+velocity = 0.6656
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 85.30969
+duration = 0.10312
+midi = 74
+velocity = 0.6032
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 85.3219
+duration = 0.3047
+midi = 57
+velocity = 0.705
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 85.54875
+duration = 0.375
+midi = 76
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 85.7672
+duration = 0.1875
+midi = 64
+velocity = 0.754
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 85.78312
+duration = 0.21094
+midi = 72
+velocity = 0.6448
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 86.0109
+duration = 0.1219
+midi = 33
+velocity = 0.623
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 86.2594
+duration = 0.4969
+midi = 34
+velocity = 0.803
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 86.36578
+duration = 0.09375
+midi = 65
+velocity = 0.721
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 86.475
+duration = 0.1031
+midi = 62
+velocity = 0.61
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 86.60578
+duration = 0.10312
+midi = 69
+velocity = 0.6386
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 86.9484
+duration = 0.1406
+midi = 53
+velocity = 0.706
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 86.95078
+duration = 0.13594
+midi = 72
+velocity = 0.7416
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 86.9625
+duration = 0.1781
+midi = 41
+velocity = 0.618
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 87.4125
+duration = 0.1125
+midi = 57
+velocity = 0.626
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 87.4172
+duration = 0.1781
+midi = 46
+velocity = 0.69
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 87.53906
+duration = 0.09375
+midi = 69
+velocity = 0.5871
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 87.6703
+duration = 0.2625
+midi = 41
+velocity = 0.626
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 87.77672
+duration = 0.10781
+midi = 67
+velocity = 0.5768
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 87.8812
+duration = 0.1031
+midi = 62
+velocity = 0.562
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 88.125
+duration = 0.1406
+midi = 52
+velocity = 0.721
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 88.1344
+duration = 0.3844
+midi = 36
+velocity = 0.783
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 88.35656
+duration = 0.13125
+midi = 72
+velocity = 0.7313
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 88.4812
+duration = 0.0938
+midi = 58
+velocity = 0.564
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 88.5891
+duration = 0.1734
+midi = 43
+velocity = 0.595
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 88.71281
+duration = 0.09375
+midi = 74
+velocity = 0.6489
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 88.8281
+duration = 0.1641
+midi = 60
+velocity = 0.713
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 88.8403
+duration = 0.1641
+midi = 67
+velocity = 0.62
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 88.94391
+duration = 0.11719
+midi = 72
+velocity = 0.5974
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 89.0625
+duration = 0.3
+midi = 48
+velocity = 0.65
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 89.30109
+duration = 0.375
+midi = 72
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 89.41828
+duration = 0.1875
+midi = 69
+velocity = 0.618
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 89.5219
+duration = 0.1687
+midi = 52
+velocity = 0.682
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 89.5312
+duration = 0.2438
+midi = 43
+velocity = 0.603
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 90.0
+duration = 0.1687
+midi = 57
+velocity = 0.681
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 90.0094
+duration = 0.4969
+midi = 34
+velocity = 0.733
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 90.0122
+duration = 0.1687
+midi = 65
+velocity = 0.593
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 90.23203
+duration = 0.53906
+midi = 70
+velocity = 0.5529
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 90.4641
+duration = 0.1078
+midi = 62
+velocity = 0.528
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 90.7031
+duration = 0.1266
+midi = 57
+velocity = 0.616
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 90.7125
+duration = 0.1781
+midi = 41
+velocity = 0.564
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 91.1672
+duration = 0.1781
+midi = 46
+velocity = 0.63
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 91.17188
+duration = 0.13125
+midi = 74
+velocity = 0.4947
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 91.4062
+duration = 0.1641
+midi = 62
+velocity = 0.645
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 91.4203
+duration = 0.2625
+midi = 41
+velocity = 0.572
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 91.52672
+duration = 0.1125
+midi = 72
+velocity = 0.4656
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 91.8844
+duration = 0.3844
+midi = 41
+velocity = 0.758
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 92.1
+duration = 0.1078
+midi = 57
+velocity = 0.584
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 92.10656
+duration = 0.5625
+midi = 69
+velocity = 0.5432
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 92.3391
+duration = 0.1734
+midi = 48
+velocity = 0.576
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 92.5687
+duration = 0.15
+midi = 64
+velocity = 0.667
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 92.8125
+duration = 0.3
+midi = 53
+velocity = 0.629
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 93.16594
+duration = 0.28125
+midi = 67
+velocity = 0.4753
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 93.2766
+duration = 0.1594
+midi = 57
+velocity = 0.652
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 93.2812
+duration = 0.2438
+midi = 48
+velocity = 0.584
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 93.75
+duration = 0.1828
+midi = 55
+velocity = 0.739
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 93.75328
+duration = 0.30469
+midi = 76
+velocity = 0.5952
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 93.7594
+duration = 0.3937
+midi = 43
+velocity = 0.778
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 93.7622
+duration = 0.1828
+midi = 62
+velocity = 0.643
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 94.4437
+duration = 0.15
+midi = 58
+velocity = 0.646
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 94.4437
+duration = 0.2203
+midi = 50
+velocity = 0.63
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 94.45031
+duration = 0.13125
+midi = 76
+velocity = 0.5088
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 94.6969
+duration = 0.3047
+midi = 55
+velocity = 0.669
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 94.80656
+duration = 0.42188
+midi = 70
+velocity = 0.5376
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 95.1422
+duration = 0.1875
+midi = 64
+velocity = 0.716
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 95.3859
+duration = 0.1219
+midi = 35
+velocity = 0.591
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 95.6344
+duration = 0.4969
+midi = 36
+velocity = 0.789
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 95.74078
+duration = 0.12188
+midi = 74
+velocity = 0.5184
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 95.85
+duration = 0.1031
+midi = 62
+velocity = 0.599
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 96.09797
+duration = 0.16406
+midi = 72
+velocity = 0.4992
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 96.3234
+duration = 0.1406
+midi = 55
+velocity = 0.694
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 96.3375
+duration = 0.1781
+midi = 43
+velocity = 0.607
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 96.56016
+duration = 0.58594
+midi = 67
+velocity = 0.5568
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 96.7875
+duration = 0.1125
+midi = 60
+velocity = 0.615
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 96.7922
+duration = 0.1781
+midi = 48
+velocity = 0.678
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 97.0453
+duration = 0.2625
+midi = 43
+velocity = 0.615
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 97.2562
+duration = 0.1031
+midi = 62
+velocity = 0.552
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 97.5
+duration = 0.1406
+midi = 53
+velocity = 0.726
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 97.5094
+duration = 0.3844
+midi = 38
+velocity = 0.789
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 97.73625
+duration = 0.10781
+midi = 72
+velocity = 0.7
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 97.8562
+duration = 0.0938
+midi = 57
+velocity = 0.568
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 97.9641
+duration = 0.1734
+midi = 45
+velocity = 0.599
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 98.08453
+duration = 0.10312
+midi = 74
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 98.2031
+duration = 0.1641
+midi = 60
+velocity = 0.718
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 98.2153
+duration = 0.1641
+midi = 64
+velocity = 0.624
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 98.4375
+duration = 0.3
+midi = 50
+velocity = 0.655
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 98.44172
+duration = 0.13594
+midi = 77
+velocity = 0.74
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 98.66953
+duration = 0.09375
+midi = 74
+velocity = 0.58
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 98.8969
+duration = 0.1687
+midi = 53
+velocity = 0.686
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 98.9062
+duration = 0.2438
+midi = 45
+velocity = 0.607
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 99.14062
+duration = 0.10781
+midi = 72
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 99.3844
+duration = 0.3937
+midi = 34
+velocity = 0.778
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 99.4875
+duration = 0.1078
+midi = 57
+velocity = 0.615
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 99.49547
+duration = 0.10312
+midi = 69
+velocity = 0.59
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 100.0687
+duration = 0.2203
+midi = 41
+velocity = 0.63
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 100.0734
+duration = 0.1313
+midi = 62
+velocity = 0.7
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 100.07531
+duration = 0.11719
+midi = 72
+velocity = 0.64
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 100.31437
+duration = 0.10312
+midi = 74
+velocity = 0.58
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 100.3219
+duration = 0.3047
+midi = 46
+velocity = 0.669
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 100.4344
+duration = 0.0984
+midi = 57
+velocity = 0.568
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 100.54547
+duration = 0.375
+midi = 70
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 100.77984
+duration = 0.21094
+midi = 72
+velocity = 0.62
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 100.8891
+duration = 0.1594
+midi = 53
+velocity = 0.661
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 101.0109
+duration = 0.1219
+midi = 42
+velocity = 0.591
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 101.25
+duration = 0.1687
+midi = 58
+velocity = 0.705
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 101.2594
+duration = 0.4969
+midi = 43
+velocity = 0.758
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 101.2622
+duration = 0.1687
+midi = 64
+velocity = 0.614
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 101.37141
+duration = 0.10312
+midi = 65
+velocity = 0.6468
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 101.7141
+duration = 0.1078
+midi = 62
+velocity = 0.546
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 101.71641
+duration = 0.10781
+midi = 64
+velocity = 0.5684
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 101.9531
+duration = 0.1266
+midi = 58
+velocity = 0.637
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 101.95312
+duration = 0.10312
+midi = 65
+velocity = 0.6272
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 101.9625
+duration = 0.1781
+midi = 50
+velocity = 0.584
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 102.4172
+duration = 0.1781
+midi = 55
+velocity = 0.652
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 102.42516
+duration = 0.12656
+midi = 69
+velocity = 0.6762
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 102.6562
+duration = 0.1641
+midi = 62
+velocity = 0.667
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 102.6703
+duration = 0.2625
+midi = 50
+velocity = 0.592
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 102.77062
+duration = 0.12188
+midi = 67
+velocity = 0.5292
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 103.1344
+duration = 0.3844
+midi = 36
+velocity = 0.733
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 103.35
+duration = 0.1078
+midi = 58
+velocity = 0.564
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 103.36125
+duration = 0.13125
+midi = 65
+velocity = 0.637
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 103.5891
+duration = 0.1734
+midi = 43
+velocity = 0.557
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 103.70953
+duration = 0.10781
+midi = 69
+velocity = 0.5978
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 103.8187
+duration = 0.15
+midi = 67
+velocity = 0.645
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 104.0625
+duration = 0.3
+midi = 48
+velocity = 0.608
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 104.18391
+duration = 0.20156
+midi = 72
+velocity = 0.6272
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 104.29453
+duration = 0.375
+midi = 70
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 104.5266
+duration = 0.1594
+midi = 58
+velocity = 0.63
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 104.5312
+duration = 0.2438
+midi = 43
+velocity = 0.564
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 104.64609
+duration = 0.09844
+midi = 69
+velocity = 0.5096
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 105.0094
+duration = 0.3844
+midi = 41
+velocity = 0.621
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 105.11719
+duration = 0.09375
+midi = 65
+velocity = 0.679
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 105.225
+duration = 0.1078
+midi = 57
+velocity = 0.479
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 105.35484
+duration = 0.10312
+midi = 69
+velocity = 0.6014
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 105.4641
+duration = 0.1734
+midi = 48
+velocity = 0.472
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 105.6937
+duration = 0.15
+midi = 64
+velocity = 0.547
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 105.70031
+duration = 0.13594
+midi = 72
+velocity = 0.6984
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 105.9375
+duration = 0.3
+midi = 53
+velocity = 0.516
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 106.29094
+duration = 0.09375
+midi = 69
+velocity = 0.5529
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 106.4016
+duration = 0.1594
+midi = 57
+velocity = 0.534
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 106.4062
+duration = 0.2438
+midi = 48
+velocity = 0.479
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 106.52203
+duration = 0.10781
+midi = 67
+velocity = 0.5432
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 106.875
+duration = 0.1828
+midi = 52
+velocity = 0.611
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 106.8844
+duration = 0.3937
+midi = 45
+velocity = 0.643
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 106.8872
+duration = 0.1828
+midi = 60
+velocity = 0.532
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 107.11359
+duration = 0.13125
+midi = 72
+velocity = 0.6887
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 107.45859
+duration = 0.09375
+midi = 74
+velocity = 0.6111
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 107.5687
+duration = 0.15
+midi = 55
+velocity = 0.534
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 107.5687
+duration = 0.2203
+midi = 52
+velocity = 0.521
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 107.69531
+duration = 0.11719
+midi = 72
+velocity = 0.5626
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 107.8219
+duration = 0.3047
+midi = 57
+velocity = 0.553
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 108.05016
+duration = 0.375
+midi = 76
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 108.16734
+duration = 0.1875
+midi = 69
+velocity = 0.582
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 108.2672
+duration = 0.1875
+midi = 64
+velocity = 0.592
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 108.5109
+duration = 0.1219
+midi = 33
+velocity = 0.489
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 108.7594
+duration = 0.4969
+midi = 34
+velocity = 0.66
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 108.975
+duration = 0.1031
+midi = 62
+velocity = 0.501
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 108.98156
+duration = 0.10781
+midi = 72
+velocity = 0.651
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 109.33781
+duration = 0.10312
+midi = 74
+velocity = 0.5766
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 109.4484
+duration = 0.1406
+midi = 53
+velocity = 0.581
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 109.4625
+duration = 0.1781
+midi = 41
+velocity = 0.508
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 109.68609
+duration = 0.13594
+midi = 77
+velocity = 0.6882
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 109.9125
+duration = 0.1125
+midi = 57
+velocity = 0.515
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 109.9172
+duration = 0.1781
+midi = 46
+velocity = 0.567
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 109.92609
+duration = 0.09375
+midi = 74
+velocity = 0.5394
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 110.1703
+duration = 0.2625
+midi = 41
+velocity = 0.515
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 110.3812
+duration = 0.1031
+midi = 62
+velocity = 0.462
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 110.38828
+duration = 0.10781
+midi = 72
+velocity = 0.5766
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 110.625
+duration = 0.1406
+midi = 55
+velocity = 0.615
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 110.6344
+duration = 0.3844
+midi = 36
+velocity = 0.669
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 110.74219
+duration = 0.10312
+midi = 69
+velocity = 0.5487
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 110.9812
+duration = 0.0938
+midi = 60
+velocity = 0.482
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 111.0891
+duration = 0.1734
+midi = 43
+velocity = 0.508
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 111.3281
+duration = 0.1641
+midi = 65
+velocity = 0.609
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 111.33141
+duration = 0.11719
+midi = 72
+velocity = 0.5952
+pan = 0.26
+room_send = 0.18
+brightness = 0.45
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 111.3403
+duration = 0.1641
+midi = 67
+velocity = 0.53
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 111.55969
+duration = 0.10312
+midi = 74
+velocity = 0.5394
+pan = 0.26
+room_send = 0.18
+brightness = 0.475
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 111.5625
+duration = 0.3
+midi = 48
+velocity = 0.555
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 111.79875
+duration = 0.375
+midi = 72
+velocity = 0.437
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 112.0219
+duration = 0.1687
+midi = 55
+velocity = 0.582
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 112.0312
+duration = 0.2438
+midi = 43
+velocity = 0.515
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "marimba"
+instrument = "marimba"
+time = 112.03312
+duration = 0.21094
+midi = 72
+velocity = 0.5766
+pan = 0.26
+room_send = 0.18
+brightness = 0.425
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 112.5094
+duration = 0.2438
+midi = 55
+velocity = 0.535
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 112.5094
+duration = 0.3937
+midi = 43
+velocity = 0.669
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 112.5216
+duration = 0.2438
+midi = 62
+velocity = 0.466
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 112.73297
+duration = 0.53906
+midi = 70
+velocity = 0.5073
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 113.1937
+duration = 0.2203
+midi = 50
+velocity = 0.542
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 113.1984
+duration = 0.1313
+midi = 58
+velocity = 0.462
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 113.4469
+duration = 0.3047
+midi = 55
+velocity = 0.575
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 113.67609
+duration = 0.13125
+midi = 74
+velocity = 0.4539
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 113.8969
+duration = 0.1828
+midi = 64
+velocity = 0.475
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 114.02109
+duration = 0.1125
+midi = 72
+velocity = 0.4272
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 114.1359
+duration = 0.1219
+midi = 35
+velocity = 0.508
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 114.3844
+duration = 0.2438
+midi = 52
+velocity = 0.528
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 114.3844
+duration = 0.4969
+midi = 36
+velocity = 0.66
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 114.3966
+duration = 0.2438
+midi = 60
+velocity = 0.459
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 114.60938
+duration = 0.5625
+midi = 70
+velocity = 0.4984
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 115.0734
+duration = 0.1313
+midi = 58
+velocity = 0.455
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 115.0875
+duration = 0.1781
+midi = 43
+velocity = 0.508
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 115.5422
+duration = 0.1781
+midi = 48
+velocity = 0.567
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 115.66734
+duration = 0.28125
+midi = 67
+velocity = 0.4361
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 115.7719
+duration = 0.1828
+midi = 67
+velocity = 0.468
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 115.7953
+duration = 0.2625
+midi = 43
+velocity = 0.515
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 116.2594
+duration = 0.2438
+midi = 53
+velocity = 0.515
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 116.2594
+duration = 0.3844
+midi = 41
+velocity = 0.643
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 116.2716
+duration = 0.2438
+midi = 60
+velocity = 0.448
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 116.36484
+duration = 0.10312
+midi = 72
+velocity = 0.5103
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 116.7141
+duration = 0.1734
+midi = 48
+velocity = 0.489
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 116.71875
+duration = 0.1125
+midi = 69
+velocity = 0.4455
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 116.9484
+duration = 0.1313
+midi = 57
+velocity = 0.444
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 117.07359
+duration = 0.20625
+midi = 65
+velocity = 0.4698
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 117.1875
+duration = 0.3
+midi = 53
+velocity = 0.534
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 117.6469
+duration = 0.1828
+midi = 64
+velocity = 0.457
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 117.6562
+duration = 0.2438
+midi = 48
+velocity = 0.495
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 117.77062
+duration = 0.14062
+midi = 69
+velocity = 0.4131
+pan = -0.22
+room_send = 0.28
+brightness = 0.555
+pressure = 0.5
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 118.12687
+duration = 0.1875
+midi = 67
+velocity = 0.3888
+pan = -0.22
+room_send = 0.28
+brightness = 0.505
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 118.1344
+duration = 0.5531
+midi = 53
+velocity = 0.454
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "upright-bass"
+instrument = "upright-bass"
+time = 118.1344
+duration = 1.3594
+midi = 41
+velocity = 0.59
+pan = -0.06
+brightness = 0.34
+pressure = 0.52
+room_send = 0.13
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 118.1466
+duration = 0.5531
+midi = 60
+velocity = 0.395
+pan = -0.43
+brightness = 0.46
+room_send = 0.24
+
+[[notes]]
+member = "vibraphone"
+instrument = "vibraphone"
+time = 118.59234
+duration = 1.17188
+midi = 65
+velocity = 0.4131
+pan = -0.22
+room_send = 0.28
+brightness = 0.53
+pressure = 0.5
+
+[[notes]]
+member = "clean-guitar"
+instrument = "clean-guitar"
+time = 118.8469
+duration = 0.2438
+midi = 57
+velocity = 0.385
+pan = -0.43
+brightness = 0.46
+room_send = 0.24

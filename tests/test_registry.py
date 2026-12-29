@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from clangor_visualis_machina.playalong.visuals import LOOKS
 from clangor_visualis_machina.registry import (
     KINDS,
     main,
@@ -251,7 +252,7 @@ def test_spec_v2_rejects_invalid_commission_or_scene(tmp_path, kind, before, aft
             "visual-group",
             'playalong = "halo"',
             'playalong = "sparkle"',
-            "`playalong` must be one of: orbit, pressure, growth, trace, trail, bloom, halo",
+            "`playalong` must be one of: " + ", ".join([*LOOKS.values(), "halo"]),
             id="group-look-unknown",
         ),
         pytest.param(
@@ -493,3 +494,58 @@ def test_cli_prints_located_problems_and_fails(
 )
 def test_slugs(name: str, slug: str) -> None:
     assert slugify(name) == slug
+
+
+def solo_fixture(root: Path, *, solo_group: bool = False) -> dict[str, Path]:
+    files = write_fixture(root)
+    track = files["track"].read_text()
+    track = re.sub(
+        r'\[\[credits\]\]\nmember = "Visual Two"\npart = "visuals"\nmodel = "provider/model"\n',
+        "",
+        track,
+        flags=re.S,
+    )
+    track = re.sub(r"#### Visual Two\n\n- Take.*?\n\n", "", track, flags=re.S)
+    track = track.replace("- Visual Two: Round 1, Take 2\n", "")
+    for picker in ("Visual Two", "the group"):
+        track = track.replace(f"Picked by {picker}:", "Picked by Visual One:")
+    if solo_group:
+        group = files["visual-group"].read_text()
+        group = re.sub(r'\[\[members\]\]\nname = "Visual Two".*?\n\n', "", group, flags=re.S)
+        group = re.sub(r"### Visual Two\n.*?\n## ", "## ", group, flags=re.S)
+        files["visual-group"].write_text(group.replace(', "Visual Two"', ""))
+        album = (
+            files["album"].read_text().replace(', "Visual Two"', "").replace('"Visual Two", ', "")
+        )
+        files["album"].write_text(album)
+    else:
+        track = track.replace("# visual_artists =", "visual_artists =")
+    files["track"].write_text(track)
+    return files
+
+
+@pytest.mark.parametrize("solo_group", [True, False])
+def test_solo_visual_artist_can_sign_both_rounds(tmp_path: Path, solo_group: bool) -> None:
+    solo_fixture(tmp_path, solo_group=solo_group)
+    assert [str(p) for p in validate_roots([tmp_path])] == []
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "error"),
+    [
+        ('visual_artists = ["Visual One"]', "", "credit each visual group member"),
+        (
+            'visual_artists = ["Visual One"]',
+            'visual_artists = ["Visual Two"]',
+            "match visual_artists",
+        ),
+        ('["Visual One"]', '["Unknown"]', "distinct visual group members"),
+        ('["Visual One"]', '["Visual One", "Visual One"]', "distinct visual group members"),
+        ("Picked by Visual One:", "Picked by Visual Two:", "solo visual pick"),
+        ("Picked by Visual One:", "Picked by the group:", "solo visual pick"),
+        ("Picked by Member Two:", "Picked by Member One:", "cannot pick their own"),
+    ],
+)
+def test_solo_visual_credit_rules(tmp_path: Path, old: str, new: str, error: str) -> None:
+    files = solo_fixture(tmp_path)
+    assert any(error in msg for msg in problems_after(tmp_path, files["track"], old, new))

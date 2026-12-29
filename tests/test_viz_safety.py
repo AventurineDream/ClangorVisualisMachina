@@ -132,6 +132,8 @@ def test_boundary_patch_at_exact_area_threshold_is_not_dropped() -> None:
     assert not meter.report()["passed"]
     assert "luminance" in _kinds(meter)
     assert meter.report()["max_affected_fraction"] == pytest.approx(0.25)
+    hit = next(v for v in meter.report()["violations"] if v["kind"] == "luminance")
+    assert hit["region_xywh"] == pytest.approx((2 / 3, 2 / 3, 1 / 3, 1 / 3))
     assert meter.report()["max_mean_delta_100ms"] < 0.04
 
 
@@ -149,6 +151,7 @@ def test_moving_bright_patches_accumulate_regional_flash_events() -> None:
     report = meter.report()
     assert not report["passed"]
     assert report["worst_flash_count"] >= 4
+    assert report["violations"][0]["region_xywh"] == pytest.approx((0, 0, 1 / 3, 1 / 3))
     assert report["max_mean_delta_100ms"] < 0.04
 
 

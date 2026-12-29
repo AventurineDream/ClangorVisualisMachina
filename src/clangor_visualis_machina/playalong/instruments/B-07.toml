@@ -1,0 +1,66 @@
+version = 1
+band = "B-07"
+name = "The Spare Keys"
+
+[[instruments]]
+name = "Station Air"
+engine = "wind"
+summary = "A breathy high whistle. Carries a soft answer above the low reed."
+range = [59, 96]
+octave = 4
+level = 0.45
+room = 0.45
+attack = 0.05
+release = 0.12
+brightness = 0.45
+vibrato_depth = 0.12
+vibrato_rate = 5.0
+voices = 1
+glide = 0.04
+[instruments.params]
+harmonics = [1.0, 0.25, 0.08, 0.03]
+noise = 0.45
+chiff = 0.5
+
+[[instruments]]
+name = "Bellows"
+engine = "organ"
+summary = "A quiet sustained organ. Holds harmony under short marimba and banjo strikes."
+range = [36, 84]
+octave = 4
+level = 0.47
+room = 0.5
+attack = 0.08
+release = 0.5
+brightness = 0.3
+vibrato = "amplitude"
+vibrato_depth = 0.08
+vibrato_rate = 5.6
+[instruments.params]
+drawbars = [0.6, 1.0, 0.4, 0.5, 0.15, 0.1, 0.0, 0.0, 0.0]
+rotary = 0.15
+air = 0.12
+
+[[instruments]]
+name = "Ticket Comb"
+engine = "reed"
+summary = "A swaying mouth harp. Threads a narrow line between the piano attacks."
+range = [60, 96]
+octave = 5
+level = 0.49
+room = 0.2
+attack = 0.02
+release = 0.12
+brightness = 0.6
+vibrato = "amplitude"
+vibrato_depth = 0.2
+vibrato_rate = 6.0
+voices = 3
+glide = 0.06
+[instruments.params]
+tilt = 0.9
+partials = 24
+odd = 0.25
+bloom = 0.3
+scoop = 0.45
+noise = 0.12

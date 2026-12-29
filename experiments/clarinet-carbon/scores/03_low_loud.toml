@@ -1,0 +1,8 @@
+# Low register (Chalumeau sounding F3, MIDI 53 = 174.61 Hz), loud dynamic (f).
+title = "Low register · Loud (Chalumeau F3, f)"
+seed = 9703
+tail_seconds = 0.45
+
+notes = [
+  { midi = 53, time = 0.04, duration = 1.80, velocity = 0.94 },
+]

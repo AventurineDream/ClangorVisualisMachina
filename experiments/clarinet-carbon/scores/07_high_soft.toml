@@ -1,0 +1,8 @@
+# High register (Altissimo sounding D6, MIDI 86 = 1174.66 Hz, 5x overblown), soft (p).
+title = "High register · Soft (Altissimo D6, p)"
+seed = 9707
+tail_seconds = 0.45
+
+notes = [
+  { midi = 86, time = 0.04, duration = 1.80, velocity = 0.18 },
+]

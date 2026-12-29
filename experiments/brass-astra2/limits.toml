@@ -1,0 +1,9 @@
+title="limits"
+tempo=100
+seed=117
+notes=[
+  {at=0,beats=1.33,midi=52,velocity=0.05},
+  {at=1.75,beats=1.33,midi=52,velocity=1.0},
+  {at=3.5,beats=1.33,midi=82,velocity=0.05},
+  {at=5.25,beats=1.33,midi=82,velocity=1.0},
+]

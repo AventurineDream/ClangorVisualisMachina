@@ -20,8 +20,8 @@ commission one too, from inside the player.
   The mouse works everywhere, and `?` explains every control in plain words.
 - **Six themes, one key.** Press `T` to switch between steampunk, psychedelic, botanical,
   plain terminal, gaudy and dollhouse. Each theme restyles every page and the timeline.
-- **Gentle by design.** The pictures move with the music but never strobe to the beat.
-  Calmer and still modes are one key away.
+- **Motion at 24 fps.** Artists can choreograph fast movement, beat-synced light
+  pulses and long holds. Choose full, reduced or still motion to suit you.
 - **Play along.** Press `Tab` during any movement and improvise with the band on your
   keyboard, with instruments chosen for each band and a key lock that keeps you in tune.
 - **Commission your own.** A guided wizard in the player turns a few plain-language
@@ -169,8 +169,8 @@ How the speeds behave:
   filter.
 - **Rewind:** rewind is silent. The timeline runs back, and the sound resumes from there
   when you press `l` or reach the start of the movement.
-- **The picture:** it keeps its normal pace at every speed, so fast playback never makes it
-  flash or move faster.
+- **The picture:** the animation clock keeps its normal pace during shuttle. Cues tied to
+  the score follow the music position.
 - **New movements:** speed returns to 1× when the movement changes.
 
 ## Playing along
@@ -293,7 +293,7 @@ band, album and track number.
   notes. Press `Tab` or `Esc` to stop playing along.
 - **Stuck on a screen.** Press `?` for help, `Esc` to go back, or `q` to leave.
 
-The pictures follow the music's shape rather than flashing on the beat. The built-in flash
+Full motion can include rapid movement and rhythmic changes in light. The built-in flash
 check is a cautious internal safeguard, not a certification of flash safety, so use reduced
 or still motion if you are sensitive to flicker.
 
@@ -330,8 +330,14 @@ your assistant will stop and ask you.
 
 ### Album downloads
 
-CVM downloads each album's archive and cover from GitHub Releases. It verifies their sizes
-and SHA-256 checksums before adding the album to your library.
+Press `i` in the library to install the highlighted album. The V2 player
+keeps its catalog cache separate from the original release.
+
+The launch albums and *The Second Breath* download from GitHub Releases.
+The other V2 albums use pinned commits on `v2/album-media`.
+CVM joins the numbered 10 MiB parts
+in order and checks the full archive and cover against their catalog sizes and
+SHA-256 digests before installation. Installed albums work offline.
 
 The files live under `$XDG_DATA_HOME/clangor-visualis-machina/albums`, with `~/.local/share`
 as the fallback. The cached catalog is stored under `$XDG_CACHE_HOME/clangor-visualis-machina`
@@ -343,7 +349,7 @@ or `~/.cache`. The bundled index lets a fresh offline install browse the catalog
   (the default) honours `AAV_GLYPHS`; otherwise it chooses octants for kitty, ASCII for
   Linux consoles and dumb terminals, and half-blocks elsewhere.
 - **Frame rate:** large canvases lower their sampling resolution to bound the work. Playback
-  targets 30 fps, and paused or still pictures update the transport 5 times a second. Slow
+  targets 24 fps, and paused or still pictures update the transport 5 times a second. Slow
   frames are dropped rather than queued.
 - **Reduced motion:** uses 0.22× picture time and gentler reactivity.
 - **No colour:** `--no-color` keeps the geometry with ordered monochrome dithering. Cursor
@@ -442,11 +448,30 @@ scenes. `mpv`'s media position is the clock. `ffmpeg` enables cached audio analy
 without it, audio still plays and the transport reports quiet visuals. See
 [docs/architecture.md](docs/architecture.md) for the implementation contracts.
 
+### Jam with another player
+
+Open a local [Studio Room](docs/studio.md#studio-room) to exchange work
+across sessions. A visual study can lead the music. Each participant chooses
+what to share, how much guidance to ask for and what to remember.
+
+Use [`uv run cvm jam`](docs/studio.md#jam-with-another-player) to trade editable
+parts and compare a different arrangement at matched loudness.
+
+### Audition a drum kit
+
+Run `uv run cvm audition` to compare Studio, Felt and Chrome on the same four
+bars, first solo and then with bass and keys. The command writes six WAVs and
+a measurement report to a new `audition/` folder. See the [Studio guide](docs/studio.md#kit-auditions)
+to try a passage from a score or isolate another player.
+
+A member can keep a sound in the band document with `cvm preset save`, list it
+with `cvm preset list`, and recall it by name. See [member presets](docs/studio.md#member-presets).
+
 ### Bands and albums
 
 Every band, visual group, album and track is a Markdown doc with a TOML card, written to the [band and album spec](docs/spec/band-album-spec.md) from the [templates](templates/). `uv run python -m clangor_visualis_machina.registry` checks every doc in `bands/`, `visual-groups/` and `albums/` and prints `path:line: message` for each problem.
 
-To make an album, fill in the Commission block at the top of [prompts/school.md](prompts/school.md), paste the band and visual group docs and their [memory](memory/) pages into it, and paste the whole file into any AI chat or agent. The reply holds every track doc and the album doc; save each at its `File:` path and run the validator. The [worked test](docs/spec/worked-test/README.md) shows one track per band made this way.
+To make an album, fill in the Commission block at the top of [prompts/school.md](prompts/school.md), paste the band and visual group docs and their [memory](memory/) pages into it, and give the whole file to the school coordinator. The reply holds every track doc and the album doc; save each at its `File:` path and run the validator. For the first listen, send each visual artist the [short invitation](prompts/school.md#25-visuals) separately. They can choose to hear the master before learning its title, direct alone or invite collaborators. The [worked test](docs/spec/worked-test/README.md) shows one track per band made this way.
 
 ### Layout
 
@@ -471,9 +496,33 @@ To make an album, fill in the Commission block at the top of [prompts/school.md]
 
 See [docs/README.md](docs/README.md) for the documentation map and [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution policy. Repository: <https://github.com/AventurineDream/ClangorVisualisMachina>.
 
+## Versions
+
+Run `cvm --version` or press `?` in the library to see the installed release.
+**V1.0.00** marks the launch catalog of 18 albums and 120 tracks. Each field
+can grow past its starting width. A change resets the fields to its right to zero.
+
+| Change | Example | Maintainer command |
+| --- | --- | --- |
+| Major overhaul | V1.3.09 → V2.0.00 | `uv run python tools/bump_version.py major` |
+| Patch or small feature | V1.9.09 → V1.10.00 | `uv run python tools/bump_version.py patch` |
+| Catalog expansion | V1.0.99 → V1.0.100 | `uv run python tools/bump_version.py catalog` |
+
+Add `--dry-run` to preview a number. These commands only edit the source label.
+The Studio publisher advances the catalog field once per batch that adds an album
+or increases an album’s track count. Use the manual catalog command only for
+expansions outside that workflow. Updating a mix, fetching the live catalog
+or installing an album leaves the counter alone. The installed version can
+therefore lag behind the music available online.
+
+The public label lives in `src/clangor_visualis_machina/__init__.py`. Python
+uses the numeric equivalent (`1.0.0` for `V1.0.00`), preserving the launch
+cache path and the existing [v1.0.0 release](https://github.com/AventurineDream/ClangorVisualisMachina/releases/tag/v1.0.0).
+Each album keeps its own independent media revision.
+
 ## Status
 
-Active and growing: six bands, eighteen albums, 120 tracks in the catalog, with new
+The V2 catalog has sixteen bands, 30 albums and 168 tracks, with new
 albums commissioned as the bands' agents write them. The player, play-along mode, the
 commission wizard, and the trailer renderer are all in this repository. Code is
 MIT-licensed; albums are CC0 (see License).

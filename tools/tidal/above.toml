@@ -1,0 +1,113 @@
+# Above the Timberline · Quiet Machinery / Lighter Than the Ground (75.79–99.79)
+scene = "canvas"
+credits = ["Astra · Above the Timberline"]
+seed = 108
+motion = 1
+response = 0.88
+# 0 indigo, 1 deep ocean, 2 slate, 3 red clay, 4 peach, 5 parchment, 6 gold
+ink = ["#132039","#214361","#518593","#be6451","#ffad6d","#fff1c4","#ffc655","#ed8259","#f9cc8f","#875054","#392f49","#dd7151","#83afb0"]
+paper = [3,7,4,8,5,8]
+grain = 6
+
+layers = [
+ {use="sun", x=[[0,454],[24,393]], y=[[0,123],[24,81]]},
+ {use="cloud",x=[[0,274],[24,-193]],y=66,scale=0.72},
+ {use="cloud",x=[[0,680],[24,195]],y=99,scale=0.4},
+ {use="cloud",x=[[0,178],[24,-292]],y=171,scale=1.2},
+ {use="cloud",x=[[0,857],[24,335]],y=197,scale=1.05},
+ {use="range",x=[[0,0],[24,-87]],y=267},
+ {use="bird",x=[[0,286],[13,554],[24,818]],y={base=58,amp=15,period=15},count=5,dx=22,dy=-6,delay=0.22},
+ {use="bird",x=[[0,277],[13,545],[24,809]],y={base=68,amp=15,period=15},count=3,dx=26,dy=7,delay=0.24},
+ {use="ridge",x=[[0,0],[24,-248]],y=297},
+ # The pair shares one skeleton. Local flight coordinates sit inside a moving camera.
+ {use="pair",x=[[0,-67],[4,213],[8,345],[12,388],[16,314],[19,388],[24,896]],y=[[0,169],[5,123],[9,148],[13,102],[17,146],[20,115],[24,-5]],scale=[[0,0.68],[4,1.07],[8,1.23],[13,0.95],[17,1.43],[20,1.17],[24,0.82]]},
+ {use="cloud",x=[[0,785],[24,-658]],y=217,scale=0.48},
+ {use="cloud",x=[[0,1585],[24,57]],y=238,scale=0.7},
+ {use="forest",x=[[0,0],[24,-760]],y=348,count=5,dx=360},
+ {use="pine",x=[[0,915],[24,-1300]],y=390,scale=1.48},
+ {use="pine",x=[[0,2075],[24,-138]],y=374,scale=1.75},
+ {use="pine",x=[[0,2004],[24,-209]],y=390,scale=1.33},
+]
+
+[symbols]
+sun = [
+ {oval=[169,169],edge=8,width=1},
+ {oval=[157,157],edge=6,width=3},
+ {oval=[145,145],ink=5},
+ {use="ray",count=36,step=10,turn=[[0,0],[24,14]]},
+]
+ray = [{path="M0 -89 L0 -95",edge=8,width=2}]
+cloud = [
+ {path="M-170 0 Q-165 -6 -120 -6 Q-95 -18 -73 -15 Q-51 -40 -24 -28 Q10 -63 49 -28 Q72 -34 92 -10 L172 -3 L65 0 Z",ink=8},
+ {path="M-198 2 L-91 -4 Q-80 -14 -61 -12 Q-44 -31 -13 -20 Q-3 -37 16 -33 Q45 -36 60 -17 Q82 -21 93 -5 L218 3 Z",ink=5},
+ {path="M-91 10 L106 8 L20 12 Z",ink=5},
+ {box=[52,2],x=-129,y=15,ink=5},
+]
+range = [
+ {path="M-10 0 L28 -56 L61 -38 L119 -106 L166 -52 L201 -78 L245 -32 L289 -55 L316 -35 L413 -111 L488 -41 L552 -82 L598 -42 L662 -123 L772 -32 L790 100 L-10 100 Z",ink=11},
+ {path="M63 -40 L119 -106 L166 -52 L125 -81 L133 -59 L114 -75 L98 -54 L102 -71 Z",ink=8},
+ {path="M316 -35 L413 -111 L488 -41 L420 -84 L438 -47 L403 -78 L371 -57 L387 -83 Z",ink=8},
+ {path="M598 -42 L662 -123 L729 -67 L664 -99 L682 -66 L653 -84 L646 -76 L650 -91 Z",ink=8},
+ {path="M0 -45 L61 -9 L84 -28 L144 -3 L204 -60 L283 -21 L327 -41 L373 2 L463 -49 L503 -26 L580 -67 L663 -7 L780 -45 L780 100 L0 100 Z",ink=3},
+ {path="M-2 -1 Q195 -7 297 -2 L435 -4 L766 -2 L766 120 L-2 120 Z",ink=4},
+ {box=[760,2],x=369,y=9,ink=8,count=6,dy=8},
+ {box=[72,2],x=420,y=6,ink=5,count=4,dx=-7,dy=6},
+]
+ridge = [
+ {path="M-10 -26 L64 -84 L108 -72 L167 -108 L231 -55 L269 -66 L331 -32 L376 -21 L439 -4 L328 -2 L266 -10 L182 14 L93 1 L0 8 Z",ink=9},
+ {path="M363 22 L500 -37 L553 -25 L660 -97 L734 -32 L778 -46 L903 -121 L915 32 Z",ink=9},
+ {path="M0 -63 L84 -32 L115 -42 L245 16 L334 34 L0 100 Z",ink=10},
+ {path="M522 56 L629 8 L678 14 L737 -27 L810 -19 L893 -66 L915 83 Z",ink=10},
+]
+bird = [
+ {path="M-7 -3 Q-3 -3 0 1 Q2 -4 8 -4",edge=10,width=1.4,sy={base=0.55,amp=0.92,period=1.56}},
+]
+forest = [
+ {path="M-1 -9 Q76 -4 157 -24 Q244 -36 361 -9 L361 44 L-1 44 Z",ink=0},
+ {use="pine",x=0,y=12,count=12,dx=31,scale=0.45},
+ {use="pine",x=14,y=15,count=8,dx=47,scale=0.32},
+ {use="pine",x=201,y=9,scale=0.95},
+ {use="pine",x=166,y=10,scale=0.73},
+ {use="pine",x=246,y=6,scale=0.81},
+ {use="pine",x=90,y=11,scale=0.6},
+]
+pine = [
+ {path="M0 -99 L-9 -68 L-4 -72 L-16 -50 L-8 -54 L-21 -32 L-12 -35 L-26 -14 L-3 -18 L-3 0 L3 0 L3 -18 L25 -14 L13 -35 L21 -32 L8 -54 L16 -50 L4 -72 L8 -68 Z",ink=0},
+]
+pair = [
+ {use="whale",turn={base=-4,amp=7,period=8,drive="mid",amount=-1.8},y={amp=6,period=4.74,drive="low",amount=-3}},
+ {use="whale",x=[[0,-250],[4,-129],[9,-72],[12,4],[15.3,-109],[17.1,-61],[20.1,103],[24,145]],y={base=[[0,33],[5,86],[8,101],[12,105],[15,70],[17,100],[19,106],[21,88],[24,108]],amp=9,period=4.5,phase=0.4},turn={base=-7,amp=13,period=4.7},scale=0.414,offset=-0.67},
+]
+whale = [
+ {use="fluke",x=-114,y=-7,turn={amp=15,period=3.16,drive="low",amount=3}},
+ {path="M-120 -13 C-81 2 -57 -29 -15 -35 Q58 -50 111 -21 Q149 -1 132 15 C100 57 6 54 -56 24 Q-86 6 -119 2 Z",ink=0},
+ {path="M-102 -6 Q-76 -2 -34 -25 Q8 -42 83 -30 Q30 -31 -7 -19 Q-71 9 -102 -6",ink=1},
+ {path="M-68 17 C-6 31 73 44 135 6 C122 42 52 54 5 45 Q-36 39 -68 17 Z",ink=8},
+ {path="M-19 34 Q85 61 133 11",edge=9,width=1.3},
+ {path="M4 42 Q84 60 122 24",edge=9,width=1.3},
+ {path="M-46 20 Q-78 -5 -83 -21 L-57 -9 Z",ink=0},
+ {path="M70 17 Q106 20 134 5",edge=5,width=1.7},
+ {oval=[12,12],x=69,y=6,ink=6},
+ {oval=[8,8],x=70,y=6,ink=0},
+ {oval=[3,3],x=71,y=4,ink=5},
+ {use="fin",x=23,y=19,turn={base=8,amp=16,period=4.74,drive="mid",amount=7}},
+ {path="M-72 3 L-41 -9 L-14 -4 L9 -20 L41 -15 L56 -25",edge=2,width=1},
+ {use="spark",x=-41,y=-9,scale=0.65},
+ {use="spark",x=9,y=-20,scale={base=0.94,drive="air",amount=0.27}},
+ {use="spark",x=41,y=-15,scale=0.59},
+ {oval=[3,3],x=-14,y=-4,ink=5},
+ {oval=[3,3],x=56,y=-25,ink=5},
+ {oval=[2,2],x=18,y=2,ink=6,count=4,dx=7,dy=-2},
+ {path="M90 -19 Q109 -15 117 -9",edge=2,width=2},
+]
+spark = [{path="M0 -8 L2 -2 L7 0 L2 2 L0 8 L-2 2 L-7 0 L-2 -2 Z",ink=6}]
+fin = [
+ {path="M9 -3 C11 15 -18 48 -55 50 C-32 34 -19 6 -15 0 Q-4 -7 9 -3 Z",ink=0},
+ {path="M3 6 Q-10 33 -44 45 Q-17 28 -11 6",ink=1},
+ {path="M-16 30 L-28 38",edge=2,width=2},
+]
+fluke = [
+ {path="M7 -5 Q-15 -13 -23 -34 Q-26 -62 -59 -67 Q-50 -48 -40 -40 Q-61 -50 -87 -37 Q-63 -20 -34 -29 Q-19 -2 6 10 Z",ink=0},
+ {path="M-35 -35 Q-59 -31 -81 -37 Q-57 -40 -35 -35",ink=1},
+ {path="M-28 -37 Q-32 -53 -52 -62",edge=2,width=1.6},
+]
