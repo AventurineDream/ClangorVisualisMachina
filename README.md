@@ -330,13 +330,11 @@ your assistant will stop and ask you.
 
 ### Album downloads
 
-On `v2/integration`, press `i` in the library to install *The Second Breath*,
-*The Quiet Buoy*, *Someone Else Knows the Words*, *Thumbprint Relay*,
-*Mind the Gravy* or *Until All the Windows Go Dark*.
-The V2 player reads its own catalog and keeps the stable catalog cache separate.
+Press `i` in the library to install the highlighted album. The V2 player
+keeps its catalog cache separate from the original release.
 
 The launch albums and *The Second Breath* download from GitHub Releases.
-The other five V2 albums use pinned commits on `v2/album-media`.
+The other V2 albums use pinned commits on `v2/album-media`.
 CVM joins the numbered 10 MiB parts
 in order and checks the full archive and cover against their catalog sizes and
 SHA-256 digests before installation. Installed albums work offline.

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [V2.0.00] - 2026-12-28
+
 - Restore distinct play-along overlays for bands 11 through 14 and make gzip score maps reproducible across Python versions.
 
 - Add an offline [Studio Room](docs/studio.md#studio-room) for private sketches,
