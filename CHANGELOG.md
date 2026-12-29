@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Restore distinct play-along overlays for bands 11 through 14 and make gzip score maps reproducible across Python versions.
+
 - Add an offline [Studio Room](docs/studio.md#studio-room) for private sketches,
   shared snapshots, invitations, replies, forks, jam sessions and artist-chosen
   memories. The school now welcomes visual-first writing and lets each artist

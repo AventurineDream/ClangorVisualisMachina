@@ -861,4 +861,9 @@ def write_map(document: Mapping[str, Any], path: Path) -> None:
     """Write a map as deterministic gzip'd JSON (no timestamp in the gzip header)."""
     payload = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(gzip.compress(payload, compresslevel=9, mtime=0))
+    # Python 3.11 and 3.12 otherwise use a platform-specific OS byte at mtime zero.
+    with (
+        path.open("wb") as out,
+        gzip.GzipFile(filename="", mode="wb", fileobj=out, compresslevel=9, mtime=0) as stream,
+    ):
+        stream.write(payload)

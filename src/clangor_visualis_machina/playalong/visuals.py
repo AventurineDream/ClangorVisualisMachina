@@ -79,6 +79,10 @@ LOOKS: dict[str, str] = {
     "V-08": "spring",
     "V-09": "washer",
     "V-10": "sash",
+    "V-11": "ledger",
+    "V-12": "gust",
+    "V-13": "sill",
+    "V-14": "crane",
 }
 _LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 _FAST_CAP = 0.06
@@ -759,6 +763,47 @@ class LiveVisuals:
                 joined=False,
             )
             self._soft(grid, glow, x, y, half, half, self._tint(note.slot), note.env * 0.5)
+
+    def _draw_motif(self, grid, glow, points):
+        """Expand a group's line drawing with the note envelope at its pitch position."""
+        for note in self._notes.values():
+            x, y = self._place(grid, note)
+            size = 0.065 + 0.05 * note.velocity + 0.045 * min(note.age, 1)
+            self._line(
+                note.slot,
+                [x + size * a for a, b in points],
+                [y + size * b for a, b in points],
+                note.env,
+            )
+            self._soft(grid, glow, x, y, size, size, self._tint(note.slot), note.env * 0.45)
+
+    def _draw_ledger(self, grid, glow):
+        """Trace the ledger motif for each active key."""
+        self._draw_motif(
+            grid,
+            glow,
+            ((0, -1), (0, 1), (-1, 0.6), (1, 0.6), (0, 0.6), (0, -0.5), (-0.7, -0.5), (0.7, -0.5)),
+        )
+
+    def _draw_gust(self, grid, glow):
+        """Trace the gust motif for each active key."""
+        self._draw_motif(
+            grid, glow, ((-1, 0), (-0.6, -0.4), (0, 0), (0.5, 0.4), (1, 0), (0.6, -0.35), (0.3, 0))
+        )
+
+    def _draw_sill(self, grid, glow):
+        """Trace the sill motif for each active key."""
+        self._draw_motif(
+            grid,
+            glow,
+            ((-1, 1), (-1, -1), (1, -1), (1, 1), (-1, 1), (0.6, 0.3), (0.6, -0.5), (-1, -1)),
+        )
+
+    def _draw_crane(self, grid, glow):
+        """Trace the crane motif for each active key."""
+        self._draw_motif(
+            grid, glow, ((-1, -0.8), (0, 0.7), (1, -0.8), (0, 0), (-0.65, 0.2), (-0.85, -0.3))
+        )
 
     def _draw_halo(self, grid: Surface, glow: np.ndarray) -> None:
         """Any other scene: a widening ring and a soft halo per note."""
