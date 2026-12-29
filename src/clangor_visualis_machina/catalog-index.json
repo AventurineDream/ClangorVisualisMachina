@@ -1529,6 +1529,45 @@
         "sha256": "b4b5321791e35e61ebf5e87c2ecf1e9ee9b67f118c6c1683b0a935db5dc90460",
         "size": 194065
       }
+    },
+    {
+      "band_id": "B-16",
+      "album_id": "A-01",
+      "visual_group_id": "V-16",
+      "version": 1,
+      "band": "Lobe Fin",
+      "title": "How to Breathe Twice",
+      "duration_s": 362.5,
+      "blurb": "A harp leaps a ninth and a fish takes the mirror with it. Bass and marimba trade groups of seven under a persimmon sun.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Skip Mouth",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Hinge",
+          "start_s": 124.0
+        },
+        {
+          "number": 3,
+          "title": "Lung Country",
+          "start_s": 240.0
+        }
+      ],
+      "bundle": {
+        "filename": "lobe-fin-how-to-breathe-twice.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/433c78b964092037cf5e5c7f6ea71f85d3317ba2/media/lobe-fin-how-to-breathe-twice.html.gz.part000",
+        "sha256": "b54e8a297f514b3e58d2e712d5acd96d042135b976324a1772b2ac7d6a362394",
+        "size": 8433721
+      },
+      "cover": {
+        "filename": "lobe-fin-how-to-breathe-twice.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/433c78b964092037cf5e5c7f6ea71f85d3317ba2/media/lobe-fin-how-to-breathe-twice.jpg",
+        "sha256": "1152a354d869f2a56216a84c61ebd63d47120e9a35dcf30a8783bd55a732dcb4",
+        "size": 245217
+      }
     }
   ]
 }

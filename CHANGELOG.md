@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ## [V2.0.00] - 2026-12-29
 
+- Add Lobe Fin’s *How to Breathe Twice* with three native scenes and playable Studio scores.
+
 - Add Latchfield’s *The Returning Rib* with three native scenes and playable Studio scores.
 
 - Restore distinct play-along overlays for bands 11 through 14 and make gzip score maps reproducible across Python versions.

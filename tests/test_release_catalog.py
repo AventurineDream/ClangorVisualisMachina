@@ -166,6 +166,7 @@ def test_v2_catalog_and_native_playback(tmp_path, monkeypatch):
         ("B-09", "A-01"): ("Mind the Gravy", "spare_leaf", 6),
         ("B-10", "A-01"): ("Until All the Windows Go Dark", "last_lamp_service", 4),
         ("B-15", "A-01"): ("The Returning Rib", "halation_loom", 3),
+        ("B-16", "A-01"): ("How to Breathe Twice", "salt_lens", 3),
         ("B-14", "A-01"): ("Open All Night", "coin_birds", 4),
         ("B-13", "A-01"): ("Held Open", "held_open", 4),
         ("B-12", "A-01"): ("The Weight of Air", "lamina", 4),

@@ -65,6 +65,7 @@ FAMILY_GROUPS: dict[str, str] = {
     "last_lamp_service": "V-10",
     "coin_birds": "V-14",
     "halation_loom": "V-15",
+    "salt_lens": "V-16",
     "held_open": "V-13",
     "lamina": "V-12",
     "silt_ledger": "V-11",
@@ -85,6 +86,7 @@ LOOKS: dict[str, str] = {
     "V-13": "sill",
     "V-14": "crane",
     "V-15": "pleat",
+    "V-16": "fin",
 }
 _LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 _FAST_CAP = 0.06
@@ -822,6 +824,12 @@ class LiveVisuals:
                 (1, 0.6),
                 (-1, 0.6),
             ),
+        )
+
+    def _draw_fin(self, grid, glow):
+        """Trace the fin motif for each active key."""
+        self._draw_motif(
+            grid, glow, ((-1, 0.7), (0.4, -0.5), (1, 0), (0.4, 0.5), (-1, -0.7), (-1, 0.7))
         )
 
     def _draw_halo(self, grid: Surface, glow: np.ndarray) -> None:

@@ -27,6 +27,7 @@ _FAMILIES = frozenset(
         "last_lamp_service",
         "coin_birds",
         "halation_loom",
+        "salt_lens",
         "held_open",
         "lamina",
         "silt_ledger",
