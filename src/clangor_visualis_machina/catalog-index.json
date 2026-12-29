@@ -1490,6 +1490,45 @@
         "sha256": "e8e5f27903227d8705a50006894966adb61def3b801c34d8f2c8fca34e2cab0c",
         "size": 1598459
       }
+    },
+    {
+      "band_id": "B-15",
+      "album_id": "A-01",
+      "visual_group_id": "V-15",
+      "version": 1,
+      "band": "Latchfield",
+      "title": "The Returning Rib",
+      "duration_s": 362.0,
+      "blurb": "Vibraphone catches on a guitar pickup. The thread fans open in marimba and folds into an orbit around the bass.",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Catchlight",
+          "start_s": 0.0
+        },
+        {
+          "number": 2,
+          "title": "Across the Fan",
+          "start_s": 118.0
+        },
+        {
+          "number": 3,
+          "title": "The Last Rib",
+          "start_s": 240.0
+        }
+      ],
+      "bundle": {
+        "filename": "latchfield-the-returning-rib.html.gz",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/433c78b964092037cf5e5c7f6ea71f85d3317ba2/media/latchfield-the-returning-rib.html.gz.part000",
+        "sha256": "431bc28fcf059ff19f61b98aaf53f8a89f5c0e90208612a4460997336fc9a2c6",
+        "size": 8472019
+      },
+      "cover": {
+        "filename": "latchfield-the-returning-rib.jpg",
+        "url": "https://raw.githubusercontent.com/AventurineDream/ClangorVisualisMachina/433c78b964092037cf5e5c7f6ea71f85d3317ba2/media/latchfield-the-returning-rib.jpg",
+        "sha256": "b4b5321791e35e61ebf5e87c2ecf1e9ee9b67f118c6c1683b0a935db5dc90460",
+        "size": 194065
+      }
     }
   ]
 }

@@ -64,6 +64,7 @@ FAMILY_GROUPS: dict[str, str] = {
     "spare_leaf": "V-09",
     "last_lamp_service": "V-10",
     "coin_birds": "V-14",
+    "halation_loom": "V-15",
     "held_open": "V-13",
     "lamina": "V-12",
     "silt_ledger": "V-11",
@@ -83,6 +84,7 @@ LOOKS: dict[str, str] = {
     "V-12": "gust",
     "V-13": "sill",
     "V-14": "crane",
+    "V-15": "pleat",
 }
 _LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 _FAST_CAP = 0.06
@@ -803,6 +805,23 @@ class LiveVisuals:
         """Trace the crane motif for each active key."""
         self._draw_motif(
             grid, glow, ((-1, -0.8), (0, 0.7), (1, -0.8), (0, 0), (-0.65, 0.2), (-0.85, -0.3))
+        )
+
+    def _draw_pleat(self, grid, glow):
+        """Trace the pleat motif for each active key."""
+        self._draw_motif(
+            grid,
+            glow,
+            (
+                (-1, 0.6),
+                (-0.55, -1),
+                (-0.35, 0.45),
+                (0, -1),
+                (0.32, 0.45),
+                (0.6, -1),
+                (1, 0.6),
+                (-1, 0.6),
+            ),
         )
 
     def _draw_halo(self, grid: Surface, glow: np.ndarray) -> None:
